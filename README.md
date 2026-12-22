@@ -138,3 +138,11 @@ These problems of the original are **kept**, so that the results can be compared
 * An object with fewer fields than its minimum is left out of the new file if one of the missing fields is required, and so is
   an object with too many fields. Only `.VCpErr` tells.
 * 1.0.1 to 1.1.1: every "load range based operation" becomes the heating type, also for cooling.
+
+## License
+
+BSD 3-Clause, see `LICENSE`. Much of this program is translated from the Fortran Transition programs of EnergyPlus, and the
+object definitions come from its `Energy+.idd` files. Those parts are also under the EnergyPlus license, a BSD license with
+additional terms, in `LICENSE-EnergyPlus.txt`. Include both files when you distribute the program.
+
+This is not an official EnergyPlus product.
