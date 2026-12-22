@@ -24,19 +24,37 @@
     },
     {
       "object": "AirTerminal:SingleDuct:VAV:Reheat:VariableSpeedFan",
-      "changes": [{"remove": 8, "name": ["Heating Coil Air Inlet Node Name", "Hot Water or Steam Inlet Node Name"], "fields": 2}]
+      "changes": [
+        {
+          "remove": 8,
+          "name": ["Heating Coil Air Inlet Node Name", "Hot Water or Steam Inlet Node Name"],
+          "fields": 2
+        }
+      ]
     },
     {
       "object": "EnergyManagementSystem:Actuator",
       "cases": [
         {
           "when": {"field": "old 4", "is": "OUTDOOR AIR DRYBLUB TEMPERATURE"},
-          "changes": [{"set": 4, "name": "Actuated Component Control Type", "value": "Outdoor Air Drybulb Temperature"}],
+          "changes": [
+            {
+              "set": 4,
+              "name": "Actuated Component Control Type",
+              "value": "Outdoor Air Drybulb Temperature"
+            }
+          ],
           "changed": false
         },
         {
           "when": {"field": "old 4", "is": "OUTDOOR AIR WETBLUB TEMPERATURE"},
-          "changes": [{"set": 4, "name": "Actuated Component Control Type", "value": "Outdoor Air Wetbulb Temperature"}],
+          "changes": [
+            {
+              "set": 4,
+              "name": "Actuated Component Control Type",
+              "value": "Outdoor Air Wetbulb Temperature"
+            }
+          ],
           "changed": false
         },
         {"changed": false}

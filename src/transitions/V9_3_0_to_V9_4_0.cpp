@@ -11,19 +11,10 @@ class V9_3_0_to_V9_4_0 final : public Transition
 public:
     V9_3_0_to_V9_4_0() : Transition("9.3.0", "9.4.0")
     {
-        on("Construction:InternalSource", &This::constructionInternalSource);
-        on("ElectricLoadCenter:Transformer", &This::electricLoadCenterTransformer);
-        on("EnergyManagementSystem:Actuator", &This::energyManagementSystemActuator);
-        on("Meter:CustomDecrement", &This::meterCustomDecrement);
-        on("Output:DebuggingData", &This::outputDebuggingData);
-        on("Output:Diagnostics", &This::outputDiagnostics);
-        on("Output:Table:Annual", &This::outputTableAnnual);
-        on("PerformancePrecisionTradeoffs", &This::performancePrecisionTradeoffs);
-        on("PythonPlugin:Instance", &This::pythonPluginInstance);
-        on("ZoneHVAC:HybridUnitaryHVAC", &This::zoneHVACHybridUnitaryHVAC);
-        on("ZoneHVAC:LowTemperatureRadiant:ConstantFlow", &This::zoneHVACLowTemperatureRadiantConstantFlow);
-        on("ZoneHVAC:LowTemperatureRadiant:Electric", &This::zoneHVACLowTemperatureRadiantElectric);
-        on("ZoneHVAC:LowTemperatureRadiant:VariableFlow", &This::zoneHVACLowTemperatureRadiantVariableFlow);
+        custom("electricLoadCenterTransformer", &This::electricLoadCenterTransformer);
+        custom("outputDebuggingData", &This::outputDebuggingData);
+        custom("outputDiagnostics", &This::outputDiagnostics);
+        custom("pythonPluginInstance", &This::pythonPluginInstance);
     }
 
 private:
@@ -69,15 +60,6 @@ private:
         }
     }
 
-    // Construction:InternalSource
-    void constructionInternalSource()
-    {
-        out(1, 5) = in(1, 5);
-        out[6] = "0.0";
-        out(7, nFields + 1) = in(6, nFields);
-        ++nFields;
-    }
-
     // ElectricLoadCenter:Transformer
     void electricLoadCenterTransformer()
     {
@@ -86,23 +68,6 @@ private:
             updateOutputName(field, Output::Meter);
             if (nFields >= field) renameMeter(field, field);
         }
-    }
-
-    // EnergyManagementSystem:Actuator
-    void energyManagementSystemActuator()
-    {
-        changed = false;
-        out(1, 4) = in(1, 4);
-        if (same(in[4], "ELECTRIC POWER LEVEL")) out[4] = "Electricity Rate";
-        if (same(in[4], "GAS POWER LEVEL")) out[4] = "NaturalGas Rate";
-        // Decided not to transition these at the last minute
-    }
-
-    // Meter:CustomDecrement
-    void meterCustomDecrement()
-    {
-        copyUnchanged();
-        updateOutputNames(Table::DecrementMeter, 3);
     }
 
     // Output:DebuggingData
@@ -141,20 +106,6 @@ private:
         changed = true;
     }
 
-    // Output:Table:Annual
-    void outputTableAnnual()
-    {
-        copyUnchanged();
-        updateOutputNames(Table::Monthly, 4, 3);
-    }
-
-    // PerformancePrecisionTradeoffs
-    void performancePrecisionTradeoffs()
-    {
-        out(1, 4) = in(1, 4);
-        if (same(out[3], "MODE05")) out[3] = "Mode06";
-    }
-
     // PythonPlugin:Instance
     void pythonPluginInstance()
     {
@@ -165,66 +116,6 @@ private:
             throwPythonWarning = false;
         }
         copyUnchanged();
-    }
-
-    // ZoneHVAC:HybridUnitaryHVAC
-    void zoneHVACHybridUnitaryHVAC()
-    {
-        objectName = "ZoneHVAC:HybridUnitaryHVAC";
-        // fields 1-14 same
-        out(1, 14) = in(1, 14);
-        // insert Fan Heat Included in Lookup Tables field
-        out[15] = "Yes";
-        // insert Fan Heat Gain Location
-        out[16] = "";
-        // insert Fan Heat Gain In Airstream Fraction field
-        out[17] = "";
-        // same Scaling Factor
-        out[18] = in[15];
-        // remove Number of Operating Modes
-        out[19] = in[17];
-        // all others equal
-        out(20, nFields + 2) = in(18, nFields);
-        nFields += 2;
-    }
-
-    // ZoneHVAC:LowTemperatureRadiant:ConstantFlow
-    void zoneHVACLowTemperatureRadiantConstantFlow()
-    {
-        out(1, 4) = in(1, 4);
-        out[5] = "ConvectionOnly";
-        out[6] = in[5];
-        out[7] = "0.016";
-        out[8] = in[6];
-        out[9] = "0.35";
-        out[10] = in[7];
-        out[11] = "0.8";
-        out(12, nFields + 4) = in(8, nFields);
-        nFields += 4;
-    }
-
-    // ZoneHVAC:LowTemperatureRadiant:Electric
-    void zoneHVACLowTemperatureRadiantElectric()
-    {
-        out(1, 9) = in(1, 9);
-        out[10] = "HalfFlowPower";
-        out(11, nFields + 1) = in(10, nFields);
-        ++nFields;
-    }
-
-    // ZoneHVAC:LowTemperatureRadiant:VariableFlow
-    void zoneHVACLowTemperatureRadiantVariableFlow()
-    {
-        out(1, 4) = in(1, 4);
-        out[5] = "ConvectionOnly";
-        out[6] = in[5];
-        out[7] = "0.016";
-        out[8] = in[6];
-        out[9] = "0.35";
-        out[10] = in[7];
-        out[11] = "HalfFlowPower";
-        out(12, nFields + 4) = in(8, nFields);
-        nFields += 4;
     }
 };
 

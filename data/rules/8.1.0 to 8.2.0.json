@@ -143,7 +143,10 @@
         {"remove": 8, "name": "Fan Control Type"},
         {
           "insert": 10,
-          "name": ["Supply Air Fan Operating Mode Schedule Name", "Supply Air Fan Operation During No Heating"],
+          "name": [
+            "Supply Air Fan Operating Mode Schedule Name",
+            "Supply Air Fan Operation During No Heating"
+          ],
           "value": ["", ""]
         },
         {
@@ -152,12 +155,22 @@
           "else": [
             {
               "when": {"field": "old 8", "is": "CONTINUOUS"},
-              "then": [{"set": 11, "name": "Supply Air Fan Operation During No Heating", "value": "Yes"}],
+              "then": [
+                {
+                  "set": 11,
+                  "name": "Supply Air Fan Operation During No Heating",
+                  "value": "Yes"
+                }
+              ],
               "else": [
                 {
                   "warning": "Invalid fan control type in original v8.1 idf...expected onoff or continuous...assuming onoff"
                 },
-                {"set": 11, "name": "Supply Air Fan Operation During No Heating", "value": "No"}
+                {
+                  "set": 11,
+                  "name": "Supply Air Fan Operation During No Heating",
+                  "value": "No"
+                }
               ]
             }
           ]
@@ -174,7 +187,13 @@
             {
               "when": {"count": "<= 17"},
               "then": [{"layout": ["{old 1-16}", "", ""]}],
-              "else": [{"insert": 17, "name": "Supply Air Fan Operating Mode Schedule Name", "value": ""}]
+              "else": [
+                {
+                  "insert": 17,
+                  "name": "Supply Air Fan Operating Mode Schedule Name",
+                  "value": ""
+                }
+              ]
             }
           ]
         }

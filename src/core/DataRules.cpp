@@ -7,21 +7,36 @@
 #include <stdexcept>
 
 std::string Transition::rulesFolder;
-std::set<std::string> Transition::rulesUsed;
 
-void Transition::loadDataRules()
+// Reads the list of objects that changed, and finds the functions that it names.
+void Transition::loadRules()
 {
-    if (!data_.members.empty()) return;
-    std::ifstream file(rulesFolder + "/" + oldVersion_ + " to " + newVersion_ + ".json", std::ios::binary);
-    if (!file) return;
-    std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
-    data_ = Json::parse(text);
-    for (Json const &rule : data_.find("rules")->items) {
-        if (rule.has("custom")) continue; // there is a function for it
-        Json const &object = *rule.find("object");
-        if (object.kind == Json::String) dataRules_[upper(object.text)] = &rule;
-        for (Json const &name : object.items) dataRules_[upper(name.text)] = &rule;
+    std::string const name = oldVersion_ + " to " + newVersion_ + ".json";
+    auto stop = [&name](std::string const &problem) { throw std::runtime_error("data/rules/" + name + ": " + problem); };
+    std::string text;
+    if (rulesFolder.empty()) text = embeddedFile(name);
+    else {
+        std::ifstream file(rulesFolder + "/" + name, std::ios::binary);
+        text.assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
     }
+    if (text.empty()) stop("cannot find this file");
+    data_ = Json::parse(text);
+    if (!data_.has("rules")) stop("there are no rules");
+
+    std::map<std::string, Function> unused = functions_;
+    for (Json const &data : data_.find("rules")->items) {
+        Rule rule;
+        if (Json const *custom = data.find("custom")) {
+            auto it = functions_.find(custom->text);
+            if (it == functions_.end()) stop("there is no function " + custom->text);
+            rule.function = it->second;
+            unused.erase(custom->text);
+        } else rule.data = &data;
+        Json const &object = *data.find("object");
+        if (object.kind == Json::String) rules_[upper(object.text)] = rule;
+        for (Json const &item : object.items) rules_[upper(item.text)] = rule;
+    }
+    if (!unused.empty()) stop("nothing uses the function " + unused.begin()->first);
 }
 
 void Transition::applyData(Json const &rule)
@@ -82,46 +97,37 @@ std::string Transition::fill(std::string_view text)
         else if (text[i] != '{') result += text[i];
         else {
             size_t end = text.find('}', i);
-            std::string item(text.substr(i + 1, end - i - 1)), how;
+            std::string item(text.substr(i + 1, end - i - 1));
             i = end;
-            size_t bar = item.find('|');
-            if (bar != std::string::npos) {
-                how = item.substr(bar + 1);
-                item.resize(bar);
-            }
+            const size_t bar = item.find("|new object name"); // the name that object has in version 3.0
+            const bool newObjectName = bar != std::string::npos;
+            if (newObjectName) item.resize(bar);
             auto is = [&item](std::string_view start) { return item.compare(0, start.size(), start) == 0; };
             auto number = [&item, this](size_t start) { return (item[start] == '+' ? loopField_ : 0) + std::atoi(item.c_str() + start); };
             std::string part;
             if (is("old name of ")) part = oldObject.name(number(12)).str();
-            else if (is("old default ")) part = oldObject.defaultValue(number(12)).str();
-            else if (is("old version")) part = oldVersion();
             else if (is("old ")) part = in[number(4)].str();
-            else if (is("field ")) part = out[item == "field last" ? nFields : number(6)].str();
+            else if (is("field ")) part = out[number(6)].str();
             else if (is("name of ")) part = newObject.name(number(8)).str();
             else if (is("default ")) part = newObject.defaultValue(number(8)).str();
             else if (is("counter ")) part = integer(dataCounters_[item.substr(8)], 2);
-            else if (item == "new version") part = newVersion();
-            else if (item == "title") part = title();
             else if (item == "object") part = objectName.str();
-            else if (item == "file") part = fileName();
             else if (item.find('.') != std::string::npos) { // name.alpha 3
                 size_t dot = item.find('.'), space = item.find(' ', dot);
                 IdfObject const &o = *dataObjects_.at(item.substr(0, dot));
-                FieldList const &list = item.compare(dot + 1, 5, "alpha") == 0 ? o.alphas : o.numbers;
-                part = list[std::atoi(item.c_str() + space)].str();
+                part = o.alphas[std::atoi(item.c_str() + space)].str();
             } else {
                 auto it = dataNames_.find(item);
                 if (it == dataNames_.end()) throw std::runtime_error("rule with an unknown value {" + item + "}");
                 part = it->second;
             }
-            if (how == "upper") part = upper(part);
-            else if (how == "new object name") {
+            if (newObjectName) {
                 bool found;
                 Json names;
                 names.kind = Json::String;
                 names.text = "object names";
                 part = replacement(names, part, found);
-            } else if (how.compare(0, 6, "first ") == 0) part = sub(part, 1, std::atoi(how.c_str() + 6));
+            }
             result += part;
         }
     }
@@ -191,9 +197,9 @@ bool Transition::holds(Json const &c)
     }
     if (Json const *no = c.find("not")) return !holds(*no);
     if (Json const *count = c.find("count")) return compare(nFields, count->text);
-    if (Json const *file = c.find("file")) return file->text == "imf" ? macros() : hasRvi();
-    Json const *text = c.find("text");
-    Text v = text ? Text(fill(text->text)) : fieldValue(*c.find("field"));
+    Json const *field = c.find("field");
+    if (!field) throw std::runtime_error("rule with an unknown condition");
+    Text v = fieldValue(*field);
     if (Json const *n = c.find("number")) return compare(static_cast<float>(number(v)), n->text);
     if (Json const *start = c.find("startsWith")) return sameStart(v, fill(start->text));
     const bool exact = c.has("exact");
@@ -291,32 +297,25 @@ void Transition::changeOne(Json const &s)
         nFields = arg.kind == Json::Number ? std::max(nFields, last) : last;
     } else if (what == "trimBlanks") {
         while (nFields > arg.integer() && out[nFields].empty()) --nFields;
-    } else if (what == "multiply" || what == "divide" || what == "add") {
+    } else if (what == "multiply") {
         Text &field = out[fieldNumber(arg)];
         bool error = false;
         float x = static_cast<float>(number(field, error)), by = static_cast<float>(s.find("by")->number);
         if (error) return change(*s.find("ifNotNumber"));
-        x = what == "multiply" ? x * by : what == "divide" ? x / by : x + by;
-        field = trimZeros(x);
+        field = trimZeros(x * by);
         if (Json const *then = s.find("then")) change(*then);
     } else if (what == "forEach") {
         const int step = arg.find("every")->integer();
         for (loopField_ = arg.find("from")->integer(); loopField_ <= nFields; loopField_ += step) change(*s.find("do"));
         loopField_ = 0;
     } else if (what == "find") dataObjects_[s.find("as")->text] = &idf.item(arg.text, s.find("number")->integer());
-    else if (what == "uniqueName") dataNames_[arg.text] = newName(fill(s.find("base")->text), s.find("suffix")->text, s.has("suffixFirst"));
-    else if (what == "let") dataNames_[arg.text] = value(*s.find("value"));
+    else if (what == "uniqueName") dataNames_[arg.text] = newName(fill(s.find("base")->text), s.find("suffix")->text);
     else if (what == "count") ++dataCounters_[arg.text];
-    else if (what == "outputName") {
-        std::string const &kind = s.find("kind")->text;
-        Output k = kind == "Variable" ? Output::Variable : kind == "Meter" ? Output::Meter : kind == "TimeBin" ? Output::TimeBin : Output::Other;
-        if (!updateOutputName(arg.integer(), k)) skip();
-    } else if (what == "outputNames") {
+    else if (what == "outputNames") {
         std::string const &kind = s.find("kind")->text;
         updateOutputNames(kind == "Monthly" ? Table::Monthly : kind == "CustomMeter" ? Table::CustomMeter : Table::DecrementMeter, arg.integer(),
                           s.find("every")->integer());
     } else if (what == "changed") changed = arg.truth;
-    else if (what == "rename") become(arg.text);
     else if (what == "warning") warning(fill(arg.text));
     else if (what == "severe") severe(fill(arg.text));
     else if (what == "detail") detail(fill(arg.text));

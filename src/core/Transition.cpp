@@ -1,5 +1,4 @@
 #include "Transition.h"
-#include <cstdio>
 
 static int versionNumber(std::string const &v) // "9.0.0" -> 900, "22.1.0" -> 2210
 {
@@ -22,31 +21,31 @@ Transition::Transition(std::string oldVersion, std::string newVersion) : oldVers
     newSchema_ = &Schema::version(newVersion_);
     variables_ = &OutputVariables::between(oldVersion_, newVersion_);
 
-    on("VERSION", &Transition::versionObject);
+    rules_["VERSION"].function = &Transition::versionObject;
     if (version_ <= 300) {
-        on("REPORT VARIABLE", &Transition::outputVariable);
-        for (const char *name : {"REPORT METER", "REPORT METERFILEONLY", "REPORT CUMULATIVE METER", "REPORT CUMULATIVE METERFILEONLY"}) on(name, &Transition::outputMeter);
-        on("REPORT:TABLE:TIMEBINS", &Transition::outputTimeBins);
-        on("REPORT:TABLE:MONTHLY", &Transition::outputMonthly);
+        rules_["REPORT VARIABLE"].function = &Transition::outputVariable;
+        for (const char *name : {"REPORT METER", "REPORT METERFILEONLY", "REPORT CUMULATIVE METER", "REPORT CUMULATIVE METERFILEONLY"}) rules_[name].function = &Transition::outputMeter;
+        rules_["REPORT:TABLE:TIMEBINS"].function = &Transition::outputTimeBins;
+        rules_["REPORT:TABLE:MONTHLY"].function = &Transition::outputMonthly;
     } else {
-        on("OUTPUT:VARIABLE", &Transition::outputVariable);
-        for (const char *name : {"OUTPUT:METER", "OUTPUT:METER:METERFILEONLY", "OUTPUT:METER:CUMULATIVE", "OUTPUT:METER:CUMULATIVE:METERFILEONLY"}) on(name, &Transition::outputMeter);
-        on("OUTPUT:TABLE:TIMEBINS", &Transition::outputTimeBins);
-        on("OUTPUT:TABLE:MONTHLY", &Transition::outputMonthly);
+        rules_["OUTPUT:VARIABLE"].function = &Transition::outputVariable;
+        for (const char *name : {"OUTPUT:METER", "OUTPUT:METER:METERFILEONLY", "OUTPUT:METER:CUMULATIVE", "OUTPUT:METER:CUMULATIVE:METERFILEONLY"}) rules_[name].function = &Transition::outputMeter;
+        rules_["OUTPUT:TABLE:TIMEBINS"].function = &Transition::outputTimeBins;
+        rules_["OUTPUT:TABLE:MONTHLY"].function = &Transition::outputMonthly;
     }
     if (version_ >= 400) {
-        on("ENERGYMANAGEMENTSYSTEM:SENSOR", &Transition::energyManagementSensor);
-        on("METER:CUSTOM", &Transition::customMeter);
-        on("METER:CUSTOMDECREMENT", &Transition::customDecrementMeter);
+        rules_["ENERGYMANAGEMENTSYSTEM:SENSOR"].function = &Transition::energyManagementSensor;
+        rules_["METER:CUSTOM"].function = &Transition::customMeter;
+        rules_["METER:CUSTOMDECREMENT"].function = &Transition::customDecrementMeter;
     }
     if (version_ >= 800) {
-        on("EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE", &Transition::externalInterfaceFromVariable);
-        on("EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE", &Transition::externalInterfaceFromVariable);
+        rules_["EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE"].function = &Transition::externalInterfaceFromVariable;
+        rules_["EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE"].function = &Transition::externalInterfaceFromVariable;
     }
     if (version_ >= 940) {
-        on("DEMANDMANAGERASSIGNMENTLIST", &Transition::meterInField2);
-        on("UTILITYCOST:TARIFF", &Transition::meterInField2);
-        on("ELECTRICLOADCENTER:DISTRIBUTION", &Transition::electricLoadCenterDistribution);
+        rules_["DEMANDMANAGERASSIGNMENTLIST"].function = &Transition::meterInField2;
+        rules_["UTILITYCOST:TARIFF"].function = &Transition::meterInField2;
+        rules_["ELECTRICLOADCENTER:DISTRIBUTION"].function = &Transition::electricLoadCenterDistribution;
     }
 }
 
@@ -65,6 +64,7 @@ bool Transition::convert(InputFiles &files, ConversionOptions const &options, Me
     writer_.text.clear();
     writer_.text.reserve(files.idf.size() * 2 + 100000);
     for (auto &c : cautioned_) c.assign(variables_->size(), 0);
+    if (data_.members.empty()) loadRules();
     byDefinition_.clear();
     for (auto const &r : rules_) {
         if (SchemaObject const *o = oldSchema_->find(r.first)) byDefinition_[o] = &r.second;
@@ -74,7 +74,6 @@ bool Transition::convert(InputFiles &files, ConversionOptions const &options, Me
     readOptions.leaveBlank = options.leaveBlank;
     idf.read(files.idf, *oldSchema_, readOptions, messages);
 
-    if (!rulesFolder.empty()) loadDataRules();
     preprocess();
     for (int i = 1; i <= idf.size(); ++i) {
         if (!idf[i].deleted) continue;
@@ -102,7 +101,6 @@ bool Transition::convert(InputFiles &files, ConversionOptions const &options, Me
         if (alreadyConverted_) return false;
     }
     display("Processing IDF -- Processing idf objects complete.");
-    if (!rulesFolder.empty() && !messages.quiet) std::printf("%d objects by data, %d by code\n", rulesFromData, rulesFromCode);
     for (int i = lastComment + 1; i <= static_cast<int>(comments.size()); ++i) writeLine(comments[i - 1]);
 
     if (version_ >= 300 && idf.hasSection("Report Variable Dictionary")) {
@@ -146,28 +144,15 @@ void Transition::convertObject()
     bool otherMinimum = isNew && oldObject.minFields != newObject.minFields;
 
     auto it = byDefinition_.find(&d);
-    if (!dataRules_.empty()) {
-        auto data = dataRules_.find(upper(objectName));
-        if (data != dataRules_.end()) {
-            ++rulesFromData;
-            rulesUsed.insert(newVersion_ + " " + data->first);
-            changed = true;
-            applyData(*data->second);
-            if (written_) return;
-            it = byDefinition_.end();
-            goto finish;
-        }
-        if (it != byDefinition_.end()) ++rulesFromCode;
-    }
     if (it != byDefinition_.end()) {
-        rule_ = it->second;
+        Rule const &rule = *it->second;
         changed = true;
-        (this->*rule_->function)();
+        if (rule.data) applyData(*rule.data);
+        else (this->*rule.function)();
         if (alreadyConverted_) return;
     } else copyObject();
 
     if (written_) return;
-finish:
     if (otherMinimum && !changed) { // the object is the same, but needs more fields than before
         newObject.load(*newSchema_, objectName);
         copyFields();
@@ -206,12 +191,6 @@ void Transition::versionObject()
         return;
     }
     out[1] = shortVersion_;
-}
-
-void Transition::renameObject()
-{
-    become(rule_->newName);
-    copyFields();
 }
 
 // ---- helpers for the rules ----

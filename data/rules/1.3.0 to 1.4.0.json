@@ -3,32 +3,16 @@
   "to": "1.4.0",
   "rules": [
     {"object": "Airflow Model", "delete": true},
-    {
-      "object": "BUILDING",
-      "changes": [
-        {
-          "when": {"count": "== 8"},
-          "then": [
-            {"changed": true},
-            {
-              "when": {"field": 8, "is": "YES"},
-              "then": [
-                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
-                {"set": 8, "value": ""},
-                {"length": 7}
-              ],
-              "else": [{"when": {"field": 8, "is": "NO"}, "then": [{"set": 8, "value": ""}, {"length": 7}]}]
-            }
-          ]
-        }
-      ],
-      "changed": false
-    },
+    {"object": "BUILDING", "custom": "building"},
     {"object": "CHILLER:ELECTRIC:EIR", "changes": [{"remove": 20, "name": "Temperature Curve Input Variable"}]},
     {
       "object": "COOLING TOWER:VARIABLE SPEED",
       "changes": [
-        {"insert": 18, "name": ["Evaporation Loss Mode", "Evaporation Loss Factor"], "value": ["Saturated Exit", ""]},
+        {
+          "insert": 18,
+          "name": ["Evaporation Loss Mode", "Evaporation Loss Factor"],
+          "value": ["Saturated Exit", ""]
+        },
         {
           "insert": 21,
           "name": ["Blowdown Calculation Mode", "Blowdown Concentration Ratio"],
@@ -42,11 +26,17 @@
       "changes": [
         {
           "when": {"field": "old 5", "number": "== 0"},
-          "then": [{"changed": true}, {"set": 5, "name": "Minimum set point humidity ratio", "value": "0.00001"}]
+          "then": [
+            {"changed": true},
+            {"set": 5, "name": "Minimum set point humidity ratio", "value": "0.00001"}
+          ]
         },
         {
           "when": {"field": "old 6", "number": "== 0"},
-          "then": [{"changed": true}, {"set": 6, "name": "Maximum set point humidity ratio", "value": "0.00001"}]
+          "then": [
+            {"changed": true},
+            {"set": 6, "name": "Maximum set point humidity ratio", "value": "0.00001"}
+          ]
         }
       ],
       "changed": false
@@ -58,7 +48,11 @@
           "when": {"all": [{"field": "old 20", "is": "EXTERIOR"}, {"field": "old 20", "is": "EXTERIOR"}]},
           "changes": [
             {"set": 20, "name": "Ambient Temperature Indicator", "value": "Outside Air Node"},
-            {"insert": 23, "name": "Ambient Temperature Outside Air Node", "value": "{old 1} OA Node"}
+            {
+              "insert": 23,
+              "name": "Ambient Temperature Outside Air Node",
+              "value": "{old 1} OA Node"
+            }
           ],
           "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{old 1} OA Node"]}]
         },
@@ -72,7 +66,13 @@
         },
         {
           "when": {"field": "old 20", "is": "EXTERIOR"},
-          "changes": [{"insert": 23, "name": "Ambient Temperature Outside Air Node", "value": "{old 1} OA Node"}],
+          "changes": [
+            {
+              "insert": 23,
+              "name": "Ambient Temperature Outside Air Node",
+              "value": "{old 1} OA Node"
+            }
+          ],
           "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{old 1} OA Node"]}]
         },
         {

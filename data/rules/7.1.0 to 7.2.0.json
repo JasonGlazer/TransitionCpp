@@ -33,26 +33,60 @@
             {
               "when": {"count": "<= 71"},
               "then": [
-                {"insert": 22, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
-                {"insert": 41, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
-                {"insert": 60, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}
+                {
+                  "insert": 22,
+                  "name": "Rated Evaporator Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 41,
+                  "name": "Rated Evaporator Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 60,
+                  "name": "Rated Evaporator Fan Power Per Volume Flow Rate",
+                  "value": ""
+                }
               ],
               "else": [
-                {"insert": 22, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
-                {"insert": 41, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
-                {"insert": 60, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
-                {"insert": 79, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}
+                {
+                  "insert": 22,
+                  "name": "Rated Evaporator Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 41,
+                  "name": "Rated Evaporator Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 60,
+                  "name": "Rated Evaporator Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 79,
+                  "name": "Rated Evaporator Fan Power Per Volume Flow Rate",
+                  "value": ""
+                }
               ]
             }
           ]
         }
       ]
     },
-    {"object": "Coil:Cooling:DX:TwoSpeed", "changes": [{"insert": 7, "name": "Unit Internal Static Air Pressure", "value": ""}]},
+    {
+      "object": "Coil:Cooling:DX:TwoSpeed",
+      "changes": [{"insert": 7, "name": "Unit Internal Static Air Pressure", "value": ""}]
+    },
     {
       "object": "ConstructionProperty:UseHBAlgorithmCondFDDetailed",
       "rename": "SurfaceProperty:HeatTransferAlgorithm:Construction",
-      "changes": [{"insert": 1, "name": ["Name", "Algorithm"], "value": ["", "ConductionFiniteDifference"]}, {"length": 3}]
+      "changes": [
+        {"insert": 1, "name": ["Name", "Algorithm"], "value": ["", "ConductionFiniteDifference"]},
+        {"length": 3}
+      ]
     },
     {
       "object": "ExternalInterface",
@@ -66,8 +100,14 @@
     },
     {"object": "ExternalInterface:FunctionalMockupUnit", "custom": "externalInterfaceFunctionalMockupUnit"},
     {"object": "ExternalInterface:FunctionalMockupUnit:From:Variable", "custom": "functionalMockupUnitFromVariable"},
-    {"object": "ExternalInterface:FunctionalMockupUnit:To:Actuator", "custom": "externalInterfaceFunctionalMockupUnitToActuator"},
-    {"object": "ExternalInterface:FunctionalMockupUnit:To:Schedule", "custom": "externalInterfaceFunctionalMockupUnitToSchedule"},
+    {
+      "object": "ExternalInterface:FunctionalMockupUnit:To:Actuator",
+      "custom": "externalInterfaceFunctionalMockupUnitToActuator"
+    },
+    {
+      "object": "ExternalInterface:FunctionalMockupUnit:To:Schedule",
+      "custom": "externalInterfaceFunctionalMockupUnitToSchedule"
+    },
     {"object": "ExternalInterface:FunctionalMockupUnit:To:Variable", "custom": "functionalMockupUnitToVariable"},
     {
       "object": "HeatBalanceAlgorithm",
@@ -101,37 +141,18 @@
       ]
     },
     {
+      "object": "SurfaceContaminantSourceAndSink:GenericContaminant:BoudaryLayerDiffusion",
+      "rename": "SurfaceContaminantSourceAndSink:Generic:BoundaryLayerDiffusion"
+    },
+    {
+      "object": "SurfaceContaminantSourceAndSink:GenericContaminant:DepositionVelocitySink",
+      "rename": "SurfaceContaminantSourceAndSink:Generic:DepositionVelocitySink"
+    },
+    {
       "object": "SurfaceContaminantSourceAndSink:GenericContaminant:PressureDriven",
       "rename": "SurfaceContaminantSourceAndSink:Generic:PressureDriven"
     },
-    {
-      "object": "WindowMaterial:Gas",
-      "changes": [
-        {
-          "when": {"count": "> 4"},
-          "then": [
-            {
-              "when": {"count": "<= 5"},
-              "then": [{"insert": 6, "name": "Conductivity Coefficient C", "value": "0.0"}],
-              "else": [
-                {
-                  "when": {"count": "<= 7"},
-                  "then": [
-                    {"insert": 6, "name": "Conductivity Coefficient C", "value": "0.0"},
-                    {"insert": 9, "name": "Viscosity Coefficient C", "value": "0.0"}
-                  ],
-                  "else": [
-                    {"insert": 6, "name": "Conductivity Coefficient C", "value": "0.0"},
-                    {"insert": 9, "name": "Viscosity Coefficient C", "value": "0.0"},
-                    {"insert": 12, "name": "Specific Heat Coefficient C", "value": "0.0"}
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
+    {"object": "WindowMaterial:Gas", "custom": "windowMaterialGas"},
     {
       "object": "ZoneContaminantSourceAndSink:GenericContaminant:Constant",
       "rename": "ZoneContaminantSourceAndSink:Generic:Constant"

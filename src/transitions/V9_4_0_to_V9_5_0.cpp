@@ -10,25 +10,21 @@ class V9_4_0_to_V9_5_0 final : public Transition
 public:
     V9_4_0_to_V9_5_0() : Transition("9.4.0", "9.5.0")
     {
-        on("Coil:Cooling:WaterToAirHeatPump:EquationFit", &This::coilCoolingWaterToAirHeatPumpEquationFit);
-        on("Coil:Heating:WaterToAirHeatPump:EquationFit", &This::coilHeatingWaterToAirHeatPumpEquationFit);
-        on("Construction:AirBoundary", &This::constructionAirBoundary);
-        on("Construction:InternalSource", &This::constructionInternalSource);
-        on("HeatPump:WaterToWater:EquationFit:Cooling", &This::heatPumpWaterToWaterEquationFitCooling);
-        on("HeatPump:WaterToWater:EquationFit:Heating", &This::heatPumpWaterToWaterEquationFitHeating);
-        on("ZoneAirMassFlowConservation", &This::zoneAirMassFlowConservation);
-        on("ZoneHVAC:Baseboard:RadiantConvective:Steam", &This::zoneHVACBaseboardRadiantConvectiveSteam);
-        on("ZoneHVAC:Baseboard:RadiantConvective:Water", &This::zoneHVACBaseboardRadiantConvectiveWater);
-        on("ZoneHVAC:LowTemperatureRadiant:ConstantFlow", &This::zoneHVACLowTemperatureRadiantConstantFlow);
-        on("ZoneHVAC:LowTemperatureRadiant:VariableFlow", &This::zoneHVACLowTemperatureRadiantVariableFlow);
+        custom("coilCoolingWaterToAirHeatPumpEquationFit", &This::coilCoolingWaterToAirHeatPumpEquationFit);
+        custom("coilHeatingWaterToAirHeatPumpEquationFit", &This::coilHeatingWaterToAirHeatPumpEquationFit);
+        custom("constructionInternalSource", &This::constructionInternalSource);
+        custom("heatPumpWaterToWaterEquationFitCooling", &This::heatPumpWaterToWaterEquationFitCooling);
+        custom("heatPumpWaterToWaterEquationFitHeating", &This::heatPumpWaterToWaterEquationFitHeating);
+        custom("zoneHVACLowTemperatureRadiantConstantFlow", &This::zoneHVACLowTemperatureRadiantConstantFlow);
+        custom("zoneHVACLowTemperatureRadiantVariableFlow", &This::zoneHVACLowTemperatureRadiantVariableFlow);
     }
 
 private:
     int curVarIterator = 0;
-    int &wahpEqFtCoolIndex = counter("wahpEqFtCoolIndex");
-    int &wahpEqFtHeatIndex = counter("wahpEqFtHeatIndex");
-    int &wwhpEqFtCoolIndex = counter("wwhpEqFtCoolIndex");
-    int &wwhpEqFtHeatIndex = counter("wwhpEqFtHeatIndex");
+    int wahpEqFtCoolIndex = 0;
+    int wahpEqFtHeatIndex = 0;
+    int wwhpEqFtCoolIndex = 0;
+    int wwhpEqFtHeatIndex = 0;
 
     // Coil:Cooling:WaterToAirHeatPump:EquationFit
     void coilCoolingWaterToAirHeatPumpEquationFit()
@@ -111,29 +107,6 @@ private:
         // Write the new curve object
         write(objectName, 14, out, newObject);
         written();
-    }
-
-    // Construction:AirBoundary
-    void constructionAirBoundary()
-    {
-        out[1] = in[1];
-        out(2, nFields - 2) = in(4, nFields);
-        nFields -= 2;
-        if (in[2] == "InteriorWindow") {
-            warning("Construction:AirBoundary=" + in[1] + " Solar and Daylighting Method option InteriorWindow is no longer valid.");
-            detail("The air boundary will be modeled using the GroupedZones method.");
-            message("Warning", "Construction:AirBoundary=" + in[1] +
-                                   " Solar and Daylighting Method option InteriorWindow is no longer valid. The air boundary will be modeled using "
-                                   "the GroupedZones method.");
-        }
-        if (in[3] == "IRTSurface") {
-            warning("Construction:AirBoundary=" + in[1] + " Radiant Exchange Method option IRTSurface is no longer valid.");
-            detail("The air boundary will be modeled using the GroupedZones method.");
-            message(
-                "Warning",
-                "Construction:AirBoundary=" + in[1] +
-                    " Radiant Exchange Method option IRTSurface is no longer valid. The air boundary will be modeled using the GroupedZones method.");
-        }
     }
 
     // Construction:InternalSource
@@ -227,56 +200,6 @@ private:
         // Write the new curve object
         write();
         written();
-    }
-
-    // ZoneAirMassFlowConservation
-    void zoneAirMassFlowConservation()
-    {
-        copyFields();
-        if (out[1] == "YES" || out[1] == "Yes" || out[1] == "yes") out[1] = "AdjustMixingOnly";
-        if (out[1] == "NO" || out[1] == "No" || out[1] == "no") out[1] = "None";
-    }
-
-    // ZoneHVAC:Baseboard:RadiantConvective:Steam
-    void zoneHVACBaseboardRadiantConvectiveSteam()
-    {
-        out[1] = in[1];
-        out[2] = in[1] + " Design Object";
-        out(3, 5) = in(2, 4);
-        out[6] = in[6];
-        out(7, 8) = in(9, 10);
-        if (nFields > 13) {
-            out(9, nFields - 5) = in(14, nFields);
-            nFields -= 5;
-        } else {
-            nFields = 8;
-        }
-        extra[1] = out[2];
-        extra[2] = in[5];
-        extra(3, 4) = in(7, 8);
-        extra(5, 7) = in(11, 13);
-        write("ZoneHVAC:Baseboard:RadiantConvective:Steam:Design", 7, extra);
-    }
-
-    // ZoneHVAC:Baseboard:RadiantConvective:Water
-    void zoneHVACBaseboardRadiantConvectiveWater()
-    {
-        out[1] = in[1];
-        out[2] = in[1] + " Design Object";
-        out(3, 7) = in(2, 6);
-        out[8] = in[8];
-        out[9] = in[11];
-        if (nFields > 14) {
-            out(10, nFields - 5) = in(15, nFields);
-            nFields -= 5;
-        } else {
-            nFields = 9;
-        }
-        extra[1] = out[2];
-        extra[2] = in[7];
-        extra(3, 4) = in(9, 10);
-        extra(5, 7) = in(12, 14);
-        write("ZoneHVAC:Baseboard:RadiantConvective:Water:Design", 7, extra);
     }
 
     // ZoneHVAC:LowTemperatureRadiant:ConstantFlow

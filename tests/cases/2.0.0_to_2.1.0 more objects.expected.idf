@@ -1,0 +1,141 @@
+  Version,
+    2.1;                     !- Version Identifier
+
+! case 0
+
+  SYSTEM SIZING,
+    Thing 0 1,               !- name of an AIR PRIMARY LOOP object
+    Thing 0 2,               !- type of load to size on
+    0.52,                    !- Design (minimum) outside air volumetric flow rate {m3/s}
+    0.53,                    !- minimum system air flow ratio
+    0.54,                    !- Preheat design temperature {C}
+    .008,                    !- Preheat design humidity ratio {kg-H2O/kg-air}
+    11.0,                    !- Precool design temperature {C}
+    .008,                    !- Precool design humidity ratio {kg-H2O/kg-air}
+    0.55,                    !- Central cooling design supply air temperature {C}
+    0.56,                    !- Central heating design supply air temperature {C}
+    Thing 0 8,               !- Sizing Option
+    Thing 0 9,               !- Cooling 100% Outside Air
+    Thing 0 10,              !- Heating 100% Outside Air
+    0.6,                     !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    0.61,                    !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+    Thing 0 13,              !- cooling design air flow method
+    0.63,                    !- cooling design air flow rate {m3/s}
+    Thing 0 15,              !- heating design air flow method
+    0.65;                    !- heating design air flow rate {m3/s}
+
+! case 1
+
+  SYSTEM SIZING,
+    Thing 1 1,               !- name of an AIR PRIMARY LOOP object
+    Thing 1 2,               !- type of load to size on
+    1,                       !- Design (minimum) outside air volumetric flow rate {m3/s}
+    1,                       !- minimum system air flow ratio
+    1,                       !- Preheat design temperature {C}
+    .008,                    !- Preheat design humidity ratio {kg-H2O/kg-air}
+    11.0,                    !- Precool design temperature {C}
+    .008,                    !- Precool design humidity ratio {kg-H2O/kg-air}
+    1,                       !- Central cooling design supply air temperature {C}
+    1,                       !- Central heating design supply air temperature {C}
+    Thing 1 8,               !- Sizing Option
+    Thing 1 9,               !- Cooling 100% Outside Air
+    Thing 1 10,              !- Heating 100% Outside Air
+    1,                       !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    1,                       !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+    Thing 1 13,              !- cooling design air flow method
+    1,                       !- cooling design air flow rate {m3/s}
+    Thing 1 15,              !- heating design air flow method
+    ;                        !- heating design air flow rate {m3/s}
+
+! case 2
+
+  SYSTEM SIZING,
+    Thing 2 1,               !- name of an AIR PRIMARY LOOP object
+    Thing 2 2,               !- type of load to size on
+    0.52,                    !- Design (minimum) outside air volumetric flow rate {m3/s}
+    0.53,                    !- minimum system air flow ratio
+    0.54,                    !- Preheat design temperature {C}
+    .008,                    !- Preheat design humidity ratio {kg-H2O/kg-air}
+    11.0,                    !- Precool design temperature {C}
+    .008,                    !- Precool design humidity ratio {kg-H2O/kg-air}
+    0.55,                    !- Central cooling design supply air temperature {C}
+    0.56,                    !- Central heating design supply air temperature {C}
+    Thing 2 8,               !- Sizing Option
+    Thing 2 9,               !- Cooling 100% Outside Air
+    Thing 2 10,              !- Heating 100% Outside Air
+    0.6,                     !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    0.61,                    !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+    Thing 2 13,              !- cooling design air flow method
+    0.63,                    !- cooling design air flow rate {m3/s}
+    ,                        !- heating design air flow method
+    ;                        !- heating design air flow rate {m3/s}
+
+! case 3
+
+  SYSTEM SIZING,
+    Thing 3 1,               !- name of an AIR PRIMARY LOOP object
+    Thing 3 2,               !- type of load to size on
+    1,                       !- Design (minimum) outside air volumetric flow rate {m3/s}
+    1,                       !- minimum system air flow ratio
+    1,                       !- Preheat design temperature {C}
+    .008,                    !- Preheat design humidity ratio {kg-H2O/kg-air}
+    11.0,                    !- Precool design temperature {C}
+    .008,                    !- Precool design humidity ratio {kg-H2O/kg-air}
+    1,                       !- Central cooling design supply air temperature {C}
+    1,                       !- Central heating design supply air temperature {C}
+    Thing 3 8,               !- Sizing Option
+    Thing 3 9,               !- Cooling 100% Outside Air
+    Thing 3 10,              !- Heating 100% Outside Air
+    1,                       !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    1,                       !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+    Thing 3 13,              !- cooling design air flow method
+    1,                       !- cooling design air flow rate {m3/s}
+    Thing 3 15,              !- heating design air flow method
+    1;                       !- heating design air flow rate {m3/s}
+
+! case 4
+
+  SYSTEM SIZING,
+    Thing 4 1,               !- name of an AIR PRIMARY LOOP object
+    Thing 4 2,               !- type of load to size on
+    0.52,                    !- Design (minimum) outside air volumetric flow rate {m3/s}
+    0.53,                    !- minimum system air flow ratio
+    0.54,                    !- Preheat design temperature {C}
+    .008,                    !- Preheat design humidity ratio {kg-H2O/kg-air}
+    11.0,                    !- Precool design temperature {C}
+    .008,                    !- Precool design humidity ratio {kg-H2O/kg-air}
+    0.55,                    !- Central cooling design supply air temperature {C}
+    0.56,                    !- Central heating design supply air temperature {C}
+    Thing 4 8,               !- Sizing Option
+    Thing 4 9,               !- Cooling 100% Outside Air
+    Thing 4 10,              !- Heating 100% Outside Air
+    0.6,                     !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    0.61,                    !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+    Thing 4 13,              !- cooling design air flow method
+    0.63,                    !- cooling design air flow rate {m3/s}
+    Thing 4 15,              !- heating design air flow method
+    0.65;                    !- heating design air flow rate {m3/s}
+
+! case 5
+
+  SYSTEM SIZING,
+    Thing 5 1,               !- name of an AIR PRIMARY LOOP object
+    Thing 5 2,               !- type of load to size on
+    1,                       !- Design (minimum) outside air volumetric flow rate {m3/s}
+    1,                       !- minimum system air flow ratio
+    1,                       !- Preheat design temperature {C}
+    .008,                    !- Preheat design humidity ratio {kg-H2O/kg-air}
+    11.0,                    !- Precool design temperature {C}
+    .008,                    !- Precool design humidity ratio {kg-H2O/kg-air}
+    1,                       !- Central cooling design supply air temperature {C}
+    1,                       !- Central heating design supply air temperature {C}
+    Thing 5 8,               !- Sizing Option
+    Thing 5 9,               !- Cooling 100% Outside Air
+    Thing 5 10,              !- Heating 100% Outside Air
+    1,                       !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    1,                       !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+    Thing 5 13,              !- cooling design air flow method
+    1,                       !- cooling design air flow rate {m3/s}
+    Thing 5 15,              !- heating design air flow method
+    1;                       !- heating design air flow rate {m3/s}
+

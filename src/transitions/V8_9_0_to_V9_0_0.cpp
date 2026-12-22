@@ -10,17 +10,8 @@ class V8_9_0_to_V9_0_0 final : public Transition
 public:
     V8_9_0_to_V9_0_0() : Transition("8.9.0", "9.0.0")
     {
-        on("AirflowNetwork:Distribution:Component:OutdoorAirFlow", &This::airflowNetworkDistributionComponentOutdoorAirFlow);
-        on("AirflowNetwork:Distribution:Component:ReliefAirFlow", &This::airflowNetworkDistributionComponentReliefAirFlow);
-        on("Boiler:HotWater", &This::boilerHotWater);
-        on("FenestrationSurface:Detailed", &This::fenestrationSurfaceDetailed);
-        on("GlazedDoor", &This::glazedDoor);
-        on("RunPeriod", &This::runPeriod);
-        on("RunPeriod:CustomRange", &This::runPeriodCustomRange);
-        on("Table:OneIndependentVariable", &This::tableOneIndependentVariable);
-        on("Window", &This::window);
-        on("WindowMaterial:ComplexShade", &This::windowMaterialComplexShade);
-        on("WindowProperty:ShadingControl", &This::windowPropertyShadingControl);
+        custom("runPeriod", &This::runPeriod);
+        custom("windowPropertyShadingControl", &This::windowPropertyShadingControl);
     }
 
 private:
@@ -99,54 +90,6 @@ private:
             }
         }
         display("Processing IDF -- WindowShadingControl preprocessing complete.");
-    }
-
-    // AirflowNetwork:Distribution:Component:OutdoorAirFlow
-    void airflowNetworkDistributionComponentOutdoorAirFlow()
-    {
-        out[1] = in[1];
-        // Trusting that a previously working file only has one outdoor air mixer
-        IdfObject &item = idf.item("OUTDOORAIR:MIXER", 1);
-        out[2] = item.alphas[1]; // Outdoor Air Mixer Name
-        out(3, nFields + 1) = in(2, nFields);
-        ++nFields;
-    }
-
-    // AirflowNetwork:Distribution:Component:ReliefAirFlow
-    void airflowNetworkDistributionComponentReliefAirFlow()
-    {
-        out[1] = in[1];
-        // Trusting that a previously working file only has one outdoor air mixer
-        IdfObject &item = idf.item("OUTDOORAIR:MIXER", 1);
-        out[2] = item.alphas[1]; // Outdoor Air Mixer Name
-        out(3, nFields + 1) = in(2, nFields);
-        ++nFields;
-    }
-
-    // Boiler:HotWater
-    void boilerHotWater()
-    {
-        out(1, 6) = in(1, 6);
-        out(7, nFields - 1) = in(8, nFields);
-        --nFields;
-    }
-
-    // FenestrationSurface:Detailed
-    void fenestrationSurfaceDetailed()
-    {
-        // Delete field 7 (A6) Shading Control Name
-        out(1, 6) = in(1, 6);
-        out(7, nFields - 1) = in(8, nFields);
-        --nFields;
-    }
-
-    // GlazedDoor
-    void glazedDoor()
-    {
-        // Delete field 4 (A4) Shading Control Name
-        out(1, 3) = in(1, 3);
-        out(4, nFields - 1) = in(5, nFields);
-        --nFields;
     }
 
     // RunPeriod
@@ -251,49 +194,6 @@ private:
         // in[14]: Start year moved to above
         out[14] = ""; // new Treat weather as actual field?
         nFields = 14;
-    }
-
-    // RunPeriod:CustomRange
-    void runPeriodCustomRange()
-    {
-        // Just change the type to RunPeriod and copy all of the arguments
-        become("RunPeriod");
-        copyFields();
-        if (same(out[8], "USEWEATHERFILE")) {
-            warning("Run period start day of week USEWEATHERFILE option has been removed, start week day is set by the input start date.");
-            out[8] = "";
-        }
-        write();
-        written();
-    }
-
-    // Table:OneIndependentVariable
-    void tableOneIndependentVariable()
-    {
-        copyUnchanged();
-        if (same(in[2], "EXPONENT")) {
-            out[2] = "";
-            changed = true;
-        }
-    }
-
-    // Window
-    void window()
-    {
-        // Delete field 4 (A4) Shading Control Name
-        out(1, 3) = in(1, 3);
-        out(4, nFields - 1) = in(5, nFields);
-        --nFields;
-    }
-
-    // WindowMaterial:ComplexShade
-    void windowMaterialComplexShade()
-    {
-        copyUnchanged();
-        if (same(in[2], "VENETIAN")) {
-            out[2] = "VenetianHorizontal";
-            changed = true;
-        }
     }
 
     // WindowProperty:ShadingControl

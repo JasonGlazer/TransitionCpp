@@ -10,43 +10,12 @@ class V23_2_0_to_V24_1_0 final : public Transition
 public:
     V23_2_0_to_V24_1_0() : Transition("23.2.0", "24.1.0")
     {
-        on("AirLoopHVAC:UnitarySystem", &This::airLoopHVACUnitarySystem);
-        on("ComfortViewFactorAngles", &This::comfortViewFactorAngles);
-        on("HeatExchanger:AirToAir:SensibleAndLatent", &This::heatExchangerAirToAirSensibleAndLatent);
-        on("People", &This::people);
-        on("ZoneHVAC:PackagedTerminalAirConditioner", &This::zoneHVACPackagedTerminalAirConditioner);
-        on("ZoneHVAC:PackagedTerminalHeatPump", &This::zoneHVACPackagedTerminalHeatPump);
-        on("ZoneHVAC:WaterToAirHeatPump", &This::zoneHVACWaterToAirHeatPump);
+        custom("heatExchangerAirToAirSensibleAndLatent", &This::heatExchangerAirToAirSensibleAndLatent);
     }
 
 private:
     bool tableAdded = false;
     bool tableIndependentVarAdded = false;
-
-    // AirLoopHVAC:UnitarySystem
-    void airLoopHVACUnitarySystem()
-    {
-        copyFields();
-        // out[39] is added. If existing coil is VS DX cooling or heating coil then set YES, otherwise set NO
-        if (nFields > 38) {
-            if (same(in[12], "Coil:Heating:DX:VariableSpeed") || same(in[15], "Coil:Cooling:DX:VariableSpeed")) {
-                out[39] = "Yes";
-            } else {
-                out[39] = "No";
-            }
-            out(40, nFields + 1) = in(39, nFields);
-            ++nFields;
-        }
-    }
-
-    // ComfortViewFactorAngles
-    void comfortViewFactorAngles()
-    {
-        out[1] = in[1];
-        // in[2] is deleted
-        out(2, nFields - 1) = in(3, nFields);
-        --nFields;
-    }
 
     // HeatExchanger:AirToAir:SensibleAndLatent
     void heatExchangerAirToAirSensibleAndLatent()
@@ -139,52 +108,6 @@ private:
             write();
         }
         written();
-    }
-
-    // People
-    void people()
-    {
-        copyFields();
-        if (same(out[13], "ZoneAveraged")) out[13] = "EnclosureAveraged";
-    }
-
-    // ZoneHVAC:PackagedTerminalAirConditioner
-    void zoneHVACPackagedTerminalAirConditioner()
-    {
-        out(1, 9) = in(1, 9);
-        // out[10] is added. If existing coil is VS DX cooling or heating coil then set Yes, otherwise set No
-        if (same(in[17], "Coil:Cooling:DX:VariableSpeed")) {
-            out[10] = "Yes";
-        } else {
-            out[10] = "No";
-        }
-        out(11, nFields + 1) = in(10, nFields);
-        ++nFields;
-    }
-
-    // ZoneHVAC:PackagedTerminalHeatPump
-    void zoneHVACPackagedTerminalHeatPump()
-    {
-        out(1, 9) = in(1, 9);
-        // out[10] is added. If existing coil is VS DX cooling or heating coil then set Yes, otherwise set No
-        if (same(in[15], "Coil:Heating:DX:VariableSpeed") || same(in[18], "Coil:Cooling:DX:VariableSpeed")) {
-            out[10] = "Yes";
-        } else {
-            out[10] = "No";
-        }
-        out(11, nFields + 1) = in(10, nFields);
-        ++nFields;
-    }
-
-    // ZoneHVAC:WaterToAirHeatPump
-    void zoneHVACWaterToAirHeatPump()
-    {
-        out(1, 9) = in(1, 9);
-        // Coil:*:WaterToAirHeatPump:VariableSpeedEquationFit was not previously used to set no load air flow rate
-        out[10] = "No";
-        out(11, nFields + 1) = in(10, nFields);
-        ++nFields;
-        // TODO: not sure if need to keep all of this...
     }
 
     static Text fieldOrDefault(Text const &field, Text const &defaultValue) { return field.empty() ? defaultValue : field; }

@@ -63,7 +63,13 @@
     {
       "object": "WaterHeater:HeatPump:WrappedCondenser",
       "rename": "WaterHeater:HeatPump:WrappedCondenser",
-      "changes": [{"replace": 35, "name": "Tank Element Control Logic", "values": {"MutuallyExlcusive": "MutuallyExclusive"}}]
+      "changes": [
+        {
+          "replace": 35,
+          "name": "Tank Element Control Logic",
+          "values": {"MutuallyExlcusive": "MutuallyExclusive"}
+        }
+      ]
     },
     {
       "object": "ZoneCapacitanceMultiplier:ResearchSpecial",

@@ -10,45 +10,11 @@ class V8_2_0_to_V8_3_0 final : public Transition
 public:
     V8_2_0_to_V8_3_0() : Transition("8.2.0", "8.3.0")
     {
-        on("Chiller:Electric:ReformulatedEIR", &This::chillerElectricReformulatedEIR);
-        on("EvaporativeCooler:Direct:ResearchSpecial", &This::evaporativeCoolerDirectResearchSpecial);
-        on("EvaporativeCooler:Indirect:ResearchSpecial", &This::evaporativeCoolerIndirectResearchSpecial);
-        on("GroundHeatExchanger:Vertical", &This::groundHeatExchangerVertical);
+        custom("evaporativeCoolerIndirectResearchSpecial", &This::evaporativeCoolerIndirectResearchSpecial);
 
-        rename("Site:GroundDomain", "Site:GroundDomain:Slab");
     }
 
 private:
-    // Chiller:Electric:ReformulatedEIR
-    void chillerElectricReformulatedEIR()
-    {
-        // fields 1-9 aren't affected
-        out(1, 9) = in(1, 9);
-        // add the new curve type field
-        out[10] = "LeavingCondenserWaterTemperature";
-        // then we just push the rest of the fields down 1
-        out(11, nFields + 1) = in(10, nFields);
-        ++nFields;
-    }
-
-    // EvaporativeCooler:Direct:ResearchSpecial
-    void evaporativeCoolerDirectResearchSpecial()
-    {
-        // data center hvac changes
-        // keep the same first few fields
-        out(1, 3) = in(1, 3);
-        // Add a blank
-        out[4] = "";
-        // shift down one field
-        out[5] = in[4];
-        // add two blanks
-        out(6, 7) = "";
-        // shift the rest
-        out(8, 13) = in(5, 10);
-        // there are some additional new fields, but they are optional and intentionally blank
-        nFields += 3;
-    }
-
     // EvaporativeCooler:Indirect:ResearchSpecial
     void evaporativeCoolerIndirectResearchSpecial()
     {
@@ -91,17 +57,6 @@ private:
         out(21, 25) = in(14, 18);
         // there are some additional new fields, but they are optional and intentionally blank
         nFields += 7;
-    }
-
-    // GroundHeatExchanger:Vertical
-    void groundHeatExchangerVertical()
-    {
-        // Remove Max flow rate field
-        out(1, 3) = in(1, 3);
-        out[4] = in[11];
-        out(5, 10) = in(5, 10);
-        out(11, nFields - 1) = in(12, nFields);
-        --nFields;
     }
 };
 

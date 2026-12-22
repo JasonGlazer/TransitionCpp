@@ -31,7 +31,13 @@
           "changed": false
         },
         {
-          "changes": [{"set": 4, "name": "Condenser Loop Temperature Setpoint Node or reference", "value": "{old 11}"}],
+          "changes": [
+            {
+              "set": 4,
+              "name": "Condenser Loop Temperature Setpoint Node or reference",
+              "value": "{old 11}"
+            }
+          ],
           "create": [
             {
               "object": "SET POINT MANAGER:SCHEDULED",
@@ -57,7 +63,12 @@
     {
       "object": "PLANT LOOP",
       "changes": [{"set": 4, "name": "Loop Temperature Setpoint Node Name", "value": "{old 11}"}],
-      "create": [{"object": "SET POINT MANAGER:SCHEDULED", "fields": ["{old 1} Setpoint Manager", "TEMP", "{old 4}", "{old 11}"]}]
+      "create": [
+        {
+          "object": "SET POINT MANAGER:SCHEDULED",
+          "fields": ["{old 1} Setpoint Manager", "TEMP", "{old 4}", "{old 11}"]
+        }
+      ]
     },
     {"object": "WATERHEATER:SIMPLE", "rename": "WATER HEATER:SIMPLE"},
     {

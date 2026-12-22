@@ -194,41 +194,7 @@
         }
       ]
     },
-    {
-      "object": "Output:Constructions",
-      "changes": [
-        {
-          "when": {"count": ">= 1"},
-          "then": [
-            {
-              "when": {"field": "old 1", "startsWith": "Con"},
-              "then": [{"set": 1, "name": "Details Type 1", "value": "Constructions"}],
-              "else": [
-                {
-                  "when": {"field": "old 1", "startsWith": "Mat"},
-                  "then": [{"set": 1, "name": "Details Type 1", "value": "Materials"}]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "when": {"count": ">= 2"},
-          "then": [
-            {
-              "when": {"field": "old 2", "startsWith": "Con"},
-              "then": [{"set": 2, "name": "Details Type 2", "value": "Constructions"}],
-              "else": [
-                {
-                  "when": {"field": "old 2", "startsWith": "Mat"},
-                  "then": [{"set": 2, "name": "Details Type 2", "value": "Materials"}]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
+    {"object": "Output:Constructions", "custom": "outputConstructions"},
     {"object": "Output:Table:SummaryReports", "custom": "outputTableSummaryReports"},
     {"object": "Schedule:Compact", "custom": "scheduleCompact"},
     {
@@ -265,10 +231,19 @@
         {"replace": 24, "name": "On Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true}
       ]
     },
-    {"object": "Zone", "changes": [{"replace": 12, "name": "Zone Outside Convection Algorithm", "values": {"DOE2": "DOE-2"}}]},
+    {
+      "object": "Zone",
+      "changes": [{"replace": 12, "name": "Zone Outside Convection Algorithm", "values": {"DOE2": "DOE-2"}}]
+    },
     {
       "object": "ZoneAirHeatBalanceAlgorithm",
-      "changes": [{"replace": 1, "name": "Algorithm", "values": {"3RDORDERBACKWARDDIFFERENCE": "ThirdOrderBackwardDifference"}}]
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Algorithm",
+          "values": {"3RDORDERBACKWARDDIFFERENCE": "ThirdOrderBackwardDifference"}
+        }
+      ]
     },
     {
       "object": "ZoneHVAC:EquipmentList",

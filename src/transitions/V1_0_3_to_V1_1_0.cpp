@@ -10,22 +10,9 @@ class V1_0_3_to_V1_1_0 final : public Transition
 public:
     V1_0_3_to_V1_1_0() : Transition("1.0.3", "1.1.0")
     {
-        on("BRANCH", &This::branch);
-        on("CHILLER:GAS ABSORPTION", &This::chillerGasAbsorption);
-        on("CHILLER:GAS TURBINE", &This::chillerGasTurbine);
-        on("DAYLIGHTING", &This::daylighting);
-        on("ELECTRIC LOAD CENTER:DISTRIBUTION", &This::electricLoadCenterDistribution);
-        on("ELECTRIC LOAD CENTER:GENERATORS", &This::electricLoadCenterGenerators);
-        on("FURNACE:BLOWTHRU:HEATCOOL", &This::furnaceBlowthruHeatcool);
-        on("GENERATOR:DIESEL", &This::generatorDiesel);
-        on("GENERATOR:GAS TURBINE", &This::generatorGasTurbine);
-        on("LOAD RANGE BASED OPERATION", &This::loadRangeBasedOperation);
-        on("LOAD RANGE EQUIPMENT LIST", &This::loadRangeEquipmentList);
-        on("SKY RADIANCE DISTRIBUTION", &This::skyRadianceDistribution);
-        on("UNITARYSYSTEM:BLOWTHRU:HEATCOOL", &This::furnaceBlowthruHeatcool);
-        on("WindowShadingControl", &This::windowShadingControl);
+        custom("loadRangeBasedOperation", &This::loadRangeBasedOperation);
+        custom("skyRadianceDistribution", &This::skyRadianceDistribution);
 
-        rename("Surface:Shading:Detached", "SURFACE:SHADING:DETACHED:FIXED");
     }
 
 private:
@@ -51,114 +38,6 @@ private:
                 if (scheme > 0) fields.set(k, std::string(type[scheme]));
             }
         }
-    }
-
-    // BRANCH
-    void branch()
-    {
-        copyUnchanged();
-        for (int arg = 3; arg <= nFields; arg += 5) {
-            if (same(out[arg], "CHILLER:GAS TURBINE")) {
-                out[arg] = "CHILLER:COMBUSTION TURBINE";
-                changed = true;
-            } else if (same(out[arg], "CHILLER:GAS ABSORPTION")) {
-                out[arg] = "CHILLER:DIRECT FIRED ABSORPTION";
-                changed = true;
-            }
-        }
-        changed = true;
-    }
-
-    // CHILLER:GAS ABSORPTION
-    void chillerGasAbsorption()
-    {
-        become("CHILLER:DIRECT FIRED ABSORPTION");
-        copyFields();
-        if (nFields < 33) addDefaults(nFields + 1, 33);
-        out[34] = newObject.defaultValue(34);
-        nFields = 34;
-    }
-
-    // CHILLER:GAS TURBINE
-    void chillerGasTurbine()
-    {
-        become("CHILLER:COMBUSTION TURBINE");
-        copyFields();
-        if (nFields < 54) addDefaults(nFields + 1, 54);
-        out[55] = newObject.defaultValue(55);
-        nFields = 55;
-    }
-
-    // DAYLIGHTING
-    void daylighting()
-    {
-        if (nFields > 5) { // Detailed Daylighting
-            newObject = definition("DAYLIGHTING:DETAILED");
-            objectName = "Daylighting:Detailed";
-            out[1] = in[1];
-            out(2, nFields - 3) = in(5, nFields);
-            nFields -= 3;
-        } else {
-            newObject = definition("DAYLIGHTING:SIMPLE");
-            objectName = "Daylighting:Simple";
-            out(1, 4) = in(1, 4);
-            nFields = 4;
-        }
-    }
-
-    // ELECTRIC LOAD CENTER:DISTRIBUTION
-    void electricLoadCenterDistribution()
-    {
-        copyFields();
-        out[3] = "BASELOAD";
-        out[4] = "0.0";
-        nFields = 4;
-    }
-
-    // ELECTRIC LOAD CENTER:GENERATORS
-    void electricLoadCenterGenerators()
-    {
-        copyUnchanged();
-        for (int arg = 3; arg <= nFields; arg += 4) {
-            if (same(out[arg], "GENERATOR:DIESEL")) {
-                out[arg] = "GENERATOR:IC ENGINE";
-                changed = true;
-            } else if (same(out[arg], "GENERATOR:GAS TURBINE")) {
-                out[arg] = "GENERATOR:COMBUSTION TURBINE";
-                changed = true;
-            }
-        }
-        changed = true;
-    }
-
-    // FURNACE:BLOWTHRU:HEATCOOL
-    // UNITARYSYSTEM:BLOWTHRU:HEATCOOL
-    void furnaceBlowthruHeatcool()
-    {
-        out(1, 16) = in(1, 16);
-        out[17] = newObject.defaultValue(17);
-        out(18, nFields + 1) = in(17, nFields);
-        ++nFields;
-    }
-
-    // GENERATOR:DIESEL
-    void generatorDiesel()
-    {
-        become("GENERATOR:IC ENGINE");
-        copyFields();
-        if (nFields < 19) addDefaults(nFields + 1, 19);
-        out[20] = newObject.defaultValue(20);
-        nFields = 20;
-    }
-
-    // GENERATOR:GAS TURBINE
-    void generatorGasTurbine()
-    {
-        become("GENERATOR:COMBUSTION TURBINE");
-        copyFields();
-        if (nFields < 21) addDefaults(nFields + 1, 21);
-        out[22] = newObject.defaultValue(22);
-        nFields = 22;
     }
 
     // LOAD RANGE BASED OPERATION
@@ -202,45 +81,11 @@ private:
         }
     }
 
-    // LOAD RANGE EQUIPMENT LIST
-    void loadRangeEquipmentList()
-    {
-        copyUnchanged();
-        for (int arg = 2; arg <= nFields; arg += 2) {
-            if (same(out[arg], "CHILLER:GAS TURBINE")) {
-                out[arg] = "CHILLER:COMBUSTION TURBINE";
-                changed = true;
-            } else if (same(out[arg], "CHILLER:GAS ABSORPTION")) {
-                out[arg] = "CHILLER:DIRECT FIRED ABSORPTION";
-                changed = true;
-            }
-        }
-        changed = true;
-    }
-
     // SKY RADIANCE DISTRIBUTION
     void skyRadianceDistribution()
     {
         if (changesOnly()) warning("Sky Radiance Distribution Object is Obsolete -- is deleted from new file.");
         skip();
-    }
-
-    // WindowShadingControl
-    void windowShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutsideAirTemp";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemp";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 };
 

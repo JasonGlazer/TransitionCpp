@@ -16,7 +16,10 @@
     },
     {
       "object": "AirflowNetwork:MultiZone:WindPressureCoefficientValues",
-      "changes": [{"insert": 1, "name": "Name", "value": "{old 2}_WPCValue"}, {"remove": 3, "name": "External Node Name"}]
+      "changes": [
+        {"insert": 1, "name": "Name", "value": "{old 2}_WPCValue"},
+        {"remove": 3, "name": "External Node Name"}
+      ]
     },
     {
       "object": "AirflowNetwork:SimulationControl",
@@ -45,7 +48,10 @@
         {
           "replace": 3,
           "name": "Component 1 Object Type",
-          "values": {"CHILLER:ELECTRIC:SPARK": "Chiller:ConstantCOP", "BOILER:HOTWATER:SPARK": "Boiler:HotWater"},
+          "values": {
+            "CHILLER:ELECTRIC:SPARK": "Chiller:ConstantCOP",
+            "BOILER:HOTWATER:SPARK": "Boiler:HotWater"
+          },
           "changed": true,
           "every": 5
         }
@@ -75,7 +81,10 @@
         {
           "replace": 2,
           "name": "Equipment 1 Object Type",
-          "values": {"CHILLER:ELECTRIC:SPARK": "Chiller:ConstantCOP", "BOILER:HOTWATER:SPARK": "Boiler:HotWater"},
+          "values": {
+            "CHILLER:ELECTRIC:SPARK": "Chiller:ConstantCOP",
+            "BOILER:HOTWATER:SPARK": "Boiler:HotWater"
+          },
           "changed": true,
           "every": 2
         }
@@ -162,7 +171,11 @@
     {
       "object": "ZoneHVAC:VentilatedSlab",
       "changes": [
-        {"remove": 11, "name": ["Hollow Core Inside Diameter", "Hollow Core Length", "Number of Cores"], "fields": 3},
+        {
+          "remove": 11,
+          "name": ["Hollow Core Inside Diameter", "Hollow Core Length", "Number of Cores"],
+          "fields": 3
+        },
         {
           "insert": 12,
           "name": ["Hollow Core Inside Diameter", "Hollow Core Length", "Number of Cores"],

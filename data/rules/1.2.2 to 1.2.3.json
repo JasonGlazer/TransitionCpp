@@ -27,39 +27,7 @@
       ],
       "changed": false
     },
-    {
-      "object": "BUILDING",
-      "changes": [
-        {
-          "when": {"count": "== 8"},
-          "then": [
-            {"changed": true},
-            {
-              "when": {"field": 8, "is": "YES"},
-              "then": [
-                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
-                {"set": 8, "name": "Calculate Solar Reflection From Exterior Surfaces", "value": ""},
-                {"length": 7}
-              ],
-              "else": [
-                {
-                  "when": {"field": 8, "is": "NO"},
-                  "then": [
-                    {
-                      "set": 8,
-                      "name": "Calculate Solar Reflection From Exterior Surfaces",
-                      "value": ""
-                    },
-                    {"length": 7}
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "changed": false
-    },
+    {"object": "BUILDING", "custom": "building"},
     {
       "object": "CROSS MIXING",
       "changes": [

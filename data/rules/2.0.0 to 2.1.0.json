@@ -89,12 +89,19 @@
       "changes": [
         {
           "insert": 6,
-          "name": ["Preheat design humidity ratio", "Precool design temperature", "Precool design humidity ratio"],
+          "name": [
+            "Preheat design humidity ratio",
+            "Precool design temperature",
+            "Precool design humidity ratio"
+          ],
           "value": [".008", "11.0", ".008"]
         }
       ]
     },
-    {"object": "WATER HEATER:MIXED", "cases": [{"when": {"count": ">= 31"}, "changes": [{"length": 39}]}, {"changed": false}]},
+    {
+      "object": "WATER HEATER:MIXED",
+      "cases": [{"when": {"count": ">= 31"}, "changes": [{"length": 39}]}, {"changed": false}]
+    },
     {
       "object": "WATER HEATER:STRATIFIED",
       "cases": [

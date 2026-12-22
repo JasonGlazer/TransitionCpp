@@ -10,7 +10,12 @@
     },
     {
       "object": "Space",
-      "changes": [{"when": {"count": "> 6"}, "then": [{"insert": 7, "name": "Construction Assignment Set Name", "value": ""}]}]
+      "changes": [
+        {
+          "when": {"count": "> 6"},
+          "then": [{"insert": 7, "name": "Construction Assignment Set Name", "value": ""}]
+        }
+      ]
     }
   ]
 }

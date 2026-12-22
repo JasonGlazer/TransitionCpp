@@ -10,10 +10,7 @@ class V24_1_0_to_V24_2_0 final : public Transition
 public:
     V24_1_0_to_V24_2_0() : Transition("24.1.0", "24.2.0")
     {
-        on("HeatPump:PlantLoop:EIR:Cooling", &This::heatPumpPlantLoopEirCooling);
-        on("HeatPump:PlantLoop:EIR:Heating", &This::heatPumpPlantLoopEirHeating);
-        on("OutputControl:Files", &This::outputControlFiles);
-        on("ZoneHVAC:TerminalUnit:VariableRefrigerantFlow", &This::zoneHVACTerminalUnitVariableRefrigerantFlow);
+        custom("zoneHVACTerminalUnitVariableRefrigerantFlow", &This::zoneHVACTerminalUnitVariableRefrigerantFlow);
         for (const char *type : {"SETPOINTMANAGER:SCHEDULED",
                                  "SETPOINTMANAGER:SCHEDULED:DUALSETPOINT",
                                  "SETPOINTMANAGER:OUTDOORAIRRESET",
@@ -134,39 +131,6 @@ private:
                 ++numOldFanVO;
             }
         }
-    }
-
-    // HeatPump:PlantLoop:EIR:Cooling
-    void heatPumpPlantLoopEirCooling()
-    {
-        out(1, 6) = in(1, 6);
-        out[7] = ""; // Heat Recovery Inlet Node Name
-        out[8] = ""; // Heat Recovery Outlet Node Name
-        out(9, 11) = in(7, 9);
-        out[12] = ""; // Heat Recovery Reference Flow Rate
-        out(13, nFields + 3) = in(10, nFields);
-        nFields += 3;
-    }
-
-    // HeatPump:PlantLoop:EIR:Heating
-    void heatPumpPlantLoopEirHeating()
-    {
-        out(1, 6) = in(1, 6);
-        out[7] = ""; // Heat Recovery Inlet Node Name
-        out[8] = ""; // Heat Recovery Outlet Node Name
-        out(9, 11) = in(7, 9);
-        out[12] = ""; // Heat Recovery Reference Flow Rate
-        out(13, nFields + 3) = in(10, nFields);
-        nFields += 3;
-    }
-
-    // OutputControl:Files
-    void outputControlFiles()
-    {
-        out(1, 8) = in(1, 8);
-        out[9] = in[9]; // Set new Output Space Sizing the same as old Output Zone Sizing
-        out(10, nFields + 1) = in(9, nFields);
-        ++nFields;
     }
 
     // ZoneHVAC:TerminalUnit:VariableRefrigerantFlow

@@ -6,7 +6,10 @@
       "object": "AirConditioner:VariableRefrigerantFlow",
       "changes": [{"replace": 67, "name": "Fuel Type", "values": {"electric": "Electricity"}}]
     },
-    {"object": "AirflowNetwork:Distribution:Component:ConstantVolumeFan", "rename": "AirflowNetwork:Distribution:Component:Fan"},
+    {
+      "object": "AirflowNetwork:Distribution:Component:ConstantVolumeFan",
+      "rename": "AirflowNetwork:Distribution:Component:Fan"
+    },
     {
       "object": ["AirLoopHVAC:UnitaryHeatPump:WaterToAir", "ZoneHVAC:WaterToAirHeatPump"],
       "changes": [
@@ -171,76 +174,7 @@
       ],
       "changed": false
     },
-    {
-      "object": "Coil:Heating:DX:MultiSpeed",
-      "changes": [
-        {
-          "when": {"count": "<= 36"},
-          "then": [
-            {"insert": 6, "name": "Outdoor Dry-Bulb Temperature to Turn On Compressor", "value": ""},
-            {"insert": 17, "name": "Region number for Calculating HSPF", "value": ""},
-            {"insert": 22, "name": "Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate", "value": ""},
-            {"insert": 33, "name": "Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate", "value": ""}
-          ],
-          "else": [
-            {
-              "when": {"count": "<= 46"},
-              "then": [
-                {
-                  "insert": 6,
-                  "name": "Outdoor Dry-Bulb Temperature to Turn On Compressor",
-                  "value": ""
-                },
-                {"insert": 17, "name": "Region number for Calculating HSPF", "value": ""},
-                {
-                  "insert": 22,
-                  "name": "Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
-                  "value": ""
-                },
-                {
-                  "insert": 33,
-                  "name": "Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
-                  "value": ""
-                },
-                {
-                  "insert": 44,
-                  "name": "Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
-                  "value": ""
-                }
-              ],
-              "else": [
-                {
-                  "insert": 6,
-                  "name": "Outdoor Dry-Bulb Temperature to Turn On Compressor",
-                  "value": ""
-                },
-                {"insert": 17, "name": "Region number for Calculating HSPF", "value": ""},
-                {
-                  "insert": 22,
-                  "name": "Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
-                  "value": ""
-                },
-                {
-                  "insert": 33,
-                  "name": "Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
-                  "value": ""
-                },
-                {
-                  "insert": 44,
-                  "name": "Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
-                  "value": ""
-                },
-                {
-                  "insert": 55,
-                  "name": "Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
-                  "value": ""
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
+    {"object": "Coil:Heating:DX:MultiSpeed", "custom": "coilHeatingDxMultiSpeed"},
     {
       "object": ["CondenserEquipmentList", "PlantEquipmentList"],
       "changes": [
@@ -313,7 +247,11 @@
       "rename": "HeatExchanger:FluidToFluid",
       "changes": [
         {"remove": 2, "name": "Heat Exchanger Type"},
-        {"remove": 3, "name": ["Chilled Water Inlet Node Name", "Chilled Water Outlet Node Name"], "fields": 2},
+        {
+          "remove": 3,
+          "name": ["Chilled Water Inlet Node Name", "Chilled Water Outlet Node Name"],
+          "fields": 2
+        },
         {"remove": 5, "name": "Chilled Water Side Maximum Flow Rate"},
         {
           "insert": 6,

@@ -10,22 +10,10 @@ class V9_0_0_to_V9_1_0 final : public Transition
 public:
     V9_0_0_to_V9_1_0() : Transition("9.0.0", "9.1.0")
     {
-        on("HybridModel:Zone", &This::hybridModelZone);
-        on("ZoneHVAC:EquipmentList", &This::zoneHVACEquipmentList);
+        custom("zoneHVACEquipmentList", &This::zoneHVACEquipmentList);
     }
 
 private:
-    // HybridModel:Zone
-    void hybridModelZone()
-    {
-        out(1, 4) = in(1, 4);
-        out[5] = "No";
-        out[6] = in[5];
-        out(7, 16) = "";
-        out(17, 20) = in(6, 9);
-        nFields = 20;
-    }
-
     // ZoneHVAC:EquipmentList
     void zoneHVACEquipmentList()
     {

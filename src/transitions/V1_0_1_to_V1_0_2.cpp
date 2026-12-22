@@ -10,10 +10,8 @@ class V1_0_1_to_V1_0_2 final : public Transition
 public:
     V1_0_1_to_V1_0_2() : Transition("1.0.1", "1.0.2")
     {
-        on("COMIS Surface Data", &This::comisSurfaceData);
-        on("DAYLIGHTING", &This::daylighting);
-        on("LOAD RANGE BASED OPERATION", &This::loadRangeBasedOperation);
-        on("WindowShadingControl", &This::windowShadingControl);
+        custom("comisSurfaceData", &This::comisSurfaceData);
+        custom("loadRangeBasedOperation", &This::loadRangeBasedOperation);
     }
 
 private:
@@ -59,23 +57,6 @@ private:
         // Obsolete objects.  Need new names
     }
 
-    // DAYLIGHTING
-    void daylighting()
-    {
-        if (nFields > 5) { // Detailed Daylighting
-            newObject = definition("DAYLIGHTING:DETAILED");
-            objectName = "Daylighting:Detailed";
-            out[1] = in[1];
-            out(2, nFields - 3) = in(5, nFields);
-            nFields -= 3;
-        } else {
-            newObject = definition("DAYLIGHTING:SIMPLE");
-            objectName = "Daylighting:Simple";
-            out(1, 4) = in(1, 4);
-            nFields = 4;
-        }
-    }
-
     // LOAD RANGE BASED OPERATION
     void loadRangeBasedOperation()
     {
@@ -115,24 +96,6 @@ private:
                 if (pos > 0) out[arg + 1] = sub(out[arg + 1], 1, pos - 1) + " " + sub(out[arg + 1], pos + 1);
             }
         }
-    }
-
-    // WindowShadingControl
-    void windowShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutsideAirTemp";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemp";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 };
 

@@ -6,6 +6,9 @@
       "object": "AirTerminal:SingleDuct:ParallelPIU:Reheat",
       "changes": [{"remove": 10, "name": "Reheat Coil Air Inlet Node Name"}]
     },
-    {"object": "AirTerminal:SingleDuct:SeriesPIU:Reheat", "changes": [{"remove": 9, "name": "Reheat Coil Air Inlet Node Name"}]}
+    {
+      "object": "AirTerminal:SingleDuct:SeriesPIU:Reheat",
+      "changes": [{"remove": 9, "name": "Reheat Coil Air Inlet Node Name"}]
+    }
   ]
 }

@@ -26,7 +26,10 @@
     {"object": "EvaporativeCooler:Indirect:ResearchSpecial", "custom": "evaporativeCoolerIndirectResearchSpecial"},
     {
       "object": "GroundHeatExchanger:Vertical",
-      "changes": [{"set": 4, "name": "Design Flow Rate", "value": "{old 11}"}, {"remove": 11, "name": "Design Flow Rate"}]
+      "changes": [
+        {"set": 4, "name": "Design Flow Rate", "value": "{old 11}"},
+        {"remove": 11, "name": "Design Flow Rate"}
+      ]
     },
     {"object": "Site:GroundDomain", "rename": "Site:GroundDomain:Slab"}
   ]

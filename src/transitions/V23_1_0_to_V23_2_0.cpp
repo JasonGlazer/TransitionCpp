@@ -10,43 +10,19 @@ class V23_1_0_to_V23_2_0 final : public Transition
 public:
     V23_1_0_to_V23_2_0() : Transition("23.1.0", "23.2.0")
     {
-        on("AirLoopHVAC:UnitaryHeatPump:WaterToAir", &This::airLoopHVACUnitaryHeatPumpWaterToAir);
-        on("AirLoopHVAC:UnitarySystem", &This::airLoopHVACUnitarySystem);
-        on("Branch", &This::branch);
-        on("Coil:Cooling:DX:CurveFit:Performance", &This::coilCoolingDxCurveFitPerformance);
-        on("Coil:Cooling:DX:MultiSpeed", &This::coilCoolingDxMultiSpeed);
-        on("Coil:Cooling:DX:SingleSpeed", &This::coilCoolingDxSingleSpeed);
-        on("Coil:Cooling:DX:TwoSpeed", &This::coilCoolingDxTwoSpeed);
-        on("Coil:Cooling:DX:TwoStageWithHumidityControlMode", &This::coilCoolingDxTwoStageWithHumidityControlMode);
-        on("Coil:Cooling:DX:VariableSpeed", &This::coilCoolingDxVariableSpeed);
-        on("Coil:Cooling:WaterToAirHeatPump:EquationFit", &This::coilCoolingWaterToAirHeatPumpEquationFit);
-        on("Coil:Cooling:WaterToAirHeatPump:ParameterEstimation", &This::coilCoolingWaterToAirHeatPumpParameterEstimation);
-        on("Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit", &This::coilCoolingWaterToAirHeatPumpVariableSpeedEquationFit);
-        on("Coil:Heating:DX:MultiSpeed", &This::coilHeatingDxMultiSpeed);
-        on("Coil:Heating:DX:SingleSpeed", &This::coilHeatingDxSingleSpeed);
-        on("Coil:Heating:DX:VariableSpeed", &This::coilHeatingDxVariableSpeed);
-        on("Coil:Heating:WaterToAirHeatPump:EquationFit", &This::coilHeatingWaterToAirHeatPumpEquationFit);
-        on("Coil:Heating:WaterToAirHeatPump:ParameterEstimation", &This::coilHeatingWaterToAirHeatPumpParameterEstimation);
-        on("Coil:WaterHeating:AirToWaterHeatPump:Pumped", &This::coilWaterHeatingAirToWaterHeatPumpPumped);
-        on("Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed", &This::coilWaterHeatingAirToWaterHeatPumpVariableSpeed);
-        on("Coil:WaterHeating:AirToWaterHeatPump:Wrapped", &This::coilWaterHeatingAirToWaterHeatPumpWrapped);
-        on("EnergyManagementSystem:MeteredOutputVariable", &This::energyManagementSystemMeteredOutputVariable);
-        on("Exterior:FuelEquipment", &This::exteriorFuelEquipment);
-        on("HVACTemplate:Zone:WaterToAirHeatPump", &This::hvacTemplateZoneWaterToAirHeatPump);
-        on("LifeCycleCost:UseAdjustment", &This::lifeCycleCostUseAdjustment);
-        on("LifeCycleCost:UsePriceEscalation", &This::lifeCycleCostUsePriceEscalation);
-        on("Meter:Custom", &This::meterCustom);
-        on("Meter:CustomDecrement", &This::meterCustomDecrement);
-        on("OtherEquipment", &This::otherEquipment);
-        on("PlantEquipmentList", &This::plantEquipmentList);
-        on("PlantEquipmentOperation:ComponentSetpoint", &This::plantEquipmentOperationComponentSetpoint);
-        on("PythonPlugin:OutputVariable", &This::pythonPluginOutputVariable);
-        on("WaterHeater:Mixed", &This::waterHeaterMixed);
-        on("WaterHeater:Stratified", &This::waterHeaterStratified);
-        on("ZoneHVAC:HybridUnitaryHVAC", &This::zoneHVACHybridUnitaryHVAC);
-        on("ZoneHVAC:WaterToAirHeatPump", &This::zoneHVACWaterToAirHeatPump);
+        custom("airLoopHVACUnitaryHeatPumpWaterToAir", &This::airLoopHVACUnitaryHeatPumpWaterToAir);
+        custom("airLoopHVACUnitarySystem", &This::airLoopHVACUnitarySystem);
+        custom("coilCoolingDxVariableSpeed", &This::coilCoolingDxVariableSpeed);
+        custom("coilCoolingWaterToAirHeatPumpEquationFit", &This::coilCoolingWaterToAirHeatPumpEquationFit);
+        custom("coilCoolingWaterToAirHeatPumpParameterEstimation", &This::coilCoolingWaterToAirHeatPumpParameterEstimation);
+        custom("coilCoolingWaterToAirHeatPumpVariableSpeedEquationFit", &This::coilCoolingWaterToAirHeatPumpVariableSpeedEquationFit);
+        custom("coilHeatingDxVariableSpeed", &This::coilHeatingDxVariableSpeed);
+        custom("coilHeatingWaterToAirHeatPumpEquationFit", &This::coilHeatingWaterToAirHeatPumpEquationFit);
+        custom("coilHeatingWaterToAirHeatPumpParameterEstimation", &This::coilHeatingWaterToAirHeatPumpParameterEstimation);
+        custom("meterCustom", &This::meterCustom);
+        custom("meterCustomDecrement", &This::meterCustomDecrement);
+        custom("zoneHVACWaterToAirHeatPump", &This::zoneHVACWaterToAirHeatPump);
 
-        rename("DistrictHeating", "DistrictHeating:Water");
     }
 
 private:
@@ -234,69 +210,6 @@ private:
         written();
     }
 
-    // Branch
-    void branch()
-    {
-        changed = false;
-        // Check 3, 7, 11, ... every fourth
-        copyFields();
-        for (int n3 = 3; n3 <= nFields; n3 += 4) {
-            if (same(in[n3], "DISTRICTHEATING")) {
-                out[n3] = "DistrictHeating:Water";
-                changed = true;
-            }
-        }
-    }
-
-    // Coil:Cooling:DX:CurveFit:Performance
-    void coilCoolingDxCurveFitPerformance()
-    {
-        out(1, 2) = in(1, 2);
-        out[3] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(4, nFields + 1) = in(3, nFields);
-        ++nFields;
-    }
-
-    // Coil:Cooling:DX:MultiSpeed
-    void coilCoolingDxMultiSpeed()
-    {
-        out(1, 12) = in(1, 12);
-        out[13] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(14, nFields + 1) = in(13, nFields);
-        ++nFields;
-    }
-
-    // Coil:Cooling:DX:SingleSpeed
-    void coilCoolingDxSingleSpeed()
-    {
-        out(1, 26) = in(1, 26);
-        out[27] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(28, nFields + 1) = in(27, nFields);
-        ++nFields;
-    }
-
-    // Coil:Cooling:DX:TwoSpeed
-    void coilCoolingDxTwoSpeed()
-    {
-        out(1, 6) = in(1, 6);
-        out[7] = ""; // new high speed 2017 rated field
-        out[8] = ""; // new high speed 2023 rated field
-        out(9, 20) = in(7, 18);
-        out[21] = ""; // new low speed 2017 rated field
-        out[22] = ""; // new low speed 2023 rated field
-        out(23, nFields + 4) = in(19, nFields);
-        nFields += 4;
-    }
-
-    // Coil:Cooling:DX:TwoStageWithHumidityControlMode
-    void coilCoolingDxTwoStageWithHumidityControlMode()
-    {
-        out(1, 5) = in(1, 5);
-        out[6] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(7, nFields + 1) = in(6, nFields);
-        ++nFields;
-    }
-
     // Coil:Cooling:DX:VariableSpeed
     void coilCoolingDxVariableSpeed()
     {
@@ -439,24 +352,6 @@ private:
         }
     }
 
-    // Coil:Heating:DX:MultiSpeed
-    void coilHeatingDxMultiSpeed()
-    {
-        out(1, 7) = in(1, 7);
-        out[8] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(9, nFields + 1) = in(8, nFields);
-        ++nFields;
-    }
-
-    // Coil:Heating:DX:SingleSpeed
-    void coilHeatingDxSingleSpeed()
-    {
-        out(1, 19) = in(1, 19);
-        out[20] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(21, nFields + 1) = in(20, nFields);
-        ++nFields;
-    }
-
     // Coil:Heating:DX:VariableSpeed
     void coilHeatingDxVariableSpeed()
     {
@@ -563,78 +458,6 @@ private:
         }
     }
 
-    // Coil:WaterHeating:AirToWaterHeatPump:Pumped
-    void coilWaterHeatingAirToWaterHeatPumpPumped()
-    {
-        out(1, 19) = in(1, 19);
-        out[20] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(21, nFields + 1) = in(20, nFields);
-        ++nFields;
-    }
-
-    // Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed
-    void coilWaterHeatingAirToWaterHeatPumpVariableSpeed()
-    {
-        out(1, 18) = in(1, 18);
-        out[19] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(20, nFields + 1) = in(19, nFields);
-        ++nFields;
-    }
-
-    // Coil:WaterHeating:AirToWaterHeatPump:Wrapped
-    void coilWaterHeatingAirToWaterHeatPumpWrapped()
-    {
-        out(1, 12) = in(1, 12);
-        out[13] = ""; // new Crankcase Heater Capacity Function of Temperature Curve Name field
-        out(14, nFields + 1) = in(13, nFields);
-        ++nFields;
-    }
-
-    // EnergyManagementSystem:MeteredOutputVariable
-    void energyManagementSystemMeteredOutputVariable()
-    {
-        copyFields();
-        if (same(out[5], "DISTRICTHEATING")) {
-            out[5] = "DistrictHeatingWater";
-        } else if (same(out[5], "STEAM")) {
-            out[5] = "DistrictHeatingSteam";
-        }
-    }
-
-    // Exterior:FuelEquipment
-    void exteriorFuelEquipment()
-    {
-        copyFields();
-        if (same(out[2], "DISTRICTHEATING")) {
-            out[2] = "DistrictHeatingWater";
-        } else if (same(out[2], "STEAM")) {
-            out[2] = "DistrictHeatingSteam";
-        }
-    }
-
-    // HVACTemplate:Zone:WaterToAirHeatPump
-    void hvacTemplateZoneWaterToAirHeatPump()
-    {
-        // remove N20 F29 Fraction of On-Cycle Power Use
-        out(1, 28) = in(1, 28);
-        out(29, nFields - 1) = in(30, nFields);
-        --nFields;
-    }
-
-    // LifeCycleCost:UseAdjustment
-    void lifeCycleCostUseAdjustment()
-    {
-        copyFields();
-        if (same(out[2], "STEAM")) out[2] = "DistrictHeatingSteam";
-    }
-
-    // LifeCycleCost:UsePriceEscalation
-    void lifeCycleCostUsePriceEscalation()
-    {
-        copyFields();
-        if (same(out[2], "STEAM")) out[2] = "DistrictHeatingSteam";
-    }
-
     // Meter:Custom
     void meterCustom()
     {
@@ -647,114 +470,6 @@ private:
     {
         customDecrementMeter();
         renameDistrictHeating();
-    }
-
-    // OtherEquipment
-    void otherEquipment()
-    {
-        copyFields();
-        if (same(out[2], "DISTRICTHEATING")) {
-            out[2] = "DistrictHeatingWater";
-        } else if (same(out[2], "STEAM")) {
-            out[2] = "DistrictHeatingSteam";
-        }
-    }
-
-    // PlantEquipmentList
-    void plantEquipmentList()
-    {
-        changed = false;
-        // Check 2, 4, 6, ... every even
-        copyFields();
-        for (int n3 = 2; n3 <= nFields; n3 += 2) {
-            if (same(in[n3], "DISTRICTHEATING")) {
-                out[n3] = "DistrictHeating:Water";
-                changed = true;
-            }
-        }
-    }
-
-    // PlantEquipmentOperation:ComponentSetpoint
-    void plantEquipmentOperationComponentSetpoint()
-    {
-        changed = false;
-        // Check 2, 8, 14, ... every sixth
-        copyFields();
-        for (int n3 = 2; n3 <= nFields; n3 += 6) {
-            if (same(in[n3], "DISTRICTHEATING")) {
-                out[n3] = "DistrictHeating:Water";
-                changed = true;
-            }
-        }
-    }
-
-    // PythonPlugin:OutputVariable
-    void pythonPluginOutputVariable()
-    {
-        copyFields();
-        if (same(out[6], "DISTRICTHEATING")) {
-            out[6] = "DistrictHeatingWater";
-        } else if (same(out[6], "STEAM")) {
-            out[6] = "DistrictHeatingSteam";
-        }
-    }
-
-    // WaterHeater:Mixed
-    void waterHeaterMixed()
-    {
-        copyFields();
-        if (same(out[11], "DISTRICTHEATING")) {
-            out[11] = "DistrictHeatingWater";
-        } else if (same(out[11], "STEAM")) {
-            out[11] = "DistrictHeatingSteam";
-        }
-        if (same(out[15], "DISTRICTHEATING")) {
-            out[15] = "DistrictHeatingWater";
-        } else if (same(out[15], "STEAM")) {
-            out[15] = "DistrictHeatingSteam";
-        }
-        if (same(out[18], "DISTRICTHEATING")) {
-            out[18] = "DistrictHeatingWater";
-        } else if (same(out[18], "STEAM")) {
-            out[18] = "DistrictHeatingSteam";
-        }
-    }
-
-    // WaterHeater:Stratified
-    void waterHeaterStratified()
-    {
-        copyFields();
-        if (same(out[17], "DISTRICTHEATING")) {
-            out[17] = "DistrictHeatingWater";
-        } else if (same(out[17], "STEAM")) {
-            out[17] = "DistrictHeatingSteam";
-        }
-        if (same(out[24], "DISTRICTHEATING")) {
-            out[24] = "DistrictHeatingWater";
-        } else if (same(out[24], "STEAM")) {
-            out[24] = "DistrictHeatingSteam";
-        }
-    }
-
-    // ZoneHVAC:HybridUnitaryHVAC
-    void zoneHVACHybridUnitaryHVAC()
-    {
-        copyFields();
-        if (same(out[20], "DISTRICTHEATING")) {
-            out[20] = "DistrictHeatingWater";
-        } else if (same(out[20], "STEAM")) {
-            out[20] = "DistrictHeatingSteam";
-        }
-        if (same(out[21], "DISTRICTHEATING")) {
-            out[21] = "DistrictHeatingWater";
-        } else if (same(out[21], "STEAM")) {
-            out[21] = "DistrictHeatingSteam";
-        }
-        if (same(out[22], "DISTRICTHEATING")) {
-            out[22] = "DistrictHeatingWater";
-        } else if (same(out[22], "STEAM")) {
-            out[22] = "DistrictHeatingSteam";
-        }
     }
 
     // ZoneHVAC:WaterToAirHeatPump

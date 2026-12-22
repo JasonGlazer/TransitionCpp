@@ -10,47 +10,20 @@ class V9_2_0_to_V9_3_0 final : public Transition
 public:
     V9_2_0_to_V9_3_0() : Transition("9.2.0", "9.3.0")
     {
-        on("AirConditioner:VariableRefrigerantFlow", &This::airConditionerVariableRefrigerantFlow);
-        on("AirflowNetwork:Distribution:Linkage", &This::airflowNetworkDistributionLinkage);
-        on("AirflowNetwork:Distribution:Node", &This::airflowNetworkDistributionNode);
-        on("AirLoopHVAC", &This::airLoopHVAC);
-        on("AirLoopHVAC:SupplyPlenum", &This::airLoopHVACSupplyPlenum);
-        on("AirLoopHVAC:ZoneSplitter", &This::airLoopHVACZoneSplitter);
-        on("AirTerminal:SingleDuct:Uncontrolled", &This::airTerminalSingleDuctUncontrolled);
-        on("Boiler:HotWater", &This::boilerHotWater);
-        on("Boiler:Steam", &This::boilerSteam);
-        on("Chiller:CombustionTurbine", &This::chillerCombustionTurbine);
-        on("Chiller:EngineDriven", &This::chillerEngineDriven);
-        on("ChillerHeater:Absorption:DirectFired", &This::chillerHeaterAbsorptionDirectFired);
-        on("Coil:Cooling:DX:MultiSpeed", &This::coilCoolingDxMultiSpeed);
-        on("Coil:Heating:DX:MultiSpeed", &This::coilHeatingDxMultiSpeed);
-        on("Coil:Heating:Fuel", &This::coilHeatingFuel);
-        on("EnergyManagementSystem:Actuator", &This::energyManagementSystemActuator);
-        on("EnergyManagementSystem:MeteredOutputVariable", &This::energyManagementSystemMeteredOutputVariable);
-        on("EnergyManagementSystem:Program", &This::energyManagementSystemProgram);
-        on("EnergyManagementSystem:Subroutine", &This::energyManagementSystemSubroutine);
-        on("Exterior:FuelEquipment", &This::exteriorFuelEquipment);
-        on("FuelFactors", &This::fuelFactors);
-        on("Generator:CombustionTurbine", &This::generatorCombustionTurbine);
-        on("Generator:InternalCombustionEngine", &This::generatorInternalCombustionEngine);
-        on("Generator:MicroTurbine", &This::generatorMicroTurbine);
-        on("GlobalGeometryRules", &This::globalGeometryRules);
-        on("HeatPump:WaterToWater:EIR:Cooling", &This::heatPumpWaterToWaterEirCooling);
-        on("HeatPump:WaterToWater:EIR:Heating", &This::heatPumpWaterToWaterEirHeating);
-        on("HVACTemplate:Plant:Boiler", &This::hvacTemplatePlantBoiler);
-        on("HVACTemplate:System:VRF", &This::hvacTemplateSystemVrf);
-        on("LifeCycleCost:UseAdjustment", &This::lifeCycleCostUseAdjustment);
-        on("LifeCycleCost:UsePriceEscalation", &This::lifeCycleCostUsePriceEscalation);
-        on("Meter:Custom", &This::meterCustom);
-        on("Meter:CustomDecrement", &This::meterCustomDecrement);
-        on("OtherEquipment", &This::otherEquipment);
-        on("Output:Table:SummaryReports", &This::outputTableSummaryReports);
-        on("RoomAir:Node:AirflowNetwork:HVACEquipment", &This::roomAirNodeAirflowNetworkHVACEquipment);
-        on("ShadowCalculation", &This::shadowCalculation);
-        on("WaterHeater:Mixed", &This::waterHeaterMixed);
-        on("WaterHeater:Stratified", &This::waterHeaterStratified);
-        on("ZoneHVAC:EquipmentList", &This::zoneHVACEquipmentList);
-        on("ZoneHVAC:HybridUnitaryHVAC", &This::zoneHVACHybridUnitaryHVAC);
+        custom("airflowNetworkDistributionLinkage", &This::airflowNetworkDistributionLinkage);
+        custom("airflowNetworkDistributionNode", &This::airflowNetworkDistributionNode);
+        custom("airLoopHVAC", &This::airLoopHVAC);
+        custom("airLoopHVACSupplyPlenum", &This::airLoopHVACSupplyPlenum);
+        custom("airLoopHVACZoneSplitter", &This::airLoopHVACZoneSplitter);
+        custom("airTerminalSingleDuctUncontrolled", &This::airTerminalSingleDuctUncontrolled);
+        custom("energyManagementSystemProgram", &This::energyManagementSystemProgram);
+        custom("energyManagementSystemSubroutine", &This::energyManagementSystemSubroutine);
+        custom("globalGeometryRules", &This::globalGeometryRules);
+        custom("meterCustom", &This::meterCustom);
+        custom("meterCustomDecrement", &This::meterCustomDecrement);
+        custom("roomAirNodeAirflowNetworkHVACEquipment", &This::roomAirNodeAirflowNetworkHVACEquipment);
+        custom("shadowCalculation", &This::shadowCalculation);
+        custom("zoneHVACEquipmentList", &This::zoneHVACEquipmentList);
     }
 
 private:
@@ -81,15 +54,6 @@ private:
                 }
             }
         }
-    }
-
-    // AirConditioner:VariableRefrigerantFlow
-    void airConditionerVariableRefrigerantFlow()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 67) fixFuelType(out[67]);
     }
 
     // AirflowNetwork:Distribution:Linkage
@@ -389,97 +353,6 @@ private:
         // This is part of the transition for AirTerminal:SingleDuct:Uncontrolled
     }
 
-    // Boiler:HotWater
-    void boilerHotWater()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 2) fixFuelType(out[2]);
-    }
-
-    // Boiler:Steam
-    void boilerSteam()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 2) fixFuelType(out[2]);
-    }
-
-    // Chiller:CombustionTurbine
-    void chillerCombustionTurbine()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 55) fixFuelType(out[55]);
-    }
-
-    // Chiller:EngineDriven
-    void chillerEngineDriven()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 36) fixFuelType(out[36]);
-    }
-
-    // ChillerHeater:Absorption:DirectFired
-    void chillerHeaterAbsorptionDirectFired()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 33) fixFuelType(out[33]);
-    }
-
-    // Coil:Cooling:DX:MultiSpeed
-    void coilCoolingDxMultiSpeed()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 17) fixFuelType(out[17]);
-    }
-
-    // Coil:Heating:DX:MultiSpeed
-    void coilHeatingDxMultiSpeed()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 16) fixFuelType(out[16]);
-    }
-
-    // Coil:Heating:Fuel
-    void coilHeatingFuel()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 3) fixFuelType(out[3]);
-    }
-
-    // EnergyManagementSystem:Actuator
-    void energyManagementSystemActuator()
-    {
-        changed = false;
-        out(1, 4) = in(1, 4);
-        if (same(in[3], "AIRTERMINAL:SINGLEDUCT:UNCONTROLLED")) out[3] = "AirTerminal:SingleDuct:ConstantVolume:NoReheat";
-        // See above - this object is part of the transition for AirTerminal:SingleDuct:Uncontrolled
-        // CASE('ROOMAIR:NODE:AIRFLOWNETWORK:HVACEQUIPMENT')
-    }
-
-    // EnergyManagementSystem:MeteredOutputVariable
-    void energyManagementSystemMeteredOutputVariable()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 5) fixFuelType(out[5]);
-    }
-
     // EnergyManagementSystem:Program
     void energyManagementSystemProgram()
     {
@@ -504,51 +377,6 @@ private:
         if (nFields >= 2) {
             for (int i = 2; i <= nFields; ++i) { updateFunctionName(out[i], emsOldName, emsNewName); }
         }
-    }
-
-    // Exterior:FuelEquipment
-    void exteriorFuelEquipment()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 2) fixFuelType(out[2]);
-    }
-
-    // FuelFactors
-    void fuelFactors()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 1) fixFuelType(out[1]);
-    }
-
-    // Generator:CombustionTurbine
-    void generatorCombustionTurbine()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 22) fixFuelType(out[22]);
-    }
-
-    // Generator:InternalCombustionEngine
-    void generatorInternalCombustionEngine()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 20) fixFuelType(out[20]);
-    }
-
-    // Generator:MicroTurbine
-    void generatorMicroTurbine()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 12) fixFuelType(out[12]);
     }
 
     // GlobalGeometryRules
@@ -619,74 +447,6 @@ private:
         }
     }
 
-    // HeatPump:WaterToWater:EIR:Cooling
-    void heatPumpWaterToWaterEirCooling()
-    {
-        // object rename
-        become("HeatPump:PlantLoop:EIR:Cooling");
-        // fields 1-3 same
-        out(1, 3) = in(1, 3);
-        // insert condenser type field
-        out[4] = "";
-        // all others equal
-        out(5, nFields + 1) = in(4, nFields);
-        ++nFields;
-    }
-
-    // HeatPump:WaterToWater:EIR:Heating
-    void heatPumpWaterToWaterEirHeating()
-    {
-        // object rename
-        become("HeatPump:PlantLoop:EIR:Heating");
-        // fields 1-3 same
-        out(1, 3) = in(1, 3);
-        // insert condenser type field
-        out[4] = "";
-        // all others equal
-        out(5, nFields + 1) = in(4, nFields);
-        ++nFields;
-    }
-
-    // HVACTemplate:Plant:Boiler
-    void hvacTemplatePlantBoiler()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 5) fixFuelType(out[5]);
-    }
-
-    // HVACTemplate:System:VRF
-    void hvacTemplateSystemVrf()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 37) fixFuelType(out[37]);
-    }
-
-    // LifeCycleCost:UseAdjustment
-    void lifeCycleCostUseAdjustment()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 2) fixFuelType(out[2]);
-        // CASE('METER:CUSTOM') - resource type cleanup done below along with variable name changes
-        // FixFuelTypes will set changed = .false. if it makes a change
-        // CASE('METER:CUSTOMDECREMENT') - resource type cleanup done below along with variable name changes
-        // FixFuelTypes will set changed = .false. if it makes a change
-    }
-
-    // LifeCycleCost:UsePriceEscalation
-    void lifeCycleCostUsePriceEscalation()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 2) fixFuelType(out[2]);
-    }
-
     // Meter:Custom
     void meterCustom()
     {
@@ -699,37 +459,6 @@ private:
     {
         customDecrementMeter();
         if (nFields >= 2) fixFuelType(out[2]);
-    }
-
-    // OtherEquipment
-    void otherEquipment()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 2) fixFuelType(out[2]);
-    }
-
-    // Output:Table:SummaryReports
-    void outputTableSummaryReports()
-    {
-        copyFields();
-        for (int tempArgsNum = 1; tempArgsNum <= nFields; ++tempArgsNum) {
-            if (same(in[tempArgsNum], "ABUPS")) {
-                out[tempArgsNum] = "AnnualBuildingUtilityPerformanceSummary";
-            } else if (same(in[tempArgsNum], "BEPS")) {
-                out[tempArgsNum] = "AnnualBuildingUtilityPerformanceSummary";
-            } else if (same(in[tempArgsNum], "IVRS")) {
-                out[tempArgsNum] = "InputVerificationandResultsSummary";
-            } else if (same(in[tempArgsNum], "CSS")) {
-                out[tempArgsNum] = "ComponentSizingSummary";
-            } else if (same(in[tempArgsNum], "SHAD")) {
-                out[tempArgsNum] = "SurfaceShadowingSummary";
-            } else if (same(in[tempArgsNum], "EIO")) {
-                out[tempArgsNum] = "InitializationSummary";
-            }
-            if (!same(in[tempArgsNum], out[tempArgsNum])) changed = true;
-        }
     }
 
     // RoomAir:Node:AirflowNetwork:HVACEquipment
@@ -776,28 +505,6 @@ private:
         ++nFields;
     }
 
-    // WaterHeater:Mixed
-    void waterHeaterMixed()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 11) fixFuelType(out[11]);
-        if (nFields >= 15) fixFuelType(out[15]);
-        if (nFields >= 18) fixFuelType(out[18]);
-    }
-
-    // WaterHeater:Stratified
-    void waterHeaterStratified()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 17) fixFuelType(out[17]);
-        if (nFields >= 20) fixFuelType(out[20]);
-        if (nFields >= 24) fixFuelType(out[24]);
-    }
-
     // ZoneHVAC:EquipmentList
     void zoneHVACEquipmentList()
     {
@@ -816,19 +523,6 @@ private:
             }
         }
         // This is part of the transition for AirTerminal:SingleDuct:Uncontrolled
-    }
-
-    // ZoneHVAC:HybridUnitaryHVAC
-    void zoneHVACHybridUnitaryHVAC()
-    {
-        changed = false;
-        // FixFuelTypes will set changed = .false. if it makes a change
-        copyFields();
-        if (nFields >= 18) fixFuelType(out[18]);
-        if (nFields >= 19) fixFuelType(out[19]);
-        if (nFields >= 20) fixFuelType(out[20]);
-        // See above - this object is part of the transition for AirTerminal:SingleDuct:Uncontrolled
-        // CASE('ZONEHVAC:EQUIPMENTLIST')
     }
 
     void fixFuelType(Text &fuel)

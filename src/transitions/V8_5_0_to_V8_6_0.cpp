@@ -10,27 +10,13 @@ class V8_5_0_to_V8_6_0 final : public Transition
 public:
     V8_5_0_to_V8_6_0() : Transition("8.5.0", "8.6.0")
     {
-        on("AirTerminal:SingleDuct:InletSideMixer", &This::airTerminalSingleDuctInletSideMixer);
-        on("AirTerminal:SingleDuct:SupplySideMixer", &This::airTerminalSingleDuctSupplySideMixer);
-        on("AirTerminal:SingleDuct:VAV:Reheat", &This::airTerminalSingleDuctVavReheat);
-        on("Branch", &This::branch);
-        on("ChillerHeater:Absorption:DirectFired", &This::chillerHeaterAbsorptionDirectFired);
-        on("Coil:Heating:Gas", &This::coilHeatingGas);
-        on("Daylighting:Controls", &This::daylightingControls);
-        on("Daylighting:DELight:Controls", &This::daylightingDELightControls);
-        on("Daylighting:DELight:ReferencePoint", &This::daylightingDELightReferencePoint);
-        on("EnergyManagementSystem:Actuator", &This::energyManagementSystemActuator);
-        on("Exterior:FuelEquipment", &This::exteriorFuelEquipment);
-        on("HVACTemplate:System:Unitary", &This::hvacTemplateSystemUnitary);
-        on("HVACTemplate:System:UnitarySystem", &This::hvacTemplateSystemUnitarySystem);
-        on("MaterialProperty:MoisturePenetrationDepth:Settings", &This::materialPropertyMoisturePenetrationDepthSettings);
-        on("OtherEquipment", &This::otherEquipment);
-        on("Output:Variable", &This::daylightingOutputVariable);
-        on("SetpointManager:SingleZone:Humidity:Maximum", &This::setpointManagerSingleZoneHumidityMaximum);
-        on("SetpointManager:SingleZone:Humidity:Minimum", &This::setpointManagerSingleZoneHumidityMinimum);
-        on("ZoneHVAC:AirDistributionUnit", &This::zoneHVACAirDistributionUnit);
+        custom("branch", &This::branch);
+        custom("daylightingControls", &This::daylightingControls);
+        custom("daylightingDELightControls", &This::daylightingDELightControls);
+        custom("daylightingDELightReferencePoint", &This::daylightingDELightReferencePoint);
+        custom("materialPropertyMoisturePenetrationDepthSettings", &This::materialPropertyMoisturePenetrationDepthSettings);
+        custom("daylightingOutputVariable", &This::daylightingOutputVariable);
 
-        drop("ProgramControl");
     }
 
 private:
@@ -81,35 +67,6 @@ private:
         }
     }
 
-    // AirTerminal:SingleDuct:InletSideMixer
-    void airTerminalSingleDuctInletSideMixer()
-    {
-        // object rename
-        become("AirTerminal:SingleDuct:Mixer");
-        out(1, 6) = in(1, 6); // No change to fields F1 - F6
-        ++nFields;            // Add new input field F7: -> "Mixer Connection Type"
-        out[7] = "InletSide"; // Set field value to "InletSide"
-    }
-
-    // AirTerminal:SingleDuct:SupplySideMixer
-    void airTerminalSingleDuctSupplySideMixer()
-    {
-        // object rename
-        become("AirTerminal:SingleDuct:Mixer");
-        out(1, 6) = in(1, 6);  // No change to fields F1 - F6
-        ++nFields;             // Add new input field F7: -> "Mixer Connection Type"
-        out[7] = "SupplySide"; // Set field value to "SupplySide"
-    }
-
-    // AirTerminal:SingleDuct:VAV:Reheat
-    void airTerminalSingleDuctVavReheat()
-    {
-        copyFields();
-        if (same(in[16], "REVERSE")) {
-            if (!same(in[17], "") || !same(in[18], "")) out[16] = "ReverseWithLimits";
-        }
-    }
-
     // Branch
     void branch()
     {
@@ -133,27 +90,6 @@ private:
             if (newField > nFields) break;
             --nFields;
         }
-    }
-
-    // ChillerHeater:Absorption:DirectFired
-    void chillerHeaterAbsorptionDirectFired()
-    {
-        objectName = "ChillerHeater:Absorption:DirectFired";
-        out(1, 32) = in(1, 32); // No change
-        // Remove Chiller Flow Mode
-        out[33] = in[34];
-        out[34] = in[35];
-        --nFields;
-    }
-
-    // Coil:Heating:Gas
-    void coilHeatingGas()
-    {
-        become("Coil:Heating:Fuel");
-        out(1, 2) = in(1, 2);
-        out[3] = "NaturalGas";
-        out(4, 11) = in(3, 10);
-        ++nFields;
     }
 
     // Daylighting:Controls
@@ -255,46 +191,6 @@ private:
         nFields = 5;
     }
 
-    // EnergyManagementSystem:Actuator
-    void energyManagementSystemActuator()
-    {
-        copyUnchanged();
-        if (same(in[4], "OUTDOOR AIR DRYBLUB TEMPERATURE")) {
-            copyUnchanged();
-            out[4] = "Outdoor Air Drybulb Temperature";
-        } else if (same(in[4], "OUTDOOR AIR WETBLUB TEMPERATURE")) {
-            copyUnchanged();
-            out[4] = "Outdoor Air Wetbulb Temperature";
-        }
-    }
-
-    // Exterior:FuelEquipment
-    void exteriorFuelEquipment()
-    {
-        objectName = "Exterior:FuelEquipment";
-        copyFields();
-        if (same("Gas", in[2])) out[2] = "NaturalGas";
-        if (same("LPG", in[2])) out[2] = "PropaneGas";
-    }
-
-    // HVACTemplate:System:Unitary
-    void hvacTemplateSystemUnitary()
-    {
-        objectName = "HVACTemplate:System:Unitary";
-        out(1, 39) = in(1, 39);                 // No change
-        out(40, nFields - 1) = in(41, nFields); // Remove Dehumidification Control Zone Name
-        --nFields;
-    }
-
-    // HVACTemplate:System:UnitarySystem
-    void hvacTemplateSystemUnitarySystem()
-    {
-        objectName = "HVACTemplate:System:UnitarySystem";
-        out(1, 56) = in(1, 56);                 // No change
-        out(57, nFields - 1) = in(58, nFields); // Remove Dehumidification Control Zone Name
-        --nFields;
-    }
-
     // MaterialProperty:MoisturePenetrationDepth:Settings
     void materialPropertyMoisturePenetrationDepthSettings()
     {
@@ -344,51 +240,11 @@ private:
         // So for now I'll just change them on a version by version basis.
     }
 
-    // OtherEquipment
-    void otherEquipment()
-    {
-        out[1] = in[1];
-        out[2] = "None";
-        out(3, 11) = in(2, 10);
-        ++nFields;
-    }
-
     // Output:Variable
     void daylightingOutputVariable()
     {
         outputVariableKey();
         if (!updateOutputName(2, Output::Variable)) skip();
-    }
-
-    // SetpointManager:SingleZone:Humidity:Maximum
-    void setpointManagerSingleZoneHumidityMaximum()
-    {
-        objectName = "SetpointManager:SingleZone:Humidity:Maximum";
-        out[1] = in[1]; // No change
-        // Remove Control Variable and Schedule Name
-        out[2] = in[4];
-        out[3] = in[5];
-        nFields -= 2;
-    }
-
-    // SetpointManager:SingleZone:Humidity:Minimum
-    void setpointManagerSingleZoneHumidityMinimum()
-    {
-        objectName = "SetpointManager:SingleZone:Humidity:Minimum";
-        out[1] = in[1]; // No change
-        // Remove Control Variable and Schedule Name
-        out[2] = in[4];
-        out[3] = in[5];
-        nFields -= 2;
-    }
-
-    // ZoneHVAC:AirDistributionUnit
-    void zoneHVACAirDistributionUnit()
-    {
-        copyUnchanged();
-        if (same("AirTerminal:SingleDuct:InletSideMixer", in[3]) || same("AirTerminal:SingleDuct:SupplySideMixer", in[3])) {
-            out[3] = "AirTerminal:SingleDuct:Mixer";
-        }
     }
 
     void beforeObject() override

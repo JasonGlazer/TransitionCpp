@@ -18,7 +18,11 @@
       ],
       "changed": false
     },
-    {"object": "Meter:CustomDecrement", "changes": [{"outputNames": 3, "kind": "DecrementMeter", "every": 2}], "changed": false},
+    {
+      "object": "Meter:CustomDecrement",
+      "changes": [{"outputNames": 3, "kind": "DecrementMeter", "every": 2}],
+      "changed": false
+    },
     {"object": "Output:DebuggingData", "custom": "outputDebuggingData"},
     {"object": "Output:Diagnostics", "custom": "outputDiagnostics"},
     {"object": "Output:Table:Annual", "changes": [{"outputNames": 4, "kind": "Monthly", "every": 3}], "changed": false},
@@ -33,7 +37,11 @@
       "changes": [
         {
           "insert": 15,
-          "name": ["Fan Heat Included in Lookup Tables", "Fan Heat Gain Location", "Fan Heat In Air Stream Fraction"],
+          "name": [
+            "Fan Heat Included in Lookup Tables",
+            "Fan Heat Gain Location",
+            "Fan Heat In Air Stream Fraction"
+          ],
           "value": ["Yes", "", ""]
         },
         {"remove": 19, "name": "Number of Operating Modes"}

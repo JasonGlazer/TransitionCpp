@@ -10,13 +10,8 @@ class V1_0_2_to_V1_0_3 final : public Transition
 public:
     V1_0_2_to_V1_0_3() : Transition("1.0.2", "1.0.3")
     {
-        on("COOLING TOWER:SINGLE SPEED", &This::coolingTowerSingleSpeed);
-        on("COOLING TOWER:TWO SPEED", &This::coolingTowerTwoSpeed);
-        on("DAYLIGHTING", &This::daylighting);
-        on("LOAD RANGE BASED OPERATION", &This::loadRangeBasedOperation);
-        on("PHOTOVOLTAICS", &This::photovoltaics);
-        on("RunPeriod", &This::runPeriod);
-        on("WindowShadingControl", &This::windowShadingControl);
+        custom("loadRangeBasedOperation", &This::loadRangeBasedOperation);
+        custom("photovoltaics", &This::photovoltaics);
     }
 
 private:
@@ -41,45 +36,6 @@ private:
                 int scheme = position(fields[k + 1], name);
                 if (scheme > 0) fields.set(k, std::string(type[scheme]));
             }
-        }
-    }
-
-    // COOLING TOWER:SINGLE SPEED
-    void coolingTowerSingleSpeed()
-    {
-        if (nFields < 10) { // Version 1.0.2 input
-            copyFields();
-            for (int arg = nFields + 1; arg <= 9; ++arg) { out[arg] = ""; }
-            out[10] = "UA and Design Water Flow Rate";
-            nFields = 10;
-        }
-    }
-
-    // COOLING TOWER:TWO SPEED
-    void coolingTowerTwoSpeed()
-    {
-        if (nFields < 13) { // Version 1.0.2 input
-            copyFields();
-            for (int arg = nFields + 1; arg <= 12; ++arg) { out[arg] = ""; }
-            out[13] = "UA and Design Water Flow Rate";
-            nFields = 13;
-        }
-    }
-
-    // DAYLIGHTING
-    void daylighting()
-    {
-        if (nFields > 5) { // Detailed Daylighting
-            newObject = definition("DAYLIGHTING:DETAILED");
-            objectName = "Daylighting:Detailed";
-            out[1] = in[1];
-            out(2, nFields - 3) = in(5, nFields);
-            nFields -= 3;
-        } else {
-            newObject = definition("DAYLIGHTING:SIMPLE");
-            objectName = "Daylighting:Simple";
-            out(1, 4) = in(1, 4);
-            nFields = 4;
         }
     }
 
@@ -141,35 +97,6 @@ private:
             // Already invalid number, just leave as is
         }
         // Obsolete objects.  Need new names
-    }
-
-    // RunPeriod
-    void runPeriod()
-    {
-        if (nFields < 8) { // Version 1.0.2 input
-            copyFields();
-            for (int arg = nFields + 1; arg <= 7; ++arg) { out[arg] = ""; }
-            out[8] = "No";
-            nFields = 8;
-        }
-    }
-
-    // WindowShadingControl
-    void windowShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutsideAirTemp";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemp";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 };
 

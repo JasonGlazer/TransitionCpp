@@ -163,7 +163,10 @@
         }
       ]
     },
-    {"object": "AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING", "rename": "AirflowNetwork:MultiZone:Component:SimpleOpening"},
+    {
+      "object": "AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING",
+      "rename": "AirflowNetwork:MultiZone:Component:SimpleOpening"
+    },
     {
       "object": "AIRFLOWNETWORK:MULTIZONE:COMPONENT ZONE EXHAUST FAN",
       "rename": "AirflowNetwork:MultiZone:Component:ZoneExhaustFan"
@@ -213,7 +216,12 @@
         {
           "replace": 2,
           "name": "Ventilation Control Mode",
-          "values": {"TEMPERATURE": "Temperature", "ENTHALPIC": "Enthalpy", "CONSTANT": "Constant", "NOVENT": "NoVent"}
+          "values": {
+            "TEMPERATURE": "Temperature",
+            "ENTHALPIC": "Enthalpy",
+            "CONSTANT": "Constant",
+            "NOVENT": "NoVent"
+          }
         }
       ]
     },
@@ -321,7 +329,11 @@
         {
           "replace": 2,
           "name": "Condenser Type",
-          "values": {"AIR COOLED": "AirCooled", "WATER COOLED": "WaterCooled", "EVAP COOLED": "EvaporativelyCooled"}
+          "values": {
+            "AIR COOLED": "AirCooled",
+            "WATER COOLED": "WaterCooled",
+            "EVAP COOLED": "EvaporativelyCooled"
+          }
         }
       ]
     },
@@ -332,7 +344,11 @@
         {
           "replace": 10,
           "name": "Condenser Type",
-          "values": {"AIR COOLED": "AirCooled", "WATER COOLED": "WaterCooled", "EVAP COOLED": "EvaporativelyCooled"}
+          "values": {
+            "AIR COOLED": "AirCooled",
+            "WATER COOLED": "WaterCooled",
+            "EVAP COOLED": "EvaporativelyCooled"
+          }
         }
       ]
     },
@@ -345,7 +361,11 @@
           "name": "Temperature Curve Input Variable",
           "values": {"LEAVING-CONDENSER": "LeavingCondenser", "ENTERING-CONDENSER": "EnteringCondenser"}
         },
-        {"replace": 30, "name": "Condenser Type", "values": {"AIR-COOLED": "AirCooled", "WATER-COOLED": "WaterCooled"}}
+        {
+          "replace": 30,
+          "name": "Condenser Type",
+          "values": {"AIR-COOLED": "AirCooled", "WATER-COOLED": "WaterCooled"}
+        }
       ]
     },
     {
@@ -355,7 +375,11 @@
         {
           "replace": 2,
           "name": "Condenser Type",
-          "values": {"AIR COOLED": "AirCooled", "WATER COOLED": "WaterCooled", "EVAP COOLED": "EvaporativelyCooled"}
+          "values": {
+            "AIR COOLED": "AirCooled",
+            "WATER COOLED": "WaterCooled",
+            "EVAP COOLED": "EvaporativelyCooled"
+          }
         }
       ]
     },
@@ -366,7 +390,11 @@
         {
           "replace": 19,
           "name": "Condenser Type",
-          "values": {"AIR COOLED": "AirCooled", "WATER COOLED": "WaterCooled", "EVAP COOLED": "EvaporativelyCooled"}
+          "values": {
+            "AIR COOLED": "AirCooled",
+            "WATER COOLED": "WaterCooled",
+            "EVAP COOLED": "EvaporativelyCooled"
+          }
         }
       ]
     },
@@ -378,7 +406,11 @@
         {
           "replace": 2,
           "name": "Condenser Type",
-          "values": {"AIR COOLED": "AirCooled", "WATER COOLED": "WaterCooled", "Evap COOLED": "EvaporativelyCooled"}
+          "values": {
+            "AIR COOLED": "AirCooled",
+            "WATER COOLED": "WaterCooled",
+            "Evap COOLED": "EvaporativelyCooled"
+          }
         }
       ]
     },
@@ -389,7 +421,11 @@
         {
           "replace": 2,
           "name": "Condenser Type",
-          "values": {"AIR COOLED": "AirCooled", "WATER COOLED": "WaterCooled", "EVAP COOLED": "EvaporativelyCooled"}
+          "values": {
+            "AIR COOLED": "AirCooled",
+            "WATER COOLED": "WaterCooled",
+            "EVAP COOLED": "EvaporativelyCooled"
+          }
         },
         {
           "replace": 7,
@@ -488,7 +524,10 @@
         {
           "replace": 21,
           "name": "Evaporator Air Temperature Type for Curve Objects",
-          "values": {"Dry-bulb temperature": "DryBulbTemperature", "Wet-bulb temperature": "WetBulbTemperature"}
+          "values": {
+            "Dry-bulb temperature": "DryBulbTemperature",
+            "Wet-bulb temperature": "WetBulbTemperature"
+          }
         }
       ]
     },
@@ -573,7 +612,10 @@
         {
           "replace": 10,
           "name": "Coil Control Type",
-          "values": {"TEMPERATURESETPOINTCONTROL": "TemperatureSetpointControl", "ZONELOADCONTROL": "ZoneLoadControl"}
+          "values": {
+            "TEMPERATURESETPOINTCONTROL": "TemperatureSetpointControl",
+            "ZONELOADCONTROL": "ZoneLoadControl"
+          }
         }
       ]
     },
@@ -649,8 +691,14 @@
     },
     {"object": "COIL:WaterToAirHP:EquationFit:Cooling", "rename": "Coil:Cooling:WaterToAirHeatPump:EquationFit"},
     {"object": "COIL:WaterToAirHP:EquationFit:Heating", "rename": "Coil:Heating:WaterToAirHeatPump:EquationFit"},
-    {"object": "COIL:WaterToAirHP:ParameterEstimation:Cooling", "rename": "Coil:Cooling:WaterToAirHeatPump:ParameterEstimation"},
-    {"object": "COIL:WaterToAirHP:ParameterEstimation:Heating", "rename": "Coil:Heating:WaterToAirHeatPump:ParameterEstimation"},
+    {
+      "object": "COIL:WaterToAirHP:ParameterEstimation:Cooling",
+      "rename": "Coil:Cooling:WaterToAirHeatPump:ParameterEstimation"
+    },
+    {
+      "object": "COIL:WaterToAirHP:ParameterEstimation:Heating",
+      "rename": "Coil:Heating:WaterToAirHeatPump:ParameterEstimation"
+    },
     {
       "object": "CoilPerformance:DX:CoolingBypassFactorEmpirical",
       "rename": "CoilPerformance:DX:Cooling",
@@ -690,7 +738,11 @@
           "name": "Pump Control Type",
           "values": {"INTERMITTENT": "Intermittent", "CONTINUOUS": "Continuous"}
         },
-        {"replace": 4, "name": "Chiller Plant Operation Scheme Type", "values": {"User Defined": "UserDefined"}},
+        {
+          "replace": 4,
+          "name": "Chiller Plant Operation Scheme Type",
+          "values": {"User Defined": "UserDefined"}
+        },
         {
           "replace": 8,
           "name": "Chilled Water Pump Configuration",
@@ -703,11 +755,18 @@
             "Variable Primary Constant Secondary": "VariablePrimaryConstantSecondary"
           }
         },
-        {"replace": 11, "name": "Condenser Plant Operation Scheme Type", "values": {"User Defined": "UserDefined"}},
+        {
+          "replace": 11,
+          "name": "Condenser Plant Operation Scheme Type",
+          "values": {"User Defined": "UserDefined"}
+        },
         {
           "replace": 13,
           "name": "Condenser Water Temperature Control Type",
-          "values": {"Outdoor Wet Bulb": "OutdoorWetBulbTemperature", "Specified Setpoint": "SpecifiedSetpoint"}
+          "values": {
+            "Outdoor Wet Bulb": "OutdoorWetBulbTemperature",
+            "Specified Setpoint": "SpecifiedSetpoint"
+          }
         },
         {
           "replace": 17,
@@ -732,7 +791,11 @@
         {
           "replace": 5,
           "name": "Condenser Type",
-          "values": {"AIR COOLED": "AirCooled", "WATER COOLED": "WaterCooled", "EVAP COOLED": "EvaporativelyCooled"}
+          "values": {
+            "AIR COOLED": "AirCooled",
+            "WATER COOLED": "WaterCooled",
+            "EVAP COOLED": "EvaporativelyCooled"
+          }
         }
       ]
     },
@@ -745,7 +808,11 @@
           "name": "Pump Control Type",
           "values": {"INTERMITTENT": "Intermittent", "CONTINUOUS": "Continuous"}
         },
-        {"replace": 4, "name": "Hot Water Plant Operation Scheme Type", "values": {"User Defined": "UserDefined"}},
+        {
+          "replace": 4,
+          "name": "Hot Water Plant Operation Scheme Type",
+          "values": {"User Defined": "UserDefined"}
+        },
         {
           "replace": 8,
           "name": "Hot Water Pump Configuration",
@@ -761,163 +828,16 @@
     {
       "object": "COMPACT HVAC:PLANT:TOWER",
       "rename": "HVACTemplate:Plant:Tower",
-      "changes": [{"replace": 2, "name": "Tower Type", "values": {"Single Speed": "SingleSpeed", "Two Speed": "TwoSpeed"}}]
-    },
-    {
-      "object": "COMPACT HVAC:SYSTEM:UNITARY",
-      "rename": "HVACTemplate:System:Unitary",
-      "changes": [
-        {"replace": 10, "name": "Cooling Coil Type", "values": {"Single-speed DX": "SingleSpeedDX"}},
-        {
-          "when": {"field": "old 23", "is": "Return air temperature"},
-          "then": [{"set": 23, "name": "Economizer Type", "value": "DifferentialDryBulb"}],
-          "else": [
-            {
-              "when": {"field": "old 23", "is": "Return air enthalpy"},
-              "then": [{"set": 23, "name": "Economizer Type", "value": "DifferentialEnthalpy"}],
-              "else": [
-                {
-                  "when": {"field": "old 23", "is": "Return air temperature and enthalpy"},
-                  "then": [
-                    {
-                      "set": 23,
-                      "name": "Economizer Type",
-                      "value": "DifferentialDryBulbAndEnthalpy"
-                    }
-                  ],
-                  "else": [
-                    {
-                      "when": {"field": "old 23", "is": "None"},
-                      "then": [{"set": 23, "name": "Economizer Type", "value": "NoEconomizer"}],
-                      "else": [{"set": 23, "name": "Economizer Type", "value": "NoEconomizer"}]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "replace": 24,
-          "name": "Economizer Lockout",
-          "values": {
-            "NO LOCKOUT": "NoLockout",
-            "LOCKOUT WITH HEATING": "LockoutWithHeating",
-            "LOCKOUT WITH COMPRESSOR": "LockoutWithCompressor"
-          }
-        },
-        {
-          "replace": 30,
-          "name": "Supply Fan Placement",
-          "values": {"Blow Through": "BlowThrough", "Draw Through": "DrawThrough"}
-        },
-        {
-          "replace": 31,
-          "name": "Night Cycle Control",
-          "values": {
-            "Stay Off": "StayOff",
-            "Cycle On Any": "CycleOnAny",
-            "Cycle On Control Zone": "CycleOnControlZone"
-          }
-        },
-        {
-          "replace": 36,
-          "name": "Dehumidification Control Type",
-          "values": {
-            "Cool-Reheat Heating Coil": "CoolReheatHeatingCoil",
-            "Cool-Reheat Desuperheater": "CoolReheatDesuperheater"
-          }
-        },
-        {"replace": 39, "name": "Humidifier Type", "values": {"Electric Steam": "ElectricSteam"}}
-      ]
-    },
-    {
-      "object": "COMPACT HVAC:SYSTEM:VAV",
-      "rename": "HVACTemplate:System:VAV",
       "changes": [
         {
-          "replace": 9,
-          "name": "Cooling Coil Type",
-          "values": {
-            "Chilled Water": "ChilledWater",
-            "Chilled Water Detailed Flat Model": "ChilledWaterDetailedFlatModel"
-          }
-        },
-        {"replace": 13, "name": "Heating Coil Type", "values": {"Hot Water": "HotWater"}},
-        {
-          "replace": 27,
-          "name": "Minimum Outdoor Air Control Type",
-          "values": {"FIXED MINIMUM": "FixedMinimum", "PROPORTIONAL MINIMUM": "ProportionalMinimum"}
-        },
-        {
-          "when": {"field": "old 29", "is": "Return air temperature"},
-          "then": [{"set": 29, "name": "Economizer Type", "value": "DifferentialDryBulb"}],
-          "else": [
-            {
-              "when": {"field": "old 29", "is": "Return air enthalpy"},
-              "then": [{"set": 29, "name": "Economizer Type", "value": "DifferentialEnthalpy"}],
-              "else": [
-                {
-                  "when": {"field": "old 29", "is": "Return air temperature and enthalpy"},
-                  "then": [
-                    {
-                      "set": 29,
-                      "name": "Economizer Type",
-                      "value": "DifferentialDryBulbAndEnthalpy"
-                    }
-                  ],
-                  "else": [
-                    {
-                      "when": {"field": "old 29", "is": "None"},
-                      "then": [{"set": 29, "name": "Economizer Type", "value": "NoEconomizer"}],
-                      "else": [{"set": 29, "name": "Economizer Type", "value": "NoEconomizer"}]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {"replace": 30, "name": "Economizer Lockout", "values": {"NO LOCKOUT": "NoLockout"}},
-        {
-          "replace": 36,
-          "name": "Supply Fan Placement",
-          "values": {"Draw Through": "DrawThrough", "Blow Through": "BlowThrough"}
-        },
-        {
-          "replace": 37,
-          "name": "Supply Fan Part-Load Power Coefficients",
-          "values": {
-            "Inlet Vane Dampers": "InletVaneDampers",
-            "Outlet Dampers": "OutletDampers",
-            "Variable Speed Motor": "VariableSpeedMotor",
-            "ASHRAE 90.1-2004 Appendix G": "ASHRAE90.1-2004AppendixG"
-          }
-        },
-        {
-          "replace": 38,
-          "name": "Night Cycle Control",
-          "values": {
-            "Stay Off": "StayOff",
-            "Cycle On Any": "CycleOnAny",
-            "Cycle On Control Zone": "CycleOnControlZone",
-            "Cycle On Any - Zone Fans Only": "CycleOnAnyZoneFansOnly"
-          }
-        },
-        {
-          "replace": 43,
-          "name": "Cooling Coil Setpoint Reset Type",
-          "values": {"Outdoor Air Temperature Reset": "OutdoorAirTemperatureReset"}
-        },
-        {
-          "replace": 44,
-          "name": "Heating Coil Setpoint Reset Type",
-          "values": {"Outdoor Air Temperature Reset": "OutdoorAirTemperatureReset"}
-        },
-        {"replace": 45, "name": "Dehumidification Control Type", "values": {"Cool-Reheat": "CoolReheat"}},
-        {"replace": 48, "name": "Humidifier Type", "values": {"Electric Steam": "ElectricSteam"}}
+          "replace": 2,
+          "name": "Tower Type",
+          "values": {"Single Speed": "SingleSpeed", "Two Speed": "TwoSpeed"}
+        }
       ]
     },
+    {"object": "COMPACT HVAC:SYSTEM:UNITARY", "custom": "compactHvacSystemUnitary"},
+    {"object": "COMPACT HVAC:SYSTEM:VAV", "custom": "compactHvacSystemVav"},
     {"object": "COMPACT HVAC:THERMOSTAT", "rename": "HVACTemplate:Thermostat"},
     {
       "object": "COMPACT HVAC:ZONE:FAN COIL",
@@ -1077,7 +997,11 @@
         {
           "replace": 7,
           "name": "Condenser Type",
-          "values": {"Air Cooled": "AirCooled", "Evap Cooled": "EvaporativelyCooled", "Water Cooled": "WaterCooled"}
+          "values": {
+            "Air Cooled": "AirCooled",
+            "Evap Cooled": "EvaporativelyCooled",
+            "Water Cooled": "WaterCooled"
+          }
         },
         {
           "replace": 10,
@@ -1140,7 +1064,10 @@
         {
           "replace": 2,
           "name": "Controller 1 Object Type",
-          "values": {"CONTROLLER:SIMPLE": "Controller:WaterCoil", "CONTROLLER:OUTSIDE AIR": "Controller:OutdoorAir"},
+          "values": {
+            "CONTROLLER:SIMPLE": "Controller:WaterCoil",
+            "CONTROLLER:OUTSIDE AIR": "Controller:OutdoorAir"
+          },
           "every": 2
         }
       ]
@@ -1153,7 +1080,11 @@
         {
           "replace": 2,
           "name": "Control Variable",
-          "values": {"TEMP": "Temperature", "HUMRAT": "HumidityRatio", "TEMPandHUMRAT": "TemperatureAndHumidityRatio"}
+          "values": {
+            "TEMP": "Temperature",
+            "HUMRAT": "HumidityRatio",
+            "TEMPandHUMRAT": "TemperatureAndHumidityRatio"
+          }
         }
       ]
     },
@@ -1189,13 +1120,21 @@
           "name": "Convection Coefficient 1 Location",
           "values": {"Exterior": "Outside", "Interior": "Inside"}
         },
-        {"replace": 3, "name": "Convection Coefficient 1 Type", "values": {"value": "Value", "schedule": "Schedule"}},
+        {
+          "replace": 3,
+          "name": "Convection Coefficient 1 Type",
+          "values": {"value": "Value", "schedule": "Schedule"}
+        },
         {
           "replace": 6,
           "name": "Convection Coefficient 2 Location",
           "values": {"Exterior": "Outside", "Interior": "Inside"}
         },
-        {"replace": 7, "name": "Convection Coefficient 2 Type", "values": {"value": "Value", "schedule": "Schedule"}}
+        {
+          "replace": 7,
+          "name": "Convection Coefficient 2 Type",
+          "values": {"value": "Value", "schedule": "Schedule"}
+        }
       ]
     },
     {
@@ -1207,13 +1146,21 @@
           "name": "Convection Coefficient 1 Location",
           "values": {"Exterior": "Outside", "Interior": "Inside"}
         },
-        {"replace": 3, "name": "Convection Coefficient 1 Type", "values": {"value": "Value", "schedule": "Schedule"}},
+        {
+          "replace": 3,
+          "name": "Convection Coefficient 1 Type",
+          "values": {"value": "Value", "schedule": "Schedule"}
+        },
         {
           "replace": 6,
           "name": "Convection Coefficient 2 Location",
           "values": {"Exterior": "Outside", "Interior": "Inside"}
         },
-        {"replace": 7, "name": "Convection Coefficient 2 Type", "values": {"value": "Value", "schedule": "Schedule"}}
+        {
+          "replace": 7,
+          "name": "Convection Coefficient 2 Type",
+          "values": {"value": "Value", "schedule": "Schedule"}
+        }
       ]
     },
     {"object": "COOLING LOAD RANGE BASED OPERATION", "rename": "PlantEquipmentOperation:CoolingLoad"},
@@ -1290,7 +1237,10 @@
         }
       ]
     },
-    {"object": "COOLING TOWER:VARIABLE SPEED:COOLTOOLS MODEL COEFFICIENTS", "rename": "CoolingTowerPerformance:CoolTools"},
+    {
+      "object": "COOLING TOWER:VARIABLE SPEED:COOLTOOLS MODEL COEFFICIENTS",
+      "rename": "CoolingTowerPerformance:CoolTools"
+    },
     {"object": "COOLING TOWER:VARIABLE SPEED:YORKCALC MODEL COEFFICIENTS", "rename": "CoolingTowerPerformance:YorkCalc"},
     {
       "object": "CROSS MIXING",
@@ -1326,7 +1276,13 @@
     {
       "object": "Daylighting:Illuminance Map:Style",
       "rename": "OutputControl:IlluminanceMap:Style",
-      "changes": [{"replace": 1, "name": "Column Separator", "values": {"comma": "Comma", "tab": "Tab", "fixed": "Fixed"}}]
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Column Separator",
+          "values": {"comma": "Comma", "tab": "Tab", "fixed": "Fixed"}
+        }
+      ]
     },
     {"object": "DaylightSavingPeriod", "rename": "RunPeriodControl:DaylightSavingTime"},
     {"object": "DAYSCHEDULE", "rename": "Schedule:Day:Hourly"},
@@ -1337,7 +1293,11 @@
       "object": "DEMAND MANAGER LIST",
       "rename": "DemandManagerAssignmentList",
       "changes": [
-        {"replace": 8, "name": "Demand Manager Priority", "values": {"SEQUENTIAL": "Sequential", "ALL": "All"}},
+        {
+          "replace": 8,
+          "name": "Demand Manager Priority",
+          "values": {"SEQUENTIAL": "Sequential", "ALL": "All"}
+        },
         {
           "replace": 1,
           "name": "Name",
@@ -1453,7 +1413,10 @@
         {
           "replace": 14,
           "name": "Regeneration Fan Object Type",
-          "values": {"FAN:SIMPLE:VariableVolume": "Fan:VariableVolume", "FAN:SIMPLE:ConstVolume": "Fan:ConstantVolume"}
+          "values": {
+            "FAN:SIMPLE:VariableVolume": "Fan:VariableVolume",
+            "FAN:SIMPLE:ConstVolume": "Fan:ConstantVolume"
+          }
         },
         {
           "replace": 16,
@@ -1592,7 +1555,11 @@
         {
           "replace": 4,
           "name": "Design Level Calculation Method",
-          "values": {"Equipment Level": "EquipmentLevel", "Watts/area": "Watts/Area", "Watts/person": "Watts/Person"}
+          "values": {
+            "Equipment Level": "EquipmentLevel",
+            "Watts/area": "Watts/Area",
+            "Watts/person": "Watts/Person"
+          }
         }
       ]
     },
@@ -1794,7 +1761,11 @@
         {
           "replace": 4,
           "name": "Design Level Calculation Method",
-          "values": {"Equipment Level": "EquipmentLevel", "Watts/area": "Watts/Area", "Watts/person": "Watts/Person"}
+          "values": {
+            "Equipment Level": "EquipmentLevel",
+            "Watts/area": "Watts/Area",
+            "Watts/person": "Watts/Person"
+          }
         }
       ]
     },
@@ -1985,260 +1956,22 @@
         }
       ]
     },
-    {
-      "object": "GENERATOR:PV:EQUIVALENT ONE-DIODE",
-      "rename": "Generator:Photovoltaic",
-      "changes": [
-        {"remove": 2, "name": "Array Type"},
-        {
-          "insert": 3,
-          "name": ["Photovoltaic Performance Object Type", "Module Performance Name"],
-          "value": ["PhotovoltaicPerformance:EquivalentOne-Diode", "{old 1} Performance"]
-        },
-        {"remove": 6, "name": "Number of Cells in Series"},
-        {"length": 7},
-        {
-          "when": {"field": "old 4", "is": "DECOUPLED NOCT CONDITIONS"},
-          "then": [{"set": 5, "name": "Heat Transfer Integration Mode", "value": "Decoupled"}],
-          "else": [
-            {
-              "when": {"field": "old 4", "is": "DECOUPLED ULLEBERG DYNAMIC"},
-              "then": [
-                {
-                  "set": 5,
-                  "name": "Heat Transfer Integration Mode",
-                  "value": "DecoupledUllebergDynamic"
-                }
-              ],
-              "else": [
-                {
-                  "when": {"field": "old 4", "is": "INTEGRATED SURFACE OUTSIDE FACE"},
-                  "then": [
-                    {
-                      "set": 5,
-                      "name": "Heat Transfer Integration Mode",
-                      "value": "IntegratedSurfaceOutsideFace"
-                    }
-                  ],
-                  "else": [
-                    {
-                      "when": {"field": "old 4", "is": "INTEGRATED TRANSPIRED COLLECTOR"},
-                      "then": [
-                        {
-                          "set": 5,
-                          "name": "Heat Transfer Integration Mode",
-                          "value": "IntegratedTranspiredCollector"
-                        }
-                      ],
-                      "else": [
-                        {
-                          "when": {
-                            "field": "old 4",
-                            "is": "INTEGRATED EXTERIOR VENTED CAVITY"
-                          },
-                          "then": [
-                            {
-                              "set": 5,
-                              "name": "Heat Transfer Integration Mode",
-                              "value": "IntegratedExteriorVentedCavity"
-                            }
-                          ],
-                          "else": [
-                            {
-                              "comment": "Output:PreprocessorMessage,{title},Severe,"
-                            },
-                            {
-                              "comment": "GENERATOR:PV:EQUIVALENT ONE-DIODE/Generator:Photovoltaic - "
-                            },
-                            {
-                              "comment": "invalid Integration and Cell Temperature Mode=,"
-                            },
-                            {"comment": "{old 4},"},
-                            {"comment": "Unit={old 1};"}
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "create": [
-        {
-          "object": "PhotovoltaicPerformance:EquivalentOne-Diode",
-          "fields": [
-            "{old 1} Performance",
-            {
-              "when": {"field": "old 11", "number": "> 100000"},
-              "then": "CrystallineSilicon",
-              "else": "AmorphousSilicon"
-            },
-            "{old 5}",
-            "{old 8}",
-            "{old 9}",
-            "{old 10}",
-            "{old 11}",
-            "{old 12}",
-            "{old 13}",
-            "{old 14}",
-            "{old 15}",
-            "{old 16}",
-            "{old 17}",
-            "{old 18}",
-            "{old 19}",
-            "{old 20}",
-            "{old 21}",
-            "{old 22}",
-            "{old 23}",
-            "{old 24}"
-          ]
-        }
-      ]
-    },
-    {
-      "object": "GENERATOR:PV:SANDIA",
-      "rename": "Generator:Photovoltaic",
-      "changes": [
-        {"remove": 2, "name": "Array Type"},
-        {"insert": 3, "name": "Photovoltaic Performance Object Type", "value": "PhotovoltaicPerformance:Sandia"},
-        {"set": 5, "name": "Heat Transfer Integration Mode", "value": "{old 4}"},
-        {"remove": 6, "name": "Number of Modules in Series"},
-        {"set": 7, "name": "Number of Modules in Series", "value": "{old 6}"},
-        {"length": 7},
-        {
-          "when": {"field": "old 5", "is": "SANDIA RACK"},
-          "then": [{"set": 5, "name": "Heat Transfer Integration Mode", "value": "Decoupled"}],
-          "else": [
-            {
-              "when": {"field": "old 5", "is": "EPLUS INTEGRATED"},
-              "then": [
-                {
-                  "set": 5,
-                  "name": "Heat Transfer Integration Mode",
-                  "value": "IntegratedSurfaceOutsideFace"
-                }
-              ],
-              "else": [
-                {
-                  "when": {"field": "old 5", "is": "INTEGRATED TRANSPIRED COLLECTOR"},
-                  "then": [
-                    {
-                      "set": 5,
-                      "name": "Heat Transfer Integration Mode",
-                      "value": "IntegratedTranspiredCollector"
-                    }
-                  ],
-                  "else": [
-                    {
-                      "when": {"field": "old 5", "is": "INTEGRATED EXTERIOR VENTED CAVITY"},
-                      "then": [
-                        {
-                          "set": 5,
-                          "name": "Heat Transfer Integration Mode",
-                          "value": "IntegratedExteriorVentedCavity"
-                        }
-                      ],
-                      "else": [
-                        {"comment": "Output:PreprocessorMessage,{title},Severe,"},
-                        {"comment": "GENERATOR:PV:SANDIA/Generator:Photovoltaic - "},
-                        {"comment": "invalid Simulation Temperature modeling Mode=,"},
-                        {"comment": "{old 5},"},
-                        {"comment": "Unit={old 1};"}
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "object": "GENERATOR:PV:SIMPLE",
-      "rename": "Generator:Photovoltaic",
-      "changes": [
-        {"remove": 2, "name": "Array type"},
-        {"set": 3, "name": "Photovoltaic Performance Object Type", "value": "PhotovoltaicPerformance:Simple"},
-        {"set": 4, "name": "Module Performance Name", "value": "{old 1} Performance"},
-        {"set": 6, "name": "Number of Modules in Parallel", "value": "1.0"},
-        {"set": 7, "name": "Number of Modules in Series", "value": "1.0"},
-        {"length": 7},
-        {
-          "when": {"field": "old 6", "is": "DECOUPLED"},
-          "then": [{"set": 5, "name": "Heat Transfer Integration Mode", "value": "Decoupled"}],
-          "else": [
-            {
-              "when": {"field": "old 6", "is": "INTEGRATED"},
-              "then": [
-                {
-                  "set": 5,
-                  "name": "Heat Transfer Integration Mode",
-                  "value": "IntegratedSurfaceOutsideFace"
-                }
-              ],
-              "else": [
-                {
-                  "when": {"field": "old 6", "is": "INTEGRATED TRANSPIRED COLLECTOR"},
-                  "then": [
-                    {
-                      "set": 5,
-                      "name": "Heat Transfer Integration Mode",
-                      "value": "IntegratedTranspiredCollector"
-                    }
-                  ],
-                  "else": [
-                    {
-                      "when": {"field": "old 6", "is": "INTEGRATED EXTERIOR VENTED CAVITY"},
-                      "then": [
-                        {
-                          "set": 5,
-                          "name": "Heat Transfer Integration Mode",
-                          "value": "IntegratedExteriorVentedCavity"
-                        }
-                      ],
-                      "else": [
-                        {"comment": "Output:PreprocessorMessage,{title},Severe,"},
-                        {"comment": "GENERATOR:PV:SIMPLE/Generator:Photovoltaic - "},
-                        {"comment": "invalid HeatTransfer Surface Integration Mode=,"},
-                        {"comment": "{old 6},"},
-                        {"comment": "Unit={old 1};"}
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "create": [
-        {
-          "object": "PhotovoltaicPerformance:Simple",
-          "fields": [
-            "{old 1} Performance",
-            "{old 4}",
-            {
-              "when": {"field": "old 7", "is": "FIXED"},
-              "then": "Fixed",
-              "else": {"when": {"field": "old 7", "is": "SCHEDULED"}, "then": "Scheduled", "else": "{old 7}"}
-            },
-            "{old 8}",
-            "{old 9}"
-          ]
-        }
-      ]
-    },
+    {"object": "GENERATOR:PV:EQUIVALENT ONE-DIODE", "custom": "generatorPvEquivalentOneDiode"},
+    {"object": "GENERATOR:PV:SANDIA", "custom": "generatorPvSandia"},
+    {"object": "GENERATOR:PV:SIMPLE", "custom": "generatorPvSimple"},
     {"object": "GeometryTransform", "rename": "GeometryTransform"},
     {"object": "GlycolConcentrations", "rename": "FluidProperties:GlycolConcentrations"},
     {"object": "GROUND HEAT EXCHANGER:POND", "rename": "GroundHeatExchanger:Pond"},
     {
       "object": "GROUND HEAT EXCHANGER:SURFACE",
       "rename": "GroundHeatExchanger:Surface",
-      "changes": [{"replace": 11, "name": "Lower Surface Environment", "values": {"GROUND": "Ground", "EXPOSED": "Exposed"}}]
+      "changes": [
+        {
+          "replace": 11,
+          "name": "Lower Surface Environment",
+          "values": {"GROUND": "Ground", "EXPOSED": "Exposed"}
+        }
+      ]
     },
     {"object": "GROUND HEAT EXCHANGER:VERTICAL", "rename": "GroundHeatExchanger:Vertical"},
     {"object": "GroundReflectances", "rename": "Site:GroundReflectance"},
@@ -2248,7 +1981,13 @@
     {
       "object": "GROUNDWATER WELL",
       "rename": "WaterUse:Well",
-      "changes": [{"replace": 10, "name": "Water Table Depth Mode", "values": {"CONSTANT": "Constant", "SCHEDULED": "Scheduled"}}]
+      "changes": [
+        {
+          "replace": 10,
+          "name": "Water Table Depth Mode",
+          "values": {"CONSTANT": "Constant", "SCHEDULED": "Scheduled"}
+        }
+      ]
     },
     {
       "object": "HEADERED PUMPS:SIMPLE:CONSTANT SPEED",
@@ -2413,8 +2152,14 @@
     {"object": "HEATING LOAD RANGE BASED OPERATION", "rename": "PlantEquipmentOperation:HeatingLoad"},
     {"object": "HeatPump:WaterToWater:EquationFit:Cooling", "rename": "HeatPump:WaterToWater:EquationFit:Cooling"},
     {"object": "HeatPump:WaterToWater:EquationFit:Heating", "rename": "HeatPump:WaterToWater:EquationFit:Heating"},
-    {"object": "HeatPump:WaterToWater:ParameterEstimation:Cooling", "rename": "HeatPump:WaterToWater:ParameterEstimation:Cooling"},
-    {"object": "HeatPump:WaterToWater:ParameterEstimation:Heating", "rename": "HeatPump:WaterToWater:ParameterEstimation:Heating"},
+    {
+      "object": "HeatPump:WaterToWater:ParameterEstimation:Cooling",
+      "rename": "HeatPump:WaterToWater:ParameterEstimation:Cooling"
+    },
+    {
+      "object": "HeatPump:WaterToWater:ParameterEstimation:Heating",
+      "rename": "HeatPump:WaterToWater:ParameterEstimation:Heating"
+    },
     {
       "object": "HIGH TEMP RADIANT SYSTEM",
       "rename": "ZoneHVAC:HighTemperatureRadiant",
@@ -2441,7 +2186,11 @@
         {
           "replace": 4,
           "name": "Design Level Calculation Method",
-          "values": {"Equipment Level": "EquipmentLevel", "Watts/area": "Watts/Area", "Watts/person": "Watts/Person"}
+          "values": {
+            "Equipment Level": "EquipmentLevel",
+            "Watts/area": "Watts/Area",
+            "Watts/person": "Watts/Person"
+          }
         }
       ]
     },
@@ -2472,7 +2221,11 @@
         {
           "replace": 4,
           "name": "Design Level Calculation Method",
-          "values": {"Lighting Level": "LightingLevel", "Watts/area": "Watts/Area", "Watts/person": "Watts/Person"}
+          "values": {
+            "Lighting Level": "LightingLevel",
+            "Watts/area": "Watts/Area",
+            "Watts/person": "Watts/Person"
+          }
         }
       ]
     },
@@ -2535,7 +2288,13 @@
     {
       "object": "MATERIAL:WINDOWBLIND",
       "rename": "WindowMaterial:Blind",
-      "changes": [{"replace": 2, "name": "Slat Orientation", "values": {"HORIZONTAL": "Horizontal", "VERTICAL": "Vertical"}}]
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Slat Orientation",
+          "values": {"HORIZONTAL": "Horizontal", "VERTICAL": "Vertical"}
+        }
+      ]
     },
     {"object": "MATERIAL:WINDOWGAS", "rename": "WindowMaterial:Gas"},
     {"object": "MATERIAL:WINDOWGASMIXTURE", "rename": "WindowMaterial:GasMixture"},
@@ -2590,7 +2349,11 @@
         {
           "replace": 4,
           "name": "Design Level Calculation Method",
-          "values": {"Equipment Level": "EquipmentLevel", "Watts/area": "Watts/Area", "Watts/person": "Watts/Person"}
+          "values": {
+            "Equipment Level": "EquipmentLevel",
+            "Watts/area": "Watts/Area",
+            "Watts/person": "Watts/Person"
+          }
         }
       ]
     },
@@ -2820,7 +2583,13 @@
     {
       "object": "RAINWATER COLLECTOR",
       "rename": "WaterUse:RainCollector",
-      "changes": [{"replace": 3, "name": "Loss Factor Mode", "values": {"CONSTANT": "Constant", "SCHEDULED": "Scheduled"}}]
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Loss Factor Mode",
+          "values": {"CONSTANT": "Constant", "SCHEDULED": "Scheduled"}
+        }
+      ]
     },
     {
       "object": "Report",
@@ -3049,7 +2818,10 @@
       ]
     },
     {"object": "ROOMAIR TEMPERATURE PATTERN:CONSTANT GRADIENT", "rename": "RoomAir:TemperaturePattern:ConstantGradient"},
-    {"object": "ROOMAIR TEMPERATURE PATTERN:NON-DIMENSIONAL HEIGHT", "rename": "RoomAir:TemperaturePattern:NondimensionalHeight"},
+    {
+      "object": "ROOMAIR TEMPERATURE PATTERN:NON-DIMENSIONAL HEIGHT",
+      "rename": "RoomAir:TemperaturePattern:NondimensionalHeight"
+    },
     {"object": "ROOMAIR TEMPERATURE PATTERN:SURFACE MAPPING", "rename": "RoomAir:TemperaturePattern:SurfaceMapping"},
     {
       "object": "ROOMAIR TEMPERATURE PATTERN:TWO GRADIENT INTERPOLATION",
@@ -3292,14 +3064,22 @@
             "COIL:Steam:AirHeating": "Coil:Heating:Steam"
           }
         },
-        {"replace": 14, "name": "Damper Heating Action", "values": {"NORMAL": "Normal", "REVERSE ACTION": "Reverse"}}
+        {
+          "replace": 14,
+          "name": "Damper Heating Action",
+          "values": {"NORMAL": "Normal", "REVERSE ACTION": "Reverse"}
+        }
       ]
     },
     {
       "object": "SINGLE DUCT:VAV:REHEAT:VS FAN",
       "rename": "AirTerminal:SingleDuct:VAV:Reheat:VariableSpeedFan",
       "changes": [
-        {"replace": 10, "name": "Fan Object Type", "values": {"FAN:SIMPLE:VariableVolume": "Fan:VariableVolume"}},
+        {
+          "replace": 10,
+          "name": "Fan Object Type",
+          "values": {"FAN:SIMPLE:VariableVolume": "Fan:VariableVolume"}
+        },
         {
           "replace": 12,
           "name": "Heating Coil Object Type",
@@ -3347,13 +3127,25 @@
     {
       "object": "SITE PRECIPITATION",
       "rename": "Site:Precipitation",
-      "changes": [{"replace": 1, "name": "Precipitation Model Type", "values": {"SCHEDULED DESIGN": "ScheduleAndDesignLevel"}}]
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Precipitation Model Type",
+          "values": {"SCHEDULED DESIGN": "ScheduleAndDesignLevel"}
+        }
+      ]
     },
     {"object": "SIZING PARAMETERS", "rename": "Sizing:Parameters"},
     {
       "object": "Sizing:Output:Style",
       "rename": "OutputControl:Sizing:Style",
-      "changes": [{"replace": 1, "name": "Column Separator", "values": {"comma": "Comma", "tab": "Tab", "fixed": "Fixed"}}]
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Column Separator",
+          "values": {"comma": "Comma", "tab": "Tab", "fixed": "Fixed"}
+        }
+      ]
     },
     {"object": "Snow Ground Reflectance Modifiers", "rename": "Site:GroundReflectance:SnowModifier"},
     {
@@ -3383,7 +3175,10 @@
         }
       ]
     },
-    {"object": "SOLAR COLLECTOR:UNGLAZED TRANSPIRED:MULTISYSTEM", "rename": "SolarCollector:UnglazedTranspired:Multisystem"},
+    {
+      "object": "SOLAR COLLECTOR:UNGLAZED TRANSPIRED:MULTISYSTEM",
+      "rename": "SolarCollector:UnglazedTranspired:Multisystem"
+    },
     {
       "object": "SOLUTION ALGORITHM",
       "rename": "HeatBalanceAlgorithm",
@@ -3409,7 +3204,11 @@
         {
           "replace": 4,
           "name": "Design Level Calculation Method",
-          "values": {"Equipment Level": "EquipmentLevel", "Watts/area": "Watts/Area", "Watts/person": "Watts/Person"}
+          "values": {
+            "Equipment Level": "EquipmentLevel",
+            "Watts/area": "Watts/Area",
+            "Watts/person": "Watts/Person"
+          }
         }
       ]
     },
@@ -3436,7 +3235,10 @@
         }
       ]
     },
-    {"object": "Surface:HeatTransfer:ExteriorNaturalVentedCavity", "rename": "SurfaceProperty:ExteriorNaturalVentedCavity"},
+    {
+      "object": "Surface:HeatTransfer:ExteriorNaturalVentedCavity",
+      "rename": "SurfaceProperty:ExteriorNaturalVentedCavity"
+    },
     {"object": "Surface:HeatTransfer:InternalMass", "rename": "InternalMass"},
     {
       "object": "Surface:HeatTransfer:Sub",
@@ -3498,12 +3300,30 @@
         }
       ]
     },
-    {"object": "SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT", "rename": "AvailabilityManager:DifferentialThermostat"},
-    {"object": "SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN OFF", "rename": "AvailabilityManager:HighTemperatureTurnOff"},
-    {"object": "SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN ON", "rename": "AvailabilityManager:HighTemperatureTurnOn"},
-    {"object": "SYSTEM AVAILABILITY MANAGER:HYBRID VENTILATION CONTROL", "rename": "AvailabilityManager:HybridVentilation"},
-    {"object": "SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN OFF", "rename": "AvailabilityManager:LowTemperatureTurnOff"},
-    {"object": "SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN ON", "rename": "AvailabilityManager:LowTemperatureTurnOn"},
+    {
+      "object": "SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT",
+      "rename": "AvailabilityManager:DifferentialThermostat"
+    },
+    {
+      "object": "SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN OFF",
+      "rename": "AvailabilityManager:HighTemperatureTurnOff"
+    },
+    {
+      "object": "SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN ON",
+      "rename": "AvailabilityManager:HighTemperatureTurnOn"
+    },
+    {
+      "object": "SYSTEM AVAILABILITY MANAGER:HYBRID VENTILATION CONTROL",
+      "rename": "AvailabilityManager:HybridVentilation"
+    },
+    {
+      "object": "SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN OFF",
+      "rename": "AvailabilityManager:LowTemperatureTurnOff"
+    },
+    {
+      "object": "SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN ON",
+      "rename": "AvailabilityManager:LowTemperatureTurnOn"
+    },
     {
       "object": "SYSTEM AVAILABILITY MANAGER:NIGHT CYCLE",
       "rename": "AvailabilityManager:NightCycle",
@@ -3578,7 +3398,10 @@
         }
       ]
     },
-    {"object": "UCSD DISPLACEMENT VENTILATION MODEL CONTROLS", "rename": "RoomAirSettings:ThreeNodeDisplacementVentilation"},
+    {
+      "object": "UCSD DISPLACEMENT VENTILATION MODEL CONTROLS",
+      "rename": "RoomAirSettings:ThreeNodeDisplacementVentilation"
+    },
     {
       "object": "UCSD UFAD EXTERIOR MODEL CONTROLS",
       "rename": "RoomAirSettings:UnderFloorAirDistributionExterior",
@@ -3899,8 +3722,16 @@
       "changes": [
         {"replace": 6, "name": "Heater Control Type", "values": {"CYCLE": "Cycle", "MODULATE": "Modulate"}},
         {"replace": 11, "name": "Heater Fuel Type", "values": {"PurchasedHeating": "DistrictHeating"}},
-        {"replace": 15, "name": "Off Cycle Parasitic Fuel Type", "values": {"PurchasedHeating": "DistrictHeating"}},
-        {"replace": 18, "name": "On Cycle Parasitic Fuel Type", "values": {"PurchasedHeating": "DistrictHeating"}},
+        {
+          "replace": 15,
+          "name": "Off Cycle Parasitic Fuel Type",
+          "values": {"PurchasedHeating": "DistrictHeating"}
+        },
+        {
+          "replace": 18,
+          "name": "On Cycle Parasitic Fuel Type",
+          "values": {"PurchasedHeating": "DistrictHeating"}
+        },
         {
           "replace": 20,
           "name": "Ambient Temperature Indicator",
@@ -3941,8 +3772,16 @@
         },
         {"replace": 8, "name": "Heater Priority Control", "values": {"MASTER-SLAVE": "MasterSlave"}},
         {"replace": 17, "name": "Heater Fuel Type", "values": {"PurchasedHeating": "DistrictHeating"}},
-        {"replace": 20, "name": "Off Cycle Parasitic Fuel Type", "values": {"PurchasedHeating": "DistrictHeating"}},
-        {"replace": 24, "name": "On Cycle Parasitic Fuel Type", "values": {"PurchasedHeating": "DistrictHeating"}},
+        {
+          "replace": 20,
+          "name": "Off Cycle Parasitic Fuel Type",
+          "values": {"PurchasedHeating": "DistrictHeating"}
+        },
+        {
+          "replace": 24,
+          "name": "On Cycle Parasitic Fuel Type",
+          "values": {"PurchasedHeating": "DistrictHeating"}
+        },
         {
           "replace": 27,
           "name": "Ambient Temperature Indicator",
@@ -3954,7 +3793,13 @@
     {
       "object": "WATER MAINS TEMPERATURES",
       "rename": "Site:WaterMainsTemperature",
-      "changes": [{"replace": 1, "name": "Calculation Method", "values": {"SCHEDULE": "Schedule", "CORRELATION": "Correlation"}}]
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Calculation Method",
+          "values": {"SCHEDULE": "Schedule", "CORRELATION": "Correlation"}
+        }
+      ]
     },
     {
       "object": "WATER STORAGE TANK",
@@ -4007,9 +3852,21 @@
       "object": "WindowGapAirflowControl",
       "rename": "WindowProperty:AirflowControl",
       "changes": [
-        {"replace": 2, "name": "Airflow Source", "values": {"InsideAir": "IndoorAir", "OutsideAir": "OutdoorAir"}},
-        {"replace": 3, "name": "Airflow Destination", "values": {"InsideAir": "IndoorAir", "OutsideAir": "OutdoorAir"}},
-        {"replace": 5, "name": "Airflow Control Type", "values": {"AlwaysOnAtMaxFlow": "AlwaysOnAtMaximumFlow"}}
+        {
+          "replace": 2,
+          "name": "Airflow Source",
+          "values": {"InsideAir": "IndoorAir", "OutsideAir": "OutdoorAir"}
+        },
+        {
+          "replace": 3,
+          "name": "Airflow Destination",
+          "values": {"InsideAir": "IndoorAir", "OutsideAir": "OutdoorAir"}
+        },
+        {
+          "replace": 5,
+          "name": "Airflow Control Type",
+          "values": {"AlwaysOnAtMaxFlow": "AlwaysOnAtMaximumFlow"}
+        }
       ]
     },
     {"object": "WindowGlassSpectralData", "rename": "MaterialProperty:GlazingSpectralData"},

@@ -10,67 +10,13 @@ class V7_0_0_to_V7_1_0 final : public Transition
 public:
     V7_0_0_to_V7_1_0() : Transition("7.0.0", "7.1.0")
     {
-        on("AirLoopHVAC:OutdoorAirSystem:EquipmentList", &This::airLoopHVACOutdoorAirSystemEquipmentList);
-        on("AirLoopHVAC:ReturnPlenum", &This::airLoopHVACReturnPlenum);
-        on("Branch", &This::branch);
-        on("Coil:Heating:DX:SingleSpeed", &This::coilHeatingDxSingleSpeed);
-        on("Controller:MechanicalVentilation", &This::controllerMechanicalVentilation);
-        on("Sizing:Zone", &This::sizingZone);
-        on("SizingPeriod:DesignDay", &This::sizingPeriodDesignDay);
-        on("WindowMaterial:Shade", &This::windowMaterialShade);
-        on("ZoneHVAC:OutdoorAirUnit:EquipmentList", &This::zoneHVACOutdoorAirUnitEquipmentList);
+        custom("controllerMechanicalVentilation", &This::controllerMechanicalVentilation);
+        custom("sizingZone", &This::sizingZone);
+        custom("sizingPeriodDesignDay", &This::sizingPeriodDesignDay);
 
-        rename("AirLoopHVAC:UnitaryCoolOnly", "CoilSystem:Cooling:DX");
     }
 
 private:
-    // AirLoopHVAC:OutdoorAirSystem:EquipmentList
-    void airLoopHVACOutdoorAirSystemEquipmentList()
-    {
-        copyFields();
-        for (int arg = 2; arg <= nFields; arg += 2) {
-            if (!same(out[arg], "AirLoopHVAC:UnitaryCoolOnly")) continue;
-            out[arg] = "CoilSystem:Cooling:DX";
-        }
-    }
-
-    // AirLoopHVAC:ReturnPlenum
-    void airLoopHVACReturnPlenum()
-    {
-        out(1, 4) = in(1, 4);
-        out[5] = "";
-        out(6, nFields + 1) = in(5, nFields);
-        ++nFields;
-    }
-
-    // Branch
-    void branch()
-    {
-        copyFields();
-        // field 4 and every 5 thereafter is object type
-        for (int arg = 4; arg <= nFields; arg += 5) {
-            if (!same(out[arg], "AirLoopHVAC:UnitaryCoolOnly")) continue;
-            out[arg] = "CoilSystem:Cooling:DX";
-        }
-    }
-
-    // Coil:Heating:DX:SingleSpeed
-    void coilHeatingDxSingleSpeed()
-    {
-        out(1, 5) = in(1, 5);
-        out[6] = "";
-        out(7, 15) = in(6, 14);
-        out[16] = "";
-        out(17, 23) = in(15, 21);
-        if (nFields > 21) {
-            out[24] = "";
-            out[25] = in[22];
-            nFields = 25;
-        } else {
-            nFields = 23;
-        }
-    }
-
     // Controller:MechanicalVentilation
     void controllerMechanicalVentilation()
     {
@@ -268,25 +214,6 @@ private:
             for (nFields = arg; nFields >= 21; --nFields) {
                 if (!out[nFields].empty()) break;
             }
-        }
-    }
-
-    // WindowMaterial:Shade
-    void windowMaterialShade()
-    {
-        copyFields();
-        if (out[7].empty()) out[7] = "0.0";
-        if (out[8].empty()) out[8] = "0.003";
-        if (out[9].empty()) out[9] = "0.1";
-    }
-
-    // ZoneHVAC:OutdoorAirUnit:EquipmentList
-    void zoneHVACOutdoorAirUnitEquipmentList()
-    {
-        copyFields();
-        for (int arg = 2; arg <= nFields; arg += 2) {
-            if (!same(out[arg], "AirLoopHVAC:UnitaryCoolOnly")) continue;
-            out[arg] = "CoilSystem:Cooling:DX";
         }
     }
 };

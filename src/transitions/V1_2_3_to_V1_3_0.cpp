@@ -10,34 +10,16 @@ class V1_2_3_to_V1_3_0 final : public Transition
 public:
     V1_2_3_to_V1_3_0() : Transition("1.2.3", "1.3.0")
     {
-        on("ADS Element Data", &This::adsElementData);
-        on("ADS Linkage Data", &This::adsLinkageData);
-        on("ADS Node Data", &This::adsNodeData);
-        on("ADS SIMULATION", &This::adsSimulation);
-        on("BRANCH", &This::branch);
-        on("BUILDING", &This::building);
-        on("COIL:Water:SimpleCooling", &This::coilWaterSimpleCooling);
-        on("COIL:WaterToAirHP:Cooling", &This::coilWaterToAirHPCooling);
-        on("COIL:WaterToAirHP:Heating", &This::coilWaterToAirHPHeating);
-        on("COMIS AIR FLOW:Crack", &This::comisAirFlowCrack);
-        on("COMIS AIR FLOW:Opening", &This::comisAirFlowOpening);
-        on("COMIS EXTERNAL NODE", &This::comisExternalNode);
-        on("COMIS SIMULATION", &This::comisSimulation);
-        on("COMIS SITE WIND CONDITIONS", &This::comisSiteWindConditions);
-        on("COMIS STANDARD CONDITIONS FOR CRACK DATA", &This::comisStandardConditionsForCrackData);
-        on("COMIS Surface Data", &This::comisSurfaceData);
-        on("COMIS Zone Data", &This::comisZoneData);
-        on("ELECTRIC EQUIPMENT", &This::electricEquipment);
-        on("LIGHTS", &This::lights);
-        on("UNITARYSYSTEM:HEATPUMP:WATERTOAIR", &This::unitarysystemHeatpumpWatertoair);
-        on("WATER HEATER:SIMPLE", &This::waterHeaterSimple);
-        on("WindowShadingControl", &This::windowShadingControl);
+        custom("adsElementData", &This::adsElementData);
+        custom("adsLinkageData", &This::adsLinkageData);
+        custom("adsNodeData", &This::adsNodeData);
+        custom("adsSimulation", &This::adsSimulation);
+        custom("building", &This::building);
+        custom("comisStandardConditionsForCrackData", &This::comisStandardConditionsForCrackData);
+        custom("comisSurfaceData", &This::comisSurfaceData);
+        custom("electricEquipment", &This::electricEquipment);
+        custom("lights", &This::lights);
 
-        rename("COMIS CP ARRAY", "AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY");
-        rename("COMIS CP VALUES", "AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT VALUES");
-
-        drop("Airflow Model");
-        drop("GENERATOR:FC:BATTERY DATA");
     }
 
 private:
@@ -485,25 +467,6 @@ private:
         nFields = 2;
     }
 
-    // BRANCH
-    void branch()
-    {
-        copyUnchanged();
-        for (int arg = 3; arg <= nFields; arg += 5) {
-            if (same(out[arg], "COIL:WATERTOAIRHP:HEATING")) {
-                out[arg] = "Coil:WaterToAirHP:ParameterEstimation:Heating";
-                changed = true;
-            } else if (same(out[arg], "COIL:WATERTOAIRHP:COOLING")) {
-                out[arg] = "Coil:WaterToAirHP:ParameterEstimation:Cooling";
-                changed = true;
-            } else if (same(out[arg], "COIL:WATER:SIMPLECOOLING")) {
-                out[arg] = "COIL:Water:Cooling";
-                changed = true;
-            }
-        }
-        // Changes for COMIS objects
-    }
-
     // BUILDING
     void building()
     {
@@ -519,94 +482,6 @@ private:
                 nFields = 7;
             }
         }
-    }
-
-    // COIL:Water:SimpleCooling
-    void coilWaterSimpleCooling()
-    {
-        newObject = definition("COIL:WATER:COOLING");
-        objectName = "COIL:Water:Cooling";
-        out(1, 2) = in(1, 2);
-        out(3, 9) = "autosize";
-        out(10, 13) = in(6, 9);
-        out[14] = "SimpleAnalysis";
-        out[15] = "CrossFlow";
-        nFields = 15;
-    }
-
-    // COIL:WaterToAirHP:Cooling
-    void coilWaterToAirHPCooling()
-    {
-        newObject = definition("COIL:WATERTOAIRHP:PARAMETERESTIMATION:COOLING");
-        copyFields();
-    }
-
-    // COIL:WaterToAirHP:Heating
-    void coilWaterToAirHPHeating()
-    {
-        newObject = definition("COIL:WATERTOAIRHP:PARAMETERESTIMATION:HEATING");
-        copyFields();
-    }
-
-    // COMIS AIR FLOW:Crack
-    void comisAirFlowCrack()
-    {
-        become("AIRFLOWNETWORK:MULTIZONE:SURFACE CRACK DATA");
-        out(1, 3) = in(1, 3);
-        out[4] = "ReferenceCrackConditions";
-        nFields = 4;
-    }
-
-    // COMIS AIR FLOW:Opening
-    void comisAirFlowOpening()
-    {
-        become("AIRFLOWNETWORK:MULTIZONE:COMPONENT DETAILED OPENING");
-        copyFields();
-        nFields = std::min(26, nFields);
-    }
-
-    // COMIS EXTERNAL NODE
-    void comisExternalNode()
-    {
-        become("AIRFLOWNETWORK:MULTIZONE:EXTERNAL NODE");
-        out[1] = in[1];
-        nFields = 1;
-    }
-
-    // COMIS SIMULATION
-    void comisSimulation()
-    {
-        become("AIRFLOWNETWORK SIMULATION");
-        out[1] = "AirflowNetwork 1";
-        if (same(in[1], "VENT")) {
-            out[2] = "MultiZone Without Distribution";
-        } else {
-            out[2] = "No MultiZone or Distribution";
-        }
-        out[3] = in[16];
-        if (out[3].empty()) out[3] = "Input";
-        out[4] = in[15];
-        out[5] = in[17];
-        out[6] = in[12];
-        out[7] = in[11];
-        out[8] = in[6];
-        out[9] = in[5];
-        out[10] = in[4];
-        if (number(in[4]) == 1.0f) out[10] = "-0.5";
-        out(11, 12) = in(13, 14);
-        out(13, 14) = in(18, 19);
-        if (out[13].empty()) out[13] = "0.0";
-        if (out[14].empty()) out[14] = "1.0";
-        nFields = 14;
-    }
-
-    // COMIS SITE WIND CONDITIONS
-    void comisSiteWindConditions()
-    {
-        become("AIRFLOWNETWORK:MULTIZONE:SITE WIND CONDITIONS");
-        out[1] = in[1];
-        out[2] = in[3];
-        nFields = 2;
     }
 
     // COMIS STANDARD CONDITIONS FOR CRACK DATA
@@ -632,18 +507,6 @@ private:
             if (out[7].empty()) out[7] = "1.0";
             for (int arg = 8; arg <= nFields; ++arg) { out[arg] = in[arg]; }
         }
-    }
-
-    // COMIS Zone Data
-    void comisZoneData()
-    {
-        become("AIRFLOWNETWORK:MULTIZONE:ZONE");
-        out[1] = in[1];
-        out[3] = in[2];
-        out[2] = in[3];
-        out(4, 9) = in(4, 9);
-        nFields = 9;
-        if (out[9].empty()) nFields = 8;
     }
 
     // ELECTRIC EQUIPMENT
@@ -676,46 +539,6 @@ private:
                 }
             }
         }
-    }
-
-    // UNITARYSYSTEM:HEATPUMP:WATERTOAIR
-    void unitarysystemHeatpumpWatertoair()
-    {
-        out(1, 11) = in(1, 11);
-        out[10] = "Coil:WaterToAirHP:ParameterEstimation:Heating";
-        out[12] = "0.001";
-        out(13, 14) = in(11, 12);
-        out[13] = "Coil:WaterToAirHP:ParameterEstimation:Cooling";
-        out[15] = "0.001";
-        out(16, 21) = in(14, 19);
-        // delete field 20 -- supplemental heating capacity
-        out(22, 25) = in(21, 24);
-        nFields = 25;
-    }
-
-    // WATER HEATER:SIMPLE
-    void waterHeaterSimple()
-    {
-        writeLine("");
-        skip();
-    }
-
-    // WindowShadingControl
-    void windowShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutsideAirTemp";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemp";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 };
 

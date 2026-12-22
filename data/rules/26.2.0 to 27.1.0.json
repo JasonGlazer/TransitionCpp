@@ -45,11 +45,19 @@
             {
               "when": {"count": "<= 18"},
               "then": [
-                {"insert": 17, "name": "Night Ventilation Mode Fan Total Efficiency", "value": ""},
+                {
+                  "insert": 17,
+                  "name": "Night Ventilation Mode Fan Total Efficiency",
+                  "value": ""
+                },
                 {"length": 18}
               ],
               "else": [
-                {"insert": 17, "name": "Night Ventilation Mode Fan Total Efficiency", "value": ""},
+                {
+                  "insert": 17,
+                  "name": "Night Ventilation Mode Fan Total Efficiency",
+                  "value": ""
+                },
                 {"set": 19, "name": "Night Ventilation Mode Motor Efficiency", "value": ""},
                 {
                   "insert": 20,

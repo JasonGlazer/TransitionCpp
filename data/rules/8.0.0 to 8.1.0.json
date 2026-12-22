@@ -10,7 +10,11 @@
         {"insert": 13, "name": "Heat Rejection Capacity and Nominal Capacity Sizing Ratio", "value": ""},
         {"insert": 16, "name": "Free Convection Nominal Capacity Sizing Factor", "value": ""},
         {"replace": 8, "name": "Free Convection Air Flow Rate", "values": {"autosize": "autocalculate"}},
-        {"replace": 10, "name": "Free Convection U-Factor Times Area Value", "values": {"autosize": "autocalculate"}}
+        {
+          "replace": 10,
+          "name": "Free Convection U-Factor Times Area Value",
+          "values": {"autosize": "autocalculate"}
+        }
       ]
     },
     {
@@ -26,7 +30,11 @@
         {"insert": 24, "name": "Free Convection Nominal Capacity Sizing Factor", "value": ""},
         {"replace": 8, "name": "Low Fan Speed Air Flow Rate", "values": {"autosize": "autocalculate"}},
         {"replace": 10, "name": "Low Fan Speed Fan Power", "values": {"autosize": "autocalculate"}},
-        {"replace": 14, "name": "Free Convection Regime Air Flow Rate", "values": {"autosize": "autocalculate"}},
+        {
+          "replace": 14,
+          "name": "Free Convection Regime Air Flow Rate",
+          "values": {"autosize": "autocalculate"}
+        },
         {
           "replace": 16,
           "name": "Free Convection Regime U-Factor Times Area Value",
@@ -49,7 +57,11 @@
         {"insert": 23, "name": "Low Speed User Specified Design Capacity Sizing Factor", "value": ""},
         {"replace": 6, "name": "Low Fan Speed Air Flow Rate", "values": {"autosize": "autocalculate"}},
         {"replace": 8, "name": "Low Fan Speed Fan Power", "values": {"autosize": "autocalculate"}},
-        {"replace": 18, "name": "Low Fan Speed U-factor Times Area Value", "values": {"autosize": "autocalculate"}}
+        {
+          "replace": 18,
+          "name": "Low Fan Speed U-factor Times Area Value",
+          "values": {"autosize": "autocalculate"}
+        }
       ]
     },
     {
@@ -59,7 +71,11 @@
         {"insert": 10, "name": "Low Speed Nominal Capacity Sizing Factor", "value": ""},
         {"insert": 18, "name": "Low Fan Speed Air Flow Rate Sizing Factor", "value": ""},
         {"insert": 20, "name": "Low Fan Speed Fan Power Sizing Factor", "value": ""},
-        {"replace": 6, "name": "Low Fan Speed U-factor Times Area Value", "values": {"autosize": "autocalculate"}},
+        {
+          "replace": 6,
+          "name": "Low Fan Speed U-factor Times Area Value",
+          "values": {"autosize": "autocalculate"}
+        },
         {"replace": 17, "name": "Low Fan Speed Air Flow Rate", "values": {"autosize": "autocalculate"}},
         {"replace": 19, "name": "Low Fan Speed Fan Power", "values": {"autosize": "autocalculate"}}
       ]
@@ -69,7 +85,10 @@
       "changes": [{"length": 19}]
     },
     {
-      "object": ["HeatPump:WaterToWater:ParameterEstimation:Cooling", "HeatPump:WaterToWater:ParameterEstimation:Heating"],
+      "object": [
+        "HeatPump:WaterToWater:ParameterEstimation:Cooling",
+        "HeatPump:WaterToWater:ParameterEstimation:Heating"
+      ],
       "changes": [{"atMost": 22}]
     },
     {"object": "HVACTemplate:System:Unitary", "custom": "hvacTemplateSystemUnitary"},

@@ -1,0 +1,20 @@
+! connection component, name=Thing 0 1, primary side=THING 0 2, secondary side=THING 0 4
+! connection component, name=Thing 1 1, primary side=THING 1 2, secondary side=THING 1 4
+! connection component, name=Thing 3 1, primary side=THING 3 2, secondary side=THING 3 4
+! connection component, name=Thing 4 1, primary side=THING 4 2, secondary side=THING 4 4
+! connection component, name=Thing 5 1, primary side=THING 5 2, secondary side=THING 5 4
+! connection component, name=Thing 0 1, primary side=THING 0 2, secondary side=THING 0 4
+! connection component, name=Thing 3 1, primary side=THING 3 2, secondary side=THING 3 4
+! connection component, name=Thing 4 1, primary side=THING 4 2, secondary side=THING 4 4
+! connection component, name=Thing 5 1, primary side=THING 5 2, secondary side=THING 5 4
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:Thing 0 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:Thing 1 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:Thing 3 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:Thing 4 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:Thing 5 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:CONTROLLED:Thing 0 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:CONTROLLED:Thing 3 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:CONTROLLED:Thing 4 1
+! Deleting: CONNECTION COMPONENT:PLANTLOOP:CONTROLLED:Thing 5 1
+  Version,3.0;
+

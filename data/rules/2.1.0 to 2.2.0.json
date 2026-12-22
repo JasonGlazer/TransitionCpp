@@ -2,68 +2,7 @@
   "from": "2.1.0",
   "to": "2.2.0",
   "rules": [
-    {
-      "object": "AIR CONDITIONER:WINDOW:CYCLING",
-      "cases": [
-        {
-          "when": {"field": "old 12", "is": "CYCFANCYCCOMP"},
-          "changes": [
-            {
-              "set": 12,
-              "name": "Supply air fan operating mode schedule name",
-              "value": "Air Conditioner:Window {old 1} Cycling Fan Schedule"
-            }
-          ],
-          "create": [
-            {"object": "SCHEDULETYPE", "fields": ["{field 12} Type"]},
-            {
-              "object": "SCHEDULE:COMPACT",
-              "fields": [
-                "{field 12}",
-                "{field 12} Type",
-                "Through: 12/31",
-                "For: AllDays",
-                "Until: 24:00",
-                "0"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {"field": "old 12", "is": "CONTFANCYCCOMP"},
-          "changes": [
-            {
-              "set": 12,
-              "name": "Supply air fan operating mode schedule name",
-              "value": "Air Conditioner:Window {old 1} Continuous Fan Schedule"
-            }
-          ],
-          "create": [
-            {"object": "SCHEDULETYPE", "fields": ["{field 12} Type"]},
-            {
-              "object": "SCHEDULE:COMPACT",
-              "fields": [
-                "{field 12}",
-                "{field 12} Type",
-                "Through: 12/31",
-                "For: AllDays",
-                "Until: 24:00",
-                "1"
-              ]
-            }
-          ]
-        },
-        {
-          "changes": [
-            {
-              "set": 12,
-              "name": "Supply air fan operating mode schedule name",
-              "value": "Invalid Supply air fan operating mode {old 12}"
-            }
-          ]
-        }
-      ]
-    },
+    {"object": "AIR CONDITIONER:WINDOW:CYCLING", "custom": "airConditionerWindowCycling"},
     {
       "object": "BRANCH",
       "changes": [
@@ -119,12 +58,18 @@
           "name": ["dew point temperature limit", "electronic enthalpy limit curve name"],
           "value": ["", ""]
         },
-        {"when": {"field": 11, "number": "== 0"}, "then": [{"set": 11, "name": "temperature limit", "value": ""}]},
+        {
+          "when": {"field": 11, "number": "== 0"},
+          "then": [{"set": 11, "name": "temperature limit", "value": ""}]
+        },
         {
           "when": {"field": 12, "number": "== 0"},
           "then": [{"set": 12, "name": "temperature lower limit", "value": ""}]
         },
-        {"when": {"field": 13, "number": "== 0"}, "then": [{"set": 13, "name": "enthalpy limit", "value": ""}]}
+        {
+          "when": {"field": 13, "number": "== 0"},
+          "then": [{"set": 13, "name": "enthalpy limit", "value": ""}]
+        }
       ]
     },
     {
@@ -133,9 +78,18 @@
         {"remove": 2, "name": "Outside air flow rate"},
         {"set": 5, "name": "Dew Point Temperature limit", "value": ""},
         {"set": 6, "name": "Electronic Enthalpy limit curve name", "value": ""},
-        {"when": {"field": 2, "number": "== 0"}, "then": [{"set": 2, "name": "Temperature high limit", "value": ""}]},
-        {"when": {"field": 3, "number": "== 0"}, "then": [{"set": 3, "name": "Temperature low limit", "value": ""}]},
-        {"when": {"field": 4, "number": "== 0"}, "then": [{"set": 4, "name": "Enthalpy high limit", "value": ""}]}
+        {
+          "when": {"field": 2, "number": "== 0"},
+          "then": [{"set": 2, "name": "Temperature high limit", "value": ""}]
+        },
+        {
+          "when": {"field": 3, "number": "== 0"},
+          "then": [{"set": 3, "name": "Temperature low limit", "value": ""}]
+        },
+        {
+          "when": {"field": 4, "number": "== 0"},
+          "then": [{"set": 4, "name": "Enthalpy high limit", "value": ""}]
+        }
       ]
     },
     {
@@ -235,74 +189,22 @@
             "Thermal Comfort Report Type #2",
             "Thermal Comfort Report Type #3"
           ],
-          "value": ["{old 7}", "{old 8}", "{old 9}", "{old 10}", "{old 11}", "{old 12}", "{old 13}", "{old 14}"]
+          "value": [
+            "{old 7}",
+            "{old 8}",
+            "{old 9}",
+            "{old 10}",
+            "{old 11}",
+            "{old 12}",
+            "{old 13}",
+            "{old 14}"
+          ]
         },
         {"length": 19},
         {"trimBlanks": 1}
       ]
     },
-    {
-      "object": "UnitarySystem:HeatPump:WaterToAir",
-      "cases": [
-        {
-          "when": {"field": "old 26", "is": "CYCFANCYCCOMP"},
-          "changes": [
-            {
-              "set": 26,
-              "name": "Supply air fan operating mode schedule name",
-              "value": "UnitarySystem:HeatPump:WaterToAir {old 1} Cycling Fan Schedule"
-            }
-          ],
-          "create": [
-            {"object": "SCHEDULETYPE", "fields": ["{field 26} Type"]},
-            {
-              "object": "SCHEDULE:COMPACT",
-              "fields": [
-                "{field 26}",
-                "{field 26} Type",
-                "Through: 12/31",
-                "For: AllDays",
-                "Until: 24:00",
-                "0"
-              ]
-            }
-          ]
-        },
-        {
-          "when": {"field": "old 26", "is": "CONTFANCYCCOMP"},
-          "changes": [
-            {
-              "set": 26,
-              "name": "Supply air fan operating mode schedule name",
-              "value": "UnitarySystem:HeatPump:WaterToAir {old 1} Continuous Fan Schedule"
-            }
-          ],
-          "create": [
-            {"object": "SCHEDULETYPE", "fields": ["{field 26} Type"]},
-            {
-              "object": "SCHEDULE:COMPACT",
-              "fields": [
-                "{field 26}",
-                "{field 26} Type",
-                "Through: 12/31",
-                "For: AllDays",
-                "Until: 24:00",
-                "1"
-              ]
-            }
-          ]
-        },
-        {
-          "changes": [
-            {
-              "set": 26,
-              "name": "Supply air fan operating mode schedule name",
-              "value": "Invalid Supply air fan operating mode {old 26}"
-            }
-          ]
-        }
-      ]
-    },
+    {"object": "UnitarySystem:HeatPump:WaterToAir", "custom": "unitarySystemHeatPumpWaterToAir"},
     {
       "object": "VENTILATION",
       "changes": [
@@ -317,7 +219,11 @@
         },
         {
           "insert": 19,
-          "name": ["Maximum Indoor Temperature Schedule Name", "Delta Temperature", "Delta Temperature Schedule Name"],
+          "name": [
+            "Maximum Indoor Temperature Schedule Name",
+            "Delta Temperature",
+            "Delta Temperature Schedule Name"
+          ],
           "value": ["", "{old 6}", ""]
         },
         {"insert": 23, "name": "Minimum Outdoor Temperature Schedule Name", "value": ""},

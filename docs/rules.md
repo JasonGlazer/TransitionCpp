@@ -1,8 +1,7 @@
 # Describing transitions as data
 
-`data/rules/<old> to <new>.json` describes what changes in each object, one file per version step.
-`transition-rules.schema.json` is the formal schema. This is an experiment: the program uses the functions in
-`src/transitions` unless it is started with `--rules data/rules`.
+`data/rules/<old> to <new>.json` lists every object that changes in one version step, and describes how.
+`transition-rules.schema.json` is the formal schema; many editors can use it to check a file while you type.
 
 ## A rule
 
@@ -27,16 +26,21 @@
 `{old 3}` is a field of the old object, `{field 3}` of the new one, `{default 3}` its default value.
 The schema describes all steps and conditions.
 
-## What stays code
+## When to write a function instead
 
-Objects that need information from other objects, regroup their fields, or calculate something, and the
-`preprocess()` functions that look through the whole file first.
+Use `"custom"` and a function in `src/transitions` when
+
+- the change needs information from other objects, or calculates something,
+- it regroups the fields,
+- conditions would be nested more than two deep, or
+- the rule would be much longer than the function (more than about 60 lines).
+
+`preprocess()` functions, which look through the whole file first, are always code.
 
 ## Checking
 
-`compare_rules <rules folder> <list of files>` converts files with the functions and with the rules and reports
-every difference. One difference is known, in 2.1 to 2.2: a PACKAGEDTERMINAL:HEATPUMP:AIRTOAIR with an invalid fan operating mode
-gets a schedule of 0 or 1 that depends on the object before it, because the original program never sets that value.
-Nine rules are not reached by any test file: FURNACE:BLOWTHRU:HEATCOOL and UNITARYSYSTEM:BLOWTHRU:HEATCOOL (1.1.0),
-PEOPLE (1.2.3), COMIS SIMULATION (1.3.0), SYSTEM SIZING (2.1.0), CONNECTION COMPONENT:PLANTLOOP and
-...:CONTROLLED (3.0.0), FluidCooler:SingleSpeed and FluidCooler:TwoSpeed (7.0.0).
+- `python tests/run_tests.py <program>` converts the test files. It also checks the rules against the schema if the Python
+  package `jsonschema` is installed.
+- `--rules data/rules` makes the program read the files from that folder, so a change can be tried without building.
+- `snapshot <list> <output>` writes a checksum for many conversions. Run it before and after a change to the program and
+  compare the two files. (Build it with `cmake --build build --target snapshot`.)

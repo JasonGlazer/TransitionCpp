@@ -67,7 +67,10 @@
         {"changed": false}
       ]
     },
-    {"object": "ZoneHVAC:IdealLoadsAirSystem", "changes": [{"insert": 5, "name": "System Inlet Air Node Name", "value": ""}]},
+    {
+      "object": "ZoneHVAC:IdealLoadsAirSystem",
+      "changes": [{"insert": 5, "name": "System Inlet Air Node Name", "value": ""}]
+    },
     {
       "object": "ZoneHVAC:PackagedTerminalHeatPump",
       "changes": [{"remove": 18, "name": "Minimum Outdoor Dry-Bulb Temperature for Compressor Operation"}]

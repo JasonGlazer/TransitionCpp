@@ -35,7 +35,10 @@
     },
     {"object": "LOAD RANGE BASED OPERATION", "custom": "loadRangeBasedOperation"},
     {"object": "PHOTOVOLTAICS", "custom": "photovoltaics"},
-    {"object": "RunPeriod", "changes": [{"insert": 8, "name": "Apply Weekend Holiday Rule", "value": "No"}, {"length": 8}]},
+    {
+      "object": "RunPeriod",
+      "changes": [{"insert": 8, "name": "Apply Weekend Holiday Rule", "value": "No"}, {"length": 8}]
+    },
     {
       "object": "WindowShadingControl",
       "changes": [

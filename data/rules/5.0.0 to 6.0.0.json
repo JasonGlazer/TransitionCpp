@@ -7,7 +7,11 @@
       "changes": [{"remove": 11, "name": "Fraction of Supply Air Flow That Goes Through the Controlling Zone"}]
     },
     {
-      "object": ["AirLoopHVAC:Unitary:Furnace:HeatOnly", "AirLoopHVAC:UnitaryHeatOnly", "AirLoopHVAC:UnitaryHeatPump:AirToAir"],
+      "object": [
+        "AirLoopHVAC:Unitary:Furnace:HeatOnly",
+        "AirLoopHVAC:UnitaryHeatOnly",
+        "AirLoopHVAC:UnitaryHeatPump:AirToAir"
+      ],
       "changes": [{"remove": 9, "name": "Fraction of Supply Air Flow That Goes Through the Controlling Zone"}]
     },
     {
@@ -20,7 +24,12 @@
     },
     {
       "object": "AirTerminal:SingleDuct:VAV:Reheat",
-      "changes": [{"when": {"count": "> 18"}, "then": [{"insert": 19, "name": "Maximum Reheat Air Temperature", "value": ""}]}]
+      "changes": [
+        {
+          "when": {"count": "> 18"},
+          "then": [{"insert": 19, "name": "Maximum Reheat Air Temperature", "value": ""}]
+        }
+      ]
     },
     {
       "object": "Coil:Cooling:DX:MultiSpeed",
@@ -58,7 +67,10 @@
       ]
     },
     {"object": "ComponentCost:LineItem", "custom": "componentCostLineItem"},
-    {"object": "Construction:UseHBAlgorithmCondFDDetailed", "rename": "ConstructionProperty:UseHBAlgorithmCondFDDetailed"},
+    {
+      "object": "Construction:UseHBAlgorithmCondFDDetailed",
+      "rename": "ConstructionProperty:UseHBAlgorithmCondFDDetailed"
+    },
     {
       "object": "CoolingTower:SingleSpeed",
       "changes": [
@@ -143,9 +155,17 @@
     },
     {
       "object": ["GasEquipment", "People"],
-      "changes": [{"when": {"count": "> 10"}, "then": [{"insert": 11, "name": "Carbon Dioxide Generation Rate", "value": ""}]}]
+      "changes": [
+        {
+          "when": {"count": "> 10"},
+          "then": [{"insert": 11, "name": "Carbon Dioxide Generation Rate", "value": ""}]
+        }
+      ]
     },
-    {"object": "HVACTemplate:Zone:FanCoil", "changes": [{"insert": 5, "name": "Zone Cooling Sizing Factor", "value": "{old 4}"}]},
+    {
+      "object": "HVACTemplate:Zone:FanCoil",
+      "changes": [{"insert": 5, "name": "Zone Cooling Sizing Factor", "value": "{old 4}"}]
+    },
     {
       "object": ["HVACTemplate:Zone:PTAC", "HVACTemplate:Zone:PTHP", "HVACTemplate:Zone:WaterToAirHeatPump"],
       "changes": [{"insert": 7, "name": "Zone Cooling Sizing Factor", "value": "{old 6}"}]
@@ -180,9 +200,18 @@
         {"length": 26}
       ]
     },
-    {"object": "PlantEquipmentOperation:OutdoorDewpointDifference", "custom": "plantEquipmentOperationOutdoorDewpointDifference"},
-    {"object": "PlantEquipmentOperation:OutdoorDryBulbDifference", "custom": "plantEquipmentOperationOutdoorDryBulbDifference"},
-    {"object": "PlantEquipmentOperation:OutdoorWetBulbDifference", "custom": "plantEquipmentOperationOutdoorWetBulbDifference"},
+    {
+      "object": "PlantEquipmentOperation:OutdoorDewpointDifference",
+      "custom": "plantEquipmentOperationOutdoorDewpointDifference"
+    },
+    {
+      "object": "PlantEquipmentOperation:OutdoorDryBulbDifference",
+      "custom": "plantEquipmentOperationOutdoorDryBulbDifference"
+    },
+    {
+      "object": "PlantEquipmentOperation:OutdoorWetBulbDifference",
+      "custom": "plantEquipmentOperationOutdoorWetBulbDifference"
+    },
     {
       "object": ["Refrigeration:Condenser:AirCooled", "Refrigeration:Condenser:EvaporativeCooled"],
       "changes": [{"insert": 6, "name": "Minimum Fan Air Flow Ratio", "value": ""}]

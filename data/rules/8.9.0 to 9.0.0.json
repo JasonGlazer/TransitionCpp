@@ -3,7 +3,10 @@
   "to": "9.0.0",
   "rules": [
     {
-      "object": ["AirflowNetwork:Distribution:Component:OutdoorAirFlow", "AirflowNetwork:Distribution:Component:ReliefAirFlow"],
+      "object": [
+        "AirflowNetwork:Distribution:Component:OutdoorAirFlow",
+        "AirflowNetwork:Distribution:Component:ReliefAirFlow"
+      ],
       "changes": [
         {"insert": 2, "name": "Outdoor Air Mixer Name", "value": ""},
         {"find": "OUTDOORAIR:MIXER", "number": 1, "as": "item"},

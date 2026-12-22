@@ -5,7 +5,11 @@
     {
       "object": ["HeatPump:PlantLoop:EIR:Cooling", "HeatPump:PlantLoop:EIR:Heating"],
       "changes": [
-        {"insert": 7, "name": ["Heat Recovery Inlet Node Name", "Heat Recovery Outlet Node Name"], "value": ["", ""]},
+        {
+          "insert": 7,
+          "name": ["Heat Recovery Inlet Node Name", "Heat Recovery Outlet Node Name"],
+          "value": ["", ""]
+        },
         {"insert": 12, "name": "Heat Recovery Reference Flow Rate", "value": ""}
       ]
     },

@@ -1,0 +1,214 @@
+  Version,7.0;
+
+! case 0
+
+! The Plant Fluid Type may have changed.
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Fluid Name is not Water.  Check the loop fluid type for FluidCooler:SingleSpeed -  Name=,
+"Thing 0 1": Fluid="Thing 0 13";
+  FluidCooler:SingleSpeed,
+    Thing 0 1,               !- Name
+    Thing 0 2,               !- Water Inlet Node Name
+    Thing 0 3,               !- Water Outlet Node Name
+    Thing 0 4,               !- Performance Input Method
+    0.54,                    !- U-factor Times Area Value at Design Air Flow Rate {W/K}
+    0.55,                    !- Nominal Capacity {W}
+    0.56,                    !- Design Entering Water Temperature {C}
+    0.5700000000000001,      !- Design Entering Air Temperature {C}
+    0.58,                    !- Design Entering Air Wet-bulb Temperature {C}
+    0.59,                    !- Design Water Flow Rate {m3/s}
+    0.6,                     !- Design Air Flow Rate {m3/s}
+    0.61,                    !- Fan Power at Design Air Flow Rate {W}
+    Thing 0 15;              !- Outdoor Air Inlet Node Name
+
+! case 1
+
+! The Plant Fluid Type may have changed.
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Fluid Name is not Water.  Check the loop fluid type for FluidCooler:SingleSpeed -  Name=,
+"Thing 1 1": Fluid="Thing 1 13";
+  FluidCooler:SingleSpeed,
+    Thing 1 1,               !- Name
+    Thing 1 2,               !- Water Inlet Node Name
+    Thing 1 3,               !- Water Outlet Node Name
+    Thing 1 4,               !- Performance Input Method
+    1,                       !- U-factor Times Area Value at Design Air Flow Rate {W/K}
+    1,                       !- Nominal Capacity {W}
+    1,                       !- Design Entering Water Temperature {C}
+    1,                       !- Design Entering Air Temperature {C}
+    1,                       !- Design Entering Air Wet-bulb Temperature {C}
+    1,                       !- Design Water Flow Rate {m3/s}
+    1,                       !- Design Air Flow Rate {m3/s}
+    1;                       !- Fan Power at Design Air Flow Rate {W}
+
+! case 3
+
+  FluidCooler:SingleSpeed,
+    Thing 3 1,               !- Name
+    Thing 3 2,               !- Water Inlet Node Name
+    Thing 3 3,               !- Water Outlet Node Name
+    Thing 3 4,               !- Performance Input Method
+    1,                       !- U-factor Times Area Value at Design Air Flow Rate {W/K}
+    1,                       !- Nominal Capacity {W}
+    1,                       !- Design Entering Water Temperature {C}
+    1,                       !- Design Entering Air Temperature {C}
+    1,                       !- Design Entering Air Wet-bulb Temperature {C}
+    1,                       !- Design Water Flow Rate {m3/s}
+    1,                       !- Design Air Flow Rate {m3/s}
+    1,                       !- Fan Power at Design Air Flow Rate {W}
+    Thing 3 15;              !- Outdoor Air Inlet Node Name
+
+! case 4
+
+! The Plant Fluid Type may have changed.
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Fluid Name is not Water.  Check the loop fluid type for FluidCooler:SingleSpeed -  Name=,
+"Thing 4 1": Fluid="Glycol";
+  FluidCooler:SingleSpeed,
+    Thing 4 1,               !- Name
+    Thing 4 2,               !- Water Inlet Node Name
+    Thing 4 3,               !- Water Outlet Node Name
+    Thing 4 4,               !- Performance Input Method
+    0.54,                    !- U-factor Times Area Value at Design Air Flow Rate {W/K}
+    0.55,                    !- Nominal Capacity {W}
+    0.56,                    !- Design Entering Water Temperature {C}
+    0.5700000000000001,      !- Design Entering Air Temperature {C}
+    0.58,                    !- Design Entering Air Wet-bulb Temperature {C}
+    0.59,                    !- Design Water Flow Rate {m3/s}
+    0.6,                     !- Design Air Flow Rate {m3/s}
+    0.61,                    !- Fan Power at Design Air Flow Rate {W}
+    Thing 4 15;              !- Outdoor Air Inlet Node Name
+
+! case 5
+
+  FluidCooler:SingleSpeed,
+    Thing 5 1,               !- Name
+    Thing 5 2,               !- Water Inlet Node Name
+    Thing 5 3,               !- Water Outlet Node Name
+    Thing 5 4,               !- Performance Input Method
+    1,                       !- U-factor Times Area Value at Design Air Flow Rate {W/K}
+    1,                       !- Nominal Capacity {W}
+    1,                       !- Design Entering Water Temperature {C}
+    1,                       !- Design Entering Air Temperature {C}
+    1,                       !- Design Entering Air Wet-bulb Temperature {C}
+    1,                       !- Design Water Flow Rate {m3/s}
+    1,                       !- Design Air Flow Rate {m3/s}
+    1,                       !- Fan Power at Design Air Flow Rate {W}
+    Thing 5 15;              !- Outdoor Air Inlet Node Name
+
+! case 0
+
+! The Plant Fluid Type may have changed.
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Fluid Name is not Water.  Check the loop fluid type for FluidCooler:TwoSpeed -  Name=,
+"Thing 0 1": Fluid="Thing 0 17";
+  FluidCooler:TwoSpeed,
+    Thing 0 1,               !- Name
+    Thing 0 2,               !- Water Inlet Node Name
+    Thing 0 3,               !- Water Outlet Node Name
+    Thing 0 4,               !- Performance Input Method
+    0.54,                    !- U-factor Times Area Value at High Fan Speed {W/K}
+    0.55,                    !- U-factor Times Area Value at Low Fan Speed {W/K}
+    0.56,                    !- High-Speed Nominal Capacity {W}
+    0.5700000000000001,      !- Low-Speed Nominal Capacity {W}
+    0.58,                    !- Design Entering Water Temperature {C}
+    0.59,                    !- Design Entering Air Temperature {C}
+    0.6,                     !- Design Entering Air Wet-bulb Temperature {C}
+    0.61,                    !- Design Water Flow Rate {m3/s}
+    0.62,                    !- Air Flow Rate at High Fan Speed {m3/s}
+    0.63,                    !- Fan Power at High Fan Speed {W}
+    0.64,                    !- Air Flow Rate at Low Fan Speed {m3/s}
+    0.65,                    !- Fan Power at Low Fan Speed {W}
+    Thing 0 19;              !- Outdoor Air Inlet Node Name
+
+! case 1
+
+! The Plant Fluid Type may have changed.
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Fluid Name is not Water.  Check the loop fluid type for FluidCooler:TwoSpeed -  Name=,
+"Thing 1 1": Fluid="Thing 1 17";
+  FluidCooler:TwoSpeed,
+    Thing 1 1,               !- Name
+    Thing 1 2,               !- Water Inlet Node Name
+    Thing 1 3,               !- Water Outlet Node Name
+    Thing 1 4,               !- Performance Input Method
+    1,                       !- U-factor Times Area Value at High Fan Speed {W/K}
+    1,                       !- U-factor Times Area Value at Low Fan Speed {W/K}
+    1,                       !- High-Speed Nominal Capacity {W}
+    1,                       !- Low-Speed Nominal Capacity {W}
+    1,                       !- Design Entering Water Temperature {C}
+    1,                       !- Design Entering Air Temperature {C}
+    1,                       !- Design Entering Air Wet-bulb Temperature {C}
+    1,                       !- Design Water Flow Rate {m3/s}
+    1,                       !- Air Flow Rate at High Fan Speed {m3/s}
+    1,                       !- Fan Power at High Fan Speed {W}
+    1,                       !- Air Flow Rate at Low Fan Speed {m3/s}
+    1;                       !- Fan Power at Low Fan Speed {W}
+
+! case 3
+
+  FluidCooler:TwoSpeed,
+    Thing 3 1,               !- Name
+    Thing 3 2,               !- Water Inlet Node Name
+    Thing 3 3,               !- Water Outlet Node Name
+    Thing 3 4,               !- Performance Input Method
+    1,                       !- U-factor Times Area Value at High Fan Speed {W/K}
+    1,                       !- U-factor Times Area Value at Low Fan Speed {W/K}
+    1,                       !- High-Speed Nominal Capacity {W}
+    1,                       !- Low-Speed Nominal Capacity {W}
+    1,                       !- Design Entering Water Temperature {C}
+    1,                       !- Design Entering Air Temperature {C}
+    1,                       !- Design Entering Air Wet-bulb Temperature {C}
+    1,                       !- Design Water Flow Rate {m3/s}
+    1,                       !- Air Flow Rate at High Fan Speed {m3/s}
+    1,                       !- Fan Power at High Fan Speed {W}
+    1,                       !- Air Flow Rate at Low Fan Speed {m3/s}
+    1,                       !- Fan Power at Low Fan Speed {W}
+    Thing 3 19;              !- Outdoor Air Inlet Node Name
+
+! case 4
+
+! The Plant Fluid Type may have changed.
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Fluid Name is not Water.  Check the loop fluid type for FluidCooler:TwoSpeed -  Name=,
+"Thing 4 1": Fluid="Glycol";
+  FluidCooler:TwoSpeed,
+    Thing 4 1,               !- Name
+    Thing 4 2,               !- Water Inlet Node Name
+    Thing 4 3,               !- Water Outlet Node Name
+    Thing 4 4,               !- Performance Input Method
+    0.54,                    !- U-factor Times Area Value at High Fan Speed {W/K}
+    0.55,                    !- U-factor Times Area Value at Low Fan Speed {W/K}
+    0.56,                    !- High-Speed Nominal Capacity {W}
+    0.5700000000000001,      !- Low-Speed Nominal Capacity {W}
+    0.58,                    !- Design Entering Water Temperature {C}
+    0.59,                    !- Design Entering Air Temperature {C}
+    0.6,                     !- Design Entering Air Wet-bulb Temperature {C}
+    0.61,                    !- Design Water Flow Rate {m3/s}
+    0.62,                    !- Air Flow Rate at High Fan Speed {m3/s}
+    0.63,                    !- Fan Power at High Fan Speed {W}
+    0.64,                    !- Air Flow Rate at Low Fan Speed {m3/s}
+    0.65,                    !- Fan Power at Low Fan Speed {W}
+    Thing 4 19;              !- Outdoor Air Inlet Node Name
+
+! case 5
+
+  FluidCooler:TwoSpeed,
+    Thing 5 1,               !- Name
+    Thing 5 2,               !- Water Inlet Node Name
+    Thing 5 3,               !- Water Outlet Node Name
+    Thing 5 4,               !- Performance Input Method
+    1,                       !- U-factor Times Area Value at High Fan Speed {W/K}
+    1,                       !- U-factor Times Area Value at Low Fan Speed {W/K}
+    1,                       !- High-Speed Nominal Capacity {W}
+    1,                       !- Low-Speed Nominal Capacity {W}
+    1,                       !- Design Entering Water Temperature {C}
+    1,                       !- Design Entering Air Temperature {C}
+    1,                       !- Design Entering Air Wet-bulb Temperature {C}
+    1,                       !- Design Water Flow Rate {m3/s}
+    1,                       !- Air Flow Rate at High Fan Speed {m3/s}
+    1,                       !- Fan Power at High Fan Speed {W}
+    1,                       !- Air Flow Rate at Low Fan Speed {m3/s}
+    1,                       !- Fan Power at Low Fan Speed {W}
+    Thing 5 19;              !- Outdoor Air Inlet Node Name
+

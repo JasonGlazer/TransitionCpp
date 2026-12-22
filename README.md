@@ -25,43 +25,60 @@ It needs a C++17 compiler; it was built with g++ 8.3 and Visual Studio 2022.
 
 | | |
 |---|---|
-| `src/transitions/V8_9_0_to_V9_0_0.cpp` | everything that changed between 8.9 and 9.0, one file for each step |
+| `data/rules/8.9.0 to 9.0.0.json` | **start here**: every object that changed between 8.9 and 9.0, one file for each step |
+| `docs/rules.md` | how to read and write these files; the formal schema is next to it |
+| `src/transitions/V8_9_0_to_V9_0_0.cpp` | the changes in that step that are easier to program; steps without any have no such file |
 | `src/transitions/All.cpp` | the list of all steps |
 | `src/transitions/PlantLoopConnection.*` | a change that three old versions share |
-| `src/core/Transition.h` | what a rule can use; read this first |
+| `src/core/Transition.h` | what a function can use; read this before writing one |
+| `src/core/DataRules.cpp` | carries out the `.json` rules |
 | `src/core/` | reading and writing files, output variable names, messages |
 | `data/schema.txt` | the fields of every object in every version, with their defaults, units and limits |
 | `data/variables/9.0.0 to 9.1.0.csv` | the output variables and meters that were renamed |
 
+The files in `data` are built into the program.
+
 ### A transition
 
-The constructor is the list of what changed, with one function for each object:
+Most changes are data:
+
+```json
+{"object": "AirTerminal:SingleDuct:SeriesPIU:Reheat", "changes": [{"remove": 9, "name": "Reheat Coil Air Inlet Node Name"}]},
+{"object": "AIR PRIMARY LOOP", "rename": "AirLoopHVAC"},
+{"object": "GroundHeatExchanger:System", "custom": "groundHeatExchangerSystem"}
+```
+
+The last one is a function in `src/transitions`, for a change that is easier to program:
 
 ```cpp
-V9_0_0_to_V9_1_0() : Transition("9.0.0", "9.1.0")
+V9_5_0_to_V9_6_0() : Transition("9.5.0", "9.6.0")
 {
-    on("Boiler:HotWater", &This::boilerHotWater);   // the function below converts it
-    rename("Old:Name", "New:Name");                 // only the name changed
-    drop("Obsolete:Object");                        // it is left out
+    custom("groundHeatExchangerSystem", &This::groundHeatExchangerSystem);
 }
 
-void boilerHotWater()
+void groundHeatExchangerSystem()
 {
-    out(1, 6) = in(1, 6);               // fields 1 to 6 stay
-    out(7, nFields - 1) = in(8, nFields); // field 7 is gone
-    --nFields;
+    out(1, 9) = in(1, 9);                       // fields 1 to 9 stay
+    if (nFields > 9) {
+        out(11, nFields + 1) = in(10, nFields); // the others move up
+        if (in[9].empty()) out[10] = "UHFCALC";
+        ++nFields;
+    }
 }
 ```
 
+The program stops with a message if the list names a function that does not exist, or if nothing uses a function.
+
 Objects that are not listed are copied. Renamed output variables are handled for all objects that have them, from the
-`.csv` file. A rule that depends on other objects looks them up with `idf`, or collects what it needs in `preprocess()`.
+`.csv` file. A function that depends on other objects looks them up with `idf`, or collects what it needs in `preprocess()`.
 
 ### Adding a version
 
 1. `schema_tool import data/schema.txt 27.2.0 path/to/Energy+.idd`
 2. Add `data/variables/27.1.0 to 27.2.0.csv` (it may have only the heading lines).
-3. Copy a short transition to `src/transitions/V27_1_0_to_V27_2_0.cpp`, change the versions, and list the changes.
-4. Add it to `src/transitions/All.cpp`.
+3. Add `data/rules/27.1.0 to 27.2.0.json` with the objects that changed. `--rules data/rules` tries it without building.
+4. Add the step to `src/transitions/All.cpp`, with `nullptr` if there are no functions. Otherwise copy a short file from
+   `src/transitions` and list the functions in it.
 5. Add a file to `tests/cases` and run the tests with `--update`.
 
 `schema_tool` is built with the program.
@@ -73,6 +90,22 @@ Objects that are not listed are copied. Renamed output variables are handled for
 * **Text between the steps.** Each step reads the text that the step before it wrote, without the comments that name the fields.
   Leaving out those comments saves about 30%. Passing objects instead of text could save at most 0.4 s for the largest
   file tried (4.5 MB), but every step would then have to reproduce what reading does: defaults, limits and missing fields.
+
+* **Data for most changes, functions for the rest.** People can read, write and check the `.json` rules without programming.
+  They are not shorter than the functions were, and a rule with conditions inside conditions is harder to read as data, so
+  those stayed functions. Reading the rules takes about 1 ms for 17 steps.
+
+## Speed
+
+Converting from 9.0 to 26.2, 17 steps, in seconds, all on the same PC:
+
+| File | Fortran, as shipped | Fortran, improved | this program | of which converting |
+|---|---|---|---|---|
+| 1ZoneUncontrolled | 165 | 48 | 1.5 | 0.004 |
+| RefBldgLargeOfficeNew2004_Chicago | 470 | 56 | 1.6 | 0.05 |
+| HospitalLowEnergy | not measured | 176 | 1.8 | 0.5 |
+
+Most of the time of this program is Windows starting it, which took 0.9 s here and less on other days.
 
 ## How it was checked
 

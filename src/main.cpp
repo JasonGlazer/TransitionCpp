@@ -22,7 +22,7 @@ static const char *const usage =
     "  --to <version>    version to convert to, for example 9.6 (default: the latest)\n"
     "  --from <version>  version to start from (default: what the file says)\n"
     "  --save-steps      also save the file after each version step, as <name>_V<version>.idf\n"
-    "  --rules <folder>  use the rules in the .json files in this folder (experiment)\n"
+    "  --rules <folder>  read the .json files of data/rules from this folder, to try a change without building\n"
     "  --quiet           do not show anything but problems with the command\n"
     "  --list            show the versions this program knows\n";
 
@@ -193,7 +193,7 @@ bool convertFile(std::string const &name, Settings const &settings, Messages &me
 
 } // namespace
 
-int main(int argc, char **argv)
+static int run(int argc, char **argv)
 {
     Settings settings;
     Messages messages;
@@ -252,4 +252,14 @@ int main(int argc, char **argv)
     }
     writeFile("Transition.audit", messages.audit, append ? "a" : "w");
     return good ? 0 : 1;
+}
+
+int main(int argc, char **argv)
+{
+    try {
+        return run(argc, argv);
+    } catch (std::exception const &e) { // a mistake in data/rules
+        std::fprintf(stderr, "Transition stopped: %s\n", e.what());
+        return 3;
+    }
 }

@@ -10,65 +10,15 @@ class V4_0_0_to_V5_0_0 final : public Transition
 public:
     V4_0_0_to_V5_0_0() : Transition("4.0.0", "5.0.0")
     {
-        on("AirTerminal:SingleDuct:VAV:NoReheat", &This::airTerminalSingleDuctVavNoReheat);
-        on("AirTerminal:SingleDuct:VAV:Reheat", &This::airTerminalSingleDuctVavReheat);
-        on("Coil:Cooling:DX:SingleSpeed", &This::coilCoolingDxSingleSpeed);
-        on("Coil:Cooling:Water:DetailedGeometry", &This::coilCoolingWaterDetailedGeometry);
-        on("Coil:Cooling:WaterToAirHeatPump:ParameterEstimation", &This::coilCoolingWaterToAirHeatPumpParameterEstimation);
-        on("Coil:Heating:WaterToAirHeatPump:ParameterEstimation", &This::coilHeatingWaterToAirHeatPumpParameterEstimation);
-        on("CoolingTower:SingleSpeed", &This::coolingTowerSingleSpeed);
-        on("CoolingTower:TwoSpeed", &This::coolingTowerTwoSpeed);
-        on("GroundHeatExchanger:Vertical", &This::groundHeatExchangerVertical);
-        on("Refrigeration:Case", &This::refrigerationCase);
-        on("Refrigeration:SecondarySystem", &This::refrigerationSecondarySystem);
-        on("SizingPeriod:DesignDay", &This::sizingPeriodDesignDay);
-        on("UtilityCost:Variable", &This::utilityCostVariable);
-        on("WindowProperty:ShadingControl", &This::windowPropertyShadingControl);
-        on("ZoneHVAC:LowTemperatureRadiant:VariableFlow", &This::zoneHVACLowTemperatureRadiantVariableFlow);
+        custom("coilCoolingWaterDetailedGeometry", &This::coilCoolingWaterDetailedGeometry);
+        custom("coilCoolingWaterToAirHeatPumpParameterEstimation", &This::coilCoolingWaterToAirHeatPumpParameterEstimation);
+        custom("coilHeatingWaterToAirHeatPumpParameterEstimation", &This::coilHeatingWaterToAirHeatPumpParameterEstimation);
+        custom("refrigerationSecondarySystem", &This::refrigerationSecondarySystem);
+        custom("zoneHVACLowTemperatureRadiantVariableFlow", &This::zoneHVACLowTemperatureRadiantVariableFlow);
 
-        rename("ZoneVentilation", "ZoneVentilation:DesignFlowRate");
     }
 
 private:
-    // AirTerminal:SingleDuct:VAV:NoReheat
-    void airTerminalSingleDuctVavNoReheat()
-    {
-        out(1, 5) = in(1, 5);
-        out[6] = "Constant";
-        out[7] = in[6];
-        nFields = 7;
-    }
-
-    // AirTerminal:SingleDuct:VAV:Reheat
-    void airTerminalSingleDuctVavReheat()
-    {
-        if (nFields > 7) {
-            out(1, 7) = in(1, 7);
-            out[8] = "";
-            int inNum = 8;
-            if (nFields >= 8) {
-                out[9] = in[8];
-                inNum = 9;
-            }
-            if (nFields > 9) {
-                out(10, nFields) = in(10, nFields);
-                inNum = nFields;
-            }
-            nFields = inNum;
-        } else {
-            copyFields();
-        }
-    }
-
-    // Coil:Cooling:DX:SingleSpeed
-    void coilCoolingDxSingleSpeed()
-    {
-        out(1, 6) = in(1, 6);
-        out[7] = "";
-        out(8, nFields + 1) = in(7, nFields);
-        ++nFields;
-    }
-
     // Coil:Cooling:Water:DetailedGeometry
     void coilCoolingWaterDetailedGeometry()
     {
@@ -218,55 +168,6 @@ private:
         nFields = 25;
     }
 
-    // CoolingTower:SingleSpeed
-    void coolingTowerSingleSpeed()
-    {
-        changed = false;
-        changed = true;
-        copyFields();
-        if (nFields > 12) {
-            out(1, 12) = in(1, 12);
-            out(13, 15) = "";
-            out(16, nFields + 3) = in(13, nFields);
-            nFields += 3;
-        } else {
-            changed = false;
-        }
-    }
-
-    // CoolingTower:TwoSpeed
-    void coolingTowerTwoSpeed()
-    {
-        changed = false;
-        changed = true;
-        copyFields();
-        if (nFields > 16) {
-            out(1, 16) = in(1, 16);
-            out(17, 19) = "";
-            out(20, nFields + 3) = in(17, nFields);
-            nFields += 3;
-        } else {
-            changed = false;
-        }
-    }
-
-    // GroundHeatExchanger:Vertical
-    void groundHeatExchangerVertical()
-    {
-        out(1, 21) = in(1, 21);
-        out[22] = "";
-        out(23, nFields + 1) = in(22, nFields);
-    }
-
-    // Refrigeration:Case
-    void refrigerationCase()
-    {
-        out(1, 15) = in(1, 15);
-        out[16] = "";
-        out(17, 36) = in(16, 35);
-        ++nFields;
-    }
-
     // Refrigeration:SecondarySystem
     void refrigerationSecondarySystem()
     {
@@ -285,46 +186,6 @@ private:
         out(20, 21) = "";
         out(22, 23) = in(17, 18);
         if (nFields >= 14) nFields = 23;
-    }
-
-    // SizingPeriod:DesignDay
-    void sizingPeriodDesignDay()
-    {
-        changed = false;
-        changed = true;
-        copyFields();
-        // default multipliers was missed in original V3.0 transition
-        if (nFields < 17) {
-            changed = false;
-        } else {
-            if (same(in[17], "Default Multipliers")) out[17] = "DefaultMultipliers";
-        }
-    }
-
-    // UtilityCost:Variable
-    void utilityCostVariable()
-    {
-        out(1, 2) = in(1, 2);
-        out[3] = "Dimensionless";
-        out(4, nFields + 1) = in(3, nFields);
-    }
-
-    // WindowProperty:ShadingControl
-    void windowPropertyShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutdoorAirTemperature";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemperature";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 
     // ZoneHVAC:LowTemperatureRadiant:VariableFlow

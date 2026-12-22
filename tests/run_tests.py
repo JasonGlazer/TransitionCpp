@@ -8,6 +8,7 @@ files were checked against the original (Fortran) Transition programs, so look c
 before using --update to accept it.
 """
 import difflib
+import json
 import os
 import subprocess
 import sys
@@ -36,6 +37,29 @@ def convert(program, case):
         return case, text, ""
 
 
+def check_rules():
+    """The number of mistakes in data/rules, according to the schema."""
+    try:
+        import jsonschema
+    except ImportError:
+        print("data/rules was not checked, because the Python package jsonschema is not installed")
+        return 0
+    root = CASES.parent.parent
+    schema = json.loads((root / "docs" / "transition-rules.schema.json").read_text(encoding="utf-8"))
+    validator = jsonschema.Draft202012Validator(schema)
+    mistakes = 0
+    for file in sorted((root / "data" / "rules").glob("*.json")):
+        rules = json.loads(file.read_text(encoding="utf-8"))
+        for e in validator.iter_errors(rules):
+            mistakes += 1
+            where = rules["rules"][e.path[1]].get("object") if len(e.path) > 1 and e.path[0] == "rules" else ""
+            print(f"MISTAKE in {file.name} {where}: {e.message[:200]}")
+        if file.stem != f"{rules.get('from')} to {rules.get('to')}":
+            mistakes += 1
+            print(f"MISTAKE in {file.name}: \"from\" and \"to\" do not match the name of the file")
+    return mistakes
+
+
 def main():
     update = "--update" in sys.argv
     programs = [a for a in sys.argv[1:] if a != "--update"]
@@ -45,6 +69,7 @@ def main():
     cases = sorted(c for c in CASES.glob("*.idf") if not c.name.endswith(".expected.idf"))
     if not cases:
         sys.exit("There are no test cases")
+    mistakes = check_rules()
     failed = 0
     with ThreadPoolExecutor(8) as pool:
         for case, text, problem in pool.map(lambda c: convert(program, c), cases):
@@ -60,7 +85,7 @@ def main():
                 diff = difflib.unified_diff(expected.read_text(encoding="latin1").splitlines(), text.splitlines(), "expected", "now", n=1, lineterm="")
                 print("\n".join(list(diff)[:20]))
     print(f"{len(cases) - failed} of {len(cases)} passed")
-    sys.exit(1 if failed else 0)
+    sys.exit(1 if failed or mistakes else 0)
 
 
 if __name__ == "__main__":

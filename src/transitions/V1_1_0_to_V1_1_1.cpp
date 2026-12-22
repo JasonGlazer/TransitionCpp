@@ -10,21 +10,8 @@ class V1_1_0_to_V1_1_1 final : public Transition
 public:
     V1_1_0_to_V1_1_1() : Transition("1.1.0", "1.1.1")
     {
-        on("BUILDING", &This::designDay);
-        on("CHILLER:COMBUSTION TURBINE", &This::designDay);
-        on("CHILLER:ENGINEDRIVEN", &This::designDay);
-        on("CONDENSER OPERATION SCHEMES", &This::condenserOperationSchemes);
-        on("DesignDay", &This::designDay);
-        on("ELECTRIC EQUIPMENT", &This::designDay);
-        on("HEAT EXCHANGER:AIR TO AIR:GENERIC", &This::designDay);
-        on("HEAT EXCHANGER:HYDRONIC:FREE COOLING", &This::heatExchangerHydronicFreeCooling);
-        on("HEAT RECOVERY LOOP", &This::heatRecoveryLoop);
-        on("LOAD RANGE BASED OPERATION", &This::loadRangeBasedOperation);
-        on("LOAD RANGE EQUIPMENT LIST", &This::loadRangeEquipmentList);
-        on("PLANT OPERATION SCHEMES", &This::plantOperationSchemes);
-        on("PURCHASED AIR", &This::designDay);
-        on("WATERHEATER:SIMPLE", &This::waterheaterSimple);
-        on("WindowShadingControl", &This::windowShadingControl);
+        custom("loadRangeBasedOperation", &This::loadRangeBasedOperation);
+        custom("loadRangeEquipmentList", &This::loadRangeEquipmentList);
         for (const char *name : {"COOLING TOWER:SINGLE SPEED", "COOLING TOWER:TWO SPEED", "GROUND HEAT EXCHANGER:VERTICAL",
                                  "GROUND HEAT EXCHANGER:SURFACE", "GROUND HEAT EXCHANGER:POND"})
             condEqStrings.add(std::string(name));
@@ -56,38 +43,6 @@ private:
                 if (scheme > 0) fields.set(k, std::string(type[scheme]));
             }
         }
-    }
-
-    // CONDENSER OPERATION SCHEMES
-    void condenserOperationSchemes() { copyFields(); }
-
-    // DesignDay
-    // ELECTRIC EQUIPMENT
-    // BUILDING
-    // PURCHASED AIR
-    // CHILLER:COMBUSTION TURBINE
-    // CHILLER:ENGINEDRIVEN
-    // HEAT EXCHANGER:AIR TO AIR:GENERIC
-    void designDay()
-    {
-        copyFields();
-        for (int arg = nFields + 1; arg <= newObject.minFields; ++arg) { out[arg] = newObject.defaultValue(arg); }
-        nFields = newObject.minFields;
-    }
-
-    // HEAT EXCHANGER:HYDRONIC:FREE COOLING
-    void heatExchangerHydronicFreeCooling()
-    {
-        copyFields();
-        writeLine(" ! Next object has new fields that need hand transition to new.");
-    }
-
-    // HEAT RECOVERY LOOP
-    void heatRecoveryLoop()
-    {
-        copyFields();
-        warning("Object=HEAT RECOVERY LOOP=" + out[1] + " is obsolete.  Convert to new scheme.");
-        writeLine(" ! Next object is obsolete.  Convert to new scheme");
     }
 
     // LOAD RANGE BASED OPERATION
@@ -176,35 +131,6 @@ private:
             writeLine(" ! Next object is obsolete and has Mixed Plant and Condenser Equipment, needs hand transition to new");
         }
         objectName = newObjName;
-    }
-
-    // PLANT OPERATION SCHEMES
-    void plantOperationSchemes() { copyFields(); }
-
-    // WATERHEATER:SIMPLE
-    void waterheaterSimple()
-    {
-        copyFields();
-        for (int arg = nFields + 1; arg <= newObject.minFields; ++arg) { out[arg] = newObject.defaultValue(arg); }
-        nFields = newObject.minFields;
-    }
-
-    // WindowShadingControl
-    void windowShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutsideAirTemp";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemp";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 };
 

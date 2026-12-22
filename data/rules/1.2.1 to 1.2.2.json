@@ -2,39 +2,7 @@
   "from": "1.2.1",
   "to": "1.2.2",
   "rules": [
-    {
-      "object": "BUILDING",
-      "changes": [
-        {
-          "when": {"count": "== 8"},
-          "then": [
-            {"changed": true},
-            {
-              "when": {"field": 8, "is": "YES"},
-              "then": [
-                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
-                {"set": 8, "name": "Calculate Solar Reflection From Exterior Surfaces", "value": ""},
-                {"length": 7}
-              ],
-              "else": [
-                {
-                  "when": {"field": 8, "is": "NO"},
-                  "then": [
-                    {
-                      "set": 8,
-                      "name": "Calculate Solar Reflection From Exterior Surfaces",
-                      "value": ""
-                    },
-                    {"length": 7}
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "changed": false
-    },
+    {"object": "BUILDING", "custom": "building"},
     {
       "object": "COIL:WaterToAirHP:Cooling",
       "changes": [
@@ -47,7 +15,11 @@
           ],
           "value": ["0", "0"]
         },
-        {"set": 15, "name": "Parameter 1 (Load Side Outside Surface Heat Transfer Coefficient)", "value": "{old 13}"},
+        {
+          "set": 15,
+          "name": "Parameter 1 (Load Side Outside Surface Heat Transfer Coefficient)",
+          "value": "{old 13}"
+        },
         {"remove": 17, "name": "Parameter 3 (Load Side Outside Surface Heat Transfer Coefficient)"},
         {"insert": 23, "name": "Parameter 9", "value": "{old 11}"},
         {"length": 24}

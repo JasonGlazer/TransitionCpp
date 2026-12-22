@@ -1,4 +1,5 @@
 // The list of all transitions, oldest first.  Add the newest one at the end.
+// nullptr: everything that changed is in data/rules, no functions are needed.
 #include "../core/Transition.h"
 
 std::unique_ptr<Transition> makeV1_0_0_to_V1_0_1();
@@ -40,16 +41,10 @@ std::unique_ptr<Transition> makeV9_2_0_to_V9_3_0();
 std::unique_ptr<Transition> makeV9_3_0_to_V9_4_0();
 std::unique_ptr<Transition> makeV9_4_0_to_V9_5_0();
 std::unique_ptr<Transition> makeV9_5_0_to_V9_6_0();
-std::unique_ptr<Transition> makeV9_6_0_to_V22_1_0();
 std::unique_ptr<Transition> makeV22_1_0_to_V22_2_0();
-std::unique_ptr<Transition> makeV22_2_0_to_V23_1_0();
 std::unique_ptr<Transition> makeV23_1_0_to_V23_2_0();
 std::unique_ptr<Transition> makeV23_2_0_to_V24_1_0();
 std::unique_ptr<Transition> makeV24_1_0_to_V24_2_0();
-std::unique_ptr<Transition> makeV24_2_0_to_V25_1_0();
-std::unique_ptr<Transition> makeV25_1_0_to_V25_2_0();
-std::unique_ptr<Transition> makeV25_2_0_to_V26_1_0();
-std::unique_ptr<Transition> makeV26_1_0_to_V26_2_0();
 std::unique_ptr<Transition> makeV26_2_0_to_V27_1_0();
 
 static struct
@@ -96,22 +91,22 @@ static struct
     {"9.3.0", "9.4.0", makeV9_3_0_to_V9_4_0},
     {"9.4.0", "9.5.0", makeV9_4_0_to_V9_5_0},
     {"9.5.0", "9.6.0", makeV9_5_0_to_V9_6_0},
-    {"9.6.0", "22.1.0", makeV9_6_0_to_V22_1_0},
+    {"9.6.0", "22.1.0", nullptr},
     {"22.1.0", "22.2.0", makeV22_1_0_to_V22_2_0},
-    {"22.2.0", "23.1.0", makeV22_2_0_to_V23_1_0},
+    {"22.2.0", "23.1.0", nullptr},
     {"23.1.0", "23.2.0", makeV23_1_0_to_V23_2_0},
     {"23.2.0", "24.1.0", makeV23_2_0_to_V24_1_0},
     {"24.1.0", "24.2.0", makeV24_1_0_to_V24_2_0},
-    {"24.2.0", "25.1.0", makeV24_2_0_to_V25_1_0},
-    {"25.1.0", "25.2.0", makeV25_1_0_to_V25_2_0},
-    {"25.2.0", "26.1.0", makeV25_2_0_to_V26_1_0},
-    {"26.1.0", "26.2.0", makeV26_1_0_to_V26_2_0},
+    {"24.2.0", "25.1.0", nullptr},
+    {"25.1.0", "25.2.0", nullptr},
+    {"25.2.0", "26.1.0", nullptr},
+    {"26.1.0", "26.2.0", nullptr},
     {"26.2.0", "27.1.0", makeV26_2_0_to_V27_1_0},
 };
 
 std::unique_ptr<Transition> Transition::from(std::string_view oldVersion)
 {
-    for (auto const &t : transitions) if (oldVersion == t.oldVersion) return t.make();
+    for (auto const &t : transitions) if (oldVersion == t.oldVersion) return t.make ? t.make() : std::unique_ptr<Transition>(new Transition(t.oldVersion, t.newVersion));
     return nullptr;
 }
 

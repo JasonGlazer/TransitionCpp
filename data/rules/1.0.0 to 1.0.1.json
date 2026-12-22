@@ -10,7 +10,9 @@
           "name": "Max Water Flow Rate",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, BASEBOARD HEATER:WATER:CONVECTIVE field 6, Name={field 1}"},
+            {
+              "severe": "Invalid Number, BASEBOARD HEATER:WATER:CONVECTIVE field 6, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 6 {{{name of 6}}} value={field 6}"}
           ]
         }
@@ -66,7 +68,11 @@
       "object": "CHILLER:CONST COP",
       "changes": [
         {"insert": 5, "name": "Design Condenser Volumetric Water Flow Rate", "value": "{old 4}"},
-        {"insert": 10, "name": ["Condenser Type", "Chiller Flow Mode"], "value": ["Water Cooled", "{default 11}"]},
+        {
+          "insert": 10,
+          "name": ["Condenser Type", "Chiller Flow Mode"],
+          "value": ["Water Cooled", "{default 11}"]
+        },
         {"length": 11}
       ]
     },
@@ -85,7 +91,10 @@
         {"adjustLength": -1},
         {
           "when": {"field": 40, "is": ""},
-          "then": [{"set": 40, "name": "Heat_Recovery_Side_Outlet_Node", "value": "{default 40}"}, {"atLeast": 40}]
+          "then": [
+            {"set": 40, "name": "Heat_Recovery_Side_Outlet_Node", "value": "{default 40}"},
+            {"atLeast": 40}
+          ]
         }
       ]
     },
@@ -96,9 +105,13 @@
         {"insert": 21, "name": "Design Hot Water Flow Rate", "value": ""},
         {"insert": 33, "name": "Chiller Flow Mode", "value": "{default 33}"},
         {"length": 33},
-        {"warning": "New field 19 {{{name of 19}}} (currently unused) for CHILLER:GAS ABSORPTION, Name={field 1}"},
+        {
+          "warning": "New field 19 {{{name of 19}}} (currently unused) for CHILLER:GAS ABSORPTION, Name={field 1}"
+        },
         {"comment": " ! New field 19 {{{name of 19}}} below, leaving blank as is currently unused"},
-        {"warning": "New field 21 {{{name of 21}}} (currently unused) for CHILLER:GAS ABSORPTION, Name={field 1}"},
+        {
+          "warning": "New field 21 {{{name of 21}}} (currently unused) for CHILLER:GAS ABSORPTION, Name={field 1}"
+        },
         {"comment": " ! New field 21 {{{name of 21}}} below, leaving blank as is currently unused"}
       ]
     },
@@ -141,7 +154,9 @@
           "name": "Max Water Flow Rate of Coil",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, COIL:WATER:DETAILEDFLATCOOLING field 3, Name={field 1}"},
+            {
+              "severe": "Invalid Number, COIL:WATER:DETAILEDFLATCOOLING field 3, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 3 {{{name of 3}}} below={field 3}"}
           ]
         }
@@ -184,7 +199,10 @@
     },
     {
       "object": "COMIS CP VALUES",
-      "changes": [{"insert": 1, "name": "CP Set Name", "value": "CpSet1"}, {"remove": 3, "name": "Wind direction list number"}]
+      "changes": [
+        {"insert": 1, "name": "CP Set Name", "value": "CpSet1"},
+        {"remove": 3, "name": "Wind direction list number"}
+      ]
     },
     {"object": "COMIS SIMULATION", "custom": "comisSimulation"},
     {"object": "CONDENSER LOOP", "custom": "condenserLoop"},
@@ -392,7 +410,9 @@
           "name": "maximum hot water flow",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, LOW TEMP RADIANT SYSTEM:HYDRONIC field 8, Name={field 1}"},
+            {
+              "severe": "Invalid Number, LOW TEMP RADIANT SYSTEM:HYDRONIC field 8, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 8 {{{name of 8}}} value={field 8}"}
           ]
         },
@@ -401,7 +421,9 @@
           "name": "maximum cold water flow",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, LOW TEMP RADIANT SYSTEM:HYDRONIC field 13, Name={field 1}"},
+            {
+              "severe": "Invalid Number, LOW TEMP RADIANT SYSTEM:HYDRONIC field 13, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 13 {{{name of 13}}} value={field 13}"}
           ]
         }
@@ -414,7 +436,9 @@
           "when": {"field": "old 2", "is": "CUSTOM"},
           "delete": true,
           "changes": [
-            {"severe": "WindowGas object=Custom, arguments beyond thickness must be re-derived, Name={old 1}"},
+            {
+              "severe": "WindowGas object=Custom, arguments beyond thickness must be re-derived, Name={old 1}"
+            },
             {"comment": " !!! Cannot convert WindowGas, Name={old 1}"}
           ]
         },
@@ -462,7 +486,9 @@
           "name": "Max Reheat Water Flow",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, SINGLE DUCT:PARALLEL PIU:REHEAT field 15, Name={field 1}"},
+            {
+              "severe": "Invalid Number, SINGLE DUCT:PARALLEL PIU:REHEAT field 15, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 15 {{{name of 15}}} value={field 15}"}
           ]
         },
@@ -471,7 +497,9 @@
           "name": "Min Reheat Water Flow",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, SINGLE DUCT:PARALLEL PIU:REHEAT field 16, Name={field 1}"},
+            {
+              "severe": "Invalid Number, SINGLE DUCT:PARALLEL PIU:REHEAT field 16, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 16 {{{name of 16}}} value={field 16}"}
           ]
         }
@@ -485,7 +513,9 @@
           "name": "Max Reheat Water Flow",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, SINGLE DUCT:SERIES PIU:REHEAT field 14, Name={field 1}"},
+            {
+              "severe": "Invalid Number, SINGLE DUCT:SERIES PIU:REHEAT field 14, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 14 {{{name of 14}}} value={field 14}"}
           ]
         },
@@ -494,7 +524,9 @@
           "name": "Min Reheat Water Flow",
           "by": 0.001,
           "ifNotNumber": [
-            {"severe": "Invalid Number, SINGLE DUCT:SERIES PIU:REHEAT field 15, Name={field 1}"},
+            {
+              "severe": "Invalid Number, SINGLE DUCT:SERIES PIU:REHEAT field 15, Name={field 1}"
+            },
             {"comment": "  ! Invalid Number, field 15 {{{name of 15}}} value={field 15}"}
           ]
         }
@@ -644,7 +676,12 @@
         {"remove": 2, "name": ["name of a cooling design day", "name of a heating design day"], "fields": 2},
         {
           "insert": 6,
-          "name": ["outside air method", "outside air flow per person", "outside air flow", "zone sizing factor"],
+          "name": [
+            "outside air method",
+            "outside air flow per person",
+            "outside air flow",
+            "zone sizing factor"
+          ],
           "value": ["{default 6}", "{default 7}", "{default 8}", "{default 9}"]
         },
         {"length": 9}

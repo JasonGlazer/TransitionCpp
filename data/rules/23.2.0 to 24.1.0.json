@@ -54,8 +54,20 @@
         {"insert": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": ""},
         {
           "when": {"field": "old 17", "is": "Coil:Cooling:DX:VariableSpeed"},
-          "then": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "Yes"}],
-          "else": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "No"}]
+          "then": [
+            {
+              "set": 10,
+              "name": "No Load Supply Air Flow Rate Control Set To Low Speed",
+              "value": "Yes"
+            }
+          ],
+          "else": [
+            {
+              "set": 10,
+              "name": "No Load Supply Air Flow Rate Control Set To Low Speed",
+              "value": "No"
+            }
+          ]
         }
       ]
     },
@@ -70,8 +82,20 @@
               {"field": "old 18", "is": "Coil:Cooling:DX:VariableSpeed"}
             ]
           },
-          "then": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "Yes"}],
-          "else": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "No"}]
+          "then": [
+            {
+              "set": 10,
+              "name": "No Load Supply Air Flow Rate Control Set To Low Speed",
+              "value": "Yes"
+            }
+          ],
+          "else": [
+            {
+              "set": 10,
+              "name": "No Load Supply Air Flow Rate Control Set To Low Speed",
+              "value": "No"
+            }
+          ]
         }
       ]
     },

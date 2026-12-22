@@ -1,0 +1,137 @@
+Version,1.2.2;
+
+! case 0
+  PEOPLE,
+    Thing 0 1,
+    0.51,
+    Thing 0 3,
+    0.53,
+    Thing 0 5,
+    Thing 0 6,
+    Thing 0 7,
+    Thing 0 8,
+    Thing 0 9,
+    Thing 0 10,
+    Thing 0 11,
+    Thing 0 12,
+    Thing 0 13,
+    Thing 0 14,
+    0.64;
+
+! case 1
+  PEOPLE,
+    Thing 1 1,
+    1,
+    Thing 1 3,
+    1,
+    Thing 1 5,
+    ,
+    Thing 1 7,
+    Thing 1 8,
+    Thing 1 9,
+    Thing 1 10,
+    Thing 1 11,
+    Thing 1 12,
+    Thing 1 13,
+    Thing 1 14;
+
+! case 2
+  PEOPLE,
+    Thing 2 1,
+    0.51,
+    Thing 2 3,
+    0.53,
+    Thing 2 5,
+    Thing 2 6,
+    Thing 2 7,
+    Thing 2 8,
+    Thing 2 9,
+    Thing 2 10,
+    Thing 2 11,
+    Thing 2 12,
+    Thing 2 13;
+
+! case 3
+  PEOPLE,
+    Thing 3 1,
+    1,
+    Thing 3 3,
+    1,
+    Thing 3 5,
+    ,
+    Thing 3 7,
+    Thing 3 8,
+    Thing 3 9,
+    Thing 3 10;
+
+! case 4
+  PEOPLE,
+    Thing 4 1,
+    0.51,
+    Thing 4 3,
+    0.53,
+    Thing 4 5,
+    Thing 4 6;
+
+! case 5
+  PEOPLE,
+    Thing 5 1,
+    1,
+    Thing 5 3,
+    1,
+    Thing 5 5;
+
+! case 6
+  PEOPLE,
+    Thing 6 1,
+    0.51,
+    Thing 6 3,
+    0.53,
+    Thing 6 5,
+    Thing 6 6,
+    Thing 6 7,
+    Thing 6 8,
+    Thing 6 9,
+    Thing 6 10,
+    Thing 6 11,
+    Thing 6 12,
+    Thing 6 13,
+    Thing 6 14,
+    0.64;
+
+! case 7
+  PEOPLE,
+    Thing 7 1,
+    1,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ,
+    ;
+
+! case 8
+  PEOPLE,
+    Thing 8 1,
+    0.51,
+    Thing 8 3,
+    0.53,
+    Thing 8 5,
+    Thing 8 6,
+    Thing 8 7,
+    Thing 8 8,
+    Thing 8 9,
+    Thing 8 10,
+    Thing 8 11,
+    Thing 8 12,
+    Thing 8 13,
+    Thing 8 14,
+    0.64;
+

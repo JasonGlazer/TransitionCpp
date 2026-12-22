@@ -14,7 +14,11 @@
       ],
       "changed": false
     },
-    {"object": "Coil:WaterHeating:AirToWaterHeatPump", "rename": "Coil:WaterHeating:AirToWaterHeatPump:Pumped", "changed": false},
+    {
+      "object": "Coil:WaterHeating:AirToWaterHeatPump",
+      "rename": "Coil:WaterHeating:AirToWaterHeatPump:Pumped",
+      "changed": false
+    },
     {
       "object": "Controller:MechanicalVentilation",
       "changes": [
@@ -45,7 +49,15 @@
       "create": [
         {
           "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
-          "fields": ["KATemp{counter kaIndex}", "{old 11}", "{old 12}", "{old 13}", "{old 19}", "{old 20}", "{old 21}"]
+          "fields": [
+            "KATemp{counter kaIndex}",
+            "{old 11}",
+            "{old 12}",
+            "{old 13}",
+            "{old 19}",
+            "{old 20}",
+            "{old 21}"
+          ]
         }
       ]
     },
@@ -65,7 +77,15 @@
       "create": [
         {
           "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
-          "fields": ["KATemp{counter kaIndex}", "{old 5}", "{old 6}", "{old 7}", "{old 20}", "{old 21}", "{old 22}"]
+          "fields": [
+            "KATemp{counter kaIndex}",
+            "{old 5}",
+            "{old 6}",
+            "{old 7}",
+            "{old 20}",
+            "{old 21}",
+            "{old 22}"
+          ]
         }
       ]
     },
@@ -121,7 +141,15 @@
       "create": [
         {
           "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
-          "fields": ["KATemp{counter kaIndex}", "{old 14}", "{old 15}", "{old 16}", "{old 19}", "{old 20}", "{old 21}"]
+          "fields": [
+            "KATemp{counter kaIndex}",
+            "{old 14}",
+            "{old 15}",
+            "{old 16}",
+            "{old 19}",
+            "{old 20}",
+            "{old 21}"
+          ]
         }
       ]
     },
@@ -153,7 +181,15 @@
       "create": [
         {
           "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
-          "fields": ["KATemp{counter kaIndex}", "{old 5}", "{old 6}", "{old 7}", "{old 10}", "{old 11}", "{old 12}"]
+          "fields": [
+            "KATemp{counter kaIndex}",
+            "{old 5}",
+            "{old 6}",
+            "{old 7}",
+            "{old 10}",
+            "{old 11}",
+            "{old 12}"
+          ]
         }
       ]
     },

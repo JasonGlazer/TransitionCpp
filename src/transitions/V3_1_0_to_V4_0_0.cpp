@@ -10,59 +10,14 @@ class V3_1_0_to_V4_0_0 final : public Transition
 public:
     V3_1_0_to_V4_0_0() : Transition("3.1.0", "4.0.0")
     {
-        on("Branch", &This::branch);
-        on("Coil:Cooling:DX:MultiSpeed", &This::coilCoolingDxMultiSpeed);
-        on("Coil:Cooling:DX:SingleSpeed", &This::coilCoolingDxSingleSpeed);
-        on("Coil:Cooling:DX:TwoSpeed", &This::coilCoolingDxTwoSpeed);
-        on("Coil:Cooling:WaterToAirHeatPump:EquationFit", &This::coilCoolingWaterToAirHeatPumpEquationFit);
-        on("Coil:Heating:DX:MultiSpeed", &This::coilHeatingDxMultiSpeed);
-        on("Coil:Heating:DX:SingleSpeed", &This::coilHeatingDxSingleSpeed);
-        on("Coil:Heating:WaterToAirHeatPump:EquationFit", &This::coilHeatingWaterToAirHeatPumpEquationFit);
-        on("CoilPerformance:DX:Cooling", &This::coilPerformanceDxCooling);
-        on("Output:Reports", &This::outputReports);
-        on("Refrigeration:Compressor", &This::refrigerationCompressor);
-        on("Refrigeration:System", &This::refrigerationSystem);
-        on("RunPeriod", &This::runPeriod);
-        on("ScheduleTypeLimits", &This::scheduleTypeLimits);
-        on("WindowProperty:ShadingControl", &This::windowPropertyShadingControl);
+        custom("coilCoolingWaterToAirHeatPumpEquationFit", &This::coilCoolingWaterToAirHeatPumpEquationFit);
+        custom("coilHeatingWaterToAirHeatPumpEquationFit", &This::coilHeatingWaterToAirHeatPumpEquationFit);
+        custom("outputReports", &This::outputReports);
+        custom("scheduleTypeLimits", &This::scheduleTypeLimits);
 
-        rename("Refrigeration:CaseList", "Refrigeration:CaseAndWalkInList");
     }
 
 private:
-    // Branch
-    void branch()
-    {
-        out(1, 2) = in(1, 2);
-        out[3] = "";
-        out(4, nFields + 1) = in(3, nFields);
-        ++nFields;
-    }
-
-    // Coil:Cooling:DX:MultiSpeed
-    void coilCoolingDxMultiSpeed()
-    {
-        out(1, 4) = in(1, 4);
-        out(5, nFields - 1) = in(6, nFields);
-        --nFields;
-    }
-
-    // Coil:Cooling:DX:SingleSpeed
-    void coilCoolingDxSingleSpeed()
-    {
-        out(1, 13) = in(1, 13);
-        out(14, nFields - 1) = in(15, nFields);
-        --nFields;
-    }
-
-    // Coil:Cooling:DX:TwoSpeed
-    void coilCoolingDxTwoSpeed()
-    {
-        out(1, 13) = in(1, 13);
-        out(14, nFields - 1) = in(15, nFields);
-        --nFields;
-    }
-
     // Coil:Cooling:WaterToAirHeatPump:EquationFit
     void coilCoolingWaterToAirHeatPumpEquationFit()
     {
@@ -84,22 +39,6 @@ private:
         out(11, nFields) = in(11, nFields);
     }
 
-    // Coil:Heating:DX:MultiSpeed
-    void coilHeatingDxMultiSpeed()
-    {
-        out(1, 4) = in(1, 4);
-        out(5, nFields - 1) = in(6, nFields);
-        --nFields;
-    }
-
-    // Coil:Heating:DX:SingleSpeed
-    void coilHeatingDxSingleSpeed()
-    {
-        out(1, 13) = in(1, 13);
-        out(14, nFields - 1) = in(15, nFields);
-        --nFields;
-    }
-
     // Coil:Heating:WaterToAirHeatPump:EquationFit
     void coilHeatingWaterToAirHeatPumpEquationFit()
     {
@@ -119,14 +58,6 @@ private:
         double outFieldc = safeDivide(fielda, fieldb);
         out[9] = roundDigits(outFieldc, 4);
         out(10, nFields) = in(10, nFields);
-    }
-
-    // CoilPerformance:DX:Cooling
-    void coilPerformanceDxCooling()
-    {
-        out(1, 11) = in(1, 11);
-        out(12, nFields - 1) = in(13, nFields);
-        --nFields;
     }
 
     // Output:Reports
@@ -192,57 +123,6 @@ private:
         }
     }
 
-    // Refrigeration:Compressor
-    void refrigerationCompressor()
-    {
-        out(1, 3) = in(1, 3);
-        if (same(in[4], "RatedSuperHeat")) {
-            out[4] = in[5];
-            out[5] = "";
-        } else if (same(in[4], "RatedReturnGasTemperature")) {
-            out[4] = "";
-            out[5] = in[5];
-        } else {
-            severe("Invalid phrase, Refrigeration:Compressor field 4, Name=" + out[1]);
-            writeLine("  ! Invalid phrase, field 4 {" + oldObject.name(4) + "} value=" + in[4]);
-        }
-        if (same(in[6], "RatedSubcooling")) {
-            out[6] = "";
-            out[7] = in[7];
-        } else if (same(in[6], "RatedLiquidTemperature")) {
-            out[6] = in[7];
-            out[7] = "";
-        } else {
-            severe("Invalid phrase, Refrigeration:Compressor field 6, Name=" + out[1]);
-            writeLine("  ! Invalid phrase, field 6 {" + oldObject.name(6) + "} value=" + in[6]);
-        }
-        out[8] = in[8];
-    }
-
-    // Refrigeration:System
-    void refrigerationSystem()
-    {
-        out(1, 2) = in(1, 2);
-        out[3] = "";
-        out(4, nFields + 1) = in(3, nFields);
-        if (nFields > 9) {
-            nFields += 2;
-            out[nFields] = in[10];
-            out[11] = "";
-            out[12] = "";
-        } else {
-            ++nFields;
-        }
-    }
-
-    // RunPeriod
-    void runPeriod()
-    {
-        out[1] = "";
-        out(2, nFields + 1) = in(1, nFields);
-        ++nFields;
-    }
-
     // ScheduleTypeLimits
     void scheduleTypeLimits()
     {
@@ -262,24 +142,6 @@ private:
         }
         out[4] = in[3];
         if (nFields > 1) ++nFields;
-    }
-
-    // WindowProperty:ShadingControl
-    void windowPropertyShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutdoorAirTemperature";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemperature";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 };
 

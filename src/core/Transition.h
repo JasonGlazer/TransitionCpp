@@ -1,11 +1,16 @@
 // Transition: base class of the conversion from one EnergyPlus version to the next.
 //
-// Each file in src/transitions defines one class derived from this one.  Its constructor lists the
-// objects that changed and the function that handles each of them:
+// data/rules/<old> to <new>.json lists the objects that changed and describes most of the changes; see docs/rules.md.
+// For a change that is easier to program, the list has the name of a function:
 //
-//     on("OUTDOORAIR:NODE", &This::outdoorAirNode);   // calls outdoorAirNode() for every such object
-//     rename("OLD:NAME", "New:Name");                 // new name, same fields
-//     drop("OLD:OBJECT");                             // object is left out
+//     {"object": "GroundHeatExchanger:System", "custom": "groundHeatExchangerSystem"}
+//
+// These functions are in src/transitions, in one class for each version step, derived from this one.  Its constructor
+// connects the names to the functions:
+//
+//     custom("groundHeatExchangerSystem", &This::groundHeatExchangerSystem);
+//
+// A step without such functions needs no class.
 //
 // Objects that are not listed are copied, with new default values if they need more fields than before,
 // or written as comments if the new version does not have them.
@@ -29,7 +34,6 @@
 #include <map>
 #include <memory>
 #include <optional>
-#include <set>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -72,9 +76,8 @@ protected:
     Transition(std::string oldVersion, std::string newVersion);
 
     // ---- the list of changes ----
-    template <class T> void on(const char *objectName, void (T::*function)()) { rules_[upper(objectName)].function = static_cast<Function>(function); }
-    void rename(const char *objectName, const char *newName) { rules_[upper(objectName)] = Rule{&Transition::renameObject, newName}; }
-    void drop(const char *objectName) { rules_[upper(objectName)].function = &Transition::skip; }
+    // data/rules has the list.  This is the function for the objects with "custom": "name" in it.
+    template <class T> void custom(const char *name, void (T::*function)()) { functions_[name] = static_cast<Function>(function); }
 
     // ---- things a transition may add ----
     virtual void preprocess() {}   // looks at the whole file (idf) before the first object is converted
@@ -157,13 +160,11 @@ protected:
     std::string newName(std::string_view base, std::string_view suffix, bool suffixFirst = false); // unique name: "Zone 1 Lights 1"
 
 public:
-    static std::string rulesFolder; // use the .json rules in this folder instead of the functions, where there is one
-    static std::set<std::string> rulesUsed; // "9.0.0 BRANCH"
-    int rulesFromData = 0, rulesFromCode = 0; // for reports: objects converted by each
+    static std::string rulesFolder; // read data/rules from this folder instead of from the program, to try changes
 
 private:
     using Function = void (Transition::*)();
-    struct Rule { Function function = nullptr; std::string newName; };
+    struct Rule { Function function = nullptr; Json const *data = nullptr; }; // one of these
 
     std::string oldVersion_, newVersion_, title_, shortVersion_;
     int version_;
@@ -171,7 +172,7 @@ private:
     OutputVariables const *variables_;
     std::unordered_map<std::string, Rule> rules_;
     std::unordered_map<SchemaObject const *, Rule const *> byDefinition_;
-    Rule const *rule_ = nullptr;
+    std::map<std::string, Function> functions_; // the custom functions
     bool written_ = false, alreadyConverted_ = false, outputNamesChanged_ = false;
     std::map<std::string, int> nameCounts_;
     std::vector<char> cautioned_[6]; // which cautions were already given, for each kind of object
@@ -184,14 +185,13 @@ private:
     void convertObject();
 
     // Rules that are described in a .json file (DataRules.cpp)
-    Json data_;
-    std::unordered_map<std::string, Json const *> dataRules_;
+    Json data_; // the file
     std::map<std::string, std::string> dataNames_;   // values that a rule gave a name
     std::map<std::string, int> dataCounters_;
     std::map<std::string, IdfObject *> dataObjects_; // objects that a rule looked up
     std::unordered_map<std::string, std::string> objectNames_;
     int loopField_ = 0;
-    void loadDataRules();
+    void loadRules();
     void applyData(Json const &rule);
     void change(Json const &steps);
     void changeOne(Json const &step);
@@ -203,7 +203,6 @@ private:
     void createObjects(Json const &list);
     std::string replacement(Json const &table, Text const &old, bool &found);
     void versionObject();
-    void renameObject();
     void copyObject();
     void writeOrSpecial();
     void caution(int kind, int entry, std::string const &oldText, std::string const &newText);

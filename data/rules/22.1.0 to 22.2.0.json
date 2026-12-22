@@ -50,7 +50,10 @@
         }
       ]
     },
-    {"object": "FuelFactors", "changes": [{"remove": 2, "name": ["Units of Measure", "Energy per Unit Factor"], "fields": 2}]},
+    {
+      "object": "FuelFactors",
+      "changes": [{"remove": 2, "name": ["Units of Measure", "Energy per Unit Factor"], "fields": 2}]
+    },
     {
       "object": "Space",
       "changes": [{"insert": 3, "name": ["Ceiling Height", "Volume"], "value": ["autocalculate", "autocalculate"]}]

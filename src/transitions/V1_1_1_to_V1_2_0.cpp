@@ -10,15 +10,7 @@ class V1_1_1_to_V1_2_0 final : public Transition
 public:
     V1_1_1_to_V1_2_0() : Transition("1.1.1", "1.2.0")
     {
-        on("AIR CONDITIONER:WINDOW:CYCLING", &This::airConditionerWindowCycling);
-        on("COIL:DX:CoolingBypassFactorEmpirical", &This::coilDxCoolingBypassFactorEmpirical);
-        on("CONDENSER LOOP", &This::condenserLoop);
-        on("DESICCANT DEHUMIDIFIER:SOLID", &This::desiccantDehumidifierSolid);
-        on("ELECTRIC LOAD CENTER:GENERATORS", &This::electricLoadCenterGenerators);
-        on("GENERATOR:PHOTOVOLTAICS", &This::generatorPhotovoltaics);
-        on("PLANT LOOP", &This::plantLoop);
-        on("WATERHEATER:SIMPLE", &This::waterheaterSimple);
-        on("WindowShadingControl", &This::windowShadingControl);
+        custom("desiccantDehumidifierSolid", &This::desiccantDehumidifierSolid);
     }
 
 private:
@@ -44,49 +36,6 @@ private:
             ++numCoils;
             coils[numCoils].cType = idf[i].name;
             coils[numCoils].name_ = idf[i].alphas[1];
-        }
-    }
-
-    // AIR CONDITIONER:WINDOW:CYCLING
-    void airConditionerWindowCycling()
-    {
-        copyFields();
-        out[15] = "Unknown";
-        nFields = 15;
-    }
-
-    // COIL:DX:CoolingBypassFactorEmpirical
-    void coilDxCoolingBypassFactorEmpirical()
-    {
-        copyUnchanged();
-        if (same(out[14], "VARFANVARCOMP") || same(out[14], "VARFANUNLOADCOMP")) {
-            out[14] = "ContFanCycComp";
-            changed = true;
-        } else {
-            changed = false;
-        }
-    }
-
-    // CONDENSER LOOP
-    void condenserLoop()
-    {
-        copyUnchanged();
-        if (in[4] == "AIR" || in[4] == "GROUND") {
-            changed = false;
-        } else {
-            out[4] = in[11];
-            changed = true;
-            // Need to write this out plus one more object....
-            write();
-            // Add Setpoint Manager: Scheduled'
-            newObject = definition("SET POINT MANAGER:SCHEDULED");
-            nFields = 4;
-            out[1] = in[1] + " Setpoint Manager";
-            out[2] = "TEMP";
-            out[3] = in[4];
-            out[4] = in[11];
-            write("SET POINT MANAGER:SCHEDULED", nFields, out, newObject);
-            written();
         }
     }
 
@@ -124,67 +73,6 @@ private:
                 break;
             }
         }
-    }
-
-    // ELECTRIC LOAD CENTER:GENERATORS
-    void electricLoadCenterGenerators()
-    {
-        copyFields();
-        for (int xCount = 3; xCount <= nFields; xCount += 4) {
-            if (same(out[xCount], "GENERATOR:PHOTOVOLTAICS")) out[xCount] = "GENERATOR:PV:EQUIVALENT ONE-DIODE";
-        }
-    }
-
-    // GENERATOR:PHOTOVOLTAICS
-    void generatorPhotovoltaics()
-    {
-        newObject = definition("GENERATOR:PV:EQUIVALENT ONE-DIODE");
-        objectName = "GENERATOR:PV:EQUIVALENT ONE-DIODE";
-        copyFields();
-    }
-
-    // PLANT LOOP
-    void plantLoop()
-    {
-        copyFields();
-        out[4] = in[11];
-        // Need to write this out plus one more object....
-        write();
-        // Add Setpoint Manager: Scheduled'
-        newObject = definition("SET POINT MANAGER:SCHEDULED");
-        nFields = 4;
-        out[1] = in[1] + " Setpoint Manager";
-        out[2] = "TEMP";
-        out[3] = in[4];
-        out[4] = in[11];
-        write("SET POINT MANAGER:SCHEDULED", nFields, out, newObject);
-        written();
-    }
-
-    // WATERHEATER:SIMPLE
-    void waterheaterSimple()
-    {
-        newObject = definition("WATER HEATER:SIMPLE");
-        objectName = "WATER HEATER:SIMPLE";
-        copyFields();
-    }
-
-    // WindowShadingControl
-    void windowShadingControl()
-    {
-        copyFields();
-        if (same("InteriorNonInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorNonInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("InteriorInsulatingShade", in[2])) out[2] = "InteriorShade";
-        if (same("ExteriorInsulatingShade", in[2])) out[2] = "ExteriorShade";
-        if (same("Schedule", in[4])) out[4] = "OnIfScheduleAllows";
-        if (same("SolarOnWindow", in[4])) out[4] = "OnIfHighSolarOnWindow";
-        if (same("HorizontalSolar", in[4])) out[4] = "OnIfHighHorizontalSolar";
-        if (same("OutsideAirTemp", in[4])) out[4] = "OnIfHighOutsideAirTemp";
-        if (same("ZoneAirTemp", in[4])) out[4] = "OnIfHighZoneAirTemp";
-        if (same("ZoneCooling", in[4])) out[4] = "OnIfHighZoneCooling";
-        if (same("Glare", in[4])) out[4] = "OnIfHighGlare";
-        if (same("DaylightIlluminance", in[4])) out[4] = "MeetDaylightIlluminanceSetpoint";
     }
 };
 

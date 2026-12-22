@@ -6,7 +6,10 @@
       "object": "AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass",
       "changes": [{"insert": 14, "name": "Outdoor Air Mixer Object Type", "value": "OutdoorAir:Mixer"}]
     },
-    {"object": "AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed", "custom": "airLoopHVACUnitaryHeatPumpAirToAirMultiSpeed"},
+    {
+      "object": "AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed",
+      "custom": "airLoopHVACUnitaryHeatPumpAirToAirMultiSpeed"
+    },
     {"object": "Boiler:HotWater", "custom": "boilerHotWater"},
     {
       "object": [
@@ -140,7 +143,11 @@
       "object": "GroundHeatExchanger:Vertical",
       "changes": [
         {"remove": 10, "name": "Fluid Specific Heat"},
-        {"remove": 14, "name": ["Fluid Thermal Conductivity", "Fluid Density", "Fluid Viscosity"], "fields": 3}
+        {
+          "remove": 14,
+          "name": ["Fluid Thermal Conductivity", "Fluid Density", "Fluid Viscosity"],
+          "fields": 3
+        }
       ]
     },
     {
@@ -252,7 +259,11 @@
     {"object": "ZoneHVAC:FourPipeFanCoil", "custom": "zoneHVACFourPipeFanCoil"},
     {"object": "ZoneHVAC:IdealLoadsAirSystem", "custom": "zoneHVACIdealLoadsAirSystem"},
     {
-      "object": ["ZoneHVAC:PackagedTerminalAirConditioner", "ZoneHVAC:PackagedTerminalHeatPump", "ZoneHVAC:WaterToAirHeatPump"],
+      "object": [
+        "ZoneHVAC:PackagedTerminalAirConditioner",
+        "ZoneHVAC:PackagedTerminalHeatPump",
+        "ZoneHVAC:WaterToAirHeatPump"
+      ],
       "changes": [{"insert": 5, "name": "Outdoor Air Mixer Object Type", "value": "OutdoorAir:Mixer"}]
     },
     {"object": "ZoneHVAC:UnitHeater", "custom": "zoneHVACUnitHeater"},

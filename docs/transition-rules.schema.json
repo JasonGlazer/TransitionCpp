@@ -357,74 +357,6 @@
       }
      },
      {
-      "description": "Divide a number",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-       "divide",
-       "by",
-       "ifNotNumber"
-      ],
-      "properties": {
-       "divide": {
-        "$ref": "#/$defs/field"
-       },
-       "name": {
-        "description": "Name of the field, for the reader",
-        "type": [
-         "string",
-         "array"
-        ],
-        "items": {
-         "type": "string"
-        }
-       },
-       "by": {
-        "type": "number"
-       },
-       "ifNotNumber": {
-        "$ref": "#/$defs/changes"
-       },
-       "then": {
-        "$ref": "#/$defs/changes"
-       }
-      }
-     },
-     {
-      "description": "Add a number",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-       "add",
-       "by",
-       "ifNotNumber"
-      ],
-      "properties": {
-       "add": {
-        "$ref": "#/$defs/field"
-       },
-       "name": {
-        "description": "Name of the field, for the reader",
-        "type": [
-         "string",
-         "array"
-        ],
-        "items": {
-         "type": "string"
-        }
-       },
-       "by": {
-        "type": "number"
-       },
-       "ifNotNumber": {
-        "$ref": "#/$defs/changes"
-       },
-       "then": {
-        "$ref": "#/$defs/changes"
-       }
-      }
-     },
-     {
       "description": "All fields of the new object, in order.  \"{old 3-7}\" is a run of old fields, \"{old 9-}\" all the rest.",
       "type": "object",
       "additionalProperties": false,
@@ -732,36 +664,6 @@
        },
        "suffix": {
         "type": "string"
-       },
-       "suffixFirst": {
-        "const": true
-       }
-      }
-     },
-     {
-      "description": "Remember a value; use it as {name}",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-       "let",
-       "value"
-      ],
-      "properties": {
-       "let": {
-        "type": "string"
-       },
-       "name": {
-        "description": "Name of the field, for the reader",
-        "type": [
-         "string",
-         "array"
-        ],
-        "items": {
-         "type": "string"
-        }
-       },
-       "value": {
-        "$ref": "#/$defs/template"
        }
       }
      },
@@ -785,39 +687,6 @@
         "items": {
          "type": "string"
         }
-       }
-      }
-     },
-     {
-      "description": "The field is the name of an output variable or meter",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-       "outputName",
-       "kind"
-      ],
-      "properties": {
-       "outputName": {
-        "type": "integer",
-        "minimum": 1
-       },
-       "name": {
-        "description": "Name of the field, for the reader",
-        "type": [
-         "string",
-         "array"
-        ],
-        "items": {
-         "type": "string"
-        }
-       },
-       "kind": {
-        "enum": [
-         "Variable",
-         "Meter",
-         "TimeBin",
-         "Other"
-        ]
        }
       }
      },
@@ -868,29 +737,6 @@
       "properties": {
        "changed": {
         "type": "boolean"
-       },
-       "name": {
-        "description": "Name of the field, for the reader",
-        "type": [
-         "string",
-         "array"
-        ],
-        "items": {
-         "type": "string"
-        }
-       }
-      }
-     },
-     {
-      "description": "Give the object another name",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-       "rename"
-      ],
-      "properties": {
-       "rename": {
-        "type": "string"
        },
        "name": {
         "description": "Name of the field, for the reader",
@@ -1145,34 +991,16 @@
      }
     },
     {
-     "description": "The file is an .imf file, or has an .rvi file",
-     "type": "object",
-     "additionalProperties": false,
-     "required": [
-      "file"
-     ],
-     "properties": {
-      "file": {
-       "enum": [
-        "imf",
-        "rvi"
-       ]
-      }
-     }
-    },
-    {
      "description": "The field is this, or one of these.  \"\" is blank.",
      "type": "object",
      "additionalProperties": false,
      "required": [
-      "is"
+      "is",
+      "field"
      ],
      "properties": {
       "field": {
        "$ref": "#/$defs/fieldOrOld"
-      },
-      "text": {
-       "$ref": "#/$defs/template"
       },
       "exact": {
        "const": true
@@ -1197,14 +1025,12 @@
      "type": "object",
      "additionalProperties": false,
      "required": [
-      "startsWith"
+      "startsWith",
+      "field"
      ],
      "properties": {
       "field": {
        "$ref": "#/$defs/fieldOrOld"
-      },
-      "text": {
-       "$ref": "#/$defs/template"
       },
       "exact": {
        "const": true
@@ -1219,14 +1045,12 @@
      "type": "object",
      "additionalProperties": false,
      "required": [
-      "number"
+      "number",
+      "field"
      ],
      "properties": {
       "field": {
        "$ref": "#/$defs/fieldOrOld"
-      },
-      "text": {
-       "$ref": "#/$defs/template"
       },
       "exact": {
        "const": true

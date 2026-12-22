@@ -28,21 +28,21 @@ add_custom_command(
   COMMAND schema_tool compile ${CMAKE_CURRENT_SOURCE_DIR}/data/schema.txt ${SCHEMA_CPP}
   DEPENDS schema_tool data/schema.txt)
 
-# data/variables: the renamed output variables of every transition
-file(GLOB VARIABLE_FILES CONFIGURE_DEPENDS data/variables/*.csv data/variables/*.txt)
+# data/variables: the renamed output variables of every transition; data/rules: the objects that changed
+file(GLOB DATA_FILES CONFIGURE_DEPENDS data/variables/*.csv data/variables/*.txt data/rules/*.json)
 set(EMBEDDED_CPP ${CMAKE_CURRENT_BINARY_DIR}/embedded_files.cpp)
 add_custom_command(
   OUTPUT ${EMBEDDED_CPP}
-  COMMAND embed ${EMBEDDED_CPP} ${VARIABLE_FILES}
-  DEPENDS embed ${VARIABLE_FILES})
+  COMMAND embed ${EMBEDDED_CPP} ${DATA_FILES}
+  DEPENDS embed ${DATA_FILES})
 
 # ---- the program ----
 file(GLOB SOURCES CONFIGURE_DEPENDS src/*.cpp src/core/*.cpp src/transitions/*.cpp)
 add_executable(Transition ${SOURCES} ${SCHEMA_CPP} ${EMBEDDED_CPP})
 target_include_directories(Transition PRIVATE src src/core)
 
-# ---- compares the .json rules with the functions ----
+# ---- checksums of many conversions, to compare two versions of the program ----
 set(NO_MAIN ${SOURCES})
 list(FILTER NO_MAIN EXCLUDE REGEX "src/main.cpp$")
-add_executable(compare_rules EXCLUDE_FROM_ALL tools/compare_rules.cpp ${NO_MAIN} ${SCHEMA_CPP} ${EMBEDDED_CPP})
-target_include_directories(compare_rules PRIVATE src src/core)
+add_executable(snapshot EXCLUDE_FROM_ALL tools/snapshot.cpp ${NO_MAIN} ${SCHEMA_CPP} ${EMBEDDED_CPP})
+target_include_directories(snapshot PRIVATE src src/core)

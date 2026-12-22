@@ -10,14 +10,11 @@ class V9_1_0_to_V9_2_0 final : public Transition
 public:
     V9_1_0_to_V9_2_0() : Transition("9.1.0", "9.2.0")
     {
-        on("Foundation:Kiva", &This::foundationKiva);
-        on("RunPeriod", &This::runPeriod);
-        on("Schedule:File", &This::scheduleFile);
-        on("Table:MultiVariableLookup", &This::tableMultiVariableLookup);
-        on("Table:OneIndependentVariable", &This::tableOneIndependentVariable);
-        on("Table:TwoIndependentVariables", &This::tableTwoIndependentVariables);
-        on("ThermalStorage:Ice:Detailed", &This::thermalStorageIceDetailed);
-        on("ZoneHVAC:EquipmentList", &This::zoneHVACEquipmentList);
+        custom("runPeriod", &This::runPeriod);
+        custom("tableMultiVariableLookup", &This::tableMultiVariableLookup);
+        custom("tableOneIndependentVariable", &This::tableOneIndependentVariable);
+        custom("tableTwoIndependentVariables", &This::tableTwoIndependentVariables);
+        custom("zoneHVACEquipmentList", &This::zoneHVACEquipmentList);
     }
 
 private:
@@ -43,15 +40,6 @@ private:
         display("Processing IDF -- RunPeriod preprocessing complete.");
     }
 
-    // Foundation:Kiva
-    void foundationKiva()
-    {
-        out[1] = in[1];
-        out[2] = "";
-        out(3, nFields + 1) = in(2, nFields);
-        ++nFields;
-    }
-
     // RunPeriod
     void runPeriod()
     {
@@ -70,16 +58,6 @@ private:
                 potentialRunPeriodName = cut("RUNPERIOD " + trimDigits(iterateRunPeriod), 20);
             }
             out[1] = potentialRunPeriodName;
-        }
-    }
-
-    // Schedule:File
-    void scheduleFile()
-    {
-        copyUnchanged();
-        if (same(in[7], "FIXED")) {
-            changed = true;
-            out[7] = "SPACE";
         }
     }
 
@@ -165,28 +143,6 @@ private:
         List<Text> value(oldValue.size());
         for (int i = 0; i < oldValue.size(); ++i) value[xOrder[i] * y.size() + yOrder[i] + 1] = oldValue[i + 1];
         lookup(in[13], 8, in[12], value);
-    }
-
-    // ThermalStorage:Ice:Detailed
-    void thermalStorageIceDetailed()
-    {
-        out(1, 5) = in(1, 5);
-        if (same(in[6], "QUADRATICLINEAR")) {
-            out[6] = "FractionDischargedLMTD";
-        } else if (same(in[6], "CUBICLINEAR")) {
-            out[6] = "LMTDMassFlow";
-        } else {
-            out[6] = in[6];
-        }
-        out[7] = in[7];
-        if (same(in[8], "QUADRATICLINEAR")) {
-            out[8] = "FractionChargedLMTD";
-        } else if (same(in[8], "CUBICLINEAR")) {
-            out[8] = "LMTDMassFlow";
-        } else {
-            out[8] = in[8];
-        }
-        out(9, nFields) = in(9, nFields);
     }
 
     // ZoneHVAC:EquipmentList

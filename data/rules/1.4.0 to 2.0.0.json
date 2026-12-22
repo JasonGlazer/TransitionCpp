@@ -21,27 +21,7 @@
       ],
       "changed": false
     },
-    {
-      "object": "BUILDING",
-      "changes": [
-        {
-          "when": {"count": "== 8"},
-          "then": [
-            {"changed": true},
-            {
-              "when": {"field": 8, "is": "YES"},
-              "then": [
-                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
-                {"set": 8, "value": ""},
-                {"length": 7}
-              ],
-              "else": [{"when": {"field": 8, "is": "NO"}, "then": [{"set": 8, "value": ""}, {"length": 7}]}]
-            }
-          ]
-        }
-      ],
-      "changed": false
-    },
+    {"object": "BUILDING", "custom": "building"},
     {
       "object": ["CHILLER:COMBUSTION TURBINE", "CHILLER:ELECTRIC", "CHILLER:ENGINEDRIVEN"],
       "cases": [
@@ -241,7 +221,10 @@
         }
       ]
     },
-    {"object": "CoilPerformance:DX:CoolingBypassFactorEmpirical", "custom": "coilPerformanceDxCoolingBypassFactorEmpirical"},
+    {
+      "object": "CoilPerformance:DX:CoolingBypassFactorEmpirical",
+      "custom": "coilPerformanceDxCoolingBypassFactorEmpirical"
+    },
     {
       "object": "COMPRESSOR RACK:REFRIGERATED CASE",
       "changes": [
@@ -297,7 +280,14 @@
             {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
             {
               "object": "SCHEDULE:COMPACT",
-              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "0"]
+              "fields": [
+                "{field 5}",
+                "{field 5} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "0"
+              ]
             }
           ]
         },
@@ -318,7 +308,14 @@
             {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
             {
               "object": "SCHEDULE:COMPACT",
-              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "1"]
+              "fields": [
+                "{field 5}",
+                "{field 5} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "1"
+              ]
             }
           ]
         },
@@ -337,82 +334,7 @@
         }
       ]
     },
-    {
-      "object": "UNIT VENTILATOR",
-      "changes": [
-        {
-          "remove": 3,
-          "name": ["air inlet node", "air outlet node", "post-fan air node (inlet to heating coil)", "fan name"],
-          "fields": 4
-        },
-        {
-          "remove": 5,
-          "name": [
-            "Minimum Outside Air Schedule Name",
-            "maximum outside air fraction or temperature schedule",
-            "outside air node",
-            "outside air relief node",
-            "post-\"mixing box\" node (inlet to coils)",
-            "maximum outside air flow rate"
-          ],
-          "fields": 6
-        },
-        {
-          "insert": 6,
-          "name": [
-            "Minimum Outside Air Schedule Name",
-            "maximum outside air flow rate",
-            "maximum outside air fraction or temperature schedule",
-            "air inlet node",
-            "air outlet node",
-            "post-fan air node",
-            "outside air node",
-            "outside air relief node",
-            "post-\"mixing box\" node",
-            "fan name",
-            "coil option"
-          ],
-          "value": [
-            "{old 9}",
-            "{old 14}",
-            "{old 10}",
-            "{old 3}",
-            "{old 4}",
-            "{old 5}",
-            "{old 11}",
-            "{old 12}",
-            "{old 13}",
-            "{old 6}",
-            ""
-          ]
-        },
-        {"remove": 19, "name": ["maximum hot water flow", "minimum hot water flow"], "fields": 2},
-        {
-          "remove": 21,
-          "name": [
-            "cooling coil name",
-            "cooling coil availability schedule",
-            "maximum cold water flow",
-            "minimum cold water flow",
-            "cold water control node",
-            "Cooling Convergence Tolerance"
-          ],
-          "fields": 6
-        },
-        {
-          "insert": 22,
-          "name": ["cooling coil name", "cold water control node", "Cooling Convergence Tolerance"],
-          "value": ["{old 22}", "{old 26}", "{old 27}"]
-        },
-        {"length": 24},
-        {
-          "when": {"not": {"field": "old 28", "is": ""}},
-          "then": [{"set": 16, "name": "coil option", "value": "Heating and Cooling"}],
-          "else": [{"set": 16, "name": "coil option", "value": "Heating"}]
-        }
-      ],
-      "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{field 9}", "-1"]}]
-    },
+    {"object": "UNIT VENTILATOR", "custom": "unitVentilator"},
     {
       "object": "UNITARYSYSTEM:BLOWTHRU:HEATONLY",
       "cases": [
@@ -433,7 +355,14 @@
             {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
             {
               "object": "SCHEDULE:COMPACT",
-              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "0"]
+              "fields": [
+                "{field 5}",
+                "{field 5} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "0"
+              ]
             }
           ]
         },
@@ -454,7 +383,14 @@
             {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
             {
               "object": "SCHEDULE:COMPACT",
-              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "1"]
+              "fields": [
+                "{field 5}",
+                "{field 5} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "1"
+              ]
             }
           ]
         },
@@ -523,12 +459,20 @@
         {"insert": 8, "name": "outside air flow per zone area", "value": "0.0"},
         {
           "insert": 13,
-          "name": ["cooling min air flow per zone area", "cooling min air flow", "cooling min air flow fraction"],
+          "name": [
+            "cooling min air flow per zone area",
+            "cooling min air flow",
+            "cooling min air flow fraction"
+          ],
           "value": ["  ", "  ", "  "]
         },
         {
           "insert": 18,
-          "name": ["heating max air flow per zone area", "heating max air flow", "heating max air flow fraction"],
+          "name": [
+            "heating max air flow per zone area",
+            "heating max air flow",
+            "heating max air flow fraction"
+          ],
           "value": ["  ", "  ", "  "]
         },
         {"length": 20}

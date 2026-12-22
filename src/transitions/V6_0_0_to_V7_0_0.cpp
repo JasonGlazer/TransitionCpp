@@ -10,49 +10,20 @@ class V6_0_0_to_V7_0_0 final : public Transition
 public:
     V6_0_0_to_V7_0_0() : Transition("6.0.0", "7.0.0")
     {
-        on("AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass", &This::airLoopHVACUnitaryHeatCoolVAVChangeoverBypass);
-        on("AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed", &This::airLoopHVACUnitaryHeatPumpAirToAirMultiSpeed);
-        on("Boiler:HotWater", &This::boilerHotWater);
-        on("Chiller:Absorption", &This::chillerElectricEir);
-        on("Chiller:Absorption:Indirect", &This::chillerElectricEir);
-        on("Chiller:CombustionTurbine", &This::chillerElectricEir);
-        on("Chiller:ConstantCOP", &This::chillerElectricEir);
-        on("Chiller:Electric", &This::chillerElectricEir);
-        on("Chiller:Electric:EIR", &This::chillerElectricEir);
-        on("Chiller:Electric:ReformulatedEIR", &This::chillerElectricEir);
-        on("Chiller:EngineDriven", &This::chillerElectricEir);
-        on("ChillerHeater:Absorption:DirectFired", &This::chillerElectricEir);
-        on("Coil:Cooling:WaterToAirHeatPump:ParameterEstimation", &This::coilCoolingWaterToAirHeatPumpParameterEstimation);
-        on("Coil:Heating:WaterToAirHeatPump:ParameterEstimation", &This::coilHeatingWaterToAirHeatPumpParameterEstimation);
-        on("CondenserLoop", &This::condenserLoop);
-        on("Controller:MechanicalVentilation", &This::controllerMechanicalVentilation);
-        on("FluidCooler:SingleSpeed", &This::fluidCoolerSingleSpeed);
-        on("FluidCooler:TwoSpeed", &This::fluidCoolerTwoSpeed);
-        on("FluidProperties:GlycolConcentrations", &This::fluidPropertiesGlycolConcentrations);
-        on("FluidProperties:Names", &This::fluidPropertiesNames);
-        on("GroundHeatExchanger:Pond", &This::groundHeatExchangerPond);
-        on("GroundHeatExchanger:Surface", &This::groundHeatExchangerSurface);
-        on("GroundHeatExchanger:Vertical", &This::groundHeatExchangerVertical);
-        on("HeatExchanger:Hydronic", &This::heatExchangerHydronic);
-        on("HeatExchanger:Plate", &This::heatExchangerPlate);
-        on("HeatExchanger:WatersideEconomizer", &This::heatExchangerWatersideEconomizer);
-        on("HVACTemplate:System:Unitary", &This::hvacTemplateSystemUnitary);
-        on("HVACTemplate:System:UnitaryHeatPump:AirToAir", &This::hvacTemplateSystemUnitaryHeatPumpAirToAir);
-        on("HVACTemplate:System:VAV", &This::hvacTemplateSystemVav);
-        on("Pipe:Indoor", &This::pipeIndoor);
-        on("Pipe:Outdoor", &This::pipeOutdoor);
-        on("Pipe:Underground", &This::pipeUnderground);
-        on("PlantLoop", &This::plantLoop);
-        on("Sizing:Zone", &This::sizingZone);
-        on("Zone", &This::zone);
-        on("ZoneHVAC:FourPipeFanCoil", &This::zoneHVACFourPipeFanCoil);
-        on("ZoneHVAC:IdealLoadsAirSystem", &This::zoneHVACIdealLoadsAirSystem);
-        on("ZoneHVAC:PackagedTerminalAirConditioner", &This::zoneHVACPackagedTerminalAirConditioner);
-        on("ZoneHVAC:PackagedTerminalHeatPump", &This::zoneHVACPackagedTerminalHeatPump);
-        on("ZoneHVAC:UnitHeater", &This::zoneHVACUnitHeater);
-        on("ZoneHVAC:UnitVentilator", &This::zoneHVACUnitVentilator);
-        on("ZoneHVAC:WaterToAirHeatPump", &This::zoneHVACWaterToAirHeatPump);
-        on("ZoneHVAC:WindowAirConditioner", &This::zoneHVACWindowAirConditioner);
+        custom("airLoopHVACUnitaryHeatPumpAirToAirMultiSpeed", &This::airLoopHVACUnitaryHeatPumpAirToAirMultiSpeed);
+        custom("boilerHotWater", &This::boilerHotWater);
+        custom("chillerElectricEir", &This::chillerElectricEir);
+        custom("condenserLoop", &This::condenserLoop);
+        custom("controllerMechanicalVentilation", &This::controllerMechanicalVentilation);
+        custom("fluidPropertiesGlycolConcentrations", &This::fluidPropertiesGlycolConcentrations);
+        custom("fluidPropertiesNames", &This::fluidPropertiesNames);
+        custom("plantLoop", &This::plantLoop);
+        custom("sizingZone", &This::sizingZone);
+        custom("zoneHVACFourPipeFanCoil", &This::zoneHVACFourPipeFanCoil);
+        custom("zoneHVACIdealLoadsAirSystem", &This::zoneHVACIdealLoadsAirSystem);
+        custom("zoneHVACUnitHeater", &This::zoneHVACUnitHeater);
+        custom("zoneHVACUnitVentilator", &This::zoneHVACUnitVentilator);
+        custom("zoneHVACWindowAirConditioner", &This::zoneHVACWindowAirConditioner);
     }
 
 private:
@@ -901,15 +872,6 @@ private:
         }
     }
 
-    // AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass
-    void airLoopHVACUnitaryHeatCoolVAVChangeoverBypass()
-    {
-        out(1, 13) = in(1, 13);
-        out[14] = "OutdoorAir:Mixer";
-        out(15, nFields + 1) = in(14, nFields);
-        ++nFields;
-    }
-
     // AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed
     void airLoopHVACUnitaryHeatPumpAirToAirMultiSpeed()
     {
@@ -1111,34 +1073,6 @@ private:
         written();
     }
 
-    // Coil:Cooling:WaterToAirHeatPump:ParameterEstimation
-    void coilCoolingWaterToAirHeatPumpParameterEstimation()
-    {
-        out(1, 2) = in(1, 2);
-        if (!same(in[3], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(3) +
-                                   " is not Water.  Check the loop fluid type for Coil:Cooling:WaterToAirHeatPump:ParameterEstimation -  Name=\"" +
-                                   out[1] + "\": Fluid=\"" + in[3] + "\"");
-        }
-        out(3, nFields - 1) = in(4, nFields);
-        --nFields;
-    }
-
-    // Coil:Heating:WaterToAirHeatPump:ParameterEstimation
-    void coilHeatingWaterToAirHeatPumpParameterEstimation()
-    {
-        out(1, 2) = in(1, 2);
-        if (!same(in[3], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(3) +
-                                   " is not Water.  Check the loop fluid type for Coil:Heating:WaterToAirHeatPump:ParameterEstimation -  Name=\"" +
-                                   out[1] + "\": Fluid=\"" + in[3] + "\"");
-        }
-        out(3, nFields - 1) = in(4, nFields);
-        --nFields;
-    }
-
     // CondenserLoop
     void condenserLoop()
     {
@@ -1253,36 +1187,6 @@ private:
         written();
     }
 
-    // FluidCooler:SingleSpeed
-    void fluidCoolerSingleSpeed()
-    {
-        out(1, 12) = in(1, 12);
-        if (nFields >= 13) {
-            if (!same(in[13], "Water")) {
-                writeLine("! The Plant Fluid Type may have changed.");
-                message("Warning", oldObject.name(13) + " is not Water.  Check the loop fluid type for FluidCooler:SingleSpeed -  Name=\"" + out[1] +
-                                       "\": Fluid=\"" + in[13] + "\"");
-            }
-        }
-        if (nFields >= 15) out[13] = in[nFields];
-        nFields -= 2;
-    }
-
-    // FluidCooler:TwoSpeed
-    void fluidCoolerTwoSpeed()
-    {
-        out(1, 16) = in(1, 16);
-        if (nFields >= 17) {
-            if (!same(in[17], "Water")) {
-                writeLine("! The Plant Fluid Type may have changed.");
-                message("Warning", oldObject.name(17) + " is not Water.  Check the loop fluid type for FluidCooler:TwoSpeed -  Name=\"" + out[1] +
-                                       "\": Fluid=\"" + in[17] + "\"");
-            }
-        }
-        if (nFields >= 19) out[17] = in[nFields];
-        nFields -= 2;
-    }
-
     // FluidProperties:GlycolConcentrations
     void fluidPropertiesGlycolConcentrations()
     {
@@ -1312,153 +1216,6 @@ private:
             write(objectName, 2, out, newObject);
         }
         written();
-    }
-
-    // GroundHeatExchanger:Pond
-    void groundHeatExchangerPond()
-    {
-        out(1, 3) = in(1, 3);
-        if (!same(in[4], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(4) + " is not Water.  Check the loop fluid type for GroundHeatExchanger:Pond -  Name=\"" + out[1] +
-                                   "\": Fluid=\"" + in[4] + "\"");
-        }
-        out(4, nFields - 2) = in(6, nFields);
-        nFields -= 2;
-    }
-
-    // GroundHeatExchanger:Surface
-    void groundHeatExchangerSurface()
-    {
-        out(1, 4) = in(1, 4);
-        if (!same(in[5], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(5) + " is not Water.  Check the loop fluid type for GroundHeatExchanger:Surface -  Name=\"" + out[1] +
-                                   "\": Fluid=\"" + in[5] + "\"");
-        }
-        out(5, nFields - 1) = in(6, nFields);
-        --nFields;
-    }
-
-    // GroundHeatExchanger:Vertical
-    void groundHeatExchangerVertical()
-    {
-        out(1, 9) = in(1, 9);
-        out(10, 13) = in(11, 14);
-        out(14, nFields - 4) = in(18, nFields);
-        nFields -= 4;
-        // CASE('BOILER:HOTWATER')
-    }
-
-    // HeatExchanger:Hydronic
-    void heatExchangerHydronic()
-    {
-        out(1, 8) = in(1, 8);
-        if (!same(in[9], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(9) + " is not Water.  Check the condenser loop fluid type for HeatExchanger:Hydronic -  Name=\"" +
-                                   out[1] + "\": Fluid=\"" + in[9] + "\"");
-        }
-        if (!same(in[10], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(10) + " is not Water.  Check the plant loop fluid type for HeatExchanger:Hydronic -  Name=\"" + out[1] +
-                                   "\": Fluid=\"" + in[10] + "\"");
-        }
-        out(9, nFields - 2) = in(11, nFields);
-        nFields -= 2;
-    }
-
-    // HeatExchanger:Plate
-    void heatExchangerPlate()
-    {
-        out(1, 7) = in(1, 7);
-        if (!same(in[8], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(8) + " is not Water.  Check the condenser loop fluid type for HeatExchanger:Plate -  Name=\"" + out[1] +
-                                   "\": Fluid=\"" + in[8] + "\"");
-        }
-        if (!same(in[9], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(9) + " is not Water.  Check the plant loop fluid type for HeatExchanger:Plate -  Name=\"" + out[1] +
-                                   "\": Fluid=\"" + in[9] + "\"");
-        }
-        out(8, nFields - 2) = in(10, nFields);
-        nFields -= 2;
-    }
-
-    // HeatExchanger:WatersideEconomizer
-    void heatExchangerWatersideEconomizer()
-    {
-        out(1, 7) = in(1, 7);
-        if (!same(in[8], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(8) + " is not Water.  Check the plant loop fluid type for HeatExchanger:Plate -  Name=\"" + out[1] +
-                                   "\": Fluid=\"" + in[8] + "\"");
-        }
-        if (!same(in[9], "Water")) {
-            writeLine("! The Plant Fluid Type may have changed.");
-            message("Warning", oldObject.name(9) + " is not Water.  Check the plant loop fluid type for HeatExchanger:Plate -  Name=\"" + out[1] +
-                                   "\": Fluid=\"" + in[9] + "\"");
-        }
-        out(8, nFields - 2) = in(10, nFields);
-        nFields -= 2;
-    }
-
-    // HVACTemplate:System:Unitary
-    void hvacTemplateSystemUnitary()
-    {
-        out(1, 11) = in(1, 11);
-        out[12] = "";
-        out(13, 17) = in(12, 16);
-        out[18] = "";
-        out(19, 29) = in(17, 27);
-        out[30] = "";
-        out(31, 47) = in(28, 44);
-        nFields = 47;
-    }
-
-    // HVACTemplate:System:UnitaryHeatPump:AirToAir
-    void hvacTemplateSystemUnitaryHeatPumpAirToAir()
-    {
-        out(1, 14) = in(1, 14);
-        out[15] = "";
-        out(16, 20) = in(15, 19);
-        out[21] = "";
-        out(22, 56) = in(20, 54);
-        nFields = 56;
-    }
-
-    // HVACTemplate:System:VAV
-    void hvacTemplateSystemVav()
-    {
-        out(1, 33) = in(1, 33);
-        out[34] = "";
-        out(35, 54) = in(34, 53);
-        nFields = 54;
-    }
-
-    // Pipe:Indoor
-    void pipeIndoor()
-    {
-        out(1, 4) = in(1, 4);
-        if (nFields > 5) out(5, nFields - 1) = in(6, nFields);
-        --nFields;
-    }
-
-    // Pipe:Outdoor
-    void pipeOutdoor()
-    {
-        out(1, 4) = in(1, 4);
-        if (nFields > 5) out(5, nFields - 1) = in(6, nFields);
-        --nFields;
-    }
-
-    // Pipe:Underground
-    void pipeUnderground()
-    {
-        out(1, 4) = in(1, 4);
-        if (nFields > 5) out(5, nFields - 1) = in(6, nFields);
-        --nFields;
     }
 
     // PlantLoop
@@ -1501,19 +1258,6 @@ private:
         nFields = 5;
         write();
         written();
-    }
-
-    // Zone
-    void zone()
-    {
-        if (nFields > 9) {
-            out(1, 9) = in(1, 9);
-            out[10] = "autocalculate";
-            out(11, nFields + 1) = in(10, nFields);
-            ++nFields;
-        } else {
-            copyFields();
-        }
     }
 
     // ZoneHVAC:FourPipeFanCoil
@@ -1604,24 +1348,6 @@ private:
         written();
     }
 
-    // ZoneHVAC:PackagedTerminalAirConditioner
-    void zoneHVACPackagedTerminalAirConditioner()
-    {
-        out(1, 4) = in(1, 4);
-        out[5] = "OutdoorAir:Mixer";
-        out(6, nFields + 1) = in(5, nFields);
-        ++nFields;
-    }
-
-    // ZoneHVAC:PackagedTerminalHeatPump
-    void zoneHVACPackagedTerminalHeatPump()
-    {
-        out(1, 4) = in(1, 4);
-        out[5] = "OutdoorAir:Mixer";
-        out(6, nFields + 1) = in(5, nFields);
-        ++nFields;
-    }
-
     // ZoneHVAC:UnitHeater
     void zoneHVACUnitHeater()
     {
@@ -1677,15 +1403,6 @@ private:
         }
         if (nFields >= 25) out(22, 23) = in(24, 25);
         nFields = std::min(nFields, 23);
-    }
-
-    // ZoneHVAC:WaterToAirHeatPump
-    void zoneHVACWaterToAirHeatPump()
-    {
-        out(1, 4) = in(1, 4);
-        out[5] = "OutdoorAir:Mixer";
-        out(6, nFields + 1) = in(5, nFields);
-        ++nFields;
     }
 
     // ZoneHVAC:WindowAirConditioner

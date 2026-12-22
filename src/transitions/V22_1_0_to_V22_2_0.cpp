@@ -10,27 +10,11 @@ class V22_1_0_to_V22_2_0 final : public Transition
 public:
     V22_1_0_to_V22_2_0() : Transition("22.1.0", "22.2.0")
     {
-        on("Coil:Cooling:DX:CurveFit:Speed", &This::coilCoolingDxCurveFitSpeed);
-        on("Coil:Cooling:DX:MultiSpeed", &This::coilCoolingDxMultiSpeed);
-        on("Coil:Cooling:DX:SingleSpeed", &This::coilCoolingDxSingleSpeed);
-        on("Coil:Cooling:WaterToAirHeatPump:EquationFit", &This::coilCoolingWaterToAirHeatPumpEquationFit);
-        on("Coil:Heating:DX:MultiSpeed", &This::coilHeatingDxMultiSpeed);
-        on("Coil:Heating:DX:SingleSpeed", &This::coilHeatingDxSingleSpeed);
-        on("Coil:Heating:WaterToAirHeatPump:EquationFit", &This::coilHeatingWaterToAirHeatPumpEquationFit);
-        on("FuelFactors", &This::fuelFactors);
-        on("Space", &This::space);
+        custom("coilCoolingDxMultiSpeed", &This::coilCoolingDxMultiSpeed);
+        custom("coilHeatingDxMultiSpeed", &This::coilHeatingDxMultiSpeed);
     }
 
 private:
-    // Coil:Cooling:DX:CurveFit:Speed
-    void coilCoolingDxCurveFitSpeed()
-    {
-        out(1, 8) = in(1, 8);
-        out[9] = ""; // new 2023 rated field
-        out(10, nFields + 1) = in(9, nFields);
-        ++nFields;
-    }
-
     // Coil:Cooling:DX:MultiSpeed
     void coilCoolingDxMultiSpeed()
     {
@@ -59,28 +43,6 @@ private:
         }
     }
 
-    // Coil:Cooling:DX:SingleSpeed
-    void coilCoolingDxSingleSpeed()
-    {
-        out(1, 7) = in(1, 7);
-        out[8] = ""; // new 2023 rated field
-        out(9, nFields + 1) = in(8, nFields);
-        ++nFields;
-    }
-
-    // Coil:Cooling:WaterToAirHeatPump:EquationFit
-    void coilCoolingWaterToAirHeatPumpEquationFit()
-    {
-        out(1, 10) = in(1, 10);
-        out[11] = "30.0";
-        out[12] = "27.0";
-        out[13] = "19.0";
-        out(14, nFields + 3) = in(11, nFields);
-        nFields += 3;
-        warning("For " + objectName +
-                ", rated temperature from ISO 13256-1:1988 for water loop application are used, make sure that they align with your application.");
-    }
-
     // Coil:Heating:DX:MultiSpeed
     void coilHeatingDxMultiSpeed()
     {
@@ -107,45 +69,6 @@ private:
         if (nFields >= 55) { // Only do speed 4 if we have that many input args
             ++nFields;
         }
-    }
-
-    // Coil:Heating:DX:SingleSpeed
-    void coilHeatingDxSingleSpeed()
-    {
-        out(1, 5) = in(1, 5);
-        out[6] = ""; // new 2023 rated field
-        out(7, nFields + 1) = in(6, nFields);
-        ++nFields;
-    }
-
-    // Coil:Heating:WaterToAirHeatPump:EquationFit
-    void coilHeatingWaterToAirHeatPumpEquationFit()
-    {
-        out(1, 9) = in(1, 9);
-        out[10] = "20.0";
-        out[11] = "20.0";
-        out[12] = "1.0";
-        out(13, nFields + 3) = in(10, nFields);
-        nFields += 3;
-        warning("For " + objectName +
-                ", rated temperature from ISO 13256-1:1988 for water loop application are used, make sure that they align with your application.");
-    }
-
-    // FuelFactors
-    void fuelFactors()
-    {
-        out[1] = in[1];
-        out(2, nFields - 2) = in(4, nFields);
-        nFields -= 2;
-    }
-
-    // Space
-    void space()
-    {
-        out(1, 2) = in(1, 2);
-        out(3, 4) = "autocalculate";
-        out(5, nFields + 2) = in(3, nFields);
-        nFields += 2;
     }
 };
 
