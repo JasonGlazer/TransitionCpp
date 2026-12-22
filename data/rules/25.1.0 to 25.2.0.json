@@ -1,0 +1,42 @@
+{
+  "from": "25.1.0",
+  "to": "25.2.0",
+  "rules": [
+    {
+      "object": "AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed",
+      "changes": [{"set": 12, "name": "DX Heating Coil Sizing Ratio", "value": ""}]
+    },
+    {
+      "object": [
+        "Coil:Cooling:DX:VariableSpeed",
+        "Coil:Cooling:WaterToAirHeatPump:EquationFit",
+        "Coil:Cooling:WaterToAirHeatPump:ParameterEstimation",
+        "Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit",
+        "Coil:Heating:DX:VariableSpeed",
+        "Coil:Heating:WaterToAirHeatPump:EquationFit",
+        "Coil:Heating:WaterToAirHeatPump:ParameterEstimation",
+        "Coil:Heating:WaterToAirHeatPump:VariableSpeedEquationFit",
+        "Coil:WaterHeating:AirToWaterHeatPump:Pumped",
+        "Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed",
+        "Coil:WaterHeating:AirToWaterHeatPump:Wrapped"
+      ],
+      "changes": [{"insert": 2, "name": "Availability Schedule Name", "value": ""}]
+    },
+    {
+      "object": "GroundHeatExchanger:System",
+      "cases": [
+        {
+          "when": {"count": "> 10"},
+          "changes": [
+            {
+              "insert": 11,
+              "name": ["GHE:Vertical:Sizing Object Type", "GHE:Vertical:Sizing Object Name"],
+              "value": ["", ""]
+            }
+          ]
+        },
+        {"changed": false}
+      ]
+    }
+  ]
+}

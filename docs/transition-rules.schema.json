@@ -1,0 +1,1243 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "EnergyPlus transition rules",
+ "description": "What changes in an input file from one EnergyPlus version to the next.  See rules.md.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "from",
+  "to",
+  "rules"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "from": {
+   "$ref": "#/$defs/version"
+  },
+  "to": {
+   "$ref": "#/$defs/version"
+  },
+  "values": {
+   "description": "Tables of replacements that several rules use",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "$ref": "#/$defs/template"
+    }
+   }
+  },
+  "rules": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/rule"
+   }
+  }
+ },
+ "$defs": {
+  "version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "template": {
+   "type": "string",
+   "description": "Text; {old 3} is field 3 of the old object, {field 3} of the new one, {default 3} its default value"
+  },
+  "field": {
+   "oneOf": [
+    {
+     "type": "integer",
+     "minimum": 1
+    },
+    {
+     "type": "string",
+     "pattern": "^(last|\\+\\d+)$"
+    }
+   ]
+  },
+  "fieldRange": {
+   "oneOf": [
+    {
+     "type": "integer",
+     "minimum": 1
+    },
+    {
+     "type": "string",
+     "pattern": "^(last|\\+\\d+|\\d+-\\d+)$"
+    }
+   ]
+  },
+  "fieldOrOld": {
+   "oneOf": [
+    {
+     "type": "integer",
+     "minimum": 1
+    },
+    {
+     "type": "string",
+     "pattern": "^(last|(old )?\\+?\\d+)$"
+    }
+   ]
+  },
+  "rule": {
+   "type": "object",
+   "required": [
+    "object"
+   ],
+   "properties": {
+    "object": {
+     "description": "One object, or a list of objects that change in the same way",
+     "type": [
+      "string",
+      "array"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "rename": {
+     "type": "string",
+     "description": "new name of the object"
+    },
+    "definition": {
+     "type": "string",
+     "description": "use the fields of this object, but keep the name"
+    },
+    "delete": {
+     "const": true,
+     "description": "leave the object out"
+    },
+    "changes": {
+     "$ref": "#/$defs/changes"
+    },
+    "changed": {
+     "type": "boolean",
+     "description": "false: only counts as changed if one of the changes says so"
+    },
+    "keep": {
+     "const": false,
+     "description": "write only the objects in \"create\""
+    },
+    "create": {
+     "$ref": "#/$defs/newObjects"
+    },
+    "createBefore": {
+     "$ref": "#/$defs/newObjects"
+    },
+    "cases": {
+     "description": "The first case whose condition is true is used",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "when": {
+        "$ref": "#/$defs/condition"
+       },
+       "rename": {
+        "type": "string",
+        "description": "new name of the object"
+       },
+       "definition": {
+        "type": "string",
+        "description": "use the fields of this object, but keep the name"
+       },
+       "delete": {
+        "const": true,
+        "description": "leave the object out"
+       },
+       "changes": {
+        "$ref": "#/$defs/changes"
+       },
+       "changed": {
+        "type": "boolean",
+        "description": "false: only counts as changed if one of the changes says so"
+       },
+       "keep": {
+        "const": false,
+        "description": "write only the objects in \"create\""
+       },
+       "create": {
+        "$ref": "#/$defs/newObjects"
+       },
+       "createBefore": {
+        "$ref": "#/$defs/newObjects"
+       }
+      }
+     }
+    },
+    "custom": {
+     "type": "string",
+     "description": "The change is made by this function in the program"
+    }
+   },
+   "additionalProperties": false,
+   "minProperties": 2
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "description": "Insert one or more fields here; the later ones move up",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "insert",
+       "value"
+      ],
+      "properties": {
+       "insert": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "value": {
+        "oneOf": [
+         {
+          "$ref": "#/$defs/template"
+         },
+         {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/template"
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "description": "Remove fields; the later ones move down",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "remove"
+      ],
+      "properties": {
+       "remove": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "fields": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     },
+     {
+      "description": "Give a field (or a range \"4-7\", or \"last\") a value",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "set",
+       "value"
+      ],
+      "properties": {
+       "set": {
+        "$ref": "#/$defs/fieldRange"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "value": {
+        "$ref": "#/$defs/template"
+       }
+      }
+     },
+     {
+      "description": "If the field has one of these values, replace it.  Upper and lower case are the same.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "replace",
+       "values"
+      ],
+      "properties": {
+       "replace": {
+        "$ref": "#/$defs/field"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "values": {
+        "oneOf": [
+         {
+          "type": "object",
+          "additionalProperties": {
+           "$ref": "#/$defs/template"
+          }
+         },
+         {
+          "type": "string",
+          "description": "a table in \"values\", or \"object names\""
+         }
+        ]
+       },
+       "every": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "also each n-th field after this one"
+       },
+       "changed": {
+        "const": true
+       }
+      }
+     },
+     {
+      "description": "Multiply a number",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "multiply",
+       "by",
+       "ifNotNumber"
+      ],
+      "properties": {
+       "multiply": {
+        "$ref": "#/$defs/field"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "by": {
+        "type": "number"
+       },
+       "ifNotNumber": {
+        "$ref": "#/$defs/changes"
+       },
+       "then": {
+        "$ref": "#/$defs/changes"
+       }
+      }
+     },
+     {
+      "description": "Divide a number",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "divide",
+       "by",
+       "ifNotNumber"
+      ],
+      "properties": {
+       "divide": {
+        "$ref": "#/$defs/field"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "by": {
+        "type": "number"
+       },
+       "ifNotNumber": {
+        "$ref": "#/$defs/changes"
+       },
+       "then": {
+        "$ref": "#/$defs/changes"
+       }
+      }
+     },
+     {
+      "description": "Add a number",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "add",
+       "by",
+       "ifNotNumber"
+      ],
+      "properties": {
+       "add": {
+        "$ref": "#/$defs/field"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "by": {
+        "type": "number"
+       },
+       "ifNotNumber": {
+        "$ref": "#/$defs/changes"
+       },
+       "then": {
+        "$ref": "#/$defs/changes"
+       }
+      }
+     },
+     {
+      "description": "All fields of the new object, in order.  \"{old 3-7}\" is a run of old fields, \"{old 9-}\" all the rest.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "layout"
+      ],
+      "properties": {
+       "layout": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/template"
+        }
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "The number of fields is now exactly this",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "length"
+      ],
+      "properties": {
+       "length": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "... at least this",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atLeast"
+      ],
+      "properties": {
+       "atLeast": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "... at most this",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atMost"
+      ],
+      "properties": {
+       "atMost": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "... this many more or fewer",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "adjustLength"
+      ],
+      "properties": {
+       "adjustLength": {
+        "type": "integer"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Fill with the default values up to this field, or up to the minimum number of fields",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fillDefaults"
+      ],
+      "properties": {
+       "fillDefaults": {
+        "oneOf": [
+         {
+          "type": "integer",
+          "minimum": 1
+         },
+         {
+          "const": "minimum"
+         }
+        ]
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Take blank fields off the end, down to this field",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "trimBlanks"
+      ],
+      "properties": {
+       "trimBlanks": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Changes that depend on a condition",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "when",
+       "then"
+      ],
+      "properties": {
+       "when": {
+        "$ref": "#/$defs/condition"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "then": {
+        "$ref": "#/$defs/changes"
+       },
+       "else": {
+        "$ref": "#/$defs/changes"
+       }
+      }
+     },
+     {
+      "description": "Changes for a group of fields that repeats.  In \"do\", \"+0\" is the first field of the group.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "forEach",
+       "do"
+      ],
+      "properties": {
+       "forEach": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "from",
+         "every"
+        ],
+        "properties": {
+         "from": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "every": {
+          "type": "integer",
+          "minimum": 1
+         }
+        }
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "do": {
+        "$ref": "#/$defs/changes"
+       }
+      }
+     },
+     {
+      "description": "Look up object number n of a type; use it as {name.alpha 1} or {name.number 2}",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "find",
+       "number",
+       "as"
+      ],
+      "properties": {
+       "find": {
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "number": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "as": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "description": "Make a name that is not used yet; use it as {name}",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "uniqueName",
+       "base",
+       "suffix"
+      ],
+      "properties": {
+       "uniqueName": {
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "base": {
+        "$ref": "#/$defs/template"
+       },
+       "suffix": {
+        "type": "string"
+       },
+       "suffixFirst": {
+        "const": true
+       }
+      }
+     },
+     {
+      "description": "Remember a value; use it as {name}",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "let",
+       "value"
+      ],
+      "properties": {
+       "let": {
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "value": {
+        "$ref": "#/$defs/template"
+       }
+      }
+     },
+     {
+      "description": "Add one to a counter; use it as {counter name}",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "count"
+      ],
+      "properties": {
+       "count": {
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "The field is the name of an output variable or meter",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "outputName",
+       "kind"
+      ],
+      "properties": {
+       "outputName": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "kind": {
+        "enum": [
+         "Variable",
+         "Meter",
+         "TimeBin",
+         "Other"
+        ]
+       }
+      }
+     },
+     {
+      "description": "This field and each n-th field after it are such names",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "outputNames",
+       "kind",
+       "every"
+      ],
+      "properties": {
+       "outputNames": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "kind": {
+        "enum": [
+         "Monthly",
+         "CustomMeter",
+         "DecrementMeter"
+        ]
+       },
+       "every": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     },
+     {
+      "description": "Whether the object counts as changed",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "changed"
+      ],
+      "properties": {
+       "changed": {
+        "type": "boolean"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Give the object another name",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "rename"
+      ],
+      "properties": {
+       "rename": {
+        "type": "string"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Add an Output:PreprocessorMessage object",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "message",
+       "severity"
+      ],
+      "properties": {
+       "message": {
+        "$ref": "#/$defs/template"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       },
+       "severity": {
+        "enum": [
+         "Warning",
+         "Severe",
+         "Fatal",
+         "Information"
+        ]
+       }
+      }
+     },
+     {
+      "description": "Write a line to the new file",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "comment"
+      ],
+      "properties": {
+       "comment": {
+        "$ref": "#/$defs/template"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Show a warning",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "warning"
+      ],
+      "properties": {
+       "warning": {
+        "$ref": "#/$defs/template"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Show an error",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "severe"
+      ],
+      "properties": {
+       "severe": {
+        "$ref": "#/$defs/template"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "description": "Next line of a warning or error",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "detail"
+      ],
+      "properties": {
+       "detail": {
+        "$ref": "#/$defs/template"
+       },
+       "name": {
+        "description": "Name of the field, for the reader",
+        "type": [
+         "string",
+         "array"
+        ],
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "newObjects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "object",
+     "fields"
+    ],
+    "properties": {
+     "object": {
+      "type": "string"
+     },
+     "when": {
+      "$ref": "#/$defs/condition"
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/valueOrChoice"
+      }
+     }
+    }
+   }
+  },
+  "valueOrChoice": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/template"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "when",
+      "then",
+      "else"
+     ],
+     "properties": {
+      "when": {
+       "$ref": "#/$defs/condition"
+      },
+      "then": {
+       "$ref": "#/$defs/valueOrChoice"
+      },
+      "else": {
+       "$ref": "#/$defs/valueOrChoice"
+      }
+     }
+    }
+   ]
+  },
+  "condition": {
+   "oneOf": [
+    {
+     "description": "All are true",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "all"
+     ],
+     "properties": {
+      "all": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/condition"
+       }
+      }
+     }
+    },
+    {
+     "description": "At least one is true",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "any"
+     ],
+     "properties": {
+      "any": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/condition"
+       }
+      }
+     }
+    },
+    {
+     "description": "It is not true",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "not"
+     ],
+     "properties": {
+      "not": {
+       "$ref": "#/$defs/condition"
+      }
+     }
+    },
+    {
+     "description": "Number of fields, for example \">= 10\"",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "count"
+     ],
+     "properties": {
+      "count": {
+       "type": "string",
+       "pattern": "^(<|>|<=|>=|==|!=) -?[0-9.eE+-]+$"
+      }
+     }
+    },
+    {
+     "description": "The file is an .imf file, or has an .rvi file",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "file"
+     ],
+     "properties": {
+      "file": {
+       "enum": [
+        "imf",
+        "rvi"
+       ]
+      }
+     }
+    },
+    {
+     "description": "The field is this, or one of these.  \"\" is blank.",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "is"
+     ],
+     "properties": {
+      "field": {
+       "$ref": "#/$defs/fieldOrOld"
+      },
+      "text": {
+       "$ref": "#/$defs/template"
+      },
+      "exact": {
+       "const": true
+      },
+      "is": {
+       "oneOf": [
+        {
+         "$ref": "#/$defs/template"
+        },
+        {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/template"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "description": "The field starts with this",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "startsWith"
+     ],
+     "properties": {
+      "field": {
+       "$ref": "#/$defs/fieldOrOld"
+      },
+      "text": {
+       "$ref": "#/$defs/template"
+      },
+      "exact": {
+       "const": true
+      },
+      "startsWith": {
+       "$ref": "#/$defs/template"
+      }
+     }
+    },
+    {
+     "description": "The number in the field, for example \"== 0\"",
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "number"
+     ],
+     "properties": {
+      "field": {
+       "$ref": "#/$defs/fieldOrOld"
+      },
+      "text": {
+       "$ref": "#/$defs/template"
+      },
+      "exact": {
+       "const": true
+      },
+      "number": {
+       "type": "string",
+       "pattern": "^(<|>|<=|>=|==|!=) -?[0-9.eE+-]+$"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+  "from": "7.1.0",
+  "to": "7.2.0",
+  "rules": [
+    {
+      "object": "AirConditioner:VariableRefrigerantFlow",
+      "changes": [
+        {
+          "when": {"count": "<= 55"},
+          "then": [{"insert": 18, "name": "Rated Total Heating Capacity Sizing Ratio", "value": ""}],
+          "else": [
+            {"insert": 18, "name": "Rated Total Heating Capacity Sizing Ratio", "value": ""},
+            {
+              "insert": 58,
+              "name": ["Condenser Outlet Node Name", "Water Condenser Volume Flow Rate"],
+              "value": ["", ""]
+            },
+            {"adjustLength": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Coil:Cooling:DX:MultiSpeed",
+      "changes": [
+        {
+          "when": {"count": "<= 53"},
+          "then": [
+            {"insert": 22, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
+            {"insert": 41, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}
+          ],
+          "else": [
+            {
+              "when": {"count": "<= 71"},
+              "then": [
+                {"insert": 22, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
+                {"insert": 41, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
+                {"insert": 60, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}
+              ],
+              "else": [
+                {"insert": 22, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
+                {"insert": 41, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
+                {"insert": 60, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
+                {"insert": 79, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "Coil:Cooling:DX:TwoSpeed", "changes": [{"insert": 7, "name": "Unit Internal Static Air Pressure", "value": ""}]},
+    {
+      "object": "ConstructionProperty:UseHBAlgorithmCondFDDetailed",
+      "rename": "SurfaceProperty:HeatTransferAlgorithm:Construction",
+      "changes": [{"insert": 1, "name": ["Name", "Algorithm"], "value": ["", "ConductionFiniteDifference"]}, {"length": 3}]
+    },
+    {
+      "object": "ExternalInterface",
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Name of External Interface",
+          "values": {"FunctionalMockupUnit": "FunctionalMockupUnitImport"}
+        }
+      ]
+    },
+    {"object": "ExternalInterface:FunctionalMockupUnit", "custom": "externalInterfaceFunctionalMockupUnit"},
+    {"object": "ExternalInterface:FunctionalMockupUnit:From:Variable", "custom": "functionalMockupUnitFromVariable"},
+    {"object": "ExternalInterface:FunctionalMockupUnit:To:Actuator", "custom": "externalInterfaceFunctionalMockupUnitToActuator"},
+    {"object": "ExternalInterface:FunctionalMockupUnit:To:Schedule", "custom": "externalInterfaceFunctionalMockupUnitToSchedule"},
+    {"object": "ExternalInterface:FunctionalMockupUnit:To:Variable", "custom": "functionalMockupUnitToVariable"},
+    {
+      "object": "HeatBalanceAlgorithm",
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Algorithm",
+          "values": {"ConductionFiniteDifferenceSimplified": "ConductionTransferFunction"},
+          "changed": true
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Sizing:Zone",
+      "changes": [
+        {
+          "insert": 2,
+          "name": "Zone Cooling Design Supply Air Temperature Input Method",
+          "value": "SupplyAirTemperature"
+        },
+        {
+          "insert": 4,
+          "name": [
+            "Zone Cooling Design Supply Air Temperature Difference",
+            "Zone Heating Design Supply Air Temperature Input Method"
+          ],
+          "value": ["", "SupplyAirTemperature"]
+        },
+        {"insert": 7, "name": "Zone Heating Design Supply Air Temperature Difference", "value": ""}
+      ]
+    },
+    {
+      "object": "SurfaceContaminantSourceAndSink:GenericContaminant:PressureDriven",
+      "rename": "SurfaceContaminantSourceAndSink:Generic:PressureDriven"
+    },
+    {
+      "object": "WindowMaterial:Gas",
+      "changes": [
+        {
+          "when": {"count": "> 4"},
+          "then": [
+            {
+              "when": {"count": "<= 5"},
+              "then": [{"insert": 6, "name": "Conductivity Coefficient C", "value": "0.0"}],
+              "else": [
+                {
+                  "when": {"count": "<= 7"},
+                  "then": [
+                    {"insert": 6, "name": "Conductivity Coefficient C", "value": "0.0"},
+                    {"insert": 9, "name": "Viscosity Coefficient C", "value": "0.0"}
+                  ],
+                  "else": [
+                    {"insert": 6, "name": "Conductivity Coefficient C", "value": "0.0"},
+                    {"insert": 9, "name": "Viscosity Coefficient C", "value": "0.0"},
+                    {"insert": 12, "name": "Specific Heat Coefficient C", "value": "0.0"}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "ZoneContaminantSourceAndSink:GenericContaminant:Constant",
+      "rename": "ZoneContaminantSourceAndSink:Generic:Constant"
+    },
+    {
+      "object": "ZoneContaminantSourceAndSink:GenericContaminant:CutoffModel",
+      "rename": "ZoneContaminantSourceAndSink:Generic:CutoffModel"
+    },
+    {
+      "object": "ZoneContaminantSourceAndSink:GenericContaminant:DecaySource",
+      "rename": "ZoneContaminantSourceAndSink:Generic:DecaySource"
+    },
+    {
+      "object": "ZoneContaminantSourceAndSink:GenericContaminant:DepositionRateSink",
+      "rename": "ZoneContaminantSourceAndSink:Generic:DepositionRateSink"
+    }
+  ]
+}

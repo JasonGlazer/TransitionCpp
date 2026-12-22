@@ -1,0 +1,93 @@
+{
+  "from": "1.1.1",
+  "to": "1.2.0",
+  "rules": [
+    {
+      "object": "AIR CONDITIONER:WINDOW:CYCLING",
+      "changes": [{"insert": 15, "name": "Cooling coil type", "value": "Unknown"}, {"length": 15}]
+    },
+    {
+      "object": "COIL:DX:CoolingBypassFactorEmpirical",
+      "changes": [
+        {
+          "replace": 14,
+          "name": "Supply Air Fan Operation Mode",
+          "values": {"VARFANVARCOMP": "ContFanCycComp", "VARFANUNLOADCOMP": "ContFanCycComp"},
+          "changed": true
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "CONDENSER LOOP",
+      "cases": [
+        {
+          "when": {
+            "any": [
+              {"field": "old 4", "is": "AIR", "exact": true},
+              {"field": "old 4", "is": "GROUND", "exact": true}
+            ]
+          },
+          "changed": false
+        },
+        {
+          "changes": [{"set": 4, "name": "Condenser Loop Temperature Setpoint Node or reference", "value": "{old 11}"}],
+          "create": [
+            {
+              "object": "SET POINT MANAGER:SCHEDULED",
+              "fields": ["{old 1} Setpoint Manager", "TEMP", "{old 4}", "{old 11}"]
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "DESICCANT DEHUMIDIFIER:SOLID", "custom": "desiccantDehumidifierSolid"},
+    {
+      "object": "ELECTRIC LOAD CENTER:GENERATORS",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Generator #1 Type",
+          "values": {"GENERATOR:PHOTOVOLTAICS": "GENERATOR:PV:EQUIVALENT ONE-DIODE"},
+          "every": 4
+        }
+      ]
+    },
+    {"object": "GENERATOR:PHOTOVOLTAICS", "rename": "GENERATOR:PV:EQUIVALENT ONE-DIODE"},
+    {
+      "object": "PLANT LOOP",
+      "changes": [{"set": 4, "name": "Loop Temperature Setpoint Node Name", "value": "{old 11}"}],
+      "create": [{"object": "SET POINT MANAGER:SCHEDULED", "fields": ["{old 1} Setpoint Manager", "TEMP", "{old 4}", "{old 11}"]}]
+    },
+    {"object": "WATERHEATER:SIMPLE", "rename": "WATER HEATER:SIMPLE"},
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

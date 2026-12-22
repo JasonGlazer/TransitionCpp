@@ -1,0 +1,139 @@
+{
+  "from": "1.2.1",
+  "to": "1.2.2",
+  "rules": [
+    {
+      "object": "BUILDING",
+      "changes": [
+        {
+          "when": {"count": "== 8"},
+          "then": [
+            {"changed": true},
+            {
+              "when": {"field": 8, "is": "YES"},
+              "then": [
+                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
+                {"set": 8, "name": "Calculate Solar Reflection From Exterior Surfaces", "value": ""},
+                {"length": 7}
+              ],
+              "else": [
+                {
+                  "when": {"field": 8, "is": "NO"},
+                  "then": [
+                    {
+                      "set": 8,
+                      "name": "Calculate Solar Reflection From Exterior Surfaces",
+                      "value": ""
+                    },
+                    {"length": 7}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "COIL:WaterToAirHP:Cooling",
+      "changes": [
+        {"insert": 3, "name": ["Source Side Fluid name", "Refrigerant Type"], "value": ["Water", "R22"]},
+        {
+          "insert": 7,
+          "name": [
+            "Nominal Time for Condensate Removal to Begin",
+            "Ratio of Initial Moisture Evaporation Rate and Steady-state Latent Capacity"
+          ],
+          "value": ["0", "0"]
+        },
+        {"set": 15, "name": "Parameter 1 (Load Side Outside Surface Heat Transfer Coefficient)", "value": "{old 13}"},
+        {"remove": 17, "name": "Parameter 3 (Load Side Outside Surface Heat Transfer Coefficient)"},
+        {"insert": 23, "name": "Parameter 9", "value": "{old 11}"},
+        {"length": 24}
+      ]
+    },
+    {
+      "object": "COIL:WaterToAirHP:Heating",
+      "changes": [
+        {"insert": 3, "name": ["Source Side Fluid name", "Refrigerant Type"], "value": ["Water", "R22"]},
+        {"remove": 13, "name": "Parameter 1 (Source Side Heat Transfer Coefficient)"},
+        {"insert": 20, "name": "Parameter 9", "value": "{old 11}"},
+        {"length": 21}
+      ]
+    },
+    {
+      "object": "DESICCANT DEHUMIDIFIER:SOLID",
+      "changes": [
+        {
+          "when": {"field": 7, "is": "LEAVING HUMRAT:BYPASS", "exact": true},
+          "then": [
+            {"changed": true},
+            {"set": 7, "name": "Control Type", "value": "FIXED LEAVING HUMRAT SETPOINT:BYPASS"}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "DOMESTIC HOT WATER",
+      "changes": [
+        {"set": 4, "name": "Peak Volumetric Flow Rate", "value": "1.0"},
+        {"set": 5, "name": "Flow Rate Fraction Schedule", "value": "{old 1}:FRF Sch"},
+        {"length": 6}
+      ],
+      "create": [
+        {
+          "object": "SCHEDULE:COMPACT",
+          "fields": ["{old 1}:FRF Sch", "", "Through: 12/31", "For: AllDays", "Until: 24:00", "{old 5}"]
+        }
+      ]
+    },
+    {
+      "object": "PLANT LOAD PROFILE",
+      "changes": [{"insert": 5, "name": "Peak Volumetric Flow Rate", "value": "1.0"}, {"length": 6}]
+    },
+    {
+      "object": "UNITARYSYSTEM:HEATPUMP:WATERTOAIR",
+      "changes": [
+        {"remove": 12, "name": "Heating Coil Part Load Fraction Correlation (function of part load ratio)"},
+        {"set": 14, "name": "Maximum ON/OFF Cycling Rate", "value": "2.5"},
+        {
+          "insert": 15,
+          "name": ["Heat Pump Time Constant", "Fraction of On-Cycle Power Use", "Heat pump fan delay time"],
+          "value": ["60", "0.01", "60"]
+        },
+        {"length": 24}
+      ]
+    },
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "from": "1.1.0",
+  "to": "1.1.1",
+  "rules": [
+    {
+      "object": [
+        "BUILDING",
+        "CHILLER:COMBUSTION TURBINE",
+        "CHILLER:ENGINEDRIVEN",
+        "DesignDay",
+        "ELECTRIC EQUIPMENT",
+        "HEAT EXCHANGER:AIR TO AIR:GENERIC",
+        "PURCHASED AIR",
+        "WATERHEATER:SIMPLE"
+      ],
+      "changes": [{"fillDefaults": "minimum"}]
+    },
+    {"object": ["CONDENSER OPERATION SCHEMES", "PLANT OPERATION SCHEMES"], "changes": []},
+    {
+      "object": "HEAT EXCHANGER:HYDRONIC:FREE COOLING",
+      "changes": [{"comment": " ! Next object has new fields that need hand transition to new."}]
+    },
+    {
+      "object": "HEAT RECOVERY LOOP",
+      "changes": [
+        {"warning": "Object=HEAT RECOVERY LOOP={field 1} is obsolete.  Convert to new scheme."},
+        {"comment": " ! Next object is obsolete.  Convert to new scheme"}
+      ]
+    },
+    {"object": "LOAD RANGE BASED OPERATION", "custom": "loadRangeBasedOperation"},
+    {"object": "LOAD RANGE EQUIPMENT LIST", "custom": "loadRangeEquipmentList"},
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

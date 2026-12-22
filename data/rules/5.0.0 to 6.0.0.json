@@ -1,0 +1,285 @@
+{
+  "from": "5.0.0",
+  "to": "6.0.0",
+  "rules": [
+    {
+      "object": ["AirLoopHVAC:Unitary:Furnace:HeatCool", "AirLoopHVAC:UnitaryHeatCool"],
+      "changes": [{"remove": 11, "name": "Fraction of Supply Air Flow That Goes Through the Controlling Zone"}]
+    },
+    {
+      "object": ["AirLoopHVAC:Unitary:Furnace:HeatOnly", "AirLoopHVAC:UnitaryHeatOnly", "AirLoopHVAC:UnitaryHeatPump:AirToAir"],
+      "changes": [{"remove": 9, "name": "Fraction of Supply Air Flow That Goes Through the Controlling Zone"}]
+    },
+    {
+      "object": "AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed",
+      "changes": [{"remove": 6, "name": "Fraction of Supply Air Flow That Goes Through the Controlling Zone"}]
+    },
+    {
+      "object": "AirLoopHVAC:UnitaryHeatPump:WaterToAir",
+      "changes": [{"remove": 7, "name": "Fraction of Supply Air Flow That Goes Through the Controlling Zone"}]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:VAV:Reheat",
+      "changes": [{"when": {"count": "> 18"}, "then": [{"insert": 19, "name": "Maximum Reheat Air Temperature", "value": ""}]}]
+    },
+    {
+      "object": "Coil:Cooling:DX:MultiSpeed",
+      "changes": [
+        {
+          "insert": 13,
+          "name": [
+            "Basin Heater Capacity",
+            "Basin Heater Setpoint Temperature",
+            "Basin Heater Operating Schedule Name"
+          ],
+          "value": ["", "", ""]
+        }
+      ]
+    },
+    {
+      "object": "Coil:Heating:Desuperheater",
+      "changes": [
+        {
+          "replace": 6,
+          "name": "Heating Source Object Type",
+          "values": {"Refrigeration:Condenser": "Refrigeration:Condenser:AirCooled"}
+        }
+      ]
+    },
+    {"object": "Coil:Heating:Water", "changes": []},
+    {
+      "object": "Coil:WaterHeating:Desuperheater",
+      "changes": [
+        {
+          "replace": 14,
+          "name": "Heating Source Object Type",
+          "values": {"Refrigeration:Condenser": "Refrigeration:Condenser:AirCooled"}
+        }
+      ]
+    },
+    {"object": "ComponentCost:LineItem", "custom": "componentCostLineItem"},
+    {"object": "Construction:UseHBAlgorithmCondFDDetailed", "rename": "ConstructionProperty:UseHBAlgorithmCondFDDetailed"},
+    {
+      "object": "CoolingTower:SingleSpeed",
+      "changes": [
+        {
+          "when": {"count": "> 24"},
+          "then": [
+            {
+              "insert": 25,
+              "name": [
+                "Number of Cells",
+                "Cell Control",
+                "Cell Minimum  Water Flow Rate Fraction",
+                "Cell Maximum Water Flow Rate Fraction"
+              ],
+              "value": ["", "", "", ""]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "CoolingTower:TwoSpeed",
+      "changes": [
+        {
+          "when": {"count": "> 27"},
+          "then": [
+            {
+              "insert": 28,
+              "name": [
+                "Number of Cells",
+                "Cell Control",
+                "Cell Minimum  Water Flow Rate Fraction",
+                "Cell Maximum Water Flow Rate Fraction"
+              ],
+              "value": ["", "", "", ""]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "CoolingTower:VariableSpeed",
+      "changes": [
+        {
+          "when": {"count": "> 25"},
+          "then": [
+            {
+              "insert": 26,
+              "name": [
+                "Number of Cells",
+                "Cell Control",
+                "Cell Minimum  Water Flow Rate Fraction",
+                "Cell Maximum Water Flow Rate Fraction"
+              ],
+              "value": ["", "", "", ""]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Fan:VariableVolume",
+      "changes": [
+        {
+          "insert": 6,
+          "name": ["Fan Power Minimum Flow Rate Input Method", "Fan Power Minimum Flow Fraction"],
+          "value": ["", ""]
+        },
+        {
+          "when": {"field": "old 6", "is": "autosize"},
+          "then": [
+            {"set": 6, "name": "Fan Power Minimum Flow Rate Input Method", "value": "Fraction"},
+            {"set": 7, "name": "Fan Power Minimum Flow Fraction", "value": "0.25"},
+            {"set": 8, "name": "Fan Power Minimum Air Flow Rate", "value": ""}
+          ],
+          "else": [
+            {"set": 6, "name": "Fan Power Minimum Flow Rate Input Method", "value": "FixedFlowRate"},
+            {"set": 7, "name": "Fan Power Minimum Flow Fraction", "value": ""}
+          ]
+        }
+      ]
+    },
+    {
+      "object": ["GasEquipment", "People"],
+      "changes": [{"when": {"count": "> 10"}, "then": [{"insert": 11, "name": "Carbon Dioxide Generation Rate", "value": ""}]}]
+    },
+    {"object": "HVACTemplate:Zone:FanCoil", "changes": [{"insert": 5, "name": "Zone Cooling Sizing Factor", "value": "{old 4}"}]},
+    {
+      "object": ["HVACTemplate:Zone:PTAC", "HVACTemplate:Zone:PTHP", "HVACTemplate:Zone:WaterToAirHeatPump"],
+      "changes": [{"insert": 7, "name": "Zone Cooling Sizing Factor", "value": "{old 6}"}]
+    },
+    {
+      "object": ["HVACTemplate:Zone:Unitary", "HVACTemplate:Zone:VAV:FanPowered"],
+      "changes": [{"insert": 6, "name": "Zone Cooling Sizing Factor", "value": "{old 5}"}]
+    },
+    {
+      "object": "HVACTemplate:Zone:VAV",
+      "changes": [
+        {
+          "insert": 6,
+          "name": ["Zone Cooling Sizing Factor", "Zone Minimum Air Flow Input Method"],
+          "value": ["{old 5}", "Constant"]
+        },
+        {
+          "insert": 9,
+          "name": ["Fixed Minimum Air Flow Rate", "Minimum Air Flow Fraction Schedule Name"],
+          "value": ["", ""]
+        },
+        {
+          "insert": 18,
+          "name": [
+            "Maximum Flow per Zone Floor Area During Reheat",
+            "Maximum Flow Fraction During Reheat",
+            "Maximum Reheat Air Temperature",
+            "Design Specification Outdoor Air Object Name"
+          ],
+          "value": ["", "", "", ""]
+        },
+        {"length": 26}
+      ]
+    },
+    {"object": "PlantEquipmentOperation:OutdoorDewpointDifference", "custom": "plantEquipmentOperationOutdoorDewpointDifference"},
+    {"object": "PlantEquipmentOperation:OutdoorDryBulbDifference", "custom": "plantEquipmentOperationOutdoorDryBulbDifference"},
+    {"object": "PlantEquipmentOperation:OutdoorWetBulbDifference", "custom": "plantEquipmentOperationOutdoorWetBulbDifference"},
+    {
+      "object": ["Refrigeration:Condenser:AirCooled", "Refrigeration:Condenser:EvaporativeCooled"],
+      "changes": [{"insert": 6, "name": "Minimum Fan Air Flow Ratio", "value": ""}]
+    },
+    {"object": "Sizing:Parameters", "changes": [{"insert": 2, "name": "Cooling Sizing Factor", "value": "{old 1}"}]},
+    {"object": "Sizing:Zone", "changes": [{"insert": 11, "name": "Zone Cooling Sizing Factor", "value": "{old 10}"}]},
+    {
+      "object": "SurfaceConvectionAlgorithm:Inside",
+      "changes": [{"replace": 1, "name": "Algorithm", "values": {"Detailed": "TARP"}}]
+    },
+    {
+      "object": "SurfaceConvectionAlgorithm:Outside",
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Algorithm",
+          "values": {"Detailed": "TARP", "BLAST": "TARP", "Simple": "SimpleCombined"}
+        }
+      ]
+    },
+    {
+      "object": ["SurfaceProperty:ConvectionCoefficients", "SurfaceProperty:ConvectionCoefficients:MultipleSurface"],
+      "custom": "surfacePropertyConvectionCoefficients"
+    },
+    {
+      "object": "WindowProperty:ShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutdoorAirTemperature",
+            "ZoneAirTemp": "OnIfHighZoneAirTemperature",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    },
+    {
+      "object": "Zone",
+      "changes": [
+        {"replace": 10, "name": "Zone Inside Convection Algorithm", "values": {"Detailed": "TARP"}},
+        {
+          "replace": 11,
+          "name": "Zone Outside Convection Algorithm",
+          "values": {"Detailed": "TARP", "BLAST": "TARP", "Simple": "SimpleCombined"}
+        }
+      ]
+    },
+    {
+      "object": "ZoneAirHeatBalanceAlgorithm",
+      "changes": [
+        {
+          "when": {"field": 1, "startsWith": "3"},
+          "then": [{"set": 1, "name": "Algorithm", "value": "ThirdOrderBackwardDifference"}]
+        }
+      ]
+    },
+    {
+      "object": "ZoneCapacitanceMultiplier",
+      "rename": "ZoneCapacitanceMultiplier:ResearchSpecial",
+      "changes": [
+        {
+          "insert": 2,
+          "name": ["Humidity Capacity Multiplier", "Carbon Dioxide Capacity Multiplier"],
+          "value": ["{old 1}", "{old 1}"]
+        },
+        {"length": 3}
+      ]
+    },
+    {
+      "object": "ZoneHVAC:FourPipeFanCoil",
+      "changes": [
+        {"insert": 3, "name": "Capacity Control Method", "value": "ConstantFanVariableFlow"},
+        {
+          "insert": 5,
+          "name": ["Low Speed Supply Air Flow Ratio", "Medium Speed Supply Air Flow Ratio"],
+          "value": ["", ""]
+        },
+        {"insert": 8, "name": "Outdoor Air Schedule Name", "value": ""},
+        {"remove": 13, "name": ["Cold Water Inlet Node Name", "Hot Water Inlet Node Name"], "fields": 2}
+      ]
+    }
+  ]
+}

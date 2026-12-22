@@ -1,0 +1,69 @@
+{
+  "from": "1.0.2",
+  "to": "1.0.3",
+  "rules": [
+    {
+      "object": "COOLING TOWER:SINGLE SPEED",
+      "changes": [
+        {"insert": 10, "name": "Tower Performance Input Method", "value": "UA and Design Water Flow Rate"},
+        {"length": 10}
+      ]
+    },
+    {
+      "object": "COOLING TOWER:TWO SPEED",
+      "changes": [
+        {"insert": 13, "name": "Tower Performance Input Method", "value": "UA and Design Water Flow Rate"},
+        {"length": 13}
+      ]
+    },
+    {
+      "object": "DAYLIGHTING",
+      "cases": [
+        {
+          "when": {"count": "> 5"},
+          "rename": "Daylighting:Detailed",
+          "changes": [
+            {
+              "remove": 2,
+              "name": ["SCHEDULE Name", "Fraction Beam Usable", "Fraction Diffuse Usable"],
+              "fields": 3
+            }
+          ]
+        },
+        {"rename": "Daylighting:Simple", "changes": [{"length": 4}]}
+      ]
+    },
+    {"object": "LOAD RANGE BASED OPERATION", "custom": "loadRangeBasedOperation"},
+    {"object": "PHOTOVOLTAICS", "custom": "photovoltaics"},
+    {"object": "RunPeriod", "changes": [{"insert": 8, "name": "Apply Weekend Holiday Rule", "value": "No"}, {"length": 8}]},
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

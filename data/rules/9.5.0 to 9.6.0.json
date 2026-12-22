@@ -1,0 +1,56 @@
+{
+  "from": "9.5.0",
+  "to": "9.6.0",
+  "rules": [
+    {
+      "object": "AirflowNetwork:MultiZone:ReferenceCrackConditions",
+      "changes": [{"replace": 2, "name": "Reference Temperature", "values": {"": "20.0"}}]
+    },
+    {"object": "AirLoopHVAC:OutdoorAirSystem", "changes": [{"atMost": 3}]},
+    {"object": "BuildingSurface:Detailed", "changes": [{"insert": 5, "name": "Space Name", "value": ""}]},
+    {
+      "object": [
+        "Ceiling:Adiabatic",
+        "Ceiling:Interzone",
+        "Floor:Adiabatic",
+        "Floor:Detailed",
+        "Floor:GroundContact",
+        "Floor:Interzone",
+        "Roof",
+        "RoofCeiling:Detailed",
+        "Wall:Adiabatic",
+        "Wall:Detailed",
+        "Wall:Exterior",
+        "Wall:Interzone",
+        "Wall:Underground"
+      ],
+      "changes": [{"insert": 4, "name": "Space Name", "value": ""}]
+    },
+    {
+      "object": "Controller:MechanicalVentilation",
+      "changes": [
+        {
+          "replace": 4,
+          "name": "System Outdoor Air Method",
+          "values": {"VENTILATIONRATEPROCEDURE": "Standard62.1VentilationRateProcedure"}
+        }
+      ]
+    },
+    {"object": "GroundHeatExchanger:System", "custom": "groundHeatExchangerSystem"},
+    {"object": "InternalMass", "changes": [{"insert": 4, "name": "Space or SpaceList Name", "value": ""}]},
+    {
+      "object": "PerformancePrecisionTradeoffs",
+      "changes": [{"replace": 3, "name": "Override Mode", "values": {"MODE06": "Mode07", "MODE07": "Mode08"}}]
+    },
+    {
+      "object": "Sizing:System",
+      "changes": [
+        {
+          "replace": 27,
+          "name": "System Outdoor Air Method",
+          "values": {"VENTILATIONRATEPROCEDURE": "Standard62.1VentilationRateProcedure"}
+        }
+      ]
+    }
+  ]
+}

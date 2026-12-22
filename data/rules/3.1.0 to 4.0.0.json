@@ -1,0 +1,110 @@
+{
+  "from": "3.1.0",
+  "to": "4.0.0",
+  "rules": [
+    {"object": "Branch", "changes": [{"insert": 3, "name": "Pressure Drop Curve Name", "value": ""}]},
+    {
+      "object": ["Coil:Cooling:DX:MultiSpeed", "Coil:Heating:DX:MultiSpeed"],
+      "changes": [{"remove": 5, "name": "Supply Air Fan Operating Mode"}]
+    },
+    {
+      "object": ["Coil:Cooling:DX:SingleSpeed", "Coil:Cooling:DX:TwoSpeed", "Coil:Heating:DX:SingleSpeed"],
+      "changes": [{"remove": 14, "name": "Supply Air Fan Operating Mode"}]
+    },
+    {"object": "Coil:Cooling:WaterToAirHeatPump:EquationFit", "custom": "coilCoolingWaterToAirHeatPumpEquationFit"},
+    {"object": "Coil:Heating:WaterToAirHeatPump:EquationFit", "custom": "coilHeatingWaterToAirHeatPumpEquationFit"},
+    {"object": "CoilPerformance:DX:Cooling", "changes": [{"remove": 12, "name": "Supply Air Fan Operating Mode"}]},
+    {"object": "Output:Reports", "custom": "outputReports"},
+    {"object": "Refrigeration:CaseList", "rename": "Refrigeration:CaseAndWalkInList"},
+    {
+      "object": "Refrigeration:Compressor",
+      "changes": [
+        {"set": 4, "name": "Rated Superheat", "value": ""},
+        {"set": 5, "name": "Rated Return Gas Temperature", "value": ""},
+        {"set": 6, "name": "Rated Liquid Temperature", "value": ""},
+        {"set": 7, "name": "Rated Subcooling", "value": ""},
+        {
+          "when": {"field": "old 4", "is": "RatedSuperHeat"},
+          "then": [
+            {"set": 4, "name": "Rated Superheat", "value": "{old 5}"},
+            {"set": 5, "name": "Rated Return Gas Temperature", "value": ""}
+          ],
+          "else": [
+            {
+              "when": {"field": "old 4", "is": "RatedReturnGasTemperature"},
+              "then": [
+                {"set": 4, "name": "Rated Superheat", "value": ""},
+                {"set": 5, "name": "Rated Return Gas Temperature", "value": "{old 5}"}
+              ],
+              "else": [
+                {"severe": "Invalid phrase, Refrigeration:Compressor field 4, Name={field 1}"},
+                {"comment": "  ! Invalid phrase, field 4 {{{old name of 4}}} value={old 4}"}
+              ]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 6", "is": "RatedSubcooling"},
+          "then": [
+            {"set": 6, "name": "Rated Liquid Temperature", "value": ""},
+            {"set": 7, "name": "Rated Subcooling", "value": "{old 7}"}
+          ],
+          "else": [
+            {
+              "when": {"field": "old 6", "is": "RatedLiquidTemperature"},
+              "then": [
+                {"set": 6, "name": "Rated Liquid Temperature", "value": "{old 7}"},
+                {"set": 7, "name": "Rated Subcooling", "value": ""}
+              ],
+              "else": [
+                {"severe": "Invalid phrase, Refrigeration:Compressor field 6, Name={field 1}"},
+                {"comment": "  ! Invalid phrase, field 6 {{{old name of 6}}} value={old 6}"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Refrigeration:System",
+      "changes": [
+        {
+          "when": {"count": "<= 9"},
+          "then": [{"insert": 3, "name": "Refrigeration Transfer Load or TransferLoad List Name", "value": ""}],
+          "else": [{"layout": ["{old 1-2}", "", "{old 3-9}", "", ""]}]
+        }
+      ]
+    },
+    {"object": "RunPeriod", "changes": [{"insert": 1, "name": "Name", "value": ""}]},
+    {"object": "ScheduleTypeLimits", "custom": "scheduleTypeLimits"},
+    {
+      "object": "WindowProperty:ShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutdoorAirTemperature",
+            "ZoneAirTemp": "OnIfHighZoneAirTemperature",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

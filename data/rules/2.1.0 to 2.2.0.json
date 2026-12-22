@@ -1,0 +1,359 @@
+{
+  "from": "2.1.0",
+  "to": "2.2.0",
+  "rules": [
+    {
+      "object": "AIR CONDITIONER:WINDOW:CYCLING",
+      "cases": [
+        {
+          "when": {"field": "old 12", "is": "CYCFANCYCCOMP"},
+          "changes": [
+            {
+              "set": 12,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "Air Conditioner:Window {old 1} Cycling Fan Schedule"
+            }
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 12} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": [
+                "{field 12}",
+                "{field 12} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 12", "is": "CONTFANCYCCOMP"},
+          "changes": [
+            {
+              "set": 12,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "Air Conditioner:Window {old 1} Continuous Fan Schedule"
+            }
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 12} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": [
+                "{field 12}",
+                "{field 12} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "changes": [
+            {
+              "set": 12,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "Invalid Supply air fan operating mode {old 12}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "BRANCH",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Comp1 Type",
+          "values": {"DOMESTIC HOT WATER": "Water Use Connections"},
+          "changed": true,
+          "every": 5
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "COMPACT HVAC:SYSTEM:UNITARY",
+      "changes": [
+        {
+          "when": {"field": 25, "number": "== 0"},
+          "then": [{"set": 25, "name": "Economizer Upper Temperature Limit", "value": ""}]
+        },
+        {
+          "when": {"field": 26, "number": "== 0"},
+          "then": [{"set": 26, "name": "Economizer Lower Temperature Limit", "value": ""}]
+        },
+        {
+          "when": {"field": 27, "number": "== 0"},
+          "then": [{"set": 27, "name": "Economizer Upper Enthalpy Limit", "value": ""}]
+        }
+      ]
+    },
+    {
+      "object": "COMPACT HVAC:SYSTEM:VAV",
+      "changes": [
+        {
+          "when": {"field": 31, "number": "== 0"},
+          "then": [{"set": 31, "name": "Economizer Upper Temperature Limit", "value": ""}]
+        },
+        {
+          "when": {"field": 32, "number": "== 0"},
+          "then": [{"set": 32, "name": "Economizer Lower Temperature Limit", "value": ""}]
+        },
+        {
+          "when": {"field": 33, "number": "== 0"},
+          "then": [{"set": 33, "name": "Economizer Upper Enthalpy Limit", "value": ""}]
+        }
+      ]
+    },
+    {
+      "object": "CONTROLLER:OUTSIDE AIR",
+      "changes": [
+        {
+          "insert": 14,
+          "name": ["dew point temperature limit", "electronic enthalpy limit curve name"],
+          "value": ["", ""]
+        },
+        {"when": {"field": 11, "number": "== 0"}, "then": [{"set": 11, "name": "temperature limit", "value": ""}]},
+        {
+          "when": {"field": 12, "number": "== 0"},
+          "then": [{"set": 12, "name": "temperature lower limit", "value": ""}]
+        },
+        {"when": {"field": 13, "number": "== 0"}, "then": [{"set": 13, "name": "enthalpy limit", "value": ""}]}
+      ]
+    },
+    {
+      "object": "CONTROLLER:STAND ALONE ERV",
+      "changes": [
+        {"remove": 2, "name": "Outside air flow rate"},
+        {"set": 5, "name": "Dew Point Temperature limit", "value": ""},
+        {"set": 6, "name": "Electronic Enthalpy limit curve name", "value": ""},
+        {"when": {"field": 2, "number": "== 0"}, "then": [{"set": 2, "name": "Temperature high limit", "value": ""}]},
+        {"when": {"field": 3, "number": "== 0"}, "then": [{"set": 3, "name": "Temperature low limit", "value": ""}]},
+        {"when": {"field": 4, "number": "== 0"}, "then": [{"set": 4, "name": "Enthalpy high limit", "value": ""}]}
+      ]
+    },
+    {
+      "object": ["CROSS MIXING", "MIXING"],
+      "changes": [
+        {"insert": 4, "name": "Design Volume Flow Rate calculation method", "value": "flow/zone"},
+        {
+          "insert": 6,
+          "name": ["Volume Flow Rate per area", "Volume Flow Rate per person", "Air Changes Per Hour"],
+          "value": ["", "", ""]
+        },
+        {"length": 12},
+        {"trimBlanks": 1}
+      ]
+    },
+    {"object": "DOMESTIC HOT WATER", "custom": "domesticHotWater"},
+    {
+      "object": ["ELECTRIC EQUIPMENT", "GAS EQUIPMENT", "HOT WATER EQUIPMENT", "OTHER EQUIPMENT", "STEAM EQUIPMENT"],
+      "changes": [
+        {"insert": 4, "name": "Design Level calculation method", "value": "equipment level"},
+        {"insert": 6, "name": ["Watts per Zone Area", "Watts per Person"], "value": ["", ""]},
+        {"length": 11},
+        {"trimBlanks": 1}
+      ]
+    },
+    {"object": "ELECTRIC LOAD CENTER:GENERATORS", "custom": "electricLoadCenterGenerators"},
+    {
+      "object": "ENERGY RECOVERY VENTILATOR:STAND ALONE",
+      "changes": [
+        {"remove": 5, "name": ["Supply air inlet node name", "Supply air outlet node name"], "fields": 2},
+        {"remove": 6, "name": ["Exhaust air inlet node name", "Exhaust air outlet node name"], "fields": 2}
+      ]
+    },
+    {"object": "GENERATOR:PV:EQUIVALENT ONE-DIODE", "custom": "generatorPvEquivalentOneDiode"},
+    {
+      "object": "INFILTRATION",
+      "changes": [
+        {"insert": 4, "name": "Design Volume Flow Rate calculation method", "value": "flow/zone"},
+        {
+          "insert": 6,
+          "name": ["Flow per Zone Area", "Flow per Exterior Surface Area", "Air Changes Per Hour"],
+          "value": ["", "", ""]
+        },
+        {"length": 12},
+        {"trimBlanks": 1}
+      ]
+    },
+    {
+      "object": "LIGHTS",
+      "changes": [
+        {"insert": 4, "name": "Design Level calculation method", "value": "lighting level"},
+        {"insert": 6, "name": ["Watts per Zone Area", "Watts per Person"], "value": ["", ""]},
+        {"length": 15},
+        {"trimBlanks": 1}
+      ]
+    },
+    {"object": "PACKAGEDTERMINAL:HEATPUMP:AIRTOAIR", "custom": "packagedterminalHeatpumpAirtoair"},
+    {
+      "object": "PEOPLE",
+      "changes": [
+        {"remove": 3, "name": "Number of People"},
+        {
+          "insert": 4,
+          "name": [
+            "Number of People calculation method",
+            "Number of People",
+            "People per Zone Area",
+            "Zone area per person"
+          ],
+          "value": ["people", "{old 3}", "", ""]
+        },
+        {
+          "remove": 9,
+          "name": [
+            "Activity level SCHEDULE Name",
+            "MRT Calculation Type",
+            "Surface Name/Angle Factor List Name",
+            "Work Efficiency SCHEDULE Name",
+            "Clothing Insulation SCHEDULE Name",
+            "Air Velocity SCHEDULE Name",
+            "Thermal Comfort Report Type #1",
+            "Thermal Comfort Report Type #2",
+            "Thermal Comfort Report Type #3"
+          ],
+          "fields": 9
+        },
+        {"insert": 10, "name": "Activity level SCHEDULE Name", "value": "{old 6}"},
+        {
+          "insert": 12,
+          "name": [
+            "MRT Calculation Type",
+            "Surface Name/Angle Factor List Name",
+            "Work Efficiency SCHEDULE Name",
+            "Clothing Insulation SCHEDULE Name",
+            "Air Velocity SCHEDULE Name",
+            "Thermal Comfort Report Type #1",
+            "Thermal Comfort Report Type #2",
+            "Thermal Comfort Report Type #3"
+          ],
+          "value": ["{old 7}", "{old 8}", "{old 9}", "{old 10}", "{old 11}", "{old 12}", "{old 13}", "{old 14}"]
+        },
+        {"length": 19},
+        {"trimBlanks": 1}
+      ]
+    },
+    {
+      "object": "UnitarySystem:HeatPump:WaterToAir",
+      "cases": [
+        {
+          "when": {"field": "old 26", "is": "CYCFANCYCCOMP"},
+          "changes": [
+            {
+              "set": 26,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "UnitarySystem:HeatPump:WaterToAir {old 1} Cycling Fan Schedule"
+            }
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 26} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": [
+                "{field 26}",
+                "{field 26} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 26", "is": "CONTFANCYCCOMP"},
+          "changes": [
+            {
+              "set": 26,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "UnitarySystem:HeatPump:WaterToAir {old 1} Continuous Fan Schedule"
+            }
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 26} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": [
+                "{field 26}",
+                "{field 26} Type",
+                "Through: 12/31",
+                "For: AllDays",
+                "Until: 24:00",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "changes": [
+            {
+              "set": 26,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "Invalid Supply air fan operating mode {old 26}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "VENTILATION",
+      "changes": [
+        {"insert": 4, "name": "Design Volume Flow Rate calculation method", "value": "flow/zone"},
+        {"set": 6, "name": "Volume Flow Rate per area", "value": ""},
+        {"set": 7, "name": "Volume Flow Rate per person", "value": ""},
+        {"insert": 8, "name": "Air Changes Per Hour", "value": ""},
+        {
+          "insert": 16,
+          "name": ["Minimum Indoor Temperature", "Minimum Indoor Temperature Schedule Name"],
+          "value": ["{old 5}", ""]
+        },
+        {
+          "insert": 19,
+          "name": ["Maximum Indoor Temperature Schedule Name", "Delta Temperature", "Delta Temperature Schedule Name"],
+          "value": ["", "{old 6}", ""]
+        },
+        {"insert": 23, "name": "Minimum Outdoor Temperature Schedule Name", "value": ""},
+        {"insert": 25, "name": "Maximum Outdoor Temperature Schedule Name", "value": ""},
+        {"length": 26},
+        {"trimBlanks": 1}
+      ]
+    },
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

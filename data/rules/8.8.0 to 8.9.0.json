@@ -1,0 +1,278 @@
+{
+  "from": "8.8.0",
+  "to": "8.9.0",
+  "values": {
+    "fuel types": {
+      "Electric": "Electricity",
+      "Elec": "Electricity",
+      "Gas": "NaturalGas",
+      "Natural Gas": "NaturalGas",
+      "Propane": "PropaneGas",
+      "LPG": "PropaneGas",
+      "Propane Gas": "PropaneGas",
+      "Fuel Oil #1": "FuelOil#1",
+      "Fuel Oil": "FuelOil#1",
+      "Distillate Oil": "FuelOil#1",
+      "DistillateOil": "FuelOil#1",
+      "Fuel Oil #2": "FuelOil#2",
+      "Residual Oil": "FuelOil#2",
+      "ResidualOil": "FuelOil#2"
+    }
+  },
+  "rules": [
+    {
+      "object": "AirConditioner:VariableRefrigerantFlow",
+      "changes": [{"replace": 67, "name": "Fuel Type", "values": "fuel types", "changed": true}]
+    },
+    {
+      "object": "Boiler:HotWater",
+      "changes": [
+        {"replace": 2, "name": "Fuel Type", "values": "fuel types", "changed": true},
+        {
+          "when": {"all": [{"count": ">= 15"}, {"field": "old 15", "is": "VariableFlow"}]},
+          "then": [{"set": 15, "name": "Boiler Flow Mode", "value": "LeavingSetpointModulated"}]
+        }
+      ]
+    },
+    {"object": "Boiler:Steam", "changes": [{"replace": 2, "name": "Fuel Type", "values": "fuel types", "changed": true}]},
+    {
+      "object": "Branch",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Component 1 Object Type",
+          "values": {"GroundHeatExchanger:Vertical": "GroundHeatExchanger:System"},
+          "every": 4
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": ["Chiller:Absorption", "Chiller:Electric:EIR"],
+      "changes": [
+        {
+          "when": {"all": [{"count": ">= 23"}, {"field": "old 23", "is": "VariableFlow"}]},
+          "then": [{"set": 23, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"}]
+        }
+      ]
+    },
+    {
+      "object": "Chiller:Absorption:Indirect",
+      "changes": [
+        {
+          "when": {"all": [{"count": ">= 16"}, {"field": "old 16", "is": "VariableFlow"}]},
+          "then": [{"set": 16, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"}]
+        }
+      ]
+    },
+    {
+      "object": "Chiller:CombustionTurbine",
+      "changes": [
+        {
+          "when": {"all": [{"count": ">= 54"}, {"field": "old 54", "is": "VariableFlow"}]},
+          "then": [{"set": 54, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"}]
+        },
+        {"replace": 55, "name": "Fuel Type", "values": "fuel types", "changed": true}
+      ]
+    },
+    {
+      "object": "Chiller:ConstantCOP",
+      "changes": [
+        {
+          "when": {"all": [{"count": ">= 11"}, {"field": "old 11", "is": "VariableFlow"}]},
+          "then": [{"set": 11, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"}]
+        }
+      ]
+    },
+    {
+      "object": "Chiller:Electric",
+      "changes": [
+        {
+          "when": {"all": [{"count": ">= 27"}, {"field": "old 27", "is": "VariableFlow"}]},
+          "then": [{"set": 27, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"}]
+        }
+      ]
+    },
+    {
+      "object": "Chiller:Electric:ReformulatedEIR",
+      "changes": [
+        {
+          "when": {"all": [{"count": ">= 22"}, {"field": "old 22", "is": "VariableFlow"}]},
+          "then": [{"set": 22, "name": "Chiller Flow Mode Type", "value": "LeavingSetpointModulated"}]
+        }
+      ]
+    },
+    {
+      "object": "Chiller:EngineDriven",
+      "changes": [
+        {"replace": 36, "name": "Fuel Type", "values": "fuel types", "changed": true},
+        {
+          "when": {"all": [{"count": ">= 41"}, {"field": "old 41", "is": "VariableFlow"}]},
+          "then": [{"set": 41, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"}]
+        }
+      ]
+    },
+    {
+      "object": "ChillerHeater:Absorption:DirectFired",
+      "changes": [{"replace": 33, "name": "Fuel Type", "values": "fuel types", "changed": true}]
+    },
+    {
+      "object": "CondenserEquipmentList",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Equipment 1 Object Type",
+          "values": {"GroundHeatExchanger:Vertical": "GroundHeatExchanger:System"},
+          "every": 2
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "ElectricEquipment:ITE:AirCooled",
+      "changes": [{"insert": 3, "name": "Air Flow Calculation Method", "value": "FlowFromSystem"}]
+    },
+    {
+      "object": "FuelFactors",
+      "changes": [
+        {"replace": 1, "name": "Existing Fuel Resource Name", "values": "fuel types", "changed": true},
+        {"replace": 1, "name": "Existing Fuel Resource Name", "values": {"PropaneGas": "Propane"}}
+      ]
+    },
+    {
+      "object": "Generator:CombustionTurbine",
+      "changes": [{"replace": 22, "name": "Fuel Type", "values": "fuel types", "changed": true}]
+    },
+    {
+      "object": "Generator:InternalCombustionEngine",
+      "changes": [{"replace": 20, "name": "Fuel Type", "values": "fuel types", "changed": true}]
+    },
+    {
+      "object": "Generator:MicroTurbine",
+      "changes": [{"replace": 12, "name": "Fuel Type", "values": "fuel types", "changed": true}]
+    },
+    {
+      "object": "Generator:WindTurbine",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Rotor Type",
+          "values": {
+            "HAWT": "HorizontalAxisWindTurbine",
+            "None": "HorizontalAxisWindTurbine",
+            "VAWT": "VerticalAxisWindTurbine"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Power Control",
+          "values": {
+            "FSFP": "FixedSpeedFixedPitch",
+            "FSVP": "FixedSpeedVariablePitch",
+            "VSFP": "VariableSpeedFixedPitch",
+            "VSVP": "VariableSpeedVariablePitch",
+            "None": "VariableSpeedVariablePitch"
+          }
+        }
+      ]
+    },
+    {"object": "GroundHeatExchanger:Vertical", "custom": "groundHeatExchangerVertical"},
+    {
+      "object": "HeatBalanceAlgorithm",
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Algorithm",
+          "values": {
+            "Default": "ConductionTransferFunction",
+            "CTF": "ConductionTransferFunction",
+            "EMPD": "MoisturePenetrationDepthConductionTransferFunction",
+            "CondFD": "ConductionFiniteDifference",
+            "CONDUCTIONFINITEDIFFERENCEDETAILED": "ConductionFiniteDifference",
+            "HAMT": "CombinedHeatAndMoistureFiniteElement"
+          }
+        }
+      ]
+    },
+    {
+      "object": "Output:Constructions",
+      "changes": [
+        {
+          "when": {"count": ">= 1"},
+          "then": [
+            {
+              "when": {"field": "old 1", "startsWith": "Con"},
+              "then": [{"set": 1, "name": "Details Type 1", "value": "Constructions"}],
+              "else": [
+                {
+                  "when": {"field": "old 1", "startsWith": "Mat"},
+                  "then": [{"set": 1, "name": "Details Type 1", "value": "Materials"}]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": {"count": ">= 2"},
+          "then": [
+            {
+              "when": {"field": "old 2", "startsWith": "Con"},
+              "then": [{"set": 2, "name": "Details Type 2", "value": "Constructions"}],
+              "else": [
+                {
+                  "when": {"field": "old 2", "startsWith": "Mat"},
+                  "then": [{"set": 2, "name": "Details Type 2", "value": "Materials"}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "Output:Table:SummaryReports", "custom": "outputTableSummaryReports"},
+    {"object": "Schedule:Compact", "custom": "scheduleCompact"},
+    {
+      "object": "Schedule:Day:Interval",
+      "rename": "Schedule:Day:Interval",
+      "changes": [{"replace": 3, "name": "Interpolate to Timestep", "values": {"YES": "Average"}}]
+    },
+    {
+      "object": "Schedule:Day:List",
+      "rename": "Schedule:Day:List",
+      "changes": [{"replace": 3, "name": "Interpolate to Timestep", "values": {"YES": "Average"}}]
+    },
+    {
+      "object": "SizingPeriod:DesignDay",
+      "changes": [
+        {"replace": 18, "name": "Rain Indicator", "values": {"0": "No", "1": "Yes"}},
+        {"replace": 19, "name": "Snow Indicator", "values": {"0": "No", "1": "Yes"}},
+        {"replace": 20, "name": "Daylight Saving Time Indicator", "values": {"0": "No", "1": "Yes"}}
+      ]
+    },
+    {
+      "object": "WaterHeater:Mixed",
+      "changes": [
+        {"replace": 11, "name": "Heater Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 15, "name": "Off Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 18, "name": "On Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true}
+      ]
+    },
+    {
+      "object": "WaterHeater:Stratified",
+      "changes": [
+        {"replace": 17, "name": "Heater Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 20, "name": "Off Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 24, "name": "On Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true}
+      ]
+    },
+    {"object": "Zone", "changes": [{"replace": 12, "name": "Zone Outside Convection Algorithm", "values": {"DOE2": "DOE-2"}}]},
+    {
+      "object": "ZoneAirHeatBalanceAlgorithm",
+      "changes": [{"replace": 1, "name": "Algorithm", "values": {"3RDORDERBACKWARDDIFFERENCE": "ThirdOrderBackwardDifference"}}]
+    },
+    {
+      "object": "ZoneHVAC:EquipmentList",
+      "changes": [{"insert": 2, "name": "Load Distribution Scheme", "value": "SequentialLoad"}]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "from": "7.0.0",
+  "to": "7.1.0",
+  "rules": [
+    {
+      "object": ["AirLoopHVAC:OutdoorAirSystem:EquipmentList", "ZoneHVAC:OutdoorAirUnit:EquipmentList"],
+      "changes": [
+        {
+          "forEach": {"from": 2, "every": 2},
+          "do": [
+            {
+              "when": {"not": {"field": "+0", "is": "AirLoopHVAC:UnitaryCoolOnly"}},
+              "then": [],
+              "else": [{"set": "+0", "value": "CoilSystem:Cooling:DX"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "AirLoopHVAC:ReturnPlenum",
+      "changes": [{"insert": 5, "name": "Induced Air Outlet Node or NodeList Name", "value": ""}]
+    },
+    {"object": "AirLoopHVAC:UnitaryCoolOnly", "rename": "CoilSystem:Cooling:DX"},
+    {
+      "object": "Branch",
+      "changes": [
+        {
+          "forEach": {"from": 4, "every": 5},
+          "do": [
+            {
+              "when": {"not": {"field": "+0", "is": "AirLoopHVAC:UnitaryCoolOnly"}},
+              "then": [],
+              "else": [{"set": "+0", "value": "CoilSystem:Cooling:DX"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Coil:Heating:DX:SingleSpeed",
+      "changes": [
+        {"insert": 6, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""},
+        {"insert": 16, "name": "Outdoor Dry-Bulb Temperature to Turn On Compressor", "value": ""},
+        {"length": 23}
+      ]
+    },
+    {"object": "Controller:MechanicalVentilation", "custom": "controllerMechanicalVentilation"},
+    {"object": "Sizing:Zone", "custom": "sizingZone"},
+    {"object": "SizingPeriod:DesignDay", "custom": "sizingPeriodDesignDay"},
+    {
+      "object": "WindowMaterial:Shade",
+      "changes": [
+        {"replace": 7, "name": "Infrared Transmittance", "values": {"": "0.0"}},
+        {"replace": 8, "name": "Thickness", "values": {"": "0.003"}},
+        {"replace": 9, "name": "Conductivity", "values": {"": "0.1"}}
+      ]
+    }
+  ]
+}

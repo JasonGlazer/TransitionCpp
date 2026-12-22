@@ -1,0 +1,76 @@
+{
+  "from": "8.7.0",
+  "to": "8.8.0",
+  "rules": [
+    {
+      "object": "AvailabilityManager:NightCycle",
+      "changes": [{"insert": 6, "name": "Cycling Run Time Control Type", "value": "FixedRunTime"}]
+    },
+    {"object": "BuildingSurface:Detailed", "custom": "buildingSurfaceDetailed"},
+    {
+      "object": "Coil:Cooling:DX:MultiSpeed",
+      "changes": [{"insert": 7, "name": "Minimum Outdoor Dry-Bulb Temperature for Compressor Operation", "value": ""}]
+    },
+    {
+      "object": "Coil:Cooling:DX:SingleSpeed",
+      "changes": [{"insert": 15, "name": "Minimum Outdoor Dry-Bulb Temperature for Compressor Operation", "value": ""}]
+    },
+    {
+      "object": "Coil:Cooling:DX:TwoSpeed",
+      "changes": [{"insert": 23, "name": "Minimum Outdoor Dry-Bulb Temperature for Compressor Operation", "value": ""}]
+    },
+    {
+      "object": "Coil:Cooling:DX:TwoStageWithHumidityControlMode",
+      "changes": [{"insert": 19, "name": "Minimum Outdoor Dry-Bulb Temperature for Compressor Operation", "value": ""}]
+    },
+    {
+      "object": "Coil:Cooling:DX:VariableSpeed",
+      "changes": [{"insert": 16, "name": "Minimum Outdoor Dry-Bulb Temperature for Compressor Operation", "value": ""}]
+    },
+    {"object": "Floor:Detailed", "custom": "floorDetailed"},
+    {
+      "object": "Foundation:Kiva:Settings",
+      "changes": [{"replace": 8, "name": "Deep-Ground Boundary Condition", "values": {"Autocalculate": "Autoselect"}}]
+    },
+    {
+      "object": "Output:Surfaces:List",
+      "rename": "Output:Surfaces:List",
+      "changes": [
+        {
+          "replace": 1,
+          "name": "Report Type",
+          "values": {"DecayCurvesfromZoneComponentLoads": "DecayCurvesFromComponentLoadsSummary"}
+        }
+      ]
+    },
+    {
+      "object": "SurfaceProperty:ExposedFoundationPerimeter",
+      "changes": [{"insert": 2, "name": "Exposed Perimeter Calculation Method", "value": "BySegment"}]
+    },
+    {
+      "object": "Table:TwoIndependentVariables",
+      "rename": "Table:TwoIndependentVariables",
+      "changes": [{"insert": 14, "name": "External File Name", "value": ""}]
+    },
+    {
+      "object": "UnitarySystemPerformance:Multispeed",
+      "changes": [{"insert": 5, "name": "No Load Supply Air Flow Rate Ratio", "value": ""}]
+    },
+    {"object": "WindowMaterial:Blind:EquivalentLayer", "custom": "windowMaterialBlindEquivalentLayer"},
+    {
+      "object": "ZoneControl:ContaminantController",
+      "cases": [
+        {
+          "when": {"count": "> 4"},
+          "changes": [{"insert": 6, "name": "Maximum Carbon Dioxide Concentration Schedule Name", "value": ""}]
+        },
+        {"changed": false}
+      ]
+    },
+    {"object": "ZoneHVAC:IdealLoadsAirSystem", "changes": [{"insert": 5, "name": "System Inlet Air Node Name", "value": ""}]},
+    {
+      "object": "ZoneHVAC:PackagedTerminalHeatPump",
+      "changes": [{"remove": 18, "name": "Minimum Outdoor Dry-Bulb Temperature for Compressor Operation"}]
+    }
+  ]
+}

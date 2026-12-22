@@ -1,0 +1,197 @@
+{
+  "from": "8.3.0",
+  "to": "8.4.0",
+  "rules": [
+    {
+      "object": "Branch",
+      "changes": [
+        {
+          "replace": 4,
+          "name": "Component 1 Object Type",
+          "values": {"WaterHeater:HeatPump": "WaterHeater:HeatPump:PumpedCondenser"},
+          "every": 5
+        }
+      ],
+      "changed": false
+    },
+    {"object": "Coil:WaterHeating:AirToWaterHeatPump", "rename": "Coil:WaterHeating:AirToWaterHeatPump:Pumped", "changed": false},
+    {
+      "object": "Controller:MechanicalVentilation",
+      "changes": [
+        {
+          "replace": 4,
+          "name": "System Outdoor Air Method",
+          "values": {"ProportionalControl": "ProportionalControlBasedonOccupancySchedule"}
+        }
+      ]
+    },
+    {
+      "object": "EvaporativeCooler:Direct:ResearchSpecial",
+      "changes": [{"insert": 5, "name": "Primary Air Design Flow Rate", "value": "Autosize"}]
+    },
+    {
+      "object": "GroundHeatExchanger:HorizontalTrench",
+      "changes": [
+        {
+          "set": 19,
+          "name": "Undisturbed Ground Temperature Model Type",
+          "value": "Site:GroundTemperature:Undisturbed:KusudaAchenbach"
+        },
+        {"set": 20, "name": "Undisturbed Ground Temperature Model Name", "value": ""},
+        {"remove": 21, "name": "Kusuda-Achenbach Phase Shift of Minimum Surface Temperature"},
+        {"count": "kaIndex"},
+        {"set": 20, "name": "Undisturbed Ground Temperature Model Name", "value": "KATemp{counter kaIndex}"}
+      ],
+      "create": [
+        {
+          "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
+          "fields": ["KATemp{counter kaIndex}", "{old 11}", "{old 12}", "{old 13}", "{old 19}", "{old 20}", "{old 21}"]
+        }
+      ]
+    },
+    {
+      "object": "GroundHeatExchanger:Slinky",
+      "changes": [
+        {
+          "set": 20,
+          "name": "Undisturbed Ground Temperature Model Type",
+          "value": "Site:GroundTemperature:Undisturbed:KusudaAchenbach"
+        },
+        {"set": 21, "name": "Undisturbed Ground Temperature Model Name", "value": ""},
+        {"remove": 22, "name": "Kusuda-Achenbach Phase Shift of Minimum Surface"},
+        {"count": "kaIndex"},
+        {"set": 21, "name": "Undisturbed Ground Temperature Model Name", "value": "KATemp{counter kaIndex}"}
+      ],
+      "create": [
+        {
+          "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
+          "fields": ["KATemp{counter kaIndex}", "{old 5}", "{old 6}", "{old 7}", "{old 20}", "{old 21}", "{old 22}"]
+        }
+      ]
+    },
+    {
+      "object": "HVACTemplate:Plant:ChilledWaterLoop",
+      "changes": [
+        {
+          "replace": 32,
+          "name": "Chilled Water Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        },
+        {
+          "replace": 33,
+          "name": "Condenser Water Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        }
+      ]
+    },
+    {
+      "object": "HVACTemplate:Plant:HotWaterLoop",
+      "changes": [
+        {
+          "replace": 21,
+          "name": "Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        }
+      ]
+    },
+    {
+      "object": "HVACTemplate:Plant:MixedWaterLoop",
+      "changes": [
+        {
+          "replace": 17,
+          "name": "Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        }
+      ]
+    },
+    {"object": "Pipe:Underground", "custom": "pipeUnderground"},
+    {
+      "object": "PipingSystem:Underground:Domain",
+      "changes": [
+        {
+          "set": 19,
+          "name": "Undisturbed Ground Temperature Model Type",
+          "value": "Site:GroundTemperature:Undisturbed:KusudaAchenbach"
+        },
+        {"set": 20, "name": "Undisturbed Ground Temperature Model Name", "value": ""},
+        {"remove": 21, "name": "Kusuda-Achenbach Phase Shift of Minimum Surface Temperature"},
+        {"count": "kaIndex"},
+        {"set": 20, "name": "Undisturbed Ground Temperature Model Name", "value": "KATemp{counter kaIndex}"}
+      ],
+      "create": [
+        {
+          "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
+          "fields": ["KATemp{counter kaIndex}", "{old 14}", "{old 15}", "{old 16}", "{old 19}", "{old 20}", "{old 21}"]
+        }
+      ]
+    },
+    {
+      "object": "PlantEquipmentList",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Equipment 1 Object Type",
+          "values": {"WaterHeater:HeatPump": "WaterHeater:HeatPump:PumpedCondenser"},
+          "every": 2
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": ["Site:GroundDomain:Basement", "Site:GroundDomain:Slab"],
+      "changes": [
+        {
+          "set": 10,
+          "name": "Undisturbed Ground Temperature Model Type",
+          "value": "Site:GroundTemperature:Undisturbed:KusudaAchenbach"
+        },
+        {"set": 11, "name": "Undisturbed Ground Temperature Model Name", "value": ""},
+        {"remove": 12, "name": "Kusuda-Achenbach Phase Shift of Minimum Ground Surface Temperature"},
+        {"count": "kaIndex"},
+        {"set": 11, "name": "Undisturbed Ground Temperature Model Name", "value": "KATemp{counter kaIndex}"}
+      ],
+      "create": [
+        {
+          "object": "Site:GroundTemperature:Undisturbed:KusudaAchenbach",
+          "fields": ["KATemp{counter kaIndex}", "{old 5}", "{old 6}", "{old 7}", "{old 10}", "{old 11}", "{old 12}"]
+        }
+      ]
+    },
+    {"object": "WaterHeater:HeatPump", "custom": "waterHeaterHeatPump"},
+    {
+      "object": "WaterHeater:Stratified",
+      "changes": [
+        {
+          "insert": 64,
+          "name": ["Node 11 Additional Loss Coefficient", "Node 12 Additional Loss Coefficient"],
+          "value": ["", ""]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "ZoneAirMassFlowConservation",
+      "changes": [
+        {"set": 2, "name": "Infiltration Balancing Method", "value": ""},
+        {"insert": 3, "name": "Infiltration Balancing Zones", "value": "MixingSourceZonesOnly"},
+        {
+          "when": {"field": "old 1", "is": "YES"},
+          "then": [{"set": 2, "name": "Infiltration Balancing Method", "value": "{old 2}"}],
+          "else": [{"set": 2, "name": "Infiltration Balancing Method", "value": "None"}]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:EquipmentList",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Zone Equipment 1 Object Type",
+          "values": {"WaterHeater:HeatPump": "WaterHeater:HeatPump:PumpedCondenser"},
+          "every": 4
+        }
+      ],
+      "changed": false
+    }
+  ]
+}

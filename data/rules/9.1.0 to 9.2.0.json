@@ -1,0 +1,32 @@
+{
+  "from": "9.1.0",
+  "to": "9.2.0",
+  "rules": [
+    {"object": "Foundation:Kiva", "changes": [{"insert": 2, "name": "Initial Indoor Air Temperature", "value": ""}]},
+    {"object": "RunPeriod", "custom": "runPeriod"},
+    {
+      "object": "Schedule:File",
+      "changes": [{"replace": 7, "name": "Column Separator", "values": {"FIXED": "SPACE"}, "changed": true}],
+      "changed": false
+    },
+    {"object": "Table:MultiVariableLookup", "custom": "tableMultiVariableLookup"},
+    {"object": "Table:OneIndependentVariable", "custom": "tableOneIndependentVariable"},
+    {"object": "Table:TwoIndependentVariables", "custom": "tableTwoIndependentVariables"},
+    {
+      "object": "ThermalStorage:Ice:Detailed",
+      "changes": [
+        {
+          "replace": 6,
+          "name": "Discharging Curve Variable Specifications",
+          "values": {"QUADRATICLINEAR": "FractionDischargedLMTD", "CUBICLINEAR": "LMTDMassFlow"}
+        },
+        {
+          "replace": 8,
+          "name": "Charging Curve Variable Specifications",
+          "values": {"QUADRATICLINEAR": "FractionChargedLMTD", "CUBICLINEAR": "LMTDMassFlow"}
+        }
+      ]
+    },
+    {"object": "ZoneHVAC:EquipmentList", "custom": "zoneHVACEquipmentList"}
+  ]
+}

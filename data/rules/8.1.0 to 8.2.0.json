@@ -1,0 +1,184 @@
+{
+  "from": "8.1.0",
+  "to": "8.2.0",
+  "rules": [
+    {
+      "object": ["CondenserLoop", "PlantLoop"],
+      "changes": [
+        {
+          "replace": 19,
+          "name": "Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        }
+      ]
+    },
+    {
+      "object": "HVACTemplate:Plant:ChilledWaterLoop",
+      "changes": [
+        {
+          "replace": 32,
+          "name": "Chilled Water Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        },
+        {
+          "replace": 33,
+          "name": "Condenser Water Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        }
+      ]
+    },
+    {
+      "object": "HVACTemplate:Plant:HotWaterLoop",
+      "changes": [
+        {
+          "replace": 21,
+          "name": "Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        }
+      ]
+    },
+    {
+      "object": "HVACTemplate:Plant:MixedWaterLoop",
+      "changes": [
+        {
+          "replace": 17,
+          "name": "Load Distribution Scheme",
+          "values": {"SEQUENTIAL": "SequentialLoad", "UNIFORM": "UniformLoad"}
+        }
+      ]
+    },
+    {
+      "object": "Sizing:System",
+      "changes": [
+        {
+          "insert": 18,
+          "name": [
+            "Supply Air Flow Rate Per Floor Area During Cooling Operation",
+            "Fraction of Autosized Design Cooling Supply Air Flow Rate",
+            "Design Supply Air Flow Rate Per Unit Cooling Capacity"
+          ],
+          "value": ["", "", ""]
+        },
+        {
+          "insert": 23,
+          "name": [
+            "Supply Air Flow Rate Per Floor Area During Heating Operation",
+            "Fraction of Autosized Design Heating Supply Air Flow Rate",
+            "Fraction of Autosized Design Cooling Supply Air Flow Rate",
+            "Design Supply Air Flow Rate Per Unit Heating Capacity"
+          ],
+          "value": ["", "", "", ""]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:Baseboard:Convective:Electric",
+      "changes": [
+        {"insert": 3, "name": "Heating Design Capacity Method", "value": "HeatingDesignCapacity"},
+        {
+          "insert": 5,
+          "name": ["Heating Design Capacity Per Floor Area", "Fraction of Autosized Heating Design Capacity"],
+          "value": ["", ""]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:Baseboard:Convective:Water",
+      "changes": [
+        {
+          "insert": 5,
+          "name": [
+            "Heating Design Capacity Method",
+            "Heating Design Capacity",
+            "Heating Design Capacity Per Floor Area",
+            "Fraction of Autosized Heating Design Capacity"
+          ],
+          "value": ["HeatingDesignCapacity", "Autosize", "", ""]
+        }
+      ]
+    },
+    {"object": "ZoneHVAC:Baseboard:RadiantConvective:Electric", "custom": "zoneHVACBaseboardRadiantConvectiveElectric"},
+    {"object": "ZoneHVAC:Baseboard:RadiantConvective:Steam", "custom": "zoneHVACBaseboardRadiantConvectiveSteam"},
+    {"object": "ZoneHVAC:Baseboard:RadiantConvective:Water", "custom": "zoneHVACBaseboardRadiantConvectiveWater"},
+    {"object": "ZoneHVAC:HighTemperatureRadiant", "custom": "zoneHVACHighTemperatureRadiant"},
+    {
+      "object": "ZoneHVAC:LowTemperatureRadiant:Electric",
+      "changes": [
+        {"insert": 5, "name": "Heating Design Capacity Method", "value": "HeatingDesignCapacity"},
+        {
+          "insert": 7,
+          "name": ["Heating Design Capacity Per Floor Area", "Fraction of Autosized Heating Design Capacity"],
+          "value": ["", ""]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+      "changes": [
+        {
+          "insert": 8,
+          "name": [
+            "Heating Design Capacity Method",
+            "Heating Design Capacity",
+            "Heating Design Capacity Per Floor Area",
+            "Fraction of Autosized Heating Design Capacity"
+          ],
+          "value": ["HeatingDesignCapacity", "Autosize", "", ""]
+        },
+        {
+          "insert": 17,
+          "name": [
+            "Cooling Design Capacity Method",
+            "Cooling Design Capacity",
+            "Cooling Design Capacity Per Floor Area",
+            "Fraction of Autosized Cooling Design Capacity"
+          ],
+          "value": ["CoolingDesignCapacity", "Autosize", "", ""]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:UnitHeater",
+      "changes": [
+        {"remove": 8, "name": "Fan Control Type"},
+        {
+          "insert": 10,
+          "name": ["Supply Air Fan Operating Mode Schedule Name", "Supply Air Fan Operation During No Heating"],
+          "value": ["", ""]
+        },
+        {
+          "when": {"field": "old 8", "is": "ONOFF"},
+          "then": [{"set": 11, "name": "Supply Air Fan Operation During No Heating", "value": "No"}],
+          "else": [
+            {
+              "when": {"field": "old 8", "is": "CONTINUOUS"},
+              "then": [{"set": 11, "name": "Supply Air Fan Operation During No Heating", "value": "Yes"}],
+              "else": [
+                {
+                  "warning": "Invalid fan control type in original v8.1 idf...expected onoff or continuous...assuming onoff"
+                },
+                {"set": 11, "name": "Supply Air Fan Operation During No Heating", "value": "No"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:UnitVentilator",
+      "changes": [
+        {
+          "when": {"count": "<= 16"},
+          "then": [{"adjustLength": 1}],
+          "else": [
+            {
+              "when": {"count": "<= 17"},
+              "then": [{"layout": ["{old 1-16}", "", ""]}],
+              "else": [{"insert": 17, "name": "Supply Air Fan Operating Mode Schedule Name", "value": ""}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

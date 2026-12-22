@@ -1,0 +1,355 @@
+{
+  "from": "4.0.0",
+  "to": "5.0.0",
+  "rules": [
+    {
+      "object": "AirTerminal:SingleDuct:VAV:NoReheat",
+      "changes": [{"insert": 6, "name": "Zone Minimum Air Flow Input Method", "value": "Constant"}, {"length": 7}]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:VAV:Reheat",
+      "cases": [
+        {
+          "when": {"count": "> 7"},
+          "changes": [
+            {
+              "when": {"count": "<= 9"},
+              "then": [{"layout": ["{old 1-7}", "", "{old 8-}"]}, {"atMost": 9}],
+              "else": [
+                {"insert": 8, "name": "Fixed Minimum Air Flow Rate", "value": ""},
+                {"remove": 10, "name": "Hot Water or Steam Inlet Node Name"}
+              ]
+            }
+          ]
+        },
+        {}
+      ]
+    },
+    {
+      "object": "Coil:Cooling:DX:SingleSpeed",
+      "changes": [{"insert": 7, "name": "Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}]
+    },
+    {"object": "Coil:Cooling:Water:DetailedGeometry", "custom": "coilCoolingWaterDetailedGeometry"},
+    {
+      "object": "Coil:Cooling:WaterToAirHeatPump:ParameterEstimation",
+      "cases": [
+        {
+          "when": {"field": "old 2", "is": "Reciprocating"},
+          "changes": [
+            {
+              "insert": 23,
+              "name": [
+                "Refrigerant Volume Flow Rate",
+                "Volume Ratio",
+                "Leak Rate Coefficient",
+                "Source Side Heat Transfer Coefficient"
+              ],
+              "value": ["", "", "", ""]
+            },
+            {"length": 28},
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": "{old 23}"},
+                {"set": 27, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 28, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 2", "is": "Rotary"},
+          "changes": [
+            {"set": 22, "name": "Compressor Clearance Factor", "value": ""},
+            {
+              "insert": 23,
+              "name": [
+                "Refrigerant Volume Flow Rate",
+                "Volume Ratio",
+                "Leak Rate Coefficient",
+                "Source Side Heat Transfer Coefficient"
+              ],
+              "value": ["", "", "", ""]
+            },
+            {"length": 28},
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": "{old 23}"},
+                {"set": 27, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 28, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 2", "is": "Scroll"},
+          "changes": [
+            {
+              "insert": 20,
+              "name": [
+                "Compressor Piston Displacement",
+                "Compressor Suction/Discharge Pressure Drop",
+                "Compressor Clearance Factor"
+              ],
+              "value": ["", "", ""]
+            },
+            {"insert": 26, "name": "Source Side Heat Transfer Coefficient", "value": ""},
+            {"length": 28},
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": "{old 23}"},
+                {"set": 27, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 28, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        },
+        {
+          "changes": [
+            {"set": 20, "name": "Compressor Piston Displacement", "value": ""},
+            {"set": 21, "name": "Compressor Suction/Discharge Pressure Drop", "value": ""},
+            {"set": 22, "name": "Compressor Clearance Factor", "value": ""},
+            {
+              "insert": 23,
+              "name": [
+                "Refrigerant Volume Flow Rate",
+                "Volume Ratio",
+                "Leak Rate Coefficient",
+                "Source Side Heat Transfer Coefficient"
+              ],
+              "value": ["", "", "", ""]
+            },
+            {"length": 28},
+            {
+              "comment": "Output:PreprocessorMessage,{title},warning,Coil:Cooling:WaterToAirHeatPump:ParameterEstimation={old 1}, does not appear to have a valid Compressor Type;"
+            },
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": "{old 23}"},
+                {"set": 27, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 28, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 26, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Coil:Heating:WaterToAirHeatPump:ParameterEstimation",
+      "cases": [
+        {
+          "when": {"field": "old 2", "is": "Reciprocating"},
+          "changes": [
+            {
+              "insert": 20,
+              "name": [
+                "Refrigerant Volume Flow Rate",
+                "Volume Ratio",
+                "Leak Rate Coefficient",
+                "Source Side Heat Transfer Coefficient"
+              ],
+              "value": ["", "", "", ""]
+            },
+            {"length": 25},
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": "{old 20}"},
+                {"set": 24, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 25, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 2", "is": "Rotary"},
+          "changes": [
+            {"set": 19, "name": "Compressor Clearance Factor", "value": ""},
+            {
+              "insert": 20,
+              "name": [
+                "Refrigerant Volume Flow Rate",
+                "Volume Ratio",
+                "Leak Rate Coefficient",
+                "Source Side Heat Transfer Coefficient"
+              ],
+              "value": ["", "", "", ""]
+            },
+            {"length": 25},
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": "{old 20}"},
+                {"set": 24, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 25, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 2", "is": "Scroll"},
+          "changes": [
+            {
+              "insert": 17,
+              "name": [
+                "Compressor Piston Displacement",
+                "Compressor Suction/Discharge Pressure Drop",
+                "Compressor Clearance Factor"
+              ],
+              "value": ["", "", ""]
+            },
+            {"insert": 23, "name": "Source Side Heat Transfer Coefficient", "value": ""},
+            {"length": 25},
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": "{old 20}"},
+                {"set": 24, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 25, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        },
+        {
+          "changes": [
+            {"set": 17, "name": "Compressor Piston Displacement", "value": ""},
+            {"set": 18, "name": "Compressor Suction/Discharge Pressure Drop", "value": ""},
+            {"set": 19, "name": "Compressor Clearance Factor", "value": ""},
+            {
+              "insert": 20,
+              "name": [
+                "Refrigerant Volume Flow Rate",
+                "Volume Ratio",
+                "Leak Rate Coefficient",
+                "Source Side Heat Transfer Coefficient"
+              ],
+              "value": ["", "", "", ""]
+            },
+            {"length": 25},
+            {
+              "comment": "Output:PreprocessorMessage,{title},warning,Coil:Heating:WaterToAirHeatPump:ParameterEstimation={old 1}, does not appear to have a valid Compressor Type;"
+            },
+            {
+              "when": {"field": "old 3", "is": "Water"},
+              "then": [
+                {"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": "{old 20}"},
+                {"set": 24, "name": "Source Side Heat Transfer Resistance1", "value": ""},
+                {"set": 25, "name": "Source Side Heat Transfer Resistance2", "value": ""}
+              ],
+              "else": [{"set": 23, "name": "Source Side Heat Transfer Coefficient", "value": ""}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "CoolingTower:SingleSpeed",
+      "cases": [
+        {
+          "when": {"count": "> 12"},
+          "changes": [
+            {
+              "insert": 13,
+              "name": [
+                "Basin Heater Capacity",
+                "Basin Heater Setpoint Temperature",
+                "Basin Heater Operating Schedule Name"
+              ],
+              "value": ["", "", ""]
+            }
+          ]
+        },
+        {"changed": false}
+      ]
+    },
+    {
+      "object": "CoolingTower:TwoSpeed",
+      "cases": [
+        {
+          "when": {"count": "> 16"},
+          "changes": [
+            {
+              "insert": 17,
+              "name": [
+                "Basin Heater Capacity",
+                "Basin Heater Setpoint Temperature",
+                "Basin Heater Operating Schedule Name"
+              ],
+              "value": ["", "", ""]
+            }
+          ]
+        },
+        {"changed": false}
+      ]
+    },
+    {
+      "object": "GroundHeatExchanger:Vertical",
+      "changes": [{"insert": 22, "name": "G-Function Reference Ratio", "value": ""}, {"adjustLength": -1}]
+    },
+    {
+      "object": "Refrigeration:Case",
+      "changes": [{"insert": 16, "name": "Installed Case Lighting Power per Unit Length", "value": ""}]
+    },
+    {"object": "Refrigeration:SecondarySystem", "custom": "refrigerationSecondarySystem"},
+    {
+      "object": "SizingPeriod:DesignDay",
+      "cases": [
+        {"when": {"count": "< 17"}, "changed": false},
+        {
+          "changes": [
+            {
+              "replace": 17,
+              "name": "Dry-Bulb Temperature Range Modifier Type",
+              "values": {"Default Multipliers": "DefaultMultipliers"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "UtilityCost:Variable",
+      "changes": [{"insert": 3, "name": "Variable Type", "value": "Dimensionless"}, {"adjustLength": -1}]
+    },
+    {
+      "object": "WindowProperty:ShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutdoorAirTemperature",
+            "ZoneAirTemp": "OnIfHighZoneAirTemperature",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    },
+    {"object": "ZoneHVAC:LowTemperatureRadiant:VariableFlow", "custom": "zoneHVACLowTemperatureRadiantVariableFlow"},
+    {"object": "ZoneVentilation", "rename": "ZoneVentilation:DesignFlowRate"}
+  ]
+}

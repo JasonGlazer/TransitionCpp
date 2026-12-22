@@ -1,0 +1,362 @@
+{
+  "from": "9.4.0",
+  "to": "9.5.0",
+  "rules": [
+    {
+      "object": "Coil:Cooling:WaterToAirHeatPump:EquationFit",
+      "changes": [
+        {"set": 11, "name": "Total Cooling Capacity Curve Name", "value": ""},
+        {"set": 12, "name": "Sensible Cooling Capacity Curve Name", "value": ""},
+        {"set": 13, "name": "Cooling Power Consumption Curve Name", "value": ""},
+        {
+          "remove": 14,
+          "name": [
+            "Total Cooling Capacity Coefficient 4",
+            "Total Cooling Capacity Coefficient 5",
+            "Sensible Cooling Capacity Coefficient 1",
+            "Sensible Cooling Capacity Coefficient 2",
+            "Sensible Cooling Capacity Coefficient 3",
+            "Sensible Cooling Capacity Coefficient 4",
+            "Sensible Cooling Capacity Coefficient 5",
+            "Sensible Cooling Capacity Coefficient 6",
+            "Cooling Power Consumption Coefficient 1",
+            "Cooling Power Consumption Coefficient 2",
+            "Cooling Power Consumption Coefficient 3",
+            "Cooling Power Consumption Coefficient 4",
+            "Cooling Power Consumption Coefficient 5"
+          ],
+          "fields": 13
+        },
+        {"count": "wahpEqFtCoolIndex"},
+        {
+          "set": 11,
+          "name": "Total Cooling Capacity Curve Name",
+          "value": "WAHPCoolCapCurveTot{counter wahpEqFtCoolIndex}"
+        },
+        {
+          "set": 12,
+          "name": "Sensible Cooling Capacity Curve Name",
+          "value": "WAHPCoolCapCurveSens{counter wahpEqFtCoolIndex}"
+        },
+        {
+          "set": 13,
+          "name": "Cooling Power Consumption Curve Name",
+          "value": "WAHPCoolPowCurve{counter wahpEqFtCoolIndex}"
+        }
+      ],
+      "create": [
+        {
+          "object": "Curve:QuadLinear",
+          "fields": [
+            "WAHPCoolCapCurveTot{counter wahpEqFtCoolIndex}",
+            "{old 11}",
+            "{old 12}",
+            "{old 13}",
+            "{old 14}",
+            "{old 15}",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100"
+          ]
+        },
+        {
+          "object": "Curve:QuintLinear",
+          "fields": [
+            "WAHPCoolCapCurveSens{counter wahpEqFtCoolIndex}",
+            "{old 16}",
+            "{old 17}",
+            "{old 18}",
+            "{old 19}",
+            "{old 20}",
+            "{old 21}",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100"
+          ]
+        },
+        {
+          "object": "Curve:QuadLinear",
+          "fields": [
+            "WAHPCoolPowCurve{counter wahpEqFtCoolIndex}",
+            "{old 22}",
+            "{old 23}",
+            "{old 24}",
+            "{old 25}",
+            "{old 26}",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100"
+          ]
+        }
+      ]
+    },
+    {"object": "Coil:Heating:WaterToAirHeatPump:EquationFit", "custom": "coilHeatingWaterToAirHeatPumpEquationFit"},
+    {
+      "object": "Construction:AirBoundary",
+      "changes": [
+        {"remove": 2, "name": ["Solar and Daylighting Method", "Radiant Exchange Method"], "fields": 2},
+        {
+          "when": {"field": "old 2", "is": "InteriorWindow", "exact": true},
+          "then": [
+            {
+              "warning": "Construction:AirBoundary={old 1} Solar and Daylighting Method option InteriorWindow is no longer valid."
+            },
+            {"detail": "The air boundary will be modeled using the GroupedZones method."},
+            {
+              "message": "Construction:AirBoundary={old 1} Solar and Daylighting Method option InteriorWindow is no longer valid. The air boundary will be modeled using the GroupedZones method.",
+              "severity": "Warning"
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 3", "is": "IRTSurface", "exact": true},
+          "then": [
+            {
+              "warning": "Construction:AirBoundary={old 1} Radiant Exchange Method option IRTSurface is no longer valid."
+            },
+            {"detail": "The air boundary will be modeled using the GroupedZones method."},
+            {
+              "message": "Construction:AirBoundary={old 1} Radiant Exchange Method option IRTSurface is no longer valid. The air boundary will be modeled using the GroupedZones method.",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "Construction:InternalSource", "custom": "constructionInternalSource"},
+    {
+      "object": "HeatPump:WaterToWater:EquationFit:Cooling",
+      "changes": [
+        {"set": 10, "name": "Cooling Capacity Curve Name", "value": ""},
+        {"set": 11, "name": "Cooling Compressor Power Curve Name", "value": ""},
+        {
+          "remove": 12,
+          "name": [
+            "Cooling Capacity Coefficient 3",
+            "Cooling Capacity Coefficient 4",
+            "Cooling Capacity Coefficient 5",
+            "Cooling Compressor Power Coefficient 1",
+            "Cooling Compressor Power Coefficient 2",
+            "Cooling Compressor Power Coefficient 3",
+            "Cooling Compressor Power Coefficient 4",
+            "Cooling Compressor Power Coefficient 5"
+          ],
+          "fields": 8
+        },
+        {"count": "wwhpEqFtCoolIndex"},
+        {"set": 10, "name": "Cooling Capacity Curve Name", "value": "WWHPCoolCapCurve{counter wwhpEqFtCoolIndex}"},
+        {
+          "set": 11,
+          "name": "Cooling Compressor Power Curve Name",
+          "value": "WWHPCoolPowCurve{counter wwhpEqFtCoolIndex}"
+        }
+      ],
+      "create": [
+        {
+          "object": "Curve:QuadLinear",
+          "fields": [
+            "WWHPCoolCapCurve{counter wwhpEqFtCoolIndex}",
+            "{old 10}",
+            "{old 11}",
+            "{old 12}",
+            "{old 13}",
+            "{old 14}",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100"
+          ]
+        },
+        {
+          "object": "Curve:QuadLinear",
+          "fields": [
+            "WWHPCoolPowCurve{counter wwhpEqFtCoolIndex}",
+            "{old 15}",
+            "{old 16}",
+            "{old 17}",
+            "{old 18}",
+            "{old 19}",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100"
+          ]
+        }
+      ]
+    },
+    {
+      "object": "HeatPump:WaterToWater:EquationFit:Heating",
+      "changes": [
+        {"set": 10, "name": "Heating Capacity Curve Name", "value": ""},
+        {"set": 11, "name": "Heating Compressor Power Curve Name", "value": ""},
+        {
+          "remove": 12,
+          "name": [
+            "Heating Capacity Coefficient 3",
+            "Heating Capacity Coefficient 4",
+            "Heating Capacity Coefficient 5",
+            "Heating Compressor Power Coefficient 1",
+            "Heating Compressor Power Coefficient 2",
+            "Heating Compressor Power Coefficient 3",
+            "Heating Compressor Power Coefficient 4",
+            "Heating Compressor Power Coefficient 5"
+          ],
+          "fields": 8
+        },
+        {"count": "wwhpEqFtHeatIndex"},
+        {"set": 10, "name": "Heating Capacity Curve Name", "value": "WWHPHeatCapCurve{counter wwhpEqFtHeatIndex}"},
+        {
+          "set": 11,
+          "name": "Heating Compressor Power Curve Name",
+          "value": "WWHPHeatPowCurve{counter wwhpEqFtHeatIndex}"
+        }
+      ],
+      "create": [
+        {
+          "object": "Curve:QuadLinear",
+          "fields": [
+            "WWHPHeatCapCurve{counter wwhpEqFtHeatIndex}",
+            "{old 10}",
+            "{old 11}",
+            "{old 12}",
+            "{old 13}",
+            "{old 14}",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100"
+          ]
+        },
+        {
+          "object": "Curve:QuadLinear",
+          "fields": [
+            "WWHPHeatPowCurve{counter wwhpEqFtHeatIndex}",
+            "{old 15}",
+            "{old 16}",
+            "{old 17}",
+            "{old 18}",
+            "{old 19}",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100",
+            "-100",
+            "100"
+          ]
+        }
+      ]
+    },
+    {
+      "object": "ZoneAirMassFlowConservation",
+      "changes": [
+        {
+          "when": {
+            "any": [
+              {"field": 1, "is": "YES", "exact": true},
+              {"field": 1, "is": "Yes", "exact": true},
+              {"field": 1, "is": "yes", "exact": true}
+            ]
+          },
+          "then": [
+            {
+              "set": 1,
+              "name": "Adjust Zone Mixing and Return For Air Mass Flow Balance",
+              "value": "AdjustMixingOnly"
+            }
+          ]
+        },
+        {
+          "when": {
+            "any": [
+              {"field": 1, "is": "NO", "exact": true},
+              {"field": 1, "is": "No", "exact": true},
+              {"field": 1, "is": "no", "exact": true}
+            ]
+          },
+          "then": [{"set": 1, "name": "Adjust Zone Mixing and Return For Air Mass Flow Balance", "value": "None"}]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:Baseboard:RadiantConvective:Steam",
+      "changes": [
+        {"insert": 2, "name": "Design Object", "value": "{old 1} Design Object"},
+        {"remove": 6, "name": "Heating Design Capacity Method"},
+        {
+          "remove": 7,
+          "name": ["Heating Design Capacity Per Floor Area", "Fraction of Autosized Heating Design Capacity"],
+          "fields": 2
+        },
+        {
+          "remove": 9,
+          "name": ["Convergence Tolerance", "Fraction Radiant", "Fraction of Radiant Energy Incident on People"],
+          "fields": 3
+        },
+        {"atLeast": 8}
+      ],
+      "createBefore": [
+        {
+          "object": "ZoneHVAC:Baseboard:RadiantConvective:Steam:Design",
+          "fields": ["{field 2}", "{old 5}", "{old 7}", "{old 8}", "{old 11}", "{old 12}", "{old 13}"]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:Baseboard:RadiantConvective:Water",
+      "changes": [
+        {"insert": 2, "name": "Design Object", "value": "{old 1} Design Object"},
+        {"remove": 8, "name": "Heating Design Capacity Method"},
+        {
+          "remove": 9,
+          "name": ["Heating Design Capacity Per Floor Area", "Fraction of Autosized Heating Design Capacity"],
+          "fields": 2
+        },
+        {
+          "remove": 10,
+          "name": ["Convergence Tolerance", "Fraction Radiant", "Fraction of Radiant Energy Incident on People"],
+          "fields": 3
+        },
+        {"atLeast": 9}
+      ],
+      "createBefore": [
+        {
+          "object": "ZoneHVAC:Baseboard:RadiantConvective:Water:Design",
+          "fields": ["{field 2}", "{old 7}", "{old 9}", "{old 10}", "{old 12}", "{old 13}", "{old 14}"]
+        }
+      ]
+    },
+    {"object": "ZoneHVAC:LowTemperatureRadiant:ConstantFlow", "custom": "zoneHVACLowTemperatureRadiantConstantFlow"},
+    {"object": "ZoneHVAC:LowTemperatureRadiant:VariableFlow", "custom": "zoneHVACLowTemperatureRadiantVariableFlow"}
+  ]
+}

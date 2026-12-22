@@ -1,0 +1,148 @@
+{
+  "from": "2.0.0",
+  "to": "2.1.0",
+  "rules": [
+    {
+      "object": "BRANCH",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Comp1 Type",
+          "values": {"DOMESTIC HOT WATER": "Water Use Connections"},
+          "changed": true,
+          "every": 5
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "COMPACT HVAC:ZONE:FAN COIL",
+      "changes": [
+        {"insert": 4, "name": "Zone Supply Air Sizing Factor", "value": ""},
+        {"set": 6, "name": "Zone Outside Air Flow Rate per Person", "value": ""},
+        {
+          "insert": 7,
+          "name": ["Zone Outside Air Flow per Zone Area", "Zone Outside Air Flow per Zone"],
+          "value": ["", ""]
+        },
+        {"length": 19},
+        {
+          "when": {"field": "old 4", "is": "FLOW/PERSON"},
+          "then": [{"set": 6, "name": "Zone Outside Air Flow Rate per Person", "value": "{old 5}"}],
+          "else": [{"set": 6, "name": "Zone Outside Air Flow Rate per Person", "value": "0.0"}]
+        },
+        {
+          "when": {"field": "old 4", "is": "FLOW/AREA"},
+          "then": [{"set": 7, "name": "Zone Outside Air Flow per Zone Area", "value": "{old 5}"}],
+          "else": [{"set": 7, "name": "Zone Outside Air Flow per Zone Area", "value": "0.0"}]
+        },
+        {
+          "when": {"field": "old 4", "is": "FLOW/ZONE"},
+          "then": [{"set": 8, "name": "Zone Outside Air Flow per Zone", "value": "{old 5}"}],
+          "else": [{"set": 8, "name": "Zone Outside Air Flow per Zone", "value": "0.0"}]
+        }
+      ]
+    },
+    {"object": "COMPACT HVAC:ZONE:UNITARY", "custom": "compactHvacZoneUnitary"},
+    {"object": "COMPACT HVAC:ZONE:VAV", "custom": "compactHvacZoneVav"},
+    {"object": "COMPACT HVAC:ZONE:VAV:FAN POWERED", "custom": "compactHvacZoneVavFanPowered"},
+    {
+      "object": "COMPRESSOR RACK:REFRIGERATED CASE",
+      "changes": [
+        {
+          "insert": 8,
+          "name": [
+            "Water-cooled Condenser Inlet Node Name",
+            "Water-cooled Condenser Outlet Node Name",
+            "Water-cooled Loop Flow Type",
+            "Water-cooled Condenser Outlet Temperature Schedule Name",
+            "Water-cooled Condenser Design Volumetric Flow Rate",
+            "Water-cooled Condenser Maximum Volumetric Flow Rate",
+            "Water-cooled Condenser Maximum Water Outlet Temperature",
+            "Water-cooled Condenser Minimum Water Inlet Temperature"
+          ],
+          "value": ["", "", "", "", "", "", "", ""]
+        }
+      ]
+    },
+    {"object": "DOMESTIC HOT WATER", "custom": "domesticHotWater"},
+    {
+      "object": "HEAT EXCHANGER:DESICCANT:BALANCEDFLOW",
+      "changes": [
+        {
+          "replace": 7,
+          "name": "Heat exchanger performance type",
+          "values": {
+            "HEAT EXCHANGER:DESICCANT:BALANCED:PERFORMANCE DATA TYPE 1": "HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1"
+          },
+          "changed": true
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1",
+      "custom": "heatExchangerDesiccantBalancedflowPerformanceDataType1"
+    },
+    {
+      "object": "SYSTEM SIZING",
+      "changes": [
+        {
+          "insert": 6,
+          "name": ["Preheat design humidity ratio", "Precool design temperature", "Precool design humidity ratio"],
+          "value": [".008", "11.0", ".008"]
+        }
+      ]
+    },
+    {"object": "WATER HEATER:MIXED", "cases": [{"when": {"count": ">= 31"}, "changes": [{"length": 39}]}, {"changed": false}]},
+    {
+      "object": "WATER HEATER:STRATIFIED",
+      "cases": [
+        {
+          "when": {"count": ">= 37"},
+          "changes": [
+            {
+              "insert": 49,
+              "name": [
+                "Use Side Design Flow Rate",
+                "Source Side Design Flow Rate",
+                "Indirect Water Heating Recovery Time"
+              ],
+              "value": ["", "", ""]
+            }
+          ]
+        },
+        {"changed": false}
+      ]
+    },
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

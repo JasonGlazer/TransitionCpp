@@ -1,0 +1,210 @@
+{
+  "from": "1.2.3",
+  "to": "1.3.0",
+  "rules": [
+    {"object": "ADS Element Data", "custom": "adsElementData"},
+    {"object": "ADS Linkage Data", "custom": "adsLinkageData"},
+    {"object": "ADS Node Data", "custom": "adsNodeData"},
+    {"object": "ADS SIMULATION", "custom": "adsSimulation"},
+    {"object": ["Airflow Model", "GENERATOR:FC:BATTERY DATA"], "delete": true},
+    {
+      "object": "BRANCH",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Comp1 Type",
+          "values": {
+            "COIL:WATERTOAIRHP:HEATING": "Coil:WaterToAirHP:ParameterEstimation:Heating",
+            "COIL:WATERTOAIRHP:COOLING": "Coil:WaterToAirHP:ParameterEstimation:Cooling",
+            "COIL:WATER:SIMPLECOOLING": "COIL:Water:Cooling"
+          },
+          "changed": true,
+          "every": 5
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "BUILDING",
+      "changes": [
+        {
+          "when": {"count": "== 8"},
+          "then": [
+            {"changed": true},
+            {
+              "when": {"field": 8, "is": "YES"},
+              "then": [
+                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
+                {"set": 8, "value": ""},
+                {"length": 7}
+              ],
+              "else": [{"when": {"field": 8, "is": "NO"}, "then": [{"set": 8, "value": ""}, {"length": 7}]}]
+            }
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "COIL:Water:SimpleCooling",
+      "rename": "COIL:Water:Cooling",
+      "changes": [
+        {"set": 3, "name": "Design Water Flow Rate of Coil", "value": "autosize"},
+        {"set": 4, "name": "Design Air Volume Flow Rate", "value": "autosize"},
+        {"set": 5, "name": "Design Inlet Water Temperature", "value": "autosize"},
+        {
+          "insert": 6,
+          "name": [
+            "Design Inlet Air Temperature",
+            "Design Outlet Air Temperature",
+            "Design Inlet Air Humidity Ratio",
+            "Design Outlet Air Humidity Ratio"
+          ],
+          "value": ["autosize", "autosize", "autosize", "autosize"]
+        },
+        {
+          "insert": 14,
+          "name": ["Type of Analysis", "Heat Exchanger Configuration"],
+          "value": ["SimpleAnalysis", "CrossFlow"]
+        },
+        {"length": 15}
+      ]
+    },
+    {"object": "COIL:WaterToAirHP:Cooling", "definition": "COIL:WATERTOAIRHP:PARAMETERESTIMATION:COOLING"},
+    {"object": "COIL:WaterToAirHP:Heating", "definition": "COIL:WATERTOAIRHP:PARAMETERESTIMATION:HEATING"},
+    {
+      "object": "COMIS AIR FLOW:Crack",
+      "rename": "AIRFLOWNETWORK:MULTIZONE:SURFACE CRACK DATA",
+      "changes": [{"set": 4, "name": "Reference Crack Conditions", "value": "ReferenceCrackConditions"}, {"length": 4}]
+    },
+    {
+      "object": "COMIS AIR FLOW:Opening",
+      "rename": "AIRFLOWNETWORK:MULTIZONE:COMPONENT DETAILED OPENING",
+      "changes": [{"atMost": 26}]
+    },
+    {"object": "COMIS CP ARRAY", "rename": "AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY"},
+    {"object": "COMIS CP VALUES", "rename": "AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT VALUES"},
+    {"object": "COMIS EXTERNAL NODE", "rename": "AIRFLOWNETWORK:MULTIZONE:EXTERNAL NODE", "changes": [{"length": 1}]},
+    {
+      "object": "COMIS SIMULATION",
+      "rename": "AIRFLOWNETWORK SIMULATION",
+      "changes": [
+        {"set": 1, "name": "AirflowNetwork Simulation Name", "value": "AirflowNetwork 1"},
+        {"set": 2, "name": "AirflowNetwork Control", "value": ""},
+        {
+          "remove": 3,
+          "name": [
+            "Concentration simulation control",
+            "Under-relaxation factor",
+            "Absolute flow tolerance",
+            "Relative flow tolerance",
+            "Error estimate for total flow per zone",
+            "Start number of iterations",
+            "Limit for laminar flow approximation",
+            "Flag for using old pressures",
+            "Flag for pressure initiation",
+            "Maximum number of iterations",
+            "Reference height for recorded wind data",
+            "Wind velocity profile exponent",
+            "COMIS CP ARRAY Name"
+          ],
+          "fields": 13
+        },
+        {"insert": 4, "name": "AirflowNetwork Wind Pressure Coefficient Array Name", "value": "{old 15}"},
+        {
+          "insert": 6,
+          "name": [
+            "Maximum number of iterations",
+            "Initialization flag",
+            "Relative airflow convergence tolerance",
+            "Absolute airflow convergence tolerance",
+            "Convergence acceleration limit",
+            "Reference height for recorded wind data",
+            "Wind velocity profile exponent"
+          ],
+          "value": ["{old 12}", "{old 11}", "{old 6}", "{old 5}", "{old 4}", "{old 13}", "{old 14}"]
+        },
+        {"length": 14},
+        {
+          "when": {"field": "old 1", "is": "VENT"},
+          "then": [{"set": 2, "name": "AirflowNetwork Control", "value": "MultiZone Without Distribution"}],
+          "else": [{"set": 2, "name": "AirflowNetwork Control", "value": "No MultiZone or Distribution"}]
+        },
+        {"replace": 3, "name": "Wind Pressure Coefficient Type", "values": {"": "Input"}},
+        {
+          "when": {"field": "old 4", "number": "== 1"},
+          "then": [{"set": 10, "name": "Convergence acceleration limit", "value": "-0.5"}]
+        },
+        {"replace": 13, "name": "Azimuth Angle of Long Axis of Building", "values": {"": "0.0"}},
+        {
+          "replace": 14,
+          "name": "Ratio of Building Width Along Short Axis to Width Along Long Axis",
+          "values": {"": "1.0"}
+        }
+      ]
+    },
+    {
+      "object": "COMIS SITE WIND CONDITIONS",
+      "rename": "AIRFLOWNETWORK:MULTIZONE:SITE WIND CONDITIONS",
+      "changes": [{"remove": 2, "name": "Plan area density"}, {"length": 2}]
+    },
+    {"object": "COMIS STANDARD CONDITIONS FOR CRACK DATA", "custom": "comisStandardConditionsForCrackData"},
+    {"object": "COMIS Surface Data", "custom": "comisSurfaceData"},
+    {
+      "object": "COMIS Zone Data",
+      "rename": "AIRFLOWNETWORK:MULTIZONE:ZONE",
+      "changes": [
+        {"remove": 2, "name": "Vent Temperature Schedule"},
+        {"insert": 3, "name": "Vent Temperature Schedule Name", "value": "{old 2}"},
+        {"length": 9},
+        {"when": {"field": 9, "is": ""}, "then": [{"length": 8}]}
+      ]
+    },
+    {"object": "ELECTRIC EQUIPMENT", "custom": "electricEquipment"},
+    {"object": "LIGHTS", "custom": "lights"},
+    {
+      "object": "UNITARYSYSTEM:HEATPUMP:WATERTOAIR",
+      "changes": [
+        {"set": 10, "name": "Heating coil type", "value": "Coil:WaterToAirHP:ParameterEstimation:Heating"},
+        {
+          "insert": 12,
+          "name": ["Heating Convergence", "Cooling coil type"],
+          "value": ["0.001", "Coil:WaterToAirHP:ParameterEstimation:Cooling"]
+        },
+        {"set": 15, "name": "Cooling coil convergence", "value": "0.001"},
+        {"remove": 22, "name": "Supplemental heating coil capacity"},
+        {"length": 25}
+      ]
+    },
+    {"object": "WATER HEATER:SIMPLE", "delete": true, "changes": [{"comment": ""}]},
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

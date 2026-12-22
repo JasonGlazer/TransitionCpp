@@ -1,0 +1,389 @@
+{
+  "from": "9.2.0",
+  "to": "9.3.0",
+  "values": {
+    "fuel types": {
+      "Electric": "Electricity",
+      "Elec": "Electricity",
+      "Gas": "NaturalGas",
+      "Natural Gas": "NaturalGas",
+      "PropaneGas": "Propane",
+      "LPG": "Propane",
+      "Propane Gas": "Propane",
+      "FuelOil#1": "FuelOilNo1",
+      "Fuel Oil #1": "FuelOilNo1",
+      "Fuel Oil": "FuelOilNo1",
+      "Distillate Oil": "FuelOilNo1",
+      "DistillateOil": "FuelOilNo1",
+      "FuelOil#2": "FuelOilNo2",
+      "Fuel Oil #2": "FuelOilNo2",
+      "Residual Oil": "FuelOilNo2",
+      "ResidualOil": "FuelOilNo2"
+    }
+  },
+  "rules": [
+    {
+      "object": "AirConditioner:VariableRefrigerantFlow",
+      "changes": [{"replace": 67, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {"object": "AirflowNetwork:Distribution:Linkage", "custom": "airflowNetworkDistributionLinkage"},
+    {"object": "AirflowNetwork:Distribution:Node", "custom": "airflowNetworkDistributionNode"},
+    {"object": "AirLoopHVAC", "custom": "airLoopHVAC"},
+    {"object": "AirLoopHVAC:SupplyPlenum", "custom": "airLoopHVACSupplyPlenum"},
+    {"object": "AirLoopHVAC:ZoneSplitter", "custom": "airLoopHVACZoneSplitter"},
+    {"object": "AirTerminal:SingleDuct:Uncontrolled", "custom": "airTerminalSingleDuctUncontrolled"},
+    {
+      "object": ["Boiler:HotWater", "Boiler:Steam", "OtherEquipment"],
+      "changes": [{"replace": 2, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Chiller:CombustionTurbine",
+      "changes": [{"replace": 55, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Chiller:EngineDriven",
+      "changes": [{"replace": 36, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "ChillerHeater:Absorption:DirectFired",
+      "changes": [{"replace": 33, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Coil:Cooling:DX:MultiSpeed",
+      "changes": [{"replace": 17, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Coil:Heating:DX:MultiSpeed",
+      "changes": [{"replace": 16, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Coil:Heating:Fuel",
+      "changes": [{"replace": 3, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "EnergyManagementSystem:Actuator",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Actuated Component Type",
+          "values": {"AIRTERMINAL:SINGLEDUCT:UNCONTROLLED": "AirTerminal:SingleDuct:ConstantVolume:NoReheat"}
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "EnergyManagementSystem:MeteredOutputVariable",
+      "changes": [{"replace": 5, "name": "Resource Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {"object": "EnergyManagementSystem:Program", "custom": "energyManagementSystemProgram"},
+    {"object": "EnergyManagementSystem:Subroutine", "custom": "energyManagementSystemSubroutine"},
+    {
+      "object": "Exterior:FuelEquipment",
+      "changes": [{"replace": 2, "name": "Fuel Use Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "FuelFactors",
+      "changes": [{"replace": 1, "name": "Existing Fuel Resource Name", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Generator:CombustionTurbine",
+      "changes": [{"replace": 22, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Generator:InternalCombustionEngine",
+      "changes": [{"replace": 20, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "Generator:MicroTurbine",
+      "changes": [{"replace": 12, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "GlobalGeometryRules",
+      "changes": [
+        {
+          "when": {"count": ">= 1"},
+          "then": [
+            {
+              "replace": 1,
+              "name": "Starting Vertex Position",
+              "values": {
+                "ULC": "UpperLeftCorner",
+                "LLC": "LowerLeftCorner",
+                "LRC": "LowerRightCorner",
+                "URC": "UpperRightCorner"
+              }
+            },
+            {"when": {"not": {"field": "old 1", "is": "{field 1}"}}, "then": [{"changed": true}]}
+          ]
+        },
+        {
+          "when": {"count": ">= 2"},
+          "then": [
+            {
+              "replace": 2,
+              "name": "Vertex Entry Direction",
+              "values": {"CCW": "Counterclockwise", "CW": "Clockwise"}
+            },
+            {"when": {"not": {"field": "old 2", "is": "{field 2}"}}, "then": [{"changed": true}]}
+          ]
+        },
+        {
+          "when": {"count": ">= 3"},
+          "then": [
+            {
+              "when": {"field": "old 3", "is": "WCS"},
+              "then": [{"set": 3, "name": "Coordinate System", "value": "World"}],
+              "else": [
+                {
+                  "when": {"field": "old 3", "is": "WorldCoordinateSystem"},
+                  "then": [{"set": 3, "name": "Coordinate System", "value": "World"}],
+                  "else": [
+                    {
+                      "when": {"field": "old 3", "is": "Absolute"},
+                      "then": [{"set": 3, "name": "Coordinate System", "value": "World"}],
+                      "else": [
+                        {
+                          "when": {"field": "old 3", "is": "Local"},
+                          "then": [
+                            {
+                              "set": 3,
+                              "name": "Coordinate System",
+                              "value": "Relative"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "when": {"field": "old 3", "startsWith": "Rel"},
+                              "then": [
+                                {
+                                  "set": 3,
+                                  "name": "Coordinate System",
+                                  "value": "Relative"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"when": {"not": {"field": "old 3", "is": "{field 3}"}}, "then": [{"changed": true}]}
+          ]
+        },
+        {
+          "when": {"count": ">= 4"},
+          "then": [
+            {
+              "when": {"field": "old 4", "is": "WCS"},
+              "then": [{"set": 4, "name": "Daylighting Reference Point Coordinate System", "value": "World"}],
+              "else": [
+                {
+                  "when": {"field": "old 4", "is": "WorldCoordinateSystem"},
+                  "then": [
+                    {
+                      "set": 4,
+                      "name": "Daylighting Reference Point Coordinate System",
+                      "value": "World"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "when": {"field": "old 4", "is": "Absolute"},
+                      "then": [
+                        {
+                          "set": 4,
+                          "name": "Daylighting Reference Point Coordinate System",
+                          "value": "World"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "when": {"field": "old 4", "is": "Local"},
+                          "then": [
+                            {
+                              "set": 4,
+                              "name": "Daylighting Reference Point Coordinate System",
+                              "value": "Relative"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "when": {"field": "old 4", "startsWith": "Rel"},
+                              "then": [
+                                {
+                                  "set": 4,
+                                  "name": "Daylighting Reference Point Coordinate System",
+                                  "value": "Relative"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"when": {"not": {"field": "old 4", "is": "{field 4}"}}, "then": [{"changed": true}]}
+          ]
+        },
+        {
+          "when": {"count": ">= 5"},
+          "then": [
+            {
+              "when": {"field": "old 5", "is": "WCS"},
+              "then": [{"set": 5, "name": "Rectangular Surface Coordinate System", "value": "World"}],
+              "else": [
+                {
+                  "when": {"field": "old 5", "is": "WorldCoordinateSystem"},
+                  "then": [
+                    {
+                      "set": 5,
+                      "name": "Rectangular Surface Coordinate System",
+                      "value": "World"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "when": {"field": "old 5", "is": "Absolute"},
+                      "then": [
+                        {
+                          "set": 5,
+                          "name": "Rectangular Surface Coordinate System",
+                          "value": "World"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "when": {"field": "old 5", "is": "Local"},
+                          "then": [
+                            {
+                              "set": 5,
+                              "name": "Rectangular Surface Coordinate System",
+                              "value": "Relative"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "when": {"field": "old 5", "startsWith": "Rel"},
+                              "then": [
+                                {
+                                  "set": 5,
+                                  "name": "Rectangular Surface Coordinate System",
+                                  "value": "Relative"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {"when": {"not": {"field": "old 5", "is": "{field 5}"}}, "then": [{"changed": true}]}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "HeatPump:WaterToWater:EIR:Cooling",
+      "rename": "HeatPump:PlantLoop:EIR:Cooling",
+      "changes": [{"insert": 4, "name": "Condenser Type", "value": ""}]
+    },
+    {
+      "object": "HeatPump:WaterToWater:EIR:Heating",
+      "rename": "HeatPump:PlantLoop:EIR:Heating",
+      "changes": [{"insert": 4, "name": "Condenser Type", "value": ""}]
+    },
+    {
+      "object": "HVACTemplate:Plant:Boiler",
+      "changes": [{"replace": 5, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "HVACTemplate:System:VRF",
+      "changes": [{"replace": 37, "name": "Fuel Type", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {
+      "object": ["LifeCycleCost:UseAdjustment", "LifeCycleCost:UsePriceEscalation"],
+      "changes": [{"replace": 2, "name": "Resource", "values": "fuel types", "changed": true}],
+      "changed": false
+    },
+    {"object": "Meter:Custom", "custom": "meterCustom"},
+    {"object": "Meter:CustomDecrement", "custom": "meterCustomDecrement"},
+    {
+      "object": "Output:Table:SummaryReports",
+      "changes": [
+        {
+          "forEach": {"from": 1, "every": 1},
+          "do": [
+            {
+              "replace": "+0",
+              "values": {
+                "ABUPS": "AnnualBuildingUtilityPerformanceSummary",
+                "BEPS": "AnnualBuildingUtilityPerformanceSummary",
+                "IVRS": "InputVerificationandResultsSummary",
+                "CSS": "ComponentSizingSummary",
+                "SHAD": "SurfaceShadowingSummary",
+                "EIO": "InitializationSummary"
+              }
+            },
+            {"when": {"not": {"field": "old +0", "is": "{field +0}"}}, "then": [{"changed": true}]}
+          ]
+        }
+      ]
+    },
+    {"object": "RoomAir:Node:AirflowNetwork:HVACEquipment", "custom": "roomAirNodeAirflowNetworkHVACEquipment"},
+    {"object": "ShadowCalculation", "custom": "shadowCalculation"},
+    {
+      "object": "WaterHeater:Mixed",
+      "changes": [
+        {"replace": 11, "name": "Heater Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 15, "name": "Off Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 18, "name": "On Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true}
+      ],
+      "changed": false
+    },
+    {
+      "object": "WaterHeater:Stratified",
+      "changes": [
+        {"replace": 17, "name": "Heater Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 20, "name": "Off Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 24, "name": "On Cycle Parasitic Fuel Type", "values": "fuel types", "changed": true}
+      ],
+      "changed": false
+    },
+    {"object": "ZoneHVAC:EquipmentList", "custom": "zoneHVACEquipmentList"},
+    {
+      "object": "ZoneHVAC:HybridUnitaryHVAC",
+      "changes": [
+        {"replace": 18, "name": "First Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 19, "name": "Second Fuel Type", "values": "fuel types", "changed": true},
+        {"replace": 20, "name": "Third Fuel Type", "values": "fuel types", "changed": true}
+      ],
+      "changed": false
+    }
+  ]
+}

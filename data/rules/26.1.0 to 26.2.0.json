@@ -1,0 +1,16 @@
+{
+  "from": "26.1.0",
+  "to": "26.2.0",
+  "rules": [
+    {"object": "CentralHeatPumpSystem", "changes": [{"remove": 2, "name": "Control Method"}]},
+    {"object": "ChillerHeaterPerformance:Electric:EIR", "changes": [{"remove": 18, "name": "Condenser Type"}]},
+    {
+      "object": "Coil:Cooling:DX:CurveFit:OperatingMode",
+      "changes": [{"insert": 9, "name": "Apply Part Load Fraction to Speeds Greater than 1", "value": ""}]
+    },
+    {
+      "object": "Space",
+      "changes": [{"when": {"count": "> 6"}, "then": [{"insert": 7, "name": "Construction Assignment Set Name", "value": ""}]}]
+    }
+  ]
+}

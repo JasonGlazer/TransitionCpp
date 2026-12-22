@@ -1,0 +1,83 @@
+{
+  "from": "23.2.0",
+  "to": "24.1.0",
+  "rules": [
+    {
+      "object": "AirLoopHVAC:UnitarySystem",
+      "cases": [
+        {
+          "when": {"count": "> 38"},
+          "changes": [
+            {"insert": 40, "name": "Maximum Supply Air Temperature", "value": "{old 39}"},
+            {
+              "when": {
+                "any": [
+                  {"field": "old 12", "is": "Coil:Heating:DX:VariableSpeed"},
+                  {"field": "old 15", "is": "Coil:Cooling:DX:VariableSpeed"}
+                ]
+              },
+              "then": [
+                {
+                  "set": 39,
+                  "name": "No Load Supply Air Flow Rate Control Set To Low Speed",
+                  "value": "Yes"
+                }
+              ],
+              "else": [
+                {
+                  "set": 39,
+                  "name": "No Load Supply Air Flow Rate Control Set To Low Speed",
+                  "value": "No"
+                }
+              ]
+            }
+          ]
+        },
+        {}
+      ]
+    },
+    {"object": "ComfortViewFactorAngles", "changes": [{"remove": 2, "name": "Zone Name"}]},
+    {"object": "HeatExchanger:AirToAir:SensibleAndLatent", "custom": "heatExchangerAirToAirSensibleAndLatent"},
+    {
+      "object": "People",
+      "changes": [
+        {
+          "replace": 13,
+          "name": "Mean Radiant Temperature Calculation Type",
+          "values": {"ZoneAveraged": "EnclosureAveraged"}
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:PackagedTerminalAirConditioner",
+      "changes": [
+        {"insert": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": ""},
+        {
+          "when": {"field": "old 17", "is": "Coil:Cooling:DX:VariableSpeed"},
+          "then": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "Yes"}],
+          "else": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "No"}]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:PackagedTerminalHeatPump",
+      "changes": [
+        {"insert": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": ""},
+        {
+          "when": {
+            "any": [
+              {"field": "old 15", "is": "Coil:Heating:DX:VariableSpeed"},
+              {"field": "old 18", "is": "Coil:Cooling:DX:VariableSpeed"}
+            ]
+          },
+          "then": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "Yes"}],
+          "else": [{"set": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "No"}]
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:WaterToAirHeatPump",
+      "changes": [{"insert": 10, "name": "No Load Supply Air Flow Rate Control Set To Low Speed", "value": "No"}]
+    }
+  ]
+}

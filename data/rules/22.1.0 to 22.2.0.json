@@ -1,0 +1,59 @@
+{
+  "from": "22.1.0",
+  "to": "22.2.0",
+  "rules": [
+    {
+      "object": "Coil:Cooling:DX:CurveFit:Speed",
+      "changes": [{"insert": 9, "name": "2023 Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}]
+    },
+    {"object": "Coil:Cooling:DX:MultiSpeed", "custom": "coilCoolingDxMultiSpeed"},
+    {
+      "object": "Coil:Cooling:DX:SingleSpeed",
+      "changes": [{"insert": 8, "name": "2023 Rated Evaporator Fan Power Per Volume Flow Rate", "value": ""}]
+    },
+    {
+      "object": "Coil:Cooling:WaterToAirHeatPump:EquationFit",
+      "changes": [
+        {
+          "insert": 11,
+          "name": [
+            "Rated Entering Water Temperature",
+            "Rated Entering Air Dry-Bulb Temperature",
+            "Rated Entering Air Wet-Bulb Temperature"
+          ],
+          "value": ["30.0", "27.0", "19.0"]
+        },
+        {
+          "warning": "For {object}, rated temperature from ISO 13256-1:1988 for water loop application are used, make sure that they align with your application."
+        }
+      ]
+    },
+    {"object": "Coil:Heating:DX:MultiSpeed", "custom": "coilHeatingDxMultiSpeed"},
+    {
+      "object": "Coil:Heating:DX:SingleSpeed",
+      "changes": [{"insert": 6, "name": "2017 Rated Supply Fan Power Per Volume Flow Rate", "value": ""}]
+    },
+    {
+      "object": "Coil:Heating:WaterToAirHeatPump:EquationFit",
+      "changes": [
+        {
+          "insert": 10,
+          "name": [
+            "Rated Entering Water Temperature",
+            "Rated Entering Air Dry-Bulb Temperature",
+            "Ratio of Rated Heating Capacity to Rated Cooling Capacity"
+          ],
+          "value": ["20.0", "20.0", "1.0"]
+        },
+        {
+          "warning": "For {object}, rated temperature from ISO 13256-1:1988 for water loop application are used, make sure that they align with your application."
+        }
+      ]
+    },
+    {"object": "FuelFactors", "changes": [{"remove": 2, "name": ["Units of Measure", "Energy per Unit Factor"], "fields": 2}]},
+    {
+      "object": "Space",
+      "changes": [{"insert": 3, "name": ["Ceiling Height", "Volume"], "value": ["autocalculate", "autocalculate"]}]
+    }
+  ]
+}

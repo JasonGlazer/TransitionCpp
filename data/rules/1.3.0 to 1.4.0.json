@@ -1,0 +1,114 @@
+{
+  "from": "1.3.0",
+  "to": "1.4.0",
+  "rules": [
+    {"object": "Airflow Model", "delete": true},
+    {
+      "object": "BUILDING",
+      "changes": [
+        {
+          "when": {"count": "== 8"},
+          "then": [
+            {"changed": true},
+            {
+              "when": {"field": 8, "is": "YES"},
+              "then": [
+                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
+                {"set": 8, "value": ""},
+                {"length": 7}
+              ],
+              "else": [{"when": {"field": 8, "is": "NO"}, "then": [{"set": 8, "value": ""}, {"length": 7}]}]
+            }
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {"object": "CHILLER:ELECTRIC:EIR", "changes": [{"remove": 20, "name": "Temperature Curve Input Variable"}]},
+    {
+      "object": "COOLING TOWER:VARIABLE SPEED",
+      "changes": [
+        {"insert": 18, "name": ["Evaporation Loss Mode", "Evaporation Loss Factor"], "value": ["Saturated Exit", ""]},
+        {
+          "insert": 21,
+          "name": ["Blowdown Calculation Mode", "Blowdown Concentration Ratio"],
+          "value": ["Scheduled Rate", ""]
+        },
+        {"length": 23}
+      ]
+    },
+    {
+      "object": "SET POINT MANAGER:OUTSIDE AIR PRETREAT",
+      "changes": [
+        {
+          "when": {"field": "old 5", "number": "== 0"},
+          "then": [{"changed": true}, {"set": 5, "name": "Minimum set point humidity ratio", "value": "0.00001"}]
+        },
+        {
+          "when": {"field": "old 6", "number": "== 0"},
+          "then": [{"changed": true}, {"set": 6, "name": "Maximum set point humidity ratio", "value": "0.00001"}]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "WATER HEATER:MIXED",
+      "cases": [
+        {
+          "when": {"all": [{"field": "old 20", "is": "EXTERIOR"}, {"field": "old 20", "is": "EXTERIOR"}]},
+          "changes": [
+            {"set": 20, "name": "Ambient Temperature Indicator", "value": "Outside Air Node"},
+            {"insert": 23, "name": "Ambient Temperature Outside Air Node", "value": "{old 1} OA Node"}
+          ],
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{old 1} OA Node"]}]
+        },
+        {
+          "when": {"field": "old 20", "is": "EXTERIOR"},
+          "changes": [
+            {"set": 20, "name": "Ambient Temperature Indicator", "value": "Outside Air Node"},
+            {"insert": 23, "name": "Ambient Temperature Outside Air Node", "value": ""}
+          ],
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{old 1} OA Node"]}]
+        },
+        {
+          "when": {"field": "old 20", "is": "EXTERIOR"},
+          "changes": [{"insert": 23, "name": "Ambient Temperature Outside Air Node", "value": "{old 1} OA Node"}],
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{old 1} OA Node"]}]
+        },
+        {
+          "changes": [{"insert": 23, "name": "Ambient Temperature Outside Air Node", "value": ""}],
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{old 1} OA Node"]}]
+        }
+      ]
+    },
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

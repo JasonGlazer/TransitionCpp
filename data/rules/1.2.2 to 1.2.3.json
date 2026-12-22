@@ -1,0 +1,228 @@
+{
+  "from": "1.2.2",
+  "to": "1.2.3",
+  "rules": [
+    {
+      "object": "BASEBOARD HEAT",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "BBHt"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "BRANCH",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Comp1 Type",
+          "values": {
+            "HEATPUMP:WATERTOWATER COOLING": "HeatPump:WatertoWater:ParameterEstimation:Cooling",
+            "HEATPUMP:WATERTOWATER HEATING": "HeatPump:WatertoWater:ParameterEstimation:Heating",
+            "WATER HEATER:SIMPLE": "Water Heater:Mixed"
+          },
+          "changed": true,
+          "every": 5
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "BUILDING",
+      "changes": [
+        {
+          "when": {"count": "== 8"},
+          "then": [
+            {"changed": true},
+            {
+              "when": {"field": 8, "is": "YES"},
+              "then": [
+                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
+                {"set": 8, "name": "Calculate Solar Reflection From Exterior Surfaces", "value": ""},
+                {"length": 7}
+              ],
+              "else": [
+                {
+                  "when": {"field": 8, "is": "NO"},
+                  "then": [
+                    {
+                      "set": 8,
+                      "name": "Calculate Solar Reflection From Exterior Surfaces",
+                      "value": ""
+                    },
+                    {"length": 7}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "CROSS MIXING",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "XMixng"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "ELECTRIC EQUIPMENT",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "ElecEq"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "GAS EQUIPMENT",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "GasEq"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {"object": "HEATPUMP:WATERTOWATER COOLING", "custom": "heatpumpWatertowaterCooling"},
+    {"object": "HEATPUMP:WATERTOWATER HEATING", "custom": "heatpumpWatertowaterHeating"},
+    {
+      "object": "HOT WATER EQUIPMENT",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "HWEq"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "INFILTRATION",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "Infil"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "LIGHTS",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "Lights"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "MIXING",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "Mixng"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "OTHER EQUIPMENT",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "OthEq"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "PEOPLE",
+      "changes": [
+        {
+          "remove": 1,
+          "name": [
+            "Zone Name",
+            "Number of People",
+            "Number of People SCHEDULE Name (real--fraction)",
+            "Fraction Radiant",
+            "Activity level SCHEDULE Name (units W/person, real)"
+          ],
+          "fields": 5
+        },
+        {
+          "insert": 2,
+          "name": [
+            "Zone Name",
+            "Number of People",
+            "Number of People SCHEDULE Name (real--fraction)",
+            "Fraction Radiant",
+            "Activity level SCHEDULE Name (units W/person, real)"
+          ],
+          "value": ["{old 1}", "{old 2}", "{old 3}", "{old 4}", "{old 5}"]
+        },
+        {"atLeast": 6},
+        {
+          "when": {"field": "old 6", "is": ""},
+          "then": [
+            {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "People"},
+            {"set": 1, "name": "Name", "value": "{newNameField}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "PLANT EQUIPMENT LIST",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "KEY--Plant Equip 1",
+          "values": {
+            "HEATPUMP:WATERTOWATER COOLING": "HeatPump:WatertoWater:ParameterEstimation:Cooling",
+            "HEATPUMP:WATERTOWATER HEATING": "HeatPump:WatertoWater:ParameterEstimation:Heating",
+            "WATER HEATER:SIMPLE": "Water Heater:Mixed"
+          },
+          "changed": true,
+          "every": 2
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "STEAM EQUIPMENT",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "StmEq"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {
+      "object": "VENTILATION",
+      "changes": [
+        {"insert": 1, "name": "Name", "value": ""},
+        {"uniqueName": "newNameField", "base": "{old 1}", "suffix": "Ventl"},
+        {"set": 1, "name": "Name", "value": "{newNameField}"}
+      ]
+    },
+    {"object": "WATER HEATER:SIMPLE", "custom": "waterHeaterSimple"},
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "from": "6.0.0",
+  "to": "7.0.0",
+  "rules": [
+    {
+      "object": "AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass",
+      "changes": [{"insert": 14, "name": "Outdoor Air Mixer Object Type", "value": "OutdoorAir:Mixer"}]
+    },
+    {"object": "AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed", "custom": "airLoopHVACUnitaryHeatPumpAirToAirMultiSpeed"},
+    {"object": "Boiler:HotWater", "custom": "boilerHotWater"},
+    {
+      "object": [
+        "Chiller:Absorption",
+        "Chiller:Absorption:Indirect",
+        "Chiller:CombustionTurbine",
+        "Chiller:ConstantCOP",
+        "Chiller:Electric",
+        "Chiller:Electric:EIR",
+        "Chiller:Electric:ReformulatedEIR",
+        "Chiller:EngineDriven",
+        "ChillerHeater:Absorption:DirectFired"
+      ],
+      "custom": "chillerElectricEir"
+    },
+    {
+      "object": "Coil:Cooling:WaterToAirHeatPump:ParameterEstimation",
+      "changes": [
+        {"remove": 3, "name": "Source Side Fluid Name"},
+        {
+          "when": {"not": {"field": "old 3", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 3} is not Water.  Check the loop fluid type for Coil:Cooling:WaterToAirHeatPump:ParameterEstimation -  Name=\"{field 1}\": Fluid=\"{old 3}\"",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Coil:Heating:WaterToAirHeatPump:ParameterEstimation",
+      "changes": [
+        {"remove": 3, "name": "Source Side Fluid Name"},
+        {
+          "when": {"not": {"field": "old 3", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 3} is not Water.  Check the loop fluid type for Coil:Heating:WaterToAirHeatPump:ParameterEstimation -  Name=\"{field 1}\": Fluid=\"{old 3}\"",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "CondenserLoop", "custom": "condenserLoop"},
+    {"object": "Controller:MechanicalVentilation", "custom": "controllerMechanicalVentilation"},
+    {
+      "object": "FluidCooler:SingleSpeed",
+      "changes": [
+        {"remove": 13, "name": ["Fluid Name", "Fluid/Glycol Concentration"], "fields": 2},
+        {"adjustLength": 2},
+        {
+          "when": {"count": ">= 13"},
+          "then": [
+            {
+              "when": {"not": {"field": "old 13", "is": "Water"}},
+              "then": [
+                {"comment": "! The Plant Fluid Type may have changed."},
+                {
+                  "message": "{old name of 13} is not Water.  Check the loop fluid type for FluidCooler:SingleSpeed -  Name=\"{field 1}\": Fluid=\"{old 13}\"",
+                  "severity": "Warning"
+                }
+              ]
+            }
+          ]
+        },
+        {"adjustLength": -2}
+      ]
+    },
+    {
+      "object": "FluidCooler:TwoSpeed",
+      "changes": [
+        {"remove": 17, "name": ["Fluid Name", "Fluid/Glycol Concentration"], "fields": 2},
+        {"adjustLength": 2},
+        {
+          "when": {"count": ">= 17"},
+          "then": [
+            {
+              "when": {"not": {"field": "old 17", "is": "Water"}},
+              "then": [
+                {"comment": "! The Plant Fluid Type may have changed."},
+                {
+                  "message": "{old name of 17} is not Water.  Check the loop fluid type for FluidCooler:TwoSpeed -  Name=\"{field 1}\": Fluid=\"{old 17}\"",
+                  "severity": "Warning"
+                }
+              ]
+            }
+          ]
+        },
+        {"adjustLength": -2}
+      ]
+    },
+    {"object": "FluidProperties:GlycolConcentrations", "custom": "fluidPropertiesGlycolConcentrations"},
+    {"object": "FluidProperties:Names", "custom": "fluidPropertiesNames"},
+    {
+      "object": "GroundHeatExchanger:Pond",
+      "changes": [
+        {"remove": 4, "name": ["Fluid Name", "Fluid Glycol Concentration"], "fields": 2},
+        {
+          "when": {"not": {"field": "old 4", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 4} is not Water.  Check the loop fluid type for GroundHeatExchanger:Pond -  Name=\"{field 1}\": Fluid=\"{old 4}\"",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "GroundHeatExchanger:Surface",
+      "changes": [
+        {"remove": 5, "name": "Fluid Name"},
+        {
+          "when": {"not": {"field": "old 5", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 5} is not Water.  Check the loop fluid type for GroundHeatExchanger:Surface -  Name=\"{field 1}\": Fluid=\"{old 5}\"",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "GroundHeatExchanger:Vertical",
+      "changes": [
+        {"remove": 10, "name": "Fluid Specific Heat"},
+        {"remove": 14, "name": ["Fluid Thermal Conductivity", "Fluid Density", "Fluid Viscosity"], "fields": 3}
+      ]
+    },
+    {
+      "object": "HeatExchanger:Hydronic",
+      "changes": [
+        {"remove": 9, "name": ["Condenser Loop Fluid Name", "Plant Loop Fluid Name"], "fields": 2},
+        {
+          "when": {"not": {"field": "old 9", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 9} is not Water.  Check the condenser loop fluid type for HeatExchanger:Hydronic -  Name=\"{field 1}\": Fluid=\"{old 9}\"",
+              "severity": "Warning"
+            }
+          ]
+        },
+        {
+          "when": {"not": {"field": "old 10", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 10} is not Water.  Check the plant loop fluid type for HeatExchanger:Hydronic -  Name=\"{field 1}\": Fluid=\"{old 10}\"",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "HeatExchanger:Plate",
+      "changes": [
+        {"remove": 8, "name": ["Demand Side Loop Fluid Name", "Supply Side Loop Fluid Name"], "fields": 2},
+        {
+          "when": {"not": {"field": "old 8", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 8} is not Water.  Check the condenser loop fluid type for HeatExchanger:Plate -  Name=\"{field 1}\": Fluid=\"{old 8}\"",
+              "severity": "Warning"
+            }
+          ]
+        },
+        {
+          "when": {"not": {"field": "old 9", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 9} is not Water.  Check the plant loop fluid type for HeatExchanger:Plate -  Name=\"{field 1}\": Fluid=\"{old 9}\"",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "HeatExchanger:WatersideEconomizer",
+      "changes": [
+        {"remove": 8, "name": ["Chilled Water Loop Fluid Name", "Condenser Loop Fluid Name"], "fields": 2},
+        {
+          "when": {"not": {"field": "old 8", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 8} is not Water.  Check the plant loop fluid type for HeatExchanger:Plate -  Name=\"{field 1}\": Fluid=\"{old 8}\"",
+              "severity": "Warning"
+            }
+          ]
+        },
+        {
+          "when": {"not": {"field": "old 9", "is": "Water"}},
+          "then": [
+            {"comment": "! The Plant Fluid Type may have changed."},
+            {
+              "message": "{old name of 9} is not Water.  Check the plant loop fluid type for HeatExchanger:Plate -  Name=\"{field 1}\": Fluid=\"{old 9}\"",
+              "severity": "Warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "HVACTemplate:System:Unitary",
+      "changes": [
+        {"insert": 12, "name": "Cooling Design Supply Air Temperature", "value": ""},
+        {"insert": 18, "name": "Heating Design Supply Air Temperature", "value": ""},
+        {"insert": 30, "name": "Economizer Maximum Limit Dewpoint Temperature", "value": ""},
+        {"length": 47}
+      ]
+    },
+    {
+      "object": "HVACTemplate:System:UnitaryHeatPump:AirToAir",
+      "changes": [
+        {"insert": 15, "name": "Cooling Design Supply Air Temperature", "value": ""},
+        {"insert": 21, "name": "Heating Design Supply Air Temperature", "value": ""},
+        {"length": 56}
+      ]
+    },
+    {
+      "object": "HVACTemplate:System:VAV",
+      "changes": [{"insert": 34, "name": "Economizer Maximum Limit Dewpoint Temperature", "value": ""}, {"length": 54}]
+    },
+    {"object": ["Pipe:Indoor", "Pipe:Outdoor", "Pipe:Underground"], "changes": [{"remove": 5, "name": "Fluid Name"}]},
+    {"object": "PlantLoop", "custom": "plantLoop"},
+    {"object": "Sizing:Zone", "custom": "sizingZone"},
+    {
+      "object": "Zone",
+      "changes": [{"when": {"count": "> 9"}, "then": [{"insert": 10, "name": "Floor Area", "value": "autocalculate"}]}]
+    },
+    {"object": "ZoneHVAC:FourPipeFanCoil", "custom": "zoneHVACFourPipeFanCoil"},
+    {"object": "ZoneHVAC:IdealLoadsAirSystem", "custom": "zoneHVACIdealLoadsAirSystem"},
+    {
+      "object": ["ZoneHVAC:PackagedTerminalAirConditioner", "ZoneHVAC:PackagedTerminalHeatPump", "ZoneHVAC:WaterToAirHeatPump"],
+      "changes": [{"insert": 5, "name": "Outdoor Air Mixer Object Type", "value": "OutdoorAir:Mixer"}]
+    },
+    {"object": "ZoneHVAC:UnitHeater", "custom": "zoneHVACUnitHeater"},
+    {"object": "ZoneHVAC:UnitVentilator", "custom": "zoneHVACUnitVentilator"},
+    {"object": "ZoneHVAC:WindowAirConditioner", "custom": "zoneHVACWindowAirConditioner"}
+  ]
+}

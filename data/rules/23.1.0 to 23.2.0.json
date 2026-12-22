@@ -1,0 +1,887 @@
+{
+  "from": "23.1.0",
+  "to": "23.2.0",
+  "rules": [
+    {"object": "AirLoopHVAC:UnitaryHeatPump:WaterToAir", "custom": "airLoopHVACUnitaryHeatPumpWaterToAir"},
+    {"object": "AirLoopHVAC:UnitarySystem", "custom": "airLoopHVACUnitarySystem"},
+    {
+      "object": "Branch",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Component 1 Object Type",
+          "values": {"DISTRICTHEATING": "DistrictHeating:Water"},
+          "changed": true,
+          "every": 4
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Coil:Cooling:DX:CurveFit:Performance",
+      "changes": [{"insert": 3, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}]
+    },
+    {
+      "object": ["Coil:Cooling:DX:MultiSpeed", "Coil:WaterHeating:AirToWaterHeatPump:Wrapped"],
+      "changes": [{"insert": 13, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}]
+    },
+    {
+      "object": "Coil:Cooling:DX:SingleSpeed",
+      "changes": [{"insert": 27, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}]
+    },
+    {
+      "object": "Coil:Cooling:DX:TwoSpeed",
+      "changes": [
+        {
+          "insert": 7,
+          "name": [
+            "High Speed 2017 Rated Evaporator Fan Power Per Volume Flow Rate",
+            "High Speed 2023 Rated Evaporator Fan Power Per Volume Flow Rate"
+          ],
+          "value": ["", ""]
+        },
+        {
+          "insert": 21,
+          "name": [
+            "Low Speed 2017 Rated Evaporator Fan Power Per Volume Flow Rate",
+            "Low Speed 2023 Rated Evaporator Fan Power Per Volume Flow Rate"
+          ],
+          "value": ["", ""]
+        }
+      ]
+    },
+    {
+      "object": "Coil:Cooling:DX:TwoStageWithHumidityControlMode",
+      "changes": [{"insert": 6, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}]
+    },
+    {"object": "Coil:Cooling:DX:VariableSpeed", "custom": "coilCoolingDxVariableSpeed"},
+    {"object": "Coil:Cooling:WaterToAirHeatPump:EquationFit", "custom": "coilCoolingWaterToAirHeatPumpEquationFit"},
+    {
+      "object": "Coil:Cooling:WaterToAirHeatPump:ParameterEstimation",
+      "custom": "coilCoolingWaterToAirHeatPumpParameterEstimation"
+    },
+    {
+      "object": "Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit",
+      "custom": "coilCoolingWaterToAirHeatPumpVariableSpeedEquationFit"
+    },
+    {
+      "object": "Coil:Heating:DX:MultiSpeed",
+      "changes": [{"insert": 8, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}]
+    },
+    {
+      "object": ["Coil:Heating:DX:SingleSpeed", "Coil:WaterHeating:AirToWaterHeatPump:Pumped"],
+      "changes": [{"insert": 20, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}]
+    },
+    {
+      "object": "Coil:Heating:DX:VariableSpeed",
+      "changes": [
+        {
+          "when": {"count": "<= 20"},
+          "then": [{"insert": 14, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}],
+          "else": [
+            {
+              "when": {"count": "<= 27"},
+              "then": [
+                {
+                  "insert": 14,
+                  "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                  "value": ""
+                },
+                {
+                  "insert": 23,
+                  "name": [
+                    "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                    "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                  ],
+                  "value": ["", ""]
+                }
+              ],
+              "else": [
+                {
+                  "when": {"count": "<= 34"},
+                  "then": [
+                    {
+                      "insert": 14,
+                      "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                      "value": ""
+                    },
+                    {
+                      "insert": 23,
+                      "name": [
+                        "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                        "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                      ],
+                      "value": ["", ""]
+                    },
+                    {
+                      "insert": 32,
+                      "name": [
+                        "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                        "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                      ],
+                      "value": ["", ""]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "when": {"count": "<= 41"},
+                      "then": [
+                        {
+                          "insert": 14,
+                          "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                          "value": ""
+                        },
+                        {
+                          "insert": 23,
+                          "name": [
+                            "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                            "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                          ],
+                          "value": ["", ""]
+                        },
+                        {
+                          "insert": 32,
+                          "name": [
+                            "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                            "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                          ],
+                          "value": ["", ""]
+                        },
+                        {
+                          "insert": 41,
+                          "name": [
+                            "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                            "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                          ],
+                          "value": ["", ""]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "when": {"count": "<= 48"},
+                          "then": [
+                            {
+                              "insert": 14,
+                              "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                              "value": ""
+                            },
+                            {
+                              "insert": 23,
+                              "name": [
+                                "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                              ],
+                              "value": ["", ""]
+                            },
+                            {
+                              "insert": 32,
+                              "name": [
+                                "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                              ],
+                              "value": ["", ""]
+                            },
+                            {
+                              "insert": 41,
+                              "name": [
+                                "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                              ],
+                              "value": ["", ""]
+                            },
+                            {
+                              "insert": 50,
+                              "name": [
+                                "2017 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                "2023 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate"
+                              ],
+                              "value": ["", ""]
+                            }
+                          ],
+                          "else": [
+                            {
+                              "when": {"count": "<= 55"},
+                              "then": [
+                                {
+                                  "insert": 14,
+                                  "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                                  "value": ""
+                                },
+                                {
+                                  "insert": 23,
+                                  "name": [
+                                    "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                    "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                  ],
+                                  "value": ["", ""]
+                                },
+                                {
+                                  "insert": 32,
+                                  "name": [
+                                    "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                    "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                  ],
+                                  "value": ["", ""]
+                                },
+                                {
+                                  "insert": 41,
+                                  "name": [
+                                    "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                    "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                  ],
+                                  "value": ["", ""]
+                                },
+                                {
+                                  "insert": 50,
+                                  "name": [
+                                    "2017 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                    "2023 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                  ],
+                                  "value": ["", ""]
+                                },
+                                {
+                                  "insert": 59,
+                                  "name": [
+                                    "2017 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                    "2023 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                  ],
+                                  "value": ["", ""]
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "when": {"count": "<= 62"},
+                                  "then": [
+                                    {
+                                      "insert": 14,
+                                      "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                                      "value": ""
+                                    },
+                                    {
+                                      "insert": 23,
+                                      "name": [
+                                        "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                        "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                      ],
+                                      "value": ["", ""]
+                                    },
+                                    {
+                                      "insert": 32,
+                                      "name": [
+                                        "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                        "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                      ],
+                                      "value": ["", ""]
+                                    },
+                                    {
+                                      "insert": 41,
+                                      "name": [
+                                        "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                        "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                      ],
+                                      "value": ["", ""]
+                                    },
+                                    {
+                                      "insert": 50,
+                                      "name": [
+                                        "2017 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                        "2023 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                      ],
+                                      "value": ["", ""]
+                                    },
+                                    {
+                                      "insert": 59,
+                                      "name": [
+                                        "2017 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                        "2023 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                      ],
+                                      "value": ["", ""]
+                                    },
+                                    {
+                                      "insert": 68,
+                                      "name": [
+                                        "2017 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                        "2023 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                      ],
+                                      "value": ["", ""]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "when": {
+                                        "count": "<= 69"
+                                      },
+                                      "then": [
+                                        {
+                                          "insert": 14,
+                                          "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                                          "value": ""
+                                        },
+                                        {
+                                          "insert": 23,
+                                          "name": [
+                                            "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                            "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                          ],
+                                          "value": [
+                                            "",
+                                            ""
+                                          ]
+                                        },
+                                        {
+                                          "insert": 32,
+                                          "name": [
+                                            "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                            "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                          ],
+                                          "value": [
+                                            "",
+                                            ""
+                                          ]
+                                        },
+                                        {
+                                          "insert": 41,
+                                          "name": [
+                                            "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                            "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                          ],
+                                          "value": [
+                                            "",
+                                            ""
+                                          ]
+                                        },
+                                        {
+                                          "insert": 50,
+                                          "name": [
+                                            "2017 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                            "2023 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                          ],
+                                          "value": [
+                                            "",
+                                            ""
+                                          ]
+                                        },
+                                        {
+                                          "insert": 59,
+                                          "name": [
+                                            "2017 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                            "2023 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                          ],
+                                          "value": [
+                                            "",
+                                            ""
+                                          ]
+                                        },
+                                        {
+                                          "insert": 68,
+                                          "name": [
+                                            "2017 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                            "2023 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                          ],
+                                          "value": [
+                                            "",
+                                            ""
+                                          ]
+                                        },
+                                        {
+                                          "insert": 77,
+                                          "name": [
+                                            "2017 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                            "2023 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                          ],
+                                          "value": [
+                                            "",
+                                            ""
+                                          ]
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "when": {
+                                            "count": "<= 76"
+                                          },
+                                          "then": [
+                                            {
+                                              "insert": 14,
+                                              "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                                              "value": ""
+                                            },
+                                            {
+                                              "insert": 23,
+                                              "name": [
+                                                "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            },
+                                            {
+                                              "insert": 32,
+                                              "name": [
+                                                "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            },
+                                            {
+                                              "insert": 41,
+                                              "name": [
+                                                "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            },
+                                            {
+                                              "insert": 50,
+                                              "name": [
+                                                "2017 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            },
+                                            {
+                                              "insert": 59,
+                                              "name": [
+                                                "2017 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            },
+                                            {
+                                              "insert": 68,
+                                              "name": [
+                                                "2017 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            },
+                                            {
+                                              "insert": 77,
+                                              "name": [
+                                                "2017 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            },
+                                            {
+                                              "insert": 86,
+                                              "name": [
+                                                "2017 Speed 8 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                "2023 Speed 8 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                              ],
+                                              "value": [
+                                                "",
+                                                ""
+                                              ]
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "when": {
+                                                "count": "<= 83"
+                                              },
+                                              "then": [
+                                                {
+                                                  "insert": 14,
+                                                  "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                                                  "value": ""
+                                                },
+                                                {
+                                                  "insert": 23,
+                                                  "name": [
+                                                    "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 32,
+                                                  "name": [
+                                                    "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 41,
+                                                  "name": [
+                                                    "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 50,
+                                                  "name": [
+                                                    "2017 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 59,
+                                                  "name": [
+                                                    "2017 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 68,
+                                                  "name": [
+                                                    "2017 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 77,
+                                                  "name": [
+                                                    "2017 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 86,
+                                                  "name": [
+                                                    "2017 Speed 8 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 8 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 95,
+                                                  "name": [
+                                                    "2017 Speed 9 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 9 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "insert": 14,
+                                                  "name": "Crankcase Heater Capacity Function of Temperature Curve Name",
+                                                  "value": ""
+                                                },
+                                                {
+                                                  "insert": 23,
+                                                  "name": [
+                                                    "2017 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 32,
+                                                  "name": [
+                                                    "2017 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 41,
+                                                  "name": [
+                                                    "2017 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 50,
+                                                  "name": [
+                                                    "2017 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 59,
+                                                  "name": [
+                                                    "2017 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 5 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 68,
+                                                  "name": [
+                                                    "2017 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 6 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 77,
+                                                  "name": [
+                                                    "2017 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 7 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 86,
+                                                  "name": [
+                                                    "2017 Speed 8 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 8 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 95,
+                                                  "name": [
+                                                    "2017 Speed 9 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 9 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                },
+                                                {
+                                                  "insert": 104,
+                                                  "name": [
+                                                    "2017 Speed 10 Rated Supply Air Fan Power Per Volume Flow Rate",
+                                                    "2023 Speed 10 Rated Supply Air Fan Power Per Volume Flow Rate"
+                                                  ],
+                                                  "value": [
+                                                    "",
+                                                    ""
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "Coil:Heating:WaterToAirHeatPump:EquationFit", "custom": "coilHeatingWaterToAirHeatPumpEquationFit"},
+    {
+      "object": "Coil:Heating:WaterToAirHeatPump:ParameterEstimation",
+      "custom": "coilHeatingWaterToAirHeatPumpParameterEstimation"
+    },
+    {
+      "object": "Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed",
+      "changes": [{"insert": 19, "name": "Crankcase Heater Capacity Function of Temperature Curve Name", "value": ""}]
+    },
+    {"object": "DistrictHeating", "rename": "DistrictHeating:Water"},
+    {
+      "object": "EnergyManagementSystem:MeteredOutputVariable",
+      "changes": [
+        {
+          "replace": 5,
+          "name": "Resource Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        }
+      ]
+    },
+    {
+      "object": "Exterior:FuelEquipment",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Fuel Use Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        }
+      ]
+    },
+    {"object": "HVACTemplate:Zone:WaterToAirHeatPump", "changes": [{"remove": 29, "name": "Fraction of On-Cycle Power Use"}]},
+    {
+      "object": ["LifeCycleCost:UseAdjustment", "LifeCycleCost:UsePriceEscalation"],
+      "changes": [{"replace": 2, "name": "Resource", "values": {"STEAM": "DistrictHeatingSteam"}}]
+    },
+    {"object": "Meter:Custom", "custom": "meterCustom"},
+    {"object": "Meter:CustomDecrement", "custom": "meterCustomDecrement"},
+    {
+      "object": "OtherEquipment",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        }
+      ]
+    },
+    {
+      "object": "PlantEquipmentList",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Equipment 1 Object Type",
+          "values": {"DISTRICTHEATING": "DistrictHeating:Water"},
+          "changed": true,
+          "every": 2
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "PlantEquipmentOperation:ComponentSetpoint",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Equipment 1 Object Type",
+          "values": {"DISTRICTHEATING": "DistrictHeating:Water"},
+          "changed": true,
+          "every": 6
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "PythonPlugin:OutputVariable",
+      "changes": [
+        {
+          "replace": 6,
+          "name": "Resource Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        }
+      ]
+    },
+    {
+      "object": "WaterHeater:Mixed",
+      "changes": [
+        {
+          "replace": 11,
+          "name": "Heater Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        },
+        {
+          "replace": 15,
+          "name": "Off Cycle Parasitic Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        },
+        {
+          "replace": 18,
+          "name": "On Cycle Parasitic Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        }
+      ]
+    },
+    {
+      "object": "WaterHeater:Stratified",
+      "changes": [
+        {
+          "replace": 17,
+          "name": "Heater Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        },
+        {
+          "replace": 24,
+          "name": "On Cycle Parasitic Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:HybridUnitaryHVAC",
+      "changes": [
+        {
+          "replace": 20,
+          "name": "First Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        },
+        {
+          "replace": 21,
+          "name": "Second Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        },
+        {
+          "replace": 22,
+          "name": "Third Fuel Type",
+          "values": {"DISTRICTHEATING": "DistrictHeatingWater", "STEAM": "DistrictHeatingSteam"}
+        }
+      ]
+    },
+    {"object": "ZoneHVAC:WaterToAirHeatPump", "custom": "zoneHVACWaterToAirHeatPump"}
+  ]
+}

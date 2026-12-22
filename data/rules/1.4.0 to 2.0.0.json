@@ -1,0 +1,538 @@
+{
+  "from": "1.4.0",
+  "to": "2.0.0",
+  "rules": [
+    {
+      "object": "BRANCH",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Comp1 Type",
+          "values": {
+            "FURNACE:BLOWTHRU:HEATONLY": "Furnace:HeatOnly",
+            "UNITARYSYSTEM:BLOWTHRU:HEATONLY": "UnitarySystem:HeatOnly",
+            "FURNACE:BLOWTHRU:HEATCOOL": "Furnace:HeatCool",
+            "UNITARYSYSTEM:BLOWTHRU:HEATCOOL": "UnitarySystem:HeatCool",
+            "DOMESTIC HOT WATER": "Water Use Connections"
+          },
+          "changed": true,
+          "every": 5
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "BUILDING",
+      "changes": [
+        {
+          "when": {"count": "== 8"},
+          "then": [
+            {"changed": true},
+            {
+              "when": {"field": 8, "is": "YES"},
+              "then": [
+                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
+                {"set": 8, "value": ""},
+                {"length": 7}
+              ],
+              "else": [{"when": {"field": 8, "is": "NO"}, "then": [{"set": 8, "value": ""}, {"length": 7}]}]
+            }
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": ["CHILLER:COMBUSTION TURBINE", "CHILLER:ELECTRIC", "CHILLER:ENGINEDRIVEN"],
+      "cases": [
+        {
+          "when": {
+            "all": [
+              {"not": {"field": "old 2", "is": "WATER COOLED"}},
+              {"not": {"field": "old 2", "is": "WATER-COOLED"}}
+            ]
+          },
+          "changes": [
+            {
+              "when": {"field": 7, "is": ""},
+              "then": [
+                {
+                  "set": 7,
+                  "name": "Condenser_Side_Inlet_Node",
+                  "value": "{old 1} CONDENSER INLET NODE"
+                }
+              ]
+            },
+            {
+              "when": {"field": 8, "is": ""},
+              "then": [
+                {
+                  "set": 8,
+                  "name": "Condenser_Side_Outlet_Node",
+                  "value": "{old 1} CONDENSER OUTLET NODE"
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{field 7}", "-1"]}]
+        },
+        {"changed": false}
+      ]
+    },
+    {
+      "object": "CHILLER:CONST COP",
+      "cases": [
+        {
+          "when": {
+            "all": [
+              {"not": {"field": "old 10", "is": "WATER COOLED"}},
+              {"not": {"field": "old 10", "is": "WATER-COOLED"}}
+            ]
+          },
+          "changes": [
+            {
+              "when": {"field": 8, "is": ""},
+              "then": [
+                {
+                  "set": 8,
+                  "name": "Condenser_Side_Inlet_Node",
+                  "value": "{old 1} CONDENSER INLET NODE"
+                }
+              ]
+            },
+            {
+              "when": {"field": 9, "is": ""},
+              "then": [
+                {
+                  "set": 9,
+                  "name": "Condenser_Side_Outlet_Node",
+                  "value": "{old 1} CONDENSER OUTLET NODE"
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{field 8}", "-1"]}]
+        },
+        {"changed": false}
+      ]
+    },
+    {
+      "object": "CHILLER:DIRECT FIRED ABSORPTION",
+      "cases": [
+        {
+          "when": {
+            "all": [
+              {"not": {"field": "old 30", "is": "WATER COOLED"}},
+              {"not": {"field": "old 30", "is": "WATER-COOLED"}}
+            ]
+          },
+          "changes": [
+            {
+              "when": {"field": 10, "is": ""},
+              "then": [
+                {
+                  "set": 10,
+                  "name": "Condenser Side Inlet Node",
+                  "value": "{old 1} CONDENSER INLET NODE"
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{field 10}", "-1"]}]
+        },
+        {"changed": false}
+      ]
+    },
+    {
+      "object": "CHILLER:ELECTRIC:EIR",
+      "cases": [
+        {
+          "when": {
+            "all": [
+              {"not": {"field": "old 19", "is": "WATER COOLED"}},
+              {"not": {"field": "old 19", "is": "WATER-COOLED"}}
+            ]
+          },
+          "changes": [
+            {
+              "when": {"field": 17, "is": ""},
+              "then": [
+                {
+                  "set": 17,
+                  "name": "Condenser Side Inlet Node",
+                  "value": "{old 1} CONDENSER INLET NODE"
+                }
+              ]
+            },
+            {
+              "when": {"field": 18, "is": ""},
+              "then": [
+                {
+                  "set": 18,
+                  "name": "Condenser Side Outlet Node",
+                  "value": "{old 1} CONDENSER OUTLET NODE"
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{field 17}", "-1"]}]
+        },
+        {"changed": false}
+      ]
+    },
+    {
+      "object": "CHILLER:SPARK:ECHILLER",
+      "cases": [
+        {
+          "when": {
+            "all": [
+              {"not": {"field": "old 2", "is": "WATER COOLED"}},
+              {"not": {"field": "old 2", "is": "WATER-COOLED"}}
+            ]
+          },
+          "changes": [
+            {
+              "when": {"field": 5, "is": ""},
+              "then": [
+                {
+                  "set": 5,
+                  "name": "Condenser_Side_Inlet_Node",
+                  "value": "{old 1} CONDENSER INLET NODE"
+                }
+              ]
+            }
+          ],
+          "changed": false,
+          "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{field 5}", "-1"]}]
+        },
+        {"changed": false}
+      ]
+    },
+    {"object": "COIL:DX:CoolingBypassFactorEmpirical", "custom": "coilDxCoolingBypassFactorEmpirical"},
+    {
+      "object": ["COIL:DX:CoolingHeatExchangerAssisted", "COIL:Water:CoolingHeatExchangerAssisted"],
+      "changes": [{"remove": 2, "name": ["Inlet node name", "Outlet node name"], "fields": 2}, {"length": 5}]
+    },
+    {
+      "object": "COIL:DX:MultiSpeed:CoolingEmpirical",
+      "changes": [
+        {
+          "when": {"count": "> 20"},
+          "then": [
+            {
+              "insert": 21,
+              "name": "Condenser Air Inlet Node Name",
+              "value": "Multispeed Cooling DX Cooling Coil {old 1} Condenser Node"
+            }
+          ]
+        }
+      ],
+      "changed": false,
+      "rename": "COIL:DX:MULTISPEED:COOLINGEMPIRICAL",
+      "create": [
+        {
+          "object": "OUTSIDE AIR NODE",
+          "when": {"count": "> 20"},
+          "fields": ["Multispeed Cooling DX Cooling Coil {old 1} Condenser Node", "-1"]
+        }
+      ]
+    },
+    {"object": "CoilPerformance:DX:CoolingBypassFactorEmpirical", "custom": "coilPerformanceDxCoolingBypassFactorEmpirical"},
+    {
+      "object": "COMPRESSOR RACK:REFRIGERATED CASE",
+      "changes": [
+        {
+          "insert": 7,
+          "name": [
+            "Condenser Type",
+            "Evaporative Condenser Availability Schedule Name",
+            "Evaporative Condenser Effectiveness",
+            "Evaporative Condenser Air Volume Flow Rate",
+            "Basin Heater Capacity",
+            "Basin Heater Set Point Temperature",
+            "Design Evaporative Condenser Water Pump Power",
+            "Evaporative Water Supply Tank Name",
+            "Condenser Air Inlet Node Name",
+            "End-Use Subcategory"
+          ],
+          "value": ["Air Cooled", "", "", "", "", "", "", "", "", "General"]
+        },
+        {
+          "when": {"field": 2, "is": "OUTDOORS"},
+          "then": [
+            {
+              "set": 15,
+              "name": "Condenser Air Inlet Node Name",
+              "value": "COMPRESSOR RACK:REFRIGERATED CASE {field 1} Condenser Node"
+            }
+          ],
+          "else": [{"set": 15, "name": "Condenser Air Inlet Node Name", "value": ""}]
+        }
+      ],
+      "create": [{"object": "OUTSIDE AIR NODE", "when": {"field": 2, "is": "OUTDOORS"}, "fields": ["{field 15}", "-1"]}]
+    },
+    {"object": "DOMESTIC HOT WATER", "custom": "domesticHotWater"},
+    {"object": ["FURNACE:BLOWTHRU:HEATCOOL", "UNITARYSYSTEM:BLOWTHRU:HEATCOOL"], "custom": "furnaceBlowthruHeatcool"},
+    {
+      "object": "FURNACE:BLOWTHRU:HEATONLY",
+      "cases": [
+        {
+          "when": {"field": "old 5", "is": "CYCFANCYCCOIL"},
+          "rename": "FURNACE:HEATONLY",
+          "changes": [
+            {
+              "set": 5,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "FURNACE:HEATONLY {old 1} Cycling Schedule"
+            },
+            {"remove": 6, "name": "Furnace heating capacity"},
+            {"set": 12, "name": "Fan placement", "value": "blow through"},
+            {"length": 14}
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "0"]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 5", "is": "CONTFANCYCCOIL"},
+          "rename": "FURNACE:HEATONLY",
+          "changes": [
+            {
+              "set": 5,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "FURNACE:HEATONLY {old 1} Continuous Schedule"
+            },
+            {"remove": 6, "name": "Furnace heating capacity"},
+            {"set": 12, "name": "Fan placement", "value": "blow through"},
+            {"length": 14}
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "1"]
+            }
+          ]
+        },
+        {
+          "rename": "FURNACE:HEATONLY",
+          "changes": [
+            {
+              "set": 5,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "Invalid option {old 5}"
+            },
+            {"remove": 6, "name": "Furnace heating capacity"},
+            {"set": 12, "name": "Fan placement", "value": "blow through"},
+            {"length": 14}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "UNIT VENTILATOR",
+      "changes": [
+        {
+          "remove": 3,
+          "name": ["air inlet node", "air outlet node", "post-fan air node (inlet to heating coil)", "fan name"],
+          "fields": 4
+        },
+        {
+          "remove": 5,
+          "name": [
+            "Minimum Outside Air Schedule Name",
+            "maximum outside air fraction or temperature schedule",
+            "outside air node",
+            "outside air relief node",
+            "post-\"mixing box\" node (inlet to coils)",
+            "maximum outside air flow rate"
+          ],
+          "fields": 6
+        },
+        {
+          "insert": 6,
+          "name": [
+            "Minimum Outside Air Schedule Name",
+            "maximum outside air flow rate",
+            "maximum outside air fraction or temperature schedule",
+            "air inlet node",
+            "air outlet node",
+            "post-fan air node",
+            "outside air node",
+            "outside air relief node",
+            "post-\"mixing box\" node",
+            "fan name",
+            "coil option"
+          ],
+          "value": [
+            "{old 9}",
+            "{old 14}",
+            "{old 10}",
+            "{old 3}",
+            "{old 4}",
+            "{old 5}",
+            "{old 11}",
+            "{old 12}",
+            "{old 13}",
+            "{old 6}",
+            ""
+          ]
+        },
+        {"remove": 19, "name": ["maximum hot water flow", "minimum hot water flow"], "fields": 2},
+        {
+          "remove": 21,
+          "name": [
+            "cooling coil name",
+            "cooling coil availability schedule",
+            "maximum cold water flow",
+            "minimum cold water flow",
+            "cold water control node",
+            "Cooling Convergence Tolerance"
+          ],
+          "fields": 6
+        },
+        {
+          "insert": 22,
+          "name": ["cooling coil name", "cold water control node", "Cooling Convergence Tolerance"],
+          "value": ["{old 22}", "{old 26}", "{old 27}"]
+        },
+        {"length": 24},
+        {
+          "when": {"not": {"field": "old 28", "is": ""}},
+          "then": [{"set": 16, "name": "coil option", "value": "Heating and Cooling"}],
+          "else": [{"set": 16, "name": "coil option", "value": "Heating"}]
+        }
+      ],
+      "create": [{"object": "OUTSIDE AIR NODE", "fields": ["{field 9}", "-1"]}]
+    },
+    {
+      "object": "UNITARYSYSTEM:BLOWTHRU:HEATONLY",
+      "cases": [
+        {
+          "when": {"field": "old 5", "is": "CYCFANCYCCOIL"},
+          "rename": "UNITARYSYSTEM:HEATONLY",
+          "changes": [
+            {
+              "set": 5,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "UNITARYSYSTEM:HEATONLY {old 1} Cycling Schedule"
+            },
+            {"remove": 6, "name": "Unitary system heating capacity"},
+            {"set": 12, "name": "Fan placement", "value": "blow through"},
+            {"length": 14}
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "0"]
+            }
+          ]
+        },
+        {
+          "when": {"field": "old 5", "is": "CONTFANCYCCOIL"},
+          "rename": "UNITARYSYSTEM:HEATONLY",
+          "changes": [
+            {
+              "set": 5,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "UNITARYSYSTEM:HEATONLY {old 1} Continuous Schedule"
+            },
+            {"remove": 6, "name": "Unitary system heating capacity"},
+            {"set": 12, "name": "Fan placement", "value": "blow through"},
+            {"length": 14}
+          ],
+          "create": [
+            {"object": "SCHEDULETYPE", "fields": ["{field 5} Type"]},
+            {
+              "object": "SCHEDULE:COMPACT",
+              "fields": ["{field 5}", "{field 5} Type", "Through: 12/31", "For: AllDays", "Until: 24:00", "1"]
+            }
+          ]
+        },
+        {
+          "rename": "UNITARYSYSTEM:HEATONLY",
+          "changes": [
+            {
+              "set": 5,
+              "name": "Supply air fan operating mode schedule name",
+              "value": "Invalid option {old 5}"
+            },
+            {"remove": 6, "name": "Unitary system heating capacity"},
+            {"set": 12, "name": "Fan placement", "value": "blow through"},
+            {"length": 14}
+          ]
+        }
+      ]
+    },
+    {"object": "UNITARYSYSTEM:HEATPUMP:AIRTOAIR", "custom": "unitarysystemHeatpumpAirtoair"},
+    {
+      "object": "UnitarySystem:HeatPump:WaterToAir",
+      "changes": [
+        {
+          "insert": 24,
+          "name": "Node name of outdoor dry-bulb temperature sensor",
+          "value": "Water to Air HP {old 1} Condenser Node"
+        },
+        {"length": 26}
+      ],
+      "changed": false,
+      "rename": "UNITARYSYSTEM:HEATPUMP:WATERTOAIR",
+      "create": [{"object": "OUTSIDE AIR NODE", "fields": ["Water to Air HP {old 1} Condenser Node", "-1"]}]
+    },
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    },
+    {
+      "object": "ZONE SIZING",
+      "changes": [
+        {"insert": 8, "name": "outside air flow per zone area", "value": "0.0"},
+        {
+          "insert": 13,
+          "name": ["cooling min air flow per zone area", "cooling min air flow", "cooling min air flow fraction"],
+          "value": ["  ", "  ", "  "]
+        },
+        {
+          "insert": 18,
+          "name": ["heating max air flow per zone area", "heating max air flow", "heating max air flow fraction"],
+          "value": ["  ", "  ", "  "]
+        },
+        {"length": 20}
+      ]
+    }
+  ]
+}

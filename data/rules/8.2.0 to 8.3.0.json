@@ -1,0 +1,33 @@
+{
+  "from": "8.2.0",
+  "to": "8.3.0",
+  "rules": [
+    {
+      "object": "Chiller:Electric:ReformulatedEIR",
+      "changes": [
+        {
+          "insert": 10,
+          "name": "Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Type",
+          "value": "LeavingCondenserWaterTemperature"
+        }
+      ]
+    },
+    {
+      "object": "EvaporativeCooler:Direct:ResearchSpecial",
+      "changes": [
+        {"insert": 4, "name": "Effectiveness Flow Ratio Modifier Curve Name", "value": ""},
+        {
+          "insert": 6,
+          "name": ["Water Pump Power Sizing Factor", "Water Pump Power Modifier Curve Name"],
+          "value": ["", ""]
+        }
+      ]
+    },
+    {"object": "EvaporativeCooler:Indirect:ResearchSpecial", "custom": "evaporativeCoolerIndirectResearchSpecial"},
+    {
+      "object": "GroundHeatExchanger:Vertical",
+      "changes": [{"set": 4, "name": "Design Flow Rate", "value": "{old 11}"}, {"remove": 11, "name": "Design Flow Rate"}]
+    },
+    {"object": "Site:GroundDomain", "rename": "Site:GroundDomain:Slab"}
+  ]
+}

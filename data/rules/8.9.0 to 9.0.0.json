@@ -1,0 +1,44 @@
+{
+  "from": "8.9.0",
+  "to": "9.0.0",
+  "rules": [
+    {
+      "object": ["AirflowNetwork:Distribution:Component:OutdoorAirFlow", "AirflowNetwork:Distribution:Component:ReliefAirFlow"],
+      "changes": [
+        {"insert": 2, "name": "Outdoor Air Mixer Name", "value": ""},
+        {"find": "OUTDOORAIR:MIXER", "number": 1, "as": "item"},
+        {"set": 2, "name": "Outdoor Air Mixer Name", "value": "{item.alpha 1}"}
+      ]
+    },
+    {"object": "Boiler:HotWater", "changes": [{"remove": 7, "name": "Design Water Outlet Temperature"}]},
+    {"object": "FenestrationSurface:Detailed", "changes": [{"remove": 7, "name": "Shading Control Name"}]},
+    {"object": ["GlazedDoor", "Window"], "changes": [{"remove": 4, "name": "Shading Control Name"}]},
+    {"object": "RunPeriod", "custom": "runPeriod"},
+    {
+      "object": "RunPeriod:CustomRange",
+      "rename": "RunPeriod",
+      "changes": [
+        {
+          "when": {"field": 8, "is": "USEWEATHERFILE"},
+          "then": [
+            {
+              "warning": "Run period start day of week USEWEATHERFILE option has been removed, start week day is set by the input start date."
+            },
+            {"set": 8, "name": "Day of Week for Start Day", "value": ""}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "Table:OneIndependentVariable",
+      "changes": [{"replace": 2, "name": "Curve Type", "values": {"EXPONENT": ""}, "changed": true}],
+      "changed": false
+    },
+    {
+      "object": "WindowMaterial:ComplexShade",
+      "changes": [{"replace": 2, "name": "Layer Type", "values": {"VENETIAN": "VenetianHorizontal"}, "changed": true}],
+      "changed": false
+    },
+    {"object": "WindowProperty:ShadingControl", "custom": "windowPropertyShadingControl"}
+  ]
+}

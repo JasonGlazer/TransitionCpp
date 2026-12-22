@@ -23,11 +23,13 @@
 #include "Numbers.h"
 #include "OutputVariables.h"
 #include "Schema.h"
+#include "Json.h"
 #include <algorithm>
 #include <cmath>
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -145,6 +147,7 @@ protected:
     int nChillers = 0, nChillerHeaters = 0;
 
     // ---- other ----
+    int &counter(const char *name) { return dataCounters_[name]; } // shared by the functions and the .json rules
     std::string const &fileName() const { return files_->path; }
     bool macros() const { return files_->macros; }          // it is an .imf file
     bool changesOnly() const { return options_.changesOnly; }
@@ -152,6 +155,11 @@ protected:
     bool hasRvi() const { return files_->rvi.has_value(); }
     int version() const { return version_; } // the new version: 900 for 9.0.0, 2210 for 22.1.0
     std::string newName(std::string_view base, std::string_view suffix, bool suffixFirst = false); // unique name: "Zone 1 Lights 1"
+
+public:
+    static std::string rulesFolder; // use the .json rules in this folder instead of the functions, where there is one
+    static std::set<std::string> rulesUsed; // "9.0.0 BRANCH"
+    int rulesFromData = 0, rulesFromCode = 0; // for reports: objects converted by each
 
 private:
     using Function = void (Transition::*)();
@@ -174,6 +182,26 @@ private:
     InputFiles *files_ = nullptr;
 
     void convertObject();
+
+    // Rules that are described in a .json file (DataRules.cpp)
+    Json data_;
+    std::unordered_map<std::string, Json const *> dataRules_;
+    std::map<std::string, std::string> dataNames_;   // values that a rule gave a name
+    std::map<std::string, int> dataCounters_;
+    std::map<std::string, IdfObject *> dataObjects_; // objects that a rule looked up
+    std::unordered_map<std::string, std::string> objectNames_;
+    int loopField_ = 0;
+    void loadDataRules();
+    void applyData(Json const &rule);
+    void change(Json const &steps);
+    void changeOne(Json const &step);
+    bool holds(Json const &condition);
+    int fieldNumber(Json const &field) const;
+    Text fieldValue(Json const &field) const;
+    std::string fill(std::string_view text);
+    std::string value(Json const &v);
+    void createObjects(Json const &list);
+    std::string replacement(Json const &table, Text const &old, bool &found);
     void versionObject();
     void renameObject();
     void copyObject();

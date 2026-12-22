@@ -1,0 +1,355 @@
+{
+  "from": "7.2.0",
+  "to": "8.0.0",
+  "rules": [
+    {
+      "object": "AirConditioner:VariableRefrigerantFlow",
+      "changes": [{"replace": 67, "name": "Fuel Type", "values": {"electric": "Electricity"}}]
+    },
+    {"object": "AirflowNetwork:Distribution:Component:ConstantVolumeFan", "rename": "AirflowNetwork:Distribution:Component:Fan"},
+    {
+      "object": ["AirLoopHVAC:UnitaryHeatPump:WaterToAir", "ZoneHVAC:WaterToAirHeatPump"],
+      "changes": [
+        {
+          "message": "{object}=\"{field 1}\" defaults for this object have changed. Results may be different than previous. See InputOutputReference document for details.",
+          "severity": "Warning"
+        }
+      ]
+    },
+    {
+      "object": "Boiler:HotWater",
+      "changes": [
+        {
+          "when": {"field": 15, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. Results may be different than previous. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 15, "name": "Boiler Flow Mode", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Branch",
+      "changes": [
+        {
+          "replace": 4,
+          "name": "Component 1 Object Type",
+          "values": {
+            "HeatExchanger:WaterSideEconomizer": "HeatExchanger:FluidToFluid",
+            "HeatExchanger:Hydronic": "HeatExchanger:FluidToFluid",
+            "HeatExchanger:Plate": "HeatExchanger:FluidToFluid"
+          },
+          "every": 5
+        }
+      ]
+    },
+    {
+      "object": "BuildingSurface:Detailed",
+      "changes": [{"replace": 12, "name": "Vertex 1 Y-coordinate", "values": {"": "0.0"}, "every": 1}]
+    },
+    {
+      "object": ["Chiller:Absorption", "Chiller:Electric:EIR"],
+      "changes": [
+        {
+          "when": {"field": 23, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 23, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Chiller:Absorption:Indirect",
+      "changes": [
+        {
+          "when": {"field": 16, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 16, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Chiller:CombustionTurbine",
+      "changes": [
+        {
+          "when": {"field": 54, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. Results may be different than previous. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 54, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Chiller:ConstantCOP",
+      "changes": [
+        {
+          "when": {"field": 11, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. Results may be different than previous. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 11, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Chiller:Electric",
+      "changes": [
+        {
+          "when": {"field": 27, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. Results may be different than previous. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 27, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Chiller:Electric:ReformulatedEIR",
+      "changes": [
+        {
+          "when": {"field": 21, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 21, "name": "Chiller Flow Mode Type", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Chiller:EngineDriven",
+      "changes": [
+        {
+          "when": {"field": 41, "is": "VariableFlow"},
+          "then": [
+            {
+              "message": "{object}=\"{field 1}\" defaults for this object have changed. Results may be different than previous. See InputOutputReference document for details.",
+              "severity": "Warning"
+            },
+            {"set": 41, "name": "Chiller Flow Mode", "value": "LeavingSetpointModulated"},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Coil:Heating:DX:MultiSpeed",
+      "changes": [
+        {
+          "when": {"count": "<= 36"},
+          "then": [
+            {"insert": 6, "name": "Outdoor Dry-Bulb Temperature to Turn On Compressor", "value": ""},
+            {"insert": 17, "name": "Region number for Calculating HSPF", "value": ""},
+            {"insert": 22, "name": "Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate", "value": ""},
+            {"insert": 33, "name": "Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate", "value": ""}
+          ],
+          "else": [
+            {
+              "when": {"count": "<= 46"},
+              "then": [
+                {
+                  "insert": 6,
+                  "name": "Outdoor Dry-Bulb Temperature to Turn On Compressor",
+                  "value": ""
+                },
+                {"insert": 17, "name": "Region number for Calculating HSPF", "value": ""},
+                {
+                  "insert": 22,
+                  "name": "Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 33,
+                  "name": "Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 44,
+                  "name": "Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                  "value": ""
+                }
+              ],
+              "else": [
+                {
+                  "insert": 6,
+                  "name": "Outdoor Dry-Bulb Temperature to Turn On Compressor",
+                  "value": ""
+                },
+                {"insert": 17, "name": "Region number for Calculating HSPF", "value": ""},
+                {
+                  "insert": 22,
+                  "name": "Speed 1 Rated Supply Air Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 33,
+                  "name": "Speed 2 Rated Supply Air Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 44,
+                  "name": "Speed 3 Rated Supply Air Fan Power Per Volume Flow Rate",
+                  "value": ""
+                },
+                {
+                  "insert": 55,
+                  "name": "Speed 4 Rated Supply Air Fan Power Per Volume Flow Rate",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": ["CondenserEquipmentList", "PlantEquipmentList"],
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Equipment 1 Object Type",
+          "values": {
+            "HeatExchanger:WaterSideEconomizer": "HeatExchanger:FluidToFluid",
+            "HeatExchanger:Hydronic": "HeatExchanger:FluidToFluid",
+            "HeatExchanger:Plate": "HeatExchanger:FluidToFluid"
+          },
+          "every": 2
+        }
+      ]
+    },
+    {"object": "EnergyManagementSystem:MeteredOutputVariable", "custom": "energyManagementSystemMeteredOutputVariable"},
+    {"object": "EnergyManagementSystem:OutputVariable", "custom": "energyManagementSystemOutputVariable"},
+    {
+      "object": "FenestrationSurface:Detailed",
+      "changes": [{"replace": 11, "name": "Vertex 1 X-coordinate", "values": {"": "0.0"}, "every": 1}]
+    },
+    {
+      "object": ["Floor:Detailed", "RoofCeiling:Detailed", "Wall:Detailed"],
+      "changes": [{"replace": 10, "name": "Vertex 1 X-coordinate", "values": {"": "0.0"}, "every": 1}]
+    },
+    {"object": "HeatExchanger:Hydronic", "custom": "heatExchangerHydronic"},
+    {
+      "object": "HeatExchanger:Plate",
+      "rename": "HeatExchanger:FluidToFluid",
+      "changes": [
+        {"set": 2, "name": "Availability Schedule Name", "value": ""},
+        {"remove": 3, "name": "Controlled Component Object Type"},
+        {
+          "remove": 5,
+          "name": [
+            "Supply Side Inlet Node Name",
+            "Supply Side Outlet Node Name",
+            "Heat Exchange Mode",
+            "U-Factor Times Area Value"
+          ],
+          "fields": 4
+        },
+        {
+          "insert": 6,
+          "name": ["Loop Supply Side Inlet Node Name", "Loop Supply Side Outlet Node Name"],
+          "value": ["{old 6}", "{old 7}"]
+        },
+        {
+          "insert": 9,
+          "name": [
+            "Heat Exchange Model Type",
+            "Heat Exchanger U-Factor Times Area Value",
+            "Control Type",
+            "Heat Exchanger Setpoint Node Name",
+            "Minimum Temperature Difference to Activate Heat Exchanger",
+            "Heat Transfer Metering End Use Type"
+          ],
+          "value": ["{old 8}", "{old 9}", "UncontrolledOn", "", "", "LoopToLoop"]
+        },
+        {"length": 17},
+        {
+          "replace": 9,
+          "name": "Heat Exchange Model Type",
+          "values": {"UFactorTimesAreaEffectiveness": "CrossFlowBothUnMixed"}
+        }
+      ]
+    },
+    {
+      "object": "HeatExchanger:WatersideEconomizer",
+      "rename": "HeatExchanger:FluidToFluid",
+      "changes": [
+        {"remove": 2, "name": "Heat Exchanger Type"},
+        {"remove": 3, "name": ["Chilled Water Inlet Node Name", "Chilled Water Outlet Node Name"], "fields": 2},
+        {"remove": 5, "name": "Chilled Water Side Maximum Flow Rate"},
+        {
+          "insert": 6,
+          "name": [
+            "Loop Supply Side Inlet Node Name",
+            "Loop Supply Side Outlet Node Name",
+            "Loop Supply Side Design Flow Rate",
+            "Heat Exchange Model Type"
+          ],
+          "value": ["{old 4}", "{old 5}", "{old 8}", "{old 2}"]
+        },
+        {
+          "insert": 11,
+          "name": ["Control Type", "Heat Exchanger Setpoint Node Name"],
+          "value": ["CoolingDifferentialOnOff", ""]
+        },
+        {"insert": 14, "name": "Heat Transfer Metering End Use Type", "value": "FreeCooling"},
+        {"length": 14},
+        {"replace": 9, "name": "Heat Exchange Model Type", "values": {"PlateFrame": "CrossFlowBothUnMixed"}}
+      ]
+    },
+    {
+      "object": ["Shading:Building:Detailed", "Shading:Site:Detailed"],
+      "changes": [{"replace": 4, "name": "Vertex 1 X-coordinate", "values": {"": "0.0"}, "every": 1}]
+    },
+    {
+      "object": "Shading:Zone:Detailed",
+      "changes": [{"replace": 5, "name": "Vertex 1 X-coordinate", "values": {"": "0.0"}, "every": 1}]
+    },
+    {
+      "object": "ShadowCalculation",
+      "changes": [{"insert": 1, "name": "Calculation Method", "value": "AverageOverDaysInFrequency"}]
+    },
+    {
+      "object": "ZoneHVAC:HighTemperatureRadiant",
+      "changes": [{"replace": 5, "name": "Fuel Type", "values": {"electric": "Electricity", "gas": "NaturalGas"}}]
+    }
+  ]
+}

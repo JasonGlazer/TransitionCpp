@@ -25,10 +25,10 @@ public:
 
 private:
     int curVarIterator = 0;
-    int wahpEqFtCoolIndex = 0;
-    int wahpEqFtHeatIndex = 0;
-    int wwhpEqFtCoolIndex = 0;
-    int wwhpEqFtHeatIndex = 0;
+    int &wahpEqFtCoolIndex = counter("wahpEqFtCoolIndex");
+    int &wahpEqFtHeatIndex = counter("wahpEqFtHeatIndex");
+    int &wwhpEqFtCoolIndex = counter("wwhpEqFtCoolIndex");
+    int &wwhpEqFtHeatIndex = counter("wwhpEqFtHeatIndex");
 
     // Coil:Cooling:WaterToAirHeatPump:EquationFit
     void coilCoolingWaterToAirHeatPumpEquationFit()

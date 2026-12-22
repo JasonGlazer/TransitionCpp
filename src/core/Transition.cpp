@@ -1,4 +1,5 @@
 #include "Transition.h"
+#include <cstdio>
 
 static int versionNumber(std::string const &v) // "9.0.0" -> 900, "22.1.0" -> 2210
 {
@@ -73,6 +74,7 @@ bool Transition::convert(InputFiles &files, ConversionOptions const &options, Me
     readOptions.leaveBlank = options.leaveBlank;
     idf.read(files.idf, *oldSchema_, readOptions, messages);
 
+    if (!rulesFolder.empty()) loadDataRules();
     preprocess();
     for (int i = 1; i <= idf.size(); ++i) {
         if (!idf[i].deleted) continue;
@@ -100,6 +102,7 @@ bool Transition::convert(InputFiles &files, ConversionOptions const &options, Me
         if (alreadyConverted_) return false;
     }
     display("Processing IDF -- Processing idf objects complete.");
+    if (!rulesFolder.empty() && !messages.quiet) std::printf("%d objects by data, %d by code\n", rulesFromData, rulesFromCode);
     for (int i = lastComment + 1; i <= static_cast<int>(comments.size()); ++i) writeLine(comments[i - 1]);
 
     if (version_ >= 300 && idf.hasSection("Report Variable Dictionary")) {
@@ -143,6 +146,19 @@ void Transition::convertObject()
     bool otherMinimum = isNew && oldObject.minFields != newObject.minFields;
 
     auto it = byDefinition_.find(&d);
+    if (!dataRules_.empty()) {
+        auto data = dataRules_.find(upper(objectName));
+        if (data != dataRules_.end()) {
+            ++rulesFromData;
+            rulesUsed.insert(newVersion_ + " " + data->first);
+            changed = true;
+            applyData(*data->second);
+            if (written_) return;
+            it = byDefinition_.end();
+            goto finish;
+        }
+        if (it != byDefinition_.end()) ++rulesFromCode;
+    }
     if (it != byDefinition_.end()) {
         rule_ = it->second;
         changed = true;
@@ -151,6 +167,7 @@ void Transition::convertObject()
     } else copyObject();
 
     if (written_) return;
+finish:
     if (otherMinimum && !changed) { // the object is the same, but needs more fields than before
         newObject.load(*newSchema_, objectName);
         copyFields();

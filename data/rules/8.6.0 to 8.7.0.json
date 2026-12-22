@@ -1,0 +1,74 @@
+{
+  "from": "8.6.0",
+  "to": "8.7.0",
+  "rules": [
+    {"object": "AirflowNetwork:Distribution:Component:Duct", "custom": "airflowNetworkDistributionComponentDuct"},
+    {
+      "object": "AirflowNetwork:SimulationControl",
+      "rename": "AirflowNetwork:SimulationControl",
+      "changes": [{"remove": 4, "name": "AirflowNetwork Wind Pressure Coefficient Array Name"}]
+    },
+    {
+      "object": ["Coil:Cooling:DX:MultiSpeed", "Coil:Heating:DX:MultiSpeed"],
+      "changes": [{"replace": 16, "name": "Fuel Type", "values": {"": "NaturalGas", "PropaneGas": "Propane"}}]
+    },
+    {
+      "object": "CoolingTower:SingleSpeed",
+      "rename": "CoolingTower:SingleSpeed",
+      "changes": [
+        {
+          "insert": 17,
+          "name": [
+            "Design Inlet Air Dry-Bulb Temperature",
+            "Design Inlet Air Wet-Bulb Temperature",
+            "Design Approach Temperature",
+            "Design Range Temperature"
+          ],
+          "value": ["", "", "", ""]
+        }
+      ]
+    },
+    {
+      "object": "CoolingTower:TwoSpeed",
+      "rename": "CoolingTower:TwoSpeed",
+      "changes": [
+        {
+          "insert": 25,
+          "name": [
+            "Design Inlet Air Dry-Bulb Temperature",
+            "Design Inlet Air Wet-Bulb Temperature",
+            "Design Approach Temperature",
+            "Design Range Temperature"
+          ],
+          "value": ["", "", "", ""]
+        }
+      ]
+    },
+    {
+      "object": "CoolingTower:VariableSpeed:Merkel",
+      "rename": "CoolingTower:VariableSpeed:Merkel",
+      "changes": [
+        {
+          "insert": 25,
+          "name": [
+            "Design Inlet Air Dry-Bulb Temperature",
+            "Design Inlet Air Wet-Bulb Temperature",
+            "Design Approach Temperature",
+            "Design Range Temperature"
+          ],
+          "value": ["", "", "", ""]
+        }
+      ]
+    },
+    {
+      "object": "WaterHeater:HeatPump:WrappedCondenser",
+      "rename": "WaterHeater:HeatPump:WrappedCondenser",
+      "changes": [{"replace": 35, "name": "Tank Element Control Logic", "values": {"MutuallyExlcusive": "MutuallyExclusive"}}]
+    },
+    {
+      "object": "ZoneCapacitanceMultiplier:ResearchSpecial",
+      "rename": "ZoneCapacitanceMultiplier:ResearchSpecial",
+      "changes": [{"insert": 1, "name": ["Name", "Zone or ZoneList Name"], "value": ["Multiplier", ""]}]
+    }
+  ]
+}

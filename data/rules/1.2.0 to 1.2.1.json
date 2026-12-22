@@ -1,0 +1,130 @@
+{
+  "from": "1.2.0",
+  "to": "1.2.1",
+  "rules": [
+    {
+      "object": "BUILDING",
+      "changes": [
+        {
+          "when": {"count": "== 8"},
+          "then": [
+            {"changed": true},
+            {
+              "when": {"field": 8, "is": "YES"},
+              "then": [
+                {"set": 6, "name": "Solar Distribution", "value": "{field 6}WithReflections"},
+                {"set": 8, "name": "Calculate Solar Reflection From Exterior Surfaces", "value": ""},
+                {"length": 7}
+              ],
+              "else": [
+                {
+                  "when": {"field": 8, "is": "NO"},
+                  "then": [
+                    {
+                      "set": 8,
+                      "name": "Calculate Solar Reflection From Exterior Surfaces",
+                      "value": ""
+                    },
+                    {"length": 7}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "DESICCANT DEHUMIDIFIER:SOLID",
+      "changes": [
+        {
+          "when": {"all": [{"field": 14, "is": "FAN:SIMPLE:CONSTVOLUME"}, {"field": 16, "is": "DEFAULT"}]},
+          "then": [
+            {
+              "comment": " ! Following Object (field 14) needs to be \"Fan:Simple:VariableVolume\" with coefficients (0,1,0,0,0) or changed"
+            },
+            {
+              "warning": "Desiccant Dehumidifier:Solid {field 1} needs change.  See resultant input file for explanation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "GROUND HEAT EXCHANGER:POND",
+      "changes": [
+        {
+          "when": {"not": {"field": 4, "is": "WATER"}},
+          "then": [
+            {"comment": " Following Object may need manual manipulation to work"},
+            {"warning": "Ground Heat Exchanger:Pond=\"{field 1}\" may need manual change to work."},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "GROUND HEAT EXCHANGER:SURFACE",
+      "changes": [
+        {
+          "when": {"not": {"field": 5, "is": "WATER"}},
+          "then": [
+            {"comment": " Following Object may need manual manipulation to work"},
+            {"warning": "Ground Heat Exchanger:Surface=\"{field 1}\" may need manual change to work."},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "HEAT EXCHANGER:HYDRONIC:FREE COOLING",
+      "changes": [
+        {
+          "when": {"any": [{"not": {"field": 9, "is": "WATER"}}, {"not": {"field": 10, "is": "WATER"}}]},
+          "then": [
+            {"comment": " Following Object may need manual manipulation to work"},
+            {"warning": "Heat Exchanger:Hydronic:Free Cooling=\"{field 1}\" may need manual change to work."},
+            {"changed": true}
+          ]
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": ["SET POINT MANAGER:SINGLE ZONE MAX HUM", "SET POINT MANAGER:SINGLE ZONE MIN HUM"],
+      "changes": [{"set": 2, "name": "Control variable", "value": ""}, {"set": 3, "name": "Schedule name", "value": ""}]
+    },
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

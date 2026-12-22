@@ -1,0 +1,175 @@
+{
+  "from": "3.0.0",
+  "to": "3.1.0",
+  "rules": [
+    {
+      "object": "AirflowNetwork:MultiZone:ExternalNode",
+      "changes": [
+        {"insert": 3, "name": "Wind Pressure Coefficient Values Object Name", "value": "{old 1}_WPCValue"},
+        {"length": 3}
+      ]
+    },
+    {"object": "AirflowNetwork:MultiZone:SiteWindConditions", "delete": true},
+    {
+      "object": "AirflowNetwork:MultiZone:WindPressureCoefficientArray",
+      "changes": [{"remove": 2, "name": "Reference Height for Wind Pressure Coefficient Data"}]
+    },
+    {
+      "object": "AirflowNetwork:MultiZone:WindPressureCoefficientValues",
+      "changes": [{"insert": 1, "name": "Name", "value": "{old 2}_WPCValue"}, {"remove": 3, "name": "External Node Name"}]
+    },
+    {
+      "object": "AirflowNetwork:SimulationControl",
+      "changes": [
+        {"insert": 5, "name": "Height Selection for Local Wind Speed Calculation", "value": "ExternalNode"},
+        {
+          "remove": 11,
+          "name": ["Convergence Acceleration Limit", "Reference Height for Recorded Wind Data"],
+          "fields": 2
+        },
+        {"length": 13}
+      ]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:VAV:Reheat",
+      "changes": [
+        {"insert": 6, "name": "Zone Minimum Air Flow Input Method", "value": "Constant"},
+        {"insert": 8, "name": "Minimum Air Flow Fraction Schedule Name", "value": ""},
+        {"length": 16}
+      ]
+    },
+    {"object": "Boiler:HotWater:SPARK", "custom": "boilerHotWaterSpark"},
+    {
+      "object": "Branch",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Component 1 Object Type",
+          "values": {"CHILLER:ELECTRIC:SPARK": "Chiller:ConstantCOP", "BOILER:HOTWATER:SPARK": "Boiler:HotWater"},
+          "changed": true,
+          "every": 5
+        }
+      ],
+      "changed": false
+    },
+    {"object": "Chiller:Electric:SPARK", "custom": "chillerElectricSpark"},
+    {"object": "Controller:MechanicalVentilation", "custom": "controllerMechanicalVentilation"},
+    {
+      "object": "Fan:OnOff",
+      "changes": [
+        {
+          "insert": 10,
+          "name": [
+            "Fan Power Ratio Function of Speed Ratio Curve Name",
+            "Fan Efficiency Ratio Function of Speed Ratio Curve Name"
+          ],
+          "value": [" ", " "]
+        },
+        {"length": 12}
+      ]
+    },
+    {"object": "Output:Reports", "custom": "outputReports"},
+    {
+      "object": "PlantEquipmentList",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Equipment 1 Object Type",
+          "values": {"CHILLER:ELECTRIC:SPARK": "Chiller:ConstantCOP", "BOILER:HOTWATER:SPARK": "Boiler:HotWater"},
+          "changed": true,
+          "every": 2
+        }
+      ],
+      "changed": false
+    },
+    {"object": "Refrigeration:CompressorRack", "custom": "refrigerationCompressorRack"},
+    {
+      "object": "RoomAirSettings:UnderFloorAirDistributionExterior",
+      "changes": [
+        {"set": 2, "name": "Number of Diffusers per Zone", "value": "autocalculate"},
+        {"set": 3, "name": "Power per Plume", "value": "autocalculate"},
+        {"remove": 6, "name": "Height of Plume Vertex"},
+        {
+          "insert": 11,
+          "name": [
+            "Coefficient A in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2",
+            "Coefficient B in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2",
+            "Coefficient C in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2",
+            "Coefficient D in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2",
+            "Coefficient E in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2"
+          ],
+          "value": ["autocalculate", "autocalculate", "autocalculate", "autocalculate", "autocalculate"]
+        },
+        {"length": 15},
+        {"replace": 4, "name": "Design Effective Area of Diffuser", "values": {"autosize": "autocalculate"}},
+        {"replace": 5, "name": "Diffuser Slot Angle from Vertical", "values": {"autosize": "autocalculate"}},
+        {"replace": 9, "name": "Floor diffuser type", "values": {"Displacement": "HorizontalSwirl"}},
+        {"replace": 10, "name": "Transition Height", "values": {"autosize": "autocalculate"}}
+      ]
+    },
+    {
+      "object": "RoomAirSettings:UnderFloorAirDistributionInterior",
+      "changes": [
+        {"set": 2, "name": "Number of Diffusers", "value": "autocalculate"},
+        {"set": 3, "name": "Power per Plume", "value": "autocalculate"},
+        {"remove": 4, "name": "Number of Diffusers per Plume"},
+        {"remove": 6, "name": "Height of Heat Sources"},
+        {
+          "insert": 11,
+          "name": ["Coefficient A", "Coefficient B", "Coefficient C", "Coefficient D", "Coefficient E"],
+          "value": ["autocalculate", "autocalculate", "autocalculate", "autocalculate", "autocalculate"]
+        },
+        {"length": 15},
+        {"replace": 4, "name": "Design Effective Area of Diffuser", "values": {"autosize": "autocalculate"}},
+        {"replace": 5, "name": "Diffuser Slot Angle from Vertical", "values": {"autosize": "autocalculate"}},
+        {"replace": 9, "name": "Floor Diffuser Type", "values": {"Displacement": "HorizontalSwirl"}},
+        {"replace": 10, "name": "Transition Height", "values": {"autosize": "autocalculate"}}
+      ]
+    },
+    {
+      "object": "SurfaceProperty:OtherSideConditionsModel",
+      "changes": [{"set": 2, "name": "Type of Modeling", "value": "GapConvectionRadiation"}, {"length": 2}]
+    },
+    {
+      "object": "WindowProperty:ShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutdoorAirTemperature",
+            "ZoneAirTemp": "OnIfHighZoneAirTemperature",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    },
+    {
+      "object": "ZoneHVAC:VentilatedSlab",
+      "changes": [
+        {"remove": 11, "name": ["Hollow Core Inside Diameter", "Hollow Core Length", "Number of Cores"], "fields": 3},
+        {
+          "insert": 12,
+          "name": ["Hollow Core Inside Diameter", "Hollow Core Length", "Number of Cores"],
+          "value": ["{old 11}", "{old 12}", "{old 13}"]
+        }
+      ]
+    },
+    {"object": "ZoneInfiltration", "rename": "ZoneInfiltration:DesignFlowRate"}
+  ]
+}

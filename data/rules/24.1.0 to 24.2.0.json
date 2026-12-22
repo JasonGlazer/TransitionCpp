@@ -1,0 +1,15 @@
+{
+  "from": "24.1.0",
+  "to": "24.2.0",
+  "rules": [
+    {
+      "object": ["HeatPump:PlantLoop:EIR:Cooling", "HeatPump:PlantLoop:EIR:Heating"],
+      "changes": [
+        {"insert": 7, "name": ["Heat Recovery Inlet Node Name", "Heat Recovery Outlet Node Name"], "value": ["", ""]},
+        {"insert": 12, "name": "Heat Recovery Reference Flow Rate", "value": ""}
+      ]
+    },
+    {"object": "OutputControl:Files", "changes": [{"insert": 10, "name": "Output Zone Sizing", "value": "{old 9}"}]},
+    {"object": "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow", "custom": "zoneHVACTerminalUnitVariableRefrigerantFlow"}
+  ]
+}

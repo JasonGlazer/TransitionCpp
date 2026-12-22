@@ -1,0 +1,132 @@
+{
+  "from": "1.0.3",
+  "to": "1.1.0",
+  "rules": [
+    {
+      "object": "BRANCH",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Comp1 Type",
+          "values": {
+            "CHILLER:GAS TURBINE": "CHILLER:COMBUSTION TURBINE",
+            "CHILLER:GAS ABSORPTION": "CHILLER:DIRECT FIRED ABSORPTION"
+          },
+          "changed": true,
+          "every": 5
+        }
+      ]
+    },
+    {
+      "object": "CHILLER:GAS ABSORPTION",
+      "rename": "CHILLER:DIRECT FIRED ABSORPTION",
+      "changes": [{"fillDefaults": 33}, {"set": 34, "name": "fuel Type", "value": "{default 34}"}, {"length": 34}]
+    },
+    {
+      "object": "CHILLER:GAS TURBINE",
+      "rename": "CHILLER:COMBUSTION TURBINE",
+      "changes": [{"fillDefaults": 54}, {"set": 55, "name": "fuel Type", "value": "{default 55}"}, {"length": 55}]
+    },
+    {
+      "object": "DAYLIGHTING",
+      "cases": [
+        {
+          "when": {"count": "> 5"},
+          "rename": "Daylighting:Detailed",
+          "changes": [
+            {
+              "remove": 2,
+              "name": ["SCHEDULE Name", "Fraction Beam Usable", "Fraction Diffuse Usable"],
+              "fields": 3
+            }
+          ]
+        },
+        {"rename": "Daylighting:Simple", "changes": [{"length": 4}]}
+      ]
+    },
+    {
+      "object": "ELECTRIC LOAD CENTER:DISTRIBUTION",
+      "changes": [
+        {"set": 3, "name": "Generator Operation Scheme Type", "value": "BASELOAD"},
+        {"set": 4, "name": "Purchased Electrical Demand Limit for \"Demand Limit\" scheme", "value": "0.0"},
+        {"length": 4}
+      ]
+    },
+    {
+      "object": "ELECTRIC LOAD CENTER:GENERATORS",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Generator #1 Type",
+          "values": {
+            "GENERATOR:DIESEL": "GENERATOR:IC ENGINE",
+            "GENERATOR:GAS TURBINE": "GENERATOR:COMBUSTION TURBINE"
+          },
+          "changed": true,
+          "every": 4
+        }
+      ]
+    },
+    {
+      "object": ["FURNACE:BLOWTHRU:HEATCOOL", "UNITARYSYSTEM:BLOWTHRU:HEATCOOL"],
+      "changes": [{"insert": 17, "name": "Heating convergence tolerance", "value": "{default 17}"}]
+    },
+    {
+      "object": "GENERATOR:DIESEL",
+      "rename": "GENERATOR:IC ENGINE",
+      "changes": [{"fillDefaults": 19}, {"set": 20, "name": "fuel Type", "value": "{default 20}"}, {"length": 20}]
+    },
+    {
+      "object": "GENERATOR:GAS TURBINE",
+      "rename": "GENERATOR:COMBUSTION TURBINE",
+      "changes": [{"fillDefaults": 21}, {"set": 22, "name": "fuel Type", "value": "{default 22}"}, {"length": 22}]
+    },
+    {"object": "LOAD RANGE BASED OPERATION", "custom": "loadRangeBasedOperation"},
+    {
+      "object": "LOAD RANGE EQUIPMENT LIST",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "KEY--Plant Equip 1",
+          "values": {
+            "CHILLER:GAS TURBINE": "CHILLER:COMBUSTION TURBINE",
+            "CHILLER:GAS ABSORPTION": "CHILLER:DIRECT FIRED ABSORPTION"
+          },
+          "changed": true,
+          "every": 2
+        }
+      ]
+    },
+    {"object": "SKY RADIANCE DISTRIBUTION", "custom": "skyRadianceDistribution"},
+    {"object": "Surface:Shading:Detached", "rename": "SURFACE:SHADING:DETACHED:FIXED"},
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

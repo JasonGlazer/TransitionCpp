@@ -1,0 +1,65 @@
+{
+  "from": "9.3.0",
+  "to": "9.4.0",
+  "rules": [
+    {
+      "object": "Construction:InternalSource",
+      "changes": [{"insert": 6, "name": "Two-Dimensional Temperature Calculation Position", "value": "0.0"}]
+    },
+    {"object": "ElectricLoadCenter:Transformer", "custom": "electricLoadCenterTransformer"},
+    {
+      "object": "EnergyManagementSystem:Actuator",
+      "changes": [
+        {
+          "replace": 4,
+          "name": "Actuated Component Control Type",
+          "values": {"ELECTRIC POWER LEVEL": "Electricity Rate", "GAS POWER LEVEL": "NaturalGas Rate"}
+        }
+      ],
+      "changed": false
+    },
+    {"object": "Meter:CustomDecrement", "changes": [{"outputNames": 3, "kind": "DecrementMeter", "every": 2}], "changed": false},
+    {"object": "Output:DebuggingData", "custom": "outputDebuggingData"},
+    {"object": "Output:Diagnostics", "custom": "outputDiagnostics"},
+    {"object": "Output:Table:Annual", "changes": [{"outputNames": 4, "kind": "Monthly", "every": 3}], "changed": false},
+    {
+      "object": "PerformancePrecisionTradeoffs",
+      "changes": [{"replace": 3, "name": "Override Mode", "values": {"MODE05": "Mode06"}}]
+    },
+    {"object": "PythonPlugin:Instance", "custom": "pythonPluginInstance"},
+    {
+      "object": "ZoneHVAC:HybridUnitaryHVAC",
+      "rename": "ZoneHVAC:HybridUnitaryHVAC",
+      "changes": [
+        {
+          "insert": 15,
+          "name": ["Fan Heat Included in Lookup Tables", "Fan Heat Gain Location", "Fan Heat In Air Stream Fraction"],
+          "value": ["Yes", "", ""]
+        },
+        {"remove": 19, "name": "Number of Operating Modes"}
+      ]
+    },
+    {
+      "object": "ZoneHVAC:LowTemperatureRadiant:ConstantFlow",
+      "changes": [
+        {"insert": 5, "name": "Fluid to Radiant Surface Heat Transfer Model", "value": "ConvectionOnly"},
+        {"insert": 7, "name": "Hydronic Tubing Outside Diameter", "value": "0.016"},
+        {"insert": 9, "name": "Hydronic Tubing Conductivity", "value": "0.35"},
+        {"insert": 11, "name": "Running Mean Outdoor Dry-Bulb Temperature Weighting Factor", "value": "0.8"}
+      ]
+    },
+    {
+      "object": "ZoneHVAC:LowTemperatureRadiant:Electric",
+      "changes": [{"insert": 10, "name": "Setpoint Control Type", "value": "HalfFlowPower"}]
+    },
+    {
+      "object": "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+      "changes": [
+        {"insert": 5, "name": "Fluid to Radiant Surface Heat Transfer Model", "value": "ConvectionOnly"},
+        {"insert": 7, "name": "Hydronic Tubing Outside Diameter", "value": "0.016"},
+        {"insert": 9, "name": "Hydronic Tubing Conductivity", "value": "0.35"},
+        {"insert": 11, "name": "Setpoint Control Type", "value": "HalfFlowPower"}
+      ]
+    }
+  ]
+}

@@ -31,7 +31,7 @@ public:
     }
 
 private:
-    int kaIndex = 0;
+    int &kaIndex = counter("kaIndex");
 
     // Branch
     void branch()

@@ -1,0 +1,47 @@
+{
+  "from": "8.4.0",
+  "to": "8.5.0",
+  "rules": [
+    {
+      "object": "AirTerminal:SingleDuct:ConstantVolume:FourPipeInduction",
+      "changes": [{"remove": 8, "name": ["Hot Water Inlet Node Name", "Cold Water Inlet Node Name"], "fields": 2}]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:ConstantVolume:Reheat",
+      "changes": [{"remove": 6, "name": "Hot Water or Steam Inlet Node Name"}]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:ParallelPIU:Reheat",
+      "changes": [{"remove": 17, "name": "Hot Water or Steam Inlet Node Name"}, {"atLeast": 14}]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:SeriesPIU:Reheat",
+      "changes": [{"remove": 16, "name": "Hot Water or Steam Inlet Node Name"}, {"atLeast": 13}]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat",
+      "changes": [{"remove": 7, "name": "Hot Water or Steam Inlet Node Name"}]
+    },
+    {
+      "object": "AirTerminal:SingleDuct:VAV:Reheat:VariableSpeedFan",
+      "changes": [{"remove": 8, "name": ["Heating Coil Air Inlet Node Name", "Hot Water or Steam Inlet Node Name"], "fields": 2}]
+    },
+    {
+      "object": "EnergyManagementSystem:Actuator",
+      "cases": [
+        {
+          "when": {"field": "old 4", "is": "OUTDOOR AIR DRYBLUB TEMPERATURE"},
+          "changes": [{"set": 4, "name": "Actuated Component Control Type", "value": "Outdoor Air Drybulb Temperature"}],
+          "changed": false
+        },
+        {
+          "when": {"field": "old 4", "is": "OUTDOOR AIR WETBLUB TEMPERATURE"},
+          "changes": [{"set": 4, "name": "Actuated Component Control Type", "value": "Outdoor Air Wetbulb Temperature"}],
+          "changed": false
+        },
+        {"changed": false}
+      ]
+    },
+    {"object": "UnitarySystemPerformance:Multispeed", "custom": "unitarySystemPerformanceMultispeed"}
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "from": "26.2.0",
+  "to": "27.1.0",
+  "rules": [
+    {
+      "object": "AirLoopHVAC:OutdoorAirSystem:EquipmentList",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Component 1 Object Type",
+          "values": {
+            "EVAPORATIVECOOLER:DIRECT:RESEARCHSPECIAL": "EvaporativeCooler:Direct:UserEffectiveness",
+            "EVAPORATIVECOOLER:INDIRECT:RESEARCHSPECIAL": "EvaporativeCooler:Indirect:UserEffectiveness"
+          },
+          "changed": true,
+          "every": 2
+        }
+      ],
+      "changed": false
+    },
+    {
+      "object": "Branch",
+      "changes": [
+        {
+          "replace": 3,
+          "name": "Component 1 Object Type",
+          "values": {
+            "EVAPORATIVECOOLER:DIRECT:RESEARCHSPECIAL": "EvaporativeCooler:Direct:UserEffectiveness",
+            "EVAPORATIVECOOLER:INDIRECT:RESEARCHSPECIAL": "EvaporativeCooler:Indirect:UserEffectiveness"
+          },
+          "changed": true,
+          "every": 4
+        }
+      ],
+      "changed": false
+    },
+    {"object": "EvaporativeCooler:Direct:ResearchSpecial", "rename": "EvaporativeCooler:Direct:UserEffectiveness"},
+    {"object": "EvaporativeCooler:Indirect:ResearchSpecial", "rename": "EvaporativeCooler:Indirect:UserEffectiveness"},
+    {
+      "object": "Fan:SystemModel",
+      "cases": [
+        {"when": {"count": "<= 16"}, "changed": false},
+        {
+          "changes": [
+            {
+              "when": {"count": "<= 18"},
+              "then": [
+                {"insert": 17, "name": "Night Ventilation Mode Fan Total Efficiency", "value": ""},
+                {"length": 18}
+              ],
+              "else": [
+                {"insert": 17, "name": "Night Ventilation Mode Fan Total Efficiency", "value": ""},
+                {"set": 19, "name": "Night Ventilation Mode Motor Efficiency", "value": ""},
+                {
+                  "insert": 20,
+                  "name": "Night Ventilation Mode Motor In Air Stream Fraction",
+                  "value": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "FanPerformance:NightVentilation",
+      "changes": [
+        {"remove": 4, "name": "Maximum Flow Rate"},
+        {
+          "when": {"not": {"field": "old 4", "is": ""}},
+          "then": [
+            {
+              "warning": "For FanPerformance:NightVentilation=\"{old 1}\", Maximum Flow Rate was removed; input value \"{old 4}\" was discarded."
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "HeatPump:AirToWater", "changes": [{"insert": 8, "name": "Flow Mode", "value": ""}]},
+    {
+      "object": "ZoneControl:Thermostat",
+      "changes": [
+        {
+          "when": {"count": "<= 11"},
+          "then": [{"insert": 4, "name": "Temperature Difference Between Cutout And Setpoint", "value": ""}],
+          "else": [
+            {
+              "remove": 4,
+              "name": [
+                "Control 1 Object Type",
+                "Control 1 Name",
+                "Control 2 Object Type",
+                "Control 2 Name",
+                "Control 3 Object Type",
+                "Control 3 Name",
+                "Control 4 Object Type",
+                "Control 4 Name"
+              ],
+              "fields": 8
+            },
+            {
+              "insert": 5,
+              "name": [
+                "Control 1 Object Type",
+                "Control 1 Name",
+                "Control 2 Object Type",
+                "Control 2 Name",
+                "Control 3 Object Type",
+                "Control 3 Name",
+                "Control 4 Object Type",
+                "Control 4 Name"
+              ],
+              "value": [
+                "{old 4}",
+                "{old 5}",
+                "{old 6}",
+                "{old 7}",
+                "{old 8}",
+                "{old 9}",
+                "{old 10}",
+                "{old 11}"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"object": "ZoneHVAC:EvaporativeCoolerUnit", "custom": "zoneHVACEvaporativeCoolerUnit"}
+  ]
+}

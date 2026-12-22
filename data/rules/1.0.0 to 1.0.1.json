@@ -1,0 +1,654 @@
+{
+  "from": "1.0.0",
+  "to": "1.0.1",
+  "rules": [
+    {
+      "object": "BASEBOARD HEATER:Water:Convective",
+      "changes": [
+        {
+          "multiply": 6,
+          "name": "Max Water Flow Rate",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, BASEBOARD HEATER:WATER:CONVECTIVE field 6, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 6 {{{name of 6}}} value={field 6}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "BOILER:SIMPLE",
+      "changes": [
+        {
+          "multiply": 6,
+          "name": "Max Design Boiler Water Flow Rate",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, BOILER:SIMPLE field 6, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 6 {{{name of 6}}} value={field 6}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "BRANCH",
+      "changes": [
+        {
+          "forEach": {"from": 3, "every": 5},
+          "do": [
+            {
+              "when": {"not": {"field": "+0", "is": "CHILLER:BLAST"}},
+              "then": [],
+              "else": [{"set": "+0", "value": "CHILLER:ELECTRIC"}, {"changed": true}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "CHILLER:ABSORPTION",
+      "changes": [
+        {"set": 12, "name": "Design Evaporator Volumetric Water Flow Rate", "value": "{old 13}"},
+        {"insert": 23, "name": "Chiller Flow Mode", "value": "{default 23}"},
+        {"length": 23}
+      ]
+    },
+    {
+      "object": "CHILLER:BLAST",
+      "rename": "CHILLER:ELECTRIC",
+      "changes": [
+        {"insert": 2, "name": "Condenser Type", "value": "Water Cooled"},
+        {"insert": 27, "name": "Chiller Flow Mode", "value": "{default 27}"},
+        {"length": 27}
+      ]
+    },
+    {
+      "object": "CHILLER:CONST COP",
+      "changes": [
+        {"insert": 5, "name": "Design Condenser Volumetric Water Flow Rate", "value": "{old 4}"},
+        {"insert": 10, "name": ["Condenser Type", "Chiller Flow Mode"], "value": ["Water Cooled", "{default 11}"]},
+        {"length": 11}
+      ]
+    },
+    {
+      "object": "CHILLER:ELECTRIC",
+      "changes": [
+        {"insert": 16, "name": "Design Condenser Volumetric Water Flow Rate", "value": "{old 15}"},
+        {"insert": 27, "name": "Chiller Flow Mode", "value": "{default 27}"},
+        {"length": 27}
+      ]
+    },
+    {
+      "object": "CHILLER:ENGINEDRIVEN",
+      "changes": [
+        {"insert": 16, "name": "Design Condenser Volumetric Water Flow Rate", "value": "{old 15}"},
+        {"adjustLength": -1},
+        {
+          "when": {"field": 40, "is": ""},
+          "then": [{"set": 40, "name": "Heat_Recovery_Side_Outlet_Node", "value": "{default 40}"}, {"atLeast": 40}]
+        }
+      ]
+    },
+    {
+      "object": "CHILLER:GAS ABSORPTION",
+      "changes": [
+        {"insert": 19, "name": "Design Evaporator Volumetric Water Flow Rate", "value": ""},
+        {"insert": 21, "name": "Design Hot Water Flow Rate", "value": ""},
+        {"insert": 33, "name": "Chiller Flow Mode", "value": "{default 33}"},
+        {"length": 33},
+        {"warning": "New field 19 {{{name of 19}}} (currently unused) for CHILLER:GAS ABSORPTION, Name={field 1}"},
+        {"comment": " ! New field 19 {{{name of 19}}} below, leaving blank as is currently unused"},
+        {"warning": "New field 21 {{{name of 21}}} (currently unused) for CHILLER:GAS ABSORPTION, Name={field 1}"},
+        {"comment": " ! New field 21 {{{name of 21}}} below, leaving blank as is currently unused"}
+      ]
+    },
+    {
+      "object": "CHILLER:GAS TURBINE",
+      "changes": [
+        {"insert": 16, "name": "Design Condenser Volumetric Water Flow Rate", "value": "{old 15}"},
+        {"set": 51, "name": "Design heat recovery water flow rate", "value": "{default 51}"},
+        {"adjustLength": -1},
+        {
+          "multiply": 48,
+          "name": "Maximum Exhaust Flow per W of Power Output",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, CHILLER:GAS TURBINE field 48, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 48 {{{name of 48}}} below={old 47}"}
+          ]
+        },
+        {
+          "multiply": 50,
+          "name": "Fuel Heating Value",
+          "by": 3600.0,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, CHILLER:GAS TURBINE field 50, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 50 {{{name of 50}}} below={old 49}"}
+          ],
+          "then": [
+            {"warning": "Re-check conversion for CHILLER:GAS TURBINE field 50, Name={field 1}"},
+            {"comment": " Re-check conversion for field 50 {{{name of 50}}} below={field 50}"}
+          ]
+        }
+      ]
+    },
+    {"object": "COIL:DX:BF-Empirical", "rename": "COIL:DX:CoolingBypassFactorEmpirical"},
+    {
+      "object": "COIL:Water:DetailedFlatCooling",
+      "changes": [
+        {
+          "multiply": 3,
+          "name": "Max Water Flow Rate of Coil",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, COIL:WATER:DETAILEDFLATCOOLING field 3, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 3 {{{name of 3}}} below={field 3}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "COIL:Water:SimpleCooling",
+      "changes": [
+        {
+          "multiply": 4,
+          "name": "Max Water Flow Rate of Coil",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, COIL:WATER:SIMPLECOOLING field 4, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 4 {{{name of 4}}} below={field 4}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "COIL:Water:SimpleHeating",
+      "changes": [
+        {
+          "multiply": 4,
+          "name": "Max Water Flow Rate of Coil",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, COIL:WATER:SIMPLEHEATING field 4, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 4 {{{name of 4}}} below={field 4}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "COMIS CP ARRAY",
+      "changes": [
+        {"insert": 1, "name": "CP Set Name", "value": "CpSet1"},
+        {"remove": 3, "name": "Number of different wind directions (Max 20)"}
+      ]
+    },
+    {
+      "object": "COMIS CP VALUES",
+      "changes": [{"insert": 1, "name": "CP Set Name", "value": "CpSet1"}, {"remove": 3, "name": "Wind direction list number"}]
+    },
+    {"object": "COMIS SIMULATION", "custom": "comisSimulation"},
+    {"object": "CONDENSER LOOP", "custom": "condenserLoop"},
+    {
+      "object": "CONTROLLER:SIMPLE",
+      "changes": [
+        {"remove": 8, "name": "Throttling Range: maximum controlled temperature range"},
+        {
+          "multiply": 8,
+          "name": "Max Actuated Flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, CONTROLLER:SIMPLE field 8, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 8 {{{name of 8}}} below={old 9}"}
+          ]
+        },
+        {
+          "multiply": 9,
+          "name": "Min Actuated Flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, CONTROLLER:SIMPLE field 9, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 9 {{{name of 9}}} below={old 10}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "CURVE:BIQUADRATIC",
+      "changes": [
+        {"length": 11},
+        {"replace": 8, "name": "minimum value of x", "values": {"": "-99999"}},
+        {"replace": 9, "name": "maximum value of x", "values": {"": "99999"}},
+        {"replace": 10, "name": "minimum value of y", "values": {"": "-99999"}},
+        {"replace": 11, "name": "maximum value of y", "values": {"": "99999"}}
+      ]
+    },
+    {
+      "object": "CURVE:CUBIC",
+      "changes": [
+        {"length": 7},
+        {"replace": 6, "name": "minimum value of x", "values": {"": "-99999"}},
+        {"replace": 7, "name": "maximum value of x", "values": {"": "99999"}}
+      ]
+    },
+    {
+      "object": "CURVE:QUADRATIC",
+      "changes": [
+        {"length": 6},
+        {"replace": 5, "name": "minimum value of x", "values": {"": "-99999"}},
+        {"replace": 6, "name": "maximum value of x", "values": {"": "99999"}}
+      ]
+    },
+    {
+      "object": "DAYLIGHTING",
+      "cases": [
+        {
+          "when": {"count": "> 5"},
+          "rename": "Daylighting:Detailed",
+          "changes": [
+            {
+              "remove": 2,
+              "name": ["SCHEDULE Name", "Fraction Beam Usable", "Fraction Diffuse Usable"],
+              "fields": 3
+            }
+          ]
+        },
+        {"rename": "Daylighting:Simple", "changes": [{"length": 4}]}
+      ]
+    },
+    {
+      "object": "DXSystem:AirLoop",
+      "changes": [
+        {
+          "replace": 6,
+          "name": "Cooling coil type",
+          "values": {"COIL:DX:BF-Empirical": "COIL:DX:CoolingBypassFactorEmpirical"}
+        }
+      ]
+    },
+    {
+      "object": "FAN COIL UNIT:4 PIPE",
+      "changes": [
+        {
+          "multiply": 14,
+          "name": "maximum cold water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Fan Coil Unit:4 Pipe field 14, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 14 {{{name of 14}}} value={field 14}"}
+          ]
+        },
+        {
+          "multiply": 15,
+          "name": "minimum cold water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Fan Coil Unit:4 Pipe field 15, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 15 {{{name of 15}}} value={field 15}"}
+          ]
+        },
+        {
+          "multiply": 18,
+          "name": "maximum hot water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Fan Coil Unit:4 Pipe field 18, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 18 {{{name of 18}}} value={field 18}"}
+          ]
+        },
+        {
+          "multiply": 19,
+          "name": "minimum hot water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Fan Coil Unit:4 Pipe field 19, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 19 {{{name of 19}}} value={field 19}"}
+          ]
+        }
+      ]
+    },
+    {"object": "FAN:SIMPLE:ONOFF", "changes": [{"length": 9}]},
+    {"object": "FURNACE:BLOWTHRU:HEATCOOL", "custom": "furnaceBlowthruHeatcool"},
+    {
+      "object": "GENERATOR:DIESEL",
+      "changes": [
+        {
+          "multiply": 14,
+          "name": "Maximum Exhaust Flow per W of Generator Output",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, GENERATOR:DIESEL field 14, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 14 {{{name of 14}}} below={field 14}"}
+          ]
+        },
+        {
+          "multiply": 17,
+          "name": "Design heat recovery water flow rate",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, GENERATOR:DIESEL field 17, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 17 {{{name of 17}}} below={field 17}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "GENERATOR:GAS TURBINE",
+      "changes": [
+        {
+          "multiply": 15,
+          "name": "Maximum Exhaust Flow per W of Power Output",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, GENERATOR:DIESEL field 15, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 15 {{{name of 15}}} below={field 15}"}
+          ]
+        },
+        {
+          "multiply": 19,
+          "name": "Design heat recovery water flow rate",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, GENERATOR:DIESEL field 19, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 19 {{{name of 19}}} below={field 19}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "HUMIDIFIER:STEAM:ELECTRICAL",
+      "changes": [
+        {
+          "multiply": 3,
+          "name": "rated capacity",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, HUMIDIFIER:STEAM:ELECTRICAL field 3, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 3 {{{name of 3}}} below={field 3}"}
+          ]
+        }
+      ]
+    },
+    {"object": "LOAD RANGE BASED OPERATION", "custom": "loadRangeBasedOperation"},
+    {
+      "object": "LOAD RANGE EQUIPMENT LIST",
+      "changes": [
+        {
+          "forEach": {"from": 2, "every": 2},
+          "do": [
+            {
+              "when": {"not": {"field": "+0", "is": "CHILLER:BLAST"}},
+              "then": [],
+              "else": [{"set": "+0", "value": "CHILLER:ELECTRIC"}, {"changed": true}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "object": "LOW TEMP RADIANT SYSTEM:HYDRONIC",
+      "changes": [
+        {
+          "multiply": 8,
+          "name": "maximum hot water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, LOW TEMP RADIANT SYSTEM:HYDRONIC field 8, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 8 {{{name of 8}}} value={field 8}"}
+          ]
+        },
+        {
+          "multiply": 13,
+          "name": "maximum cold water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, LOW TEMP RADIANT SYSTEM:HYDRONIC field 13, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 13 {{{name of 13}}} value={field 13}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "MATERIAL:WINDOWGAS",
+      "cases": [
+        {
+          "when": {"field": "old 2", "is": "CUSTOM"},
+          "delete": true,
+          "changes": [
+            {"severe": "WindowGas object=Custom, arguments beyond thickness must be re-derived, Name={old 1}"},
+            {"comment": " !!! Cannot convert WindowGas, Name={old 1}"}
+          ]
+        },
+        {"changes": [{"length": 3}]}
+      ]
+    },
+    {"object": "OtherSideCoefficients", "custom": "otherSideCoefficients"},
+    {
+      "object": "PLANT LOOP",
+      "changes": [
+        {"remove": 7, "name": "Loop Volumetric Flow Rate Setpoint"},
+        {"insert": 9, "name": "volume of the plant loop", "value": "autosize"},
+        {"length": 18},
+        {
+          "when": {"field": 18, "is": "OVERLOADING"},
+          "then": [
+            {"warning": "Plant Loop - Overloading no longer allowed, changed to Sequential"},
+            {"comment": "  ! Overloading no longer allowed, changed to Sequential"},
+            {"set": 18, "name": "Load Distribution Scheme", "value": "Sequential"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "PUMP:VARIABLE SPEED",
+      "changes": [
+        {
+          "insert": 13,
+          "name": ["Min Flow Rate while operating in variable flow capacity;", "Pump Control Type"],
+          "value": ["{default 13}", "{default 14}"]
+        },
+        {"length": 14}
+      ]
+    },
+    {
+      "object": "RunPeriod",
+      "changes": [{"replace": 5, "name": "Day Of Week For Start Day", "values": {"<BLANK>": "UseWeatherFile"}}]
+    },
+    {"object": "SINGLE DUCT:CONST VOLUME:REHEAT", "custom": "singleDuctConstVolumeReheat"},
+    {
+      "object": "SINGLE DUCT:PARALLEL PIU:REHEAT",
+      "changes": [
+        {
+          "multiply": 15,
+          "name": "Max Reheat Water Flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, SINGLE DUCT:PARALLEL PIU:REHEAT field 15, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 15 {{{name of 15}}} value={field 15}"}
+          ]
+        },
+        {
+          "multiply": 16,
+          "name": "Min Reheat Water Flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, SINGLE DUCT:PARALLEL PIU:REHEAT field 16, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 16 {{{name of 16}}} value={field 16}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "SINGLE DUCT:SERIES PIU:REHEAT",
+      "changes": [
+        {
+          "multiply": 14,
+          "name": "Max Reheat Water Flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, SINGLE DUCT:SERIES PIU:REHEAT field 14, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 14 {{{name of 14}}} value={field 14}"}
+          ]
+        },
+        {
+          "multiply": 15,
+          "name": "Min Reheat Water Flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, SINGLE DUCT:SERIES PIU:REHEAT field 15, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 15 {{{name of 15}}} value={field 15}"}
+          ]
+        }
+      ]
+    },
+    {"object": "SINGLE DUCT:VAV:REHEAT", "custom": "singleDuctVavReheat"},
+    {
+      "object": "SYSTEM SIZING",
+      "changes": [
+        {"remove": 2, "name": ["name of a heating design day", "name of a cooling design day"], "fields": 2},
+        {
+          "insert": 8,
+          "name": [
+            "Sizing Option",
+            "Cooling 100% Outside Air",
+            "Heating 100% Outside Air",
+            "Central cooling design supply air humidity ratio",
+            "Central heating design supply air humidity ratio"
+          ],
+          "value": ["{default 8}", "{default 9}", "{default 10}", "{default 11}", "{default 12}"]
+        },
+        {"length": 12}
+      ]
+    },
+    {
+      "object": "UNIT HEATER",
+      "changes": [
+        {
+          "multiply": 11,
+          "name": "maximum hot water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Unit Heater field 11, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 11 {{{name of 11}}} value={field 11}"}
+          ]
+        },
+        {
+          "multiply": 12,
+          "name": "minimum hot water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Unit Heater field 12, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 12 {{{name of 12}}} value={field 12}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "UNIT VENTILATOR",
+      "changes": [
+        {"insert": 15, "name": "minimum outside air flow rate", "value": "{old 7}"},
+        {"adjustLength": -1},
+        {
+          "multiply": 18,
+          "name": "maximum hot water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Unit Ventilator field 18, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 18 {{{name of 18}}} value={old 17}"}
+          ]
+        },
+        {
+          "multiply": 19,
+          "name": "minimum hot water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Unit Ventilator field 19, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 19 {{{name of 19}}} value={old 18}"}
+          ]
+        },
+        {
+          "multiply": 24,
+          "name": "maximum cold water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Unit Ventilator field 24, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 24 {{{name of 24}}} value={old 23}"}
+          ]
+        },
+        {
+          "multiply": 25,
+          "name": "minimum cold water flow",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, Unit Ventilator field 25, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 25 {{{name of 25}}} value={old 24}"}
+          ]
+        }
+      ]
+    },
+    {"object": "UNITARYSYSTEM:BLOWTHRU:HEATCOOL", "custom": "unitarysystemBlowthruHeatcool"},
+    {
+      "object": "WATERHEATER:SIMPLE",
+      "changes": [
+        {
+          "multiply": 4,
+          "name": "Tank Volume",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, WATERHEATER:SIMPLE field 4, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 4 {{{name of 4}}} value={field 4}"}
+          ]
+        },
+        {
+          "multiply": 8,
+          "name": "Peak Scheduled Demand Flow Rate",
+          "by": 0.001,
+          "ifNotNumber": [
+            {"severe": "Invalid Number, WATERHEATER:SIMPLE field 8, Name={field 1}"},
+            {"comment": "  ! Invalid Number, field 8 {{{name of 8}}} below={field 8}"}
+          ]
+        }
+      ]
+    },
+    {
+      "object": "WINDOWSHADINGCONTROL",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    },
+    {
+      "object": "ZONE SIZING",
+      "changes": [
+        {"remove": 2, "name": ["name of a cooling design day", "name of a heating design day"], "fields": 2},
+        {
+          "insert": 6,
+          "name": ["outside air method", "outside air flow per person", "outside air flow", "zone sizing factor"],
+          "value": ["{default 6}", "{default 7}", "{default 8}", "{default 9}"]
+        },
+        {"length": 9}
+      ]
+    }
+  ]
+}

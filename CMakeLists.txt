@@ -40,3 +40,9 @@ add_custom_command(
 file(GLOB SOURCES CONFIGURE_DEPENDS src/*.cpp src/core/*.cpp src/transitions/*.cpp)
 add_executable(Transition ${SOURCES} ${SCHEMA_CPP} ${EMBEDDED_CPP})
 target_include_directories(Transition PRIVATE src src/core)
+
+# ---- compares the .json rules with the functions ----
+set(NO_MAIN ${SOURCES})
+list(FILTER NO_MAIN EXCLUDE REGEX "src/main.cpp$")
+add_executable(compare_rules EXCLUDE_FROM_ALL tools/compare_rules.cpp ${NO_MAIN} ${SCHEMA_CPP} ${EMBEDDED_CPP})
+target_include_directories(compare_rules PRIVATE src src/core)

@@ -1,0 +1,54 @@
+{
+  "from": "1.0.1",
+  "to": "1.0.2",
+  "rules": [
+    {"object": "COMIS Surface Data", "custom": "comisSurfaceData"},
+    {
+      "object": "DAYLIGHTING",
+      "cases": [
+        {
+          "when": {"count": "> 5"},
+          "rename": "Daylighting:Detailed",
+          "changes": [
+            {
+              "remove": 2,
+              "name": ["SCHEDULE Name", "Fraction Beam Usable", "Fraction Diffuse Usable"],
+              "fields": 3
+            }
+          ]
+        },
+        {"rename": "Daylighting:Simple", "changes": [{"length": 4}]}
+      ]
+    },
+    {"object": "LOAD RANGE BASED OPERATION", "custom": "loadRangeBasedOperation"},
+    {
+      "object": "WindowShadingControl",
+      "changes": [
+        {
+          "replace": 2,
+          "name": "Shading Type",
+          "values": {
+            "InteriorNonInsulatingShade": "InteriorShade",
+            "ExteriorNonInsulatingShade": "ExteriorShade",
+            "InteriorInsulatingShade": "InteriorShade",
+            "ExteriorInsulatingShade": "ExteriorShade"
+          }
+        },
+        {
+          "replace": 4,
+          "name": "Shading Control Type",
+          "values": {
+            "Schedule": "OnIfScheduleAllows",
+            "SolarOnWindow": "OnIfHighSolarOnWindow",
+            "HorizontalSolar": "OnIfHighHorizontalSolar",
+            "OutsideAirTemp": "OnIfHighOutsideAirTemp",
+            "ZoneAirTemp": "OnIfHighZoneAirTemp",
+            "ZoneCooling": "OnIfHighZoneCooling",
+            "Glare": "OnIfHighGlare",
+            "DaylightIlluminance": "MeetDaylightIlluminanceSetpoint"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -22,6 +22,7 @@ static const char *const usage =
     "  --to <version>    version to convert to, for example 9.6 (default: the latest)\n"
     "  --from <version>  version to start from (default: what the file says)\n"
     "  --save-steps      also save the file after each version step, as <name>_V<version>.idf\n"
+    "  --rules <folder>  use the rules in the .json files in this folder (experiment)\n"
     "  --quiet           do not show anything but problems with the command\n"
     "  --list            show the versions this program knows\n";
 
@@ -209,6 +210,7 @@ int main(int argc, char **argv)
         else if (a == "--to") version(settings.to);
         else if (a == "--save-steps") settings.saveSteps = true;
         else if (a == "--quiet") messages.quiet = true;
+        else if (a == "--rules" && i + 1 < argc) Transition::rulesFolder = argv[++i];
         else if (a == "--list") {
             for (std::string const &v : Transition::versions()) std::printf("%s\n", v.c_str());
             return 0;
