@@ -1,0 +1,666 @@
+  PLANTLOOPCONNECTION:CONTROLLED,
+    Conn,
+    PriIn,
+    PriOut,
+    SecIn,
+    SecOut,
+    1.0,
+    1.0,
+    yy;
+
+  Version,3.0;
+
+  BRANCH,
+    Pri Conn Branch,
+    0,
+    PLANTLOOPCONNECTION:CONTROLLED,
+    Conn,
+    PriIn,
+    PriOut,
+    Active;
+
+  BRANCH,
+    Sec Conn Branch,
+    0,
+    PLANTLOOPCONNECTION:CONTROLLED,
+    Conn,
+    SecIn,
+    SecOut,
+    Active;
+
+  BRANCH,
+    Pri Dem In,
+    0,
+    PIPE:ADIABATIC,
+    PDpump,
+    PD0,
+    PD1,
+    Active;
+
+  BRANCH,
+    Pri Sup In,
+    0,
+    PUMP:CONSTANTSPEED,
+    PSpump,
+    PS0,
+    PS1,
+    Active;
+
+  BRANCH,
+    Pri Sup Boil,
+    0,
+    BOILER:HOTWATER,
+    PBoil,
+    PS1,
+    PS2,
+    Active;
+
+  BRANCH,
+    Sec Sup In,
+    0,
+    PIPE:ADIABATIC,
+    SSpump,
+    SS0,
+    SS1,
+    Active,
+    PIPE:ADIABATIC,
+    SSpipe,
+    SS1,
+    SS2,
+    Active;
+
+  BRANCH,
+    Sec Sup Out,
+    0,
+    PIPE:ADIABATIC,
+    SSout,
+    SS3,
+    SS4,
+    Active;
+
+  BRANCH,
+    Sec Dem In,
+    0,
+    PIPE:ADIABATIC,
+    SDin,
+    SD0,
+    SD1,
+    Active;
+
+  BRANCH,
+    Sec Dem Out,
+    0,
+    PIPE:ADIABATIC,
+    SDout,
+    SD2,
+    SD3,
+    Active;
+
+  PUMP:CONSTANTSPEED,
+    PSpump,
+    PS0,
+    PS1,
+    1.0,
+    179352,
+    1.0,
+    0.9,
+    0.0,
+    Continuous,
+    yy;
+
+  PIPE:ADIABATIC,
+    SSpipe,
+    SS1,
+    SS2;
+
+  PIPE:ADIABATIC,
+    SSout,
+    SS3,
+    SS4;
+
+  PIPE:ADIABATIC,
+    SDin,
+    SD0,
+    SD1;
+
+  PIPE:ADIABATIC,
+    SDout,
+    SD2,
+    SD3;
+
+  PIPE:ADIABATIC,
+    PDpump,
+    PD0,
+    PD1;
+
+  PIPE:ADIABATIC,
+    SSpump,
+    SS0,
+    SS1;
+
+  BRANCHLIST,
+    Pri Dem BL,
+    Pri Dem In,
+    Pri Conn Branch;
+
+  BRANCHLIST,
+    Pri Sup BL,
+    Pri Sup In,
+    Pri Sup Boil;
+
+  BRANCHLIST,
+    Sec Sup BL,
+    Sec Sup In,
+    Sec Conn Branch,
+    Sec Sup Out;
+
+  BRANCHLIST,
+    Sec Dem BL,
+    Sec Dem In,
+    Sec Dem Out;
+
+  CONNECTORLIST,
+    Sec Sup CL,
+    CONNECTOR:SPLITTER,
+    Sec Sup Sp,
+    CONNECTOR:MIXER,
+    Sec Sup Mx;
+
+  CONNECTOR:SPLITTER,
+    Sec Sup Sp,
+    a,
+    b;
+
+  CONNECTOR:MIXER,
+    Sec Sup Mx,
+    a,
+    b;
+
+  CONNECTORLIST,
+    Pri Dem CL,
+    CONNECTOR:SPLITTER,
+    Pri Dem Sp,
+    CONNECTOR:MIXER,
+    Pri Dem Mx;
+
+  CONNECTOR:SPLITTER,
+    Pri Dem Sp,
+    a,
+    b;
+
+  CONNECTOR:MIXER,
+    Pri Dem Mx,
+    a,
+    b;
+
+  CONNECTORLIST,
+    Sec Dem CL,
+    CONNECTOR:SPLITTER,
+    Sec Dem Sp,
+    CONNECTOR:MIXER,
+    Sec Dem Mx;
+
+  CONNECTOR:SPLITTER,
+    Sec Dem Sp,
+    a,
+    b;
+
+  CONNECTOR:MIXER,
+    Sec Dem Mx,
+    a,
+    b;
+
+  PLANTLOOP,
+    Secondary,
+    Water,
+    Sec Op,
+    Sec Set List,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    Autocalculate,
+    SS0,
+    SS4,
+    Sec Sup BL,
+    Sec Sup CL,
+    SD0,
+    SD3,
+    Sec Dem BL,
+    Sec Dem CL,
+    Sequential,
+    yy,
+    SingleSetpoint,
+    None;
+
+  PLANTLOOP,
+    Primary,
+    Water,
+    Pri Op,
+    PriSet,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    Autocalculate,
+    PS0,
+    PS2,
+    Pri Sup BL,
+    ,
+    PD0,
+    PD9,
+    Pri Dem BL,
+    Pri Dem CL,
+    Sequential,
+    yy,
+    SingleSetpoint,
+    None;
+
+  PLANTEQUIPMENTOPERATIONSCHEMES,
+    Pri Op,
+    PLANTEQUIPMENTOPERATION:HEATINGLOAD,
+    Pri Ctl,
+    Always,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy;
+
+  PLANTEQUIPMENTOPERATIONSCHEMES,
+    Sec Op,
+    PLANTEQUIPMENTOPERATION:HEATINGLOAD,
+    Sec Ctl,
+    Always,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy,
+    PlantEquipmentOperation:CoolingLoad,
+    yy,
+    yy;
+
+  PLANTEQUIPMENTOPERATION:HEATINGLOAD,
+    Pri Ctl,
+    1.0,
+    1.0,
+    Pri EL;
+
+  PLANTEQUIPMENTOPERATION:HEATINGLOAD,
+    Sec Ctl,
+    1.0,
+    1.0,
+    Sec EL;
+
+  PLANTEQUIPMENTLIST,
+    Pri EL,
+    BOILER:HOTWATER,
+    PBoil,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy;
+
+  PLANTEQUIPMENTLIST,
+    Sec EL,
+    PLANTLOOPCONNECTION:CONTROLLED,
+    Conn,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy;
+
+  NODELIST,
+    Sec Set List,
+    SecSet,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy;
+
+  SETPOINTMANAGER:SCHEDULED,
+    SPM 4 0,
+    zz,
+    zz,
+    other;
+
+  SETPOINTMANAGER:SCHEDULED,
+    SPM 4 1,
+    zz,
+    zz,
+    other;
+
+  SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,
+    SPM 5 0,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,
+    SPM 5 1,
+    zz,
+    zz,
+    zz,
+    other;
+
+  SETPOINTMANAGER:OUTDOORAIRRESET,
+    SPM 3 0,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    PriSet,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0;
+
+  SETPOINTMANAGER:OUTDOORAIRRESET,
+    SPM 3 1,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    Sec Set List,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0;
+
+  SETPOINTMANAGER:SINGLEZONE:REHEAT,
+    SPM 6 0,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SETPOINTMANAGER:SINGLEZONE:REHEAT,
+    SPM 6 1,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    PriSet;
+
+  SETPOINTMANAGER:SINGLEZONE:HEATING,
+    SPM 6 0,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SETPOINTMANAGER:SINGLEZONE:HEATING,
+    SPM 6 1,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SETPOINTMANAGER:SINGLEZONE:COOLING,
+    SPM 6 0,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SETPOINTMANAGER:SINGLEZONE:COOLING,
+    SPM 6 1,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SETPOINTMANAGER:MIXEDAIR,
+    SPM 6 0,
+    zz,
+    zz,
+    zz,
+    zz,
+    other;
+
+  SETPOINTMANAGER:MIXEDAIR,
+    SPM 6 1,
+    zz,
+    zz,
+    zz,
+    zz,
+    Sec Set List;
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MINIMUM,
+    SPM 5 0,
+    zz,
+    zz,
+    zz,
+    other;
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MINIMUM,
+    SPM 5 1,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SETPOINTMANAGER:WARMEST,
+    SPM 5 0,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    Sec Set List;
+
+  SETPOINTMANAGER:WARMEST,
+    SPM 5 1,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    other;
+
+  SETPOINTMANAGER:COLDEST,
+    SPM 5 0,
+    zz,
+    zz,
+    20.,
+    50.,
+    zz,
+    other;
+
+  SETPOINTMANAGER:COLDEST,
+    SPM 5 1,
+    zz,
+    zz,
+    20.,
+    50.,
+    zz,
+    Sec Set List;
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MAXIMUM,
+    SPM 4 0,
+    zz,
+    zz,
+    PriSet,
+    zz;
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MAXIMUM,
+    SPM 4 1,
+    zz,
+    zz,
+    Sec Set List,
+    zz;
+
+  SETPOINTMANAGER:OUTDOORAIRPRETREAT,
+    SPM 7 0,
+    zz,
+    -99,
+    99,
+    0.00001,
+    1.0,
+    zz,
+    zz,
+    zz,
+    zz,
+    Sec Set List;
+
+  SETPOINTMANAGER:OUTDOORAIRPRETREAT,
+    SPM 7 1,
+    zz,
+    -99,
+    99,
+    0.00001,
+    1.0,
+    zz,
+    zz,
+    zz,
+    zz,
+    other;
+
+  SETPOINTMANAGER:WARMESTTEMPERATUREFLOW,
+    SPM 5 0,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    PriSet,
+    1.;
+
+  SETPOINTMANAGER:WARMESTTEMPERATUREFLOW,
+    SPM 5 1,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    SecSet,
+    1.;
+
+  AVAILABILITYMANAGER:DIFFERENTIALTHERMOSTAT,
+    AM DIFFERENTIAL THERMOSTAT,
+    PD9,
+    QQ,
+    1.0,
+    1.0;
+
+  AVAILABILITYMANAGER:HIGHTEMPERATURETURNOFF,
+    AM HIGH TEMPERATURE TURN OFF,
+    SS0,
+    1.0;
+
+  AVAILABILITYMANAGER:HIGHTEMPERATURETURNON,
+    AM HIGH TEMPERATURE TURN ON,
+    SS4,
+    1.0;
+
+  AVAILABILITYMANAGER:LOWTEMPERATURETURNOFF,
+    AM LOW TEMPERATURE TURN OFF,
+    PD0,
+    1.0,
+    SS0;
+
+  AVAILABILITYMANAGER:LOWTEMPERATURETURNON,
+    AM LOW TEMPERATURE TURN ON,
+    PD0,
+    1.0;
+

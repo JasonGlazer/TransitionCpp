@@ -1,0 +1,329 @@
+! fuzz 1-2-2 1
+  Version,1.2;
+  COIL:WaterToAirHP:Heating,
+    Thing 0,  !- c
+    ,
+    102.9459,
+    9,
+    2;
+
+  COIL:WaterToAirHP:Heating,
+    COIL:WaterToAirHP:Heating 1,
+    Rotary,
+    1.156,
+    967.7330,  !- c
+    1.117,
+    15.6808,
+    LOAD RANGE EQUIPMENT LIST,
+    Thing 3,
+    Thing 1,  !- c
+    old variable name,  !- c
+    12.,  !- c
+    0.966,
+    ,
+    1.0,  !- c
+    -38.4456,
+    12,
+    6,
+    1.992;
+
+  COIL:WATERTOAIRHP:HEATING,
+    Thing 0,
+    Reciprocating,
+    5,
+    255.1968,  !- c
+    ,
+    1.225,
+    Thing 5,
+    Name 7,
+    Name 8,
+    Thing 5,
+    2,  !- c
+    -80.7905,
+    12.,
+    0.159,
+    autosize,
+    ,
+    1.0e+05,
+    0;  !- c
+
+  Fuel Factors,
+    Thing 5,
+    Thing 0,
+    ,
+    1.0,
+    copy ",
+    0.0,
+    ,
+    ,  !- c
+    Thing 3,
+    1.0,
+    Name 10,
+    0.001,
+    AIR CONDITIONER:WINDOW:CYCLING,
+    1.0e+05,  !- c
+    Thing 3,
+    0.0,
+    60,
+    0.630,
+    WithReflections,
+    1.461,  !- c
+    ,
+    ,
+    ,
+    1.507,
+    old variable name,
+    ,
+    CONSTRUCTION,
+    985.5591,
+    Name 28,  !- c
+    0.333,  !- c
+    Thing 3,
+    4,
+    ,  !- c
+    ,
+    Thing 5,
+    ,
+    File is already at latest version.  No new diff file made.;  !- c
+
+  BUILDING,
+    Thing 0,
+    0.289,
+    ,
+    .04,  !- c
+    1.713,
+    FullExterior,
+    0.873;
+
+  CHILLER:ENGINEDRIVEN,
+    Thing 2,
+    AIR COOLED,  !- c
+    1.929,
+    ,
+    old variable name,
+    R22,
+    InteriorNonInsulatingShade,
+    Name 7,
+    1.582,
+    1.0,
+    688.4835,
+    0.75,
+    2,
+    552.3367,
+    1.0,
+    11,  !- c
+    143.1365,
+    ,
+    1.0e+05,
+    0.539,
+    ,
+    12,
+    ,
+    0.197,
+    ,
+    10,  !- c
+    Thing 3,
+    Reallocate,
+    Thing 4,  !- c
+    Thing 2,  !- c
+    ,
+    1.866,
+    191.9107,
+    0.860,
+    0.75,
+    FuelOil#2,
+    2,  !- c
+    ,
+    MUNDT MODEL CONTROLS,
+    Name 39,
+    VariableFlow,
+    0.0;  !- c
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 0;
+
+  Report MeterFileOnly,
+    Thing 5;
+
+  GENERATOR:IC ENGINE,
+    Thing 3;
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 0,
+    Thing 3,
+    1.5E-3,
+    -1,
+    ;
+
+! comment Report:Table:TimeBins
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 1,
+    Name 1,
+    14.5315;  !- c
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 2,
+    Thing 5,
+    1.029,
+    4,
+    0.0;
+
+  GENERATOR:PV:SANDIA,
+    Thing 1,
+    Thing 3,
+    Economics:Tariff,  !- c
+    1.0,
+    EPLUS INTEGRATED,
+    100000,
+    1.854,
+    0.613,
+    2;
+
+  GENERATOR:PV:SANDIA,
+    Thing 2,
+    Thing 5,
+    Name 2,
+    Thing 1,
+    ,
+    10,
+    1,  !- c
+    430.8995;  !- c
+
+  GENERATOR:PV:SANDIA,
+    Thing 0,
+    ,
+    Name 2,  !- c
+    Thing 1,  !- c
+    EPLUS INTEGRATED,  !- c
+    2,
+    1,
+    441.3101,  !- c
+    ;
+
+  LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    Thing 0;
+
+! comment LOW TEMP RADIANT SYSTEM:HYDRONIC
+  LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    LOW TEMP RADIANT SYSTEM:H 1;
+
+  WindowShadingControl,
+    WindowShadingControl 0,
+    Name 1,
+    Name 2,
+    OnIfHighHorizontalSolar,
+    Thing 4,  !- c
+    838.1151,  !- c
+    Yes,
+    no,
+    Thing 1,
+    BlockBeamSolar,
+    Name 10,
+    ;
+
+! comment WindowShadingControl
+  WindowShadingControl,
+    WindowShadingControl 1,  !- c
+    ExteriorShade,
+    Thing 5,
+    Name 3,
+    OnIfHighZoneAirTemp,
+    0.0,
+    ,
+    no,
+    ,
+    ScheduledSlatAngle,  !- c
+    WindowGapAirflowControl,
+    ;
+
+! comment WindowShadingControl
+  WindowShadingControl,
+    WindowShadingControl 2,
+    ExteriorShade,
+    Name 2,
+    onifscheduleallows,
+    Name 4,  !- c
+    0.0,
+    ,
+    No,  !- c
+    old variable name,  !- c
+    BlockBeamSolar,  !- c
+    Thing 0,
+    8;
+
+! comment Report Variable
+  REPORT VARIABLE,
+    Thing 0,  !- c
+    Thing 5;
+
+  COMIS Surface Data,
+    COMIS Surface Data 0,
+    File is already at latest version.  No new diff file made.,
+    Shading Surface Reflectance,  !- c
+    702.1105;
+
+! comment PIPE
+  PIPE,
+    PIPE 0,
+    ,
+    Name 2;
+
+  PIPE,
+    Thing 4,
+    .mvi" ";
+
+! comment DOMESTIC HOT WATER
+  DOMESTIC HOT WATER,
+    Thing 3;
+
+  OUTSIDE AIR SYSTEM,
+    OUTSIDE AIR SYSTEM 0;
+
+  RunPeriod,
+    3,
+    1.0,
+    369.6030,  !- c
+    1.5E-3,  !- c
+    FRIDAY,
+    No,
+    No,
+    No,
+    Yes,
+    Yes,  !- c
+    1.129;
+
+! comment UNITARYSYSTEM:HEATPUMP:WATERTOAIR
+  UNITARYSYSTEM:HEATPUMP:WATERTOAIR,
+    UNITARYSYSTEM:HEATPUMP:WA 0,
+    Name 1,
+    ,
+    Thing 2,
+    1.0,  !- c
+    SINGLE HEATING COOLING SETPOINT,
+    0.263,  !- c
+    ,
+    ,
+    COIL:WATERTOAIRHP:HEATING,
+    Name 10,
+    Name 11,
+    COIL:WATERTOAIRHP:COOLING,  !- c
+    Thing 3,  !- c
+    ROOMAIR NODE,  !- c
+    coil:electric:heating,
+    Thing 3,
+    1.0e+05,
+    -42.9980,
+    89.0060,
+    blow through,
+    CycFanCycComp;  !- c
+
+  Report Variable,Thing 1,old variable name,hourly;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

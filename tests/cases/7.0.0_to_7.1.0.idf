@@ -1,0 +1,512 @@
+! fuzz 7-1-0 1
+  Version,7.0;
+  HVACTemplate:Zone:PTAC,
+    Thing 4,
+    SetpointManager:MixedAir,  !- c
+    -12.4987,  !- c
+    1.078,
+    1.0,
+    883.8480,
+    1.0,
+    Flow/Person,
+    1.0,
+    0.880,
+    5,
+    Thing 2,
+    Thing 2,
+    drawthrough,  !- c
+    1.0,
+    376.2095,  !- c
+    1.0,
+    SingleSpeedDX,  !- c
+    Name 18,
+    8,
+    1.985,
+    0.460,
+    Gas,
+    Thing 1,
+    1.0,
+    11,
+    -1,
+    ZoneVentilation:DesignFlowRate;
+
+  AirLoopHVAC:ReturnPlenum,
+    Thing 2,
+    Name 1,
+    ,
+    ,  !- c
+    ,  !- c
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    VERSION,
+    ,
+    SetpointManager:SingleZone:Humidity:Minimum,
+    ,  !- c
+    Thing 2,
+    DXSystem Compressor Speed Ratio,
+    Thing 3,
+    Surface Int Convection Heat Gain to Air,
+    Name 14,
+    Schedule,
+    ,
+    Name 17,
+    Thing 0,
+    Thing 3,
+    Name 20,  !- c
+    Thing 1,
+    Reallocate,
+    Name 23,
+    Name 24,
+    Material:AirGap,
+    Thing 3,
+    ,
+    METER:CUSTOM,  !- c
+    Schedule:Year,
+    SetpointManager:SingleZone:Heating,
+    Thing 5,  !- c
+    Name 32,
+    Thing 5,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    7.1,
+    Surface Int Convection Heat Rate,
+    Thing 3,
+    CondFD Inside Heat Flux to Surface,
+    ,
+    Schedule,  !- c
+    ,
+    ,
+    ,
+    Thing 0,
+    ,
+    Name 46,  !- c
+    old variable name,
+    HVACTemplate:System:PackagedVAV,
+    Name 49,
+    ,
+    Opaque Surface Inside Face Conduction,  !- c
+    0.003,
+    Thing 2,
+    ThermostatSetpoint:ThermalComfort:Fanger:SingleCooling,
+    OUTPUT:METER:CUMULATIVE,  !- c
+    Name 56,  !- c
+    ,
+    ,  !- c
+    Thing 1;
+
+! comment AirLoopHVAC:ReturnPlenum
+  AirLoopHVAC:ReturnPlenum,
+    Thing 5,
+    ExternalInterface,
+    Thing 2,
+    Thing 5,
+    Name 4,
+    OUTPUT:METER,  !- c
+    ;  !- c
+
+! comment AirLoopHVAC:ReturnPlenum
+  AirLoopHVAC:ReturnPlenum,
+    AirLoopHVAC:ReturnPlenum 2,
+    COIL:HEATING:DX:SINGLESPEED,
+    Thing 1,  !- c
+    .mvi",  !- c
+    ,  !- c
+    HVACTemplate:Plant:Tower,
+    mvi,  !- c
+    ZoneAirContaminantBalance,  !- c
+    Name 8,
+    CondFD Inside Heat Flux to Surface,
+    Thing 4,
+    Meter:Custom,  !- c
+    Name 12;
+
+  ZoneHVAC:Baseboard:Convective:Water,
+    ZoneHVAC:Baseboard:Convec 0;
+
+  ZONEHVAC:BASEBOARD:CONVECTIVE:WATER,
+    ZoneHVAC:Baseboard:Convec 1,
+    Thing 1,
+    Thing 0,
+    Surface Ext Convection Coeff,  !- c
+    3,
+    5,
+    1.0;
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 0,
+    301.1017,  !- c
+    0.8,  !- c
+    1.0,
+    -1,
+    0.899,
+    8,
+    Thing 2,
+    Name 8,  !- c
+    PlantEquipmentOperation:OutdoorWetBulbDifference,
+    ,
+    Thing 3,
+    Surface Ext Thermal Radiation Heat Rate per Area,  !- c
+    904.6088,
+    0,
+    ,
+    790.5936,
+    ,
+    -54.4245,
+    0.75,
+    1.0,
+    AIRLOOPHVAC:OUTDOORAIRSYSTEM:EQUIPMENTLIST,
+    ,
+    Thing 0,
+    Surface Ext Outdoor Dry Bulb,
+    Thing 0,
+    GroundHeatTransfer:Basement:AutoGrid,
+    Surface Int Convection Heat Gain to Air,  !- c
+    EnteringCondenser,
+    WaterCooled,  !- c
+    1.0,
+    94.9527,
+    VariableFlow,
+    Diesel,
+    3;
+
+! comment ChillerHeater:Absorption:DirectFired
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 1,
+    0.75,
+    786.9345,
+    0.97,  !- c
+    1.5E-3,
+    1,
+    12.,  !- c
+    Thing 0,
+    Name 8,
+    Thing 4,
+    ,
+    Thing 1,
+    ;
+
+  AirLoopHVAC:UnitaryCoolOnly,
+    AirLoopHVAC:UnitaryCoolOn 0,
+    Thing 0,  !- c
+    Thing 5,
+    Thing 0,  !- c
+    Thing 2,  !- c
+    Coil:Cooling:DX:SingleSpeed,
+    Name 6,
+    None,
+    No,
+    No;  !- c
+
+  AirLoopHVAC:UnitaryCoolOnly,
+    AirLoopHVAC:UnitaryCoolOn 1,
+    Name 1,
+    Surface Ext Rad to Ground Coeff,
+    Generator:FuelCell:AuxiliaryHeater,  !- c
+    Name 4,
+    Coil:Cooling:DX:TwoSpeed,
+    Thing 1;  !- c
+
+  AirLoopHVAC:UnitaryCoolOnly,
+    Thing 3,
+    Thing 1;
+
+  PlantEquipmentOperation:OutdoorWetBulbDifference,
+    PlantEquipmentOperation:O 0,
+    Name 1,
+    0.898,  !- c
+    1.0e+05,
+    Name 4;  !- c
+
+! comment AvailabilityManager:Scheduled
+  AVAILABILITYMANAGER:SCHEDULED,
+    Thing 1;
+
+  AVAILABILITYMANAGER:SCHEDULED,
+    Thing 4,
+    Name 1;
+
+  WindowMaterial:Shade,
+    WindowMaterial:Shade 0,
+    0.342,
+    7,
+    314.6082,
+    143.0254,
+    7,
+    3,
+    5,  !- c
+    -1,
+    1.632,
+    78.1479,  !- c
+    ,
+    4,
+    ,  !- c
+    8;
+
+  EnergyManagementSystem:Sensor,
+    Thing 3,
+    Thing 4,
+    SurfaceProperty:ConvectionCoefficients;
+
+! comment Output:Table:TimeBins
+  Output:Table:TimeBins,
+    Thing 5,
+    ,
+    0.746,
+    ,
+    -44.4620,
+    Thing 1,
+    ENERGY;
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    Thing 0,
+    Surface Ext Convection Heat Rate per Area,
+    Thing 4,  !- c
+    FluidProperties:Temperatures,
+    1,
+    951.4026,
+    ,
+    ,
+    1.0,
+    11,
+    1.0,
+    Name 11,
+    DrawThrough,
+    Fan:ConstantVolume,
+    Thing 3,
+    Name 15,
+    Thing 1,
+    Name 17,
+    VERSION;
+
+  Output:Surfaces:Drawing,
+    dxf,
+    Triangulate3DFace;
+
+  AIRLOOPHVAC:CONTROLLERLIST,
+    AirLoopHVAC:ControllerLis 0;
+
+! comment AirLoopHVAC:ControllerList
+  AirLoopHVAC:ControllerList,
+    AirLoopHVAC:ControllerLis 1,
+    ,
+    EnergyManagementSystem:OutputVariable,
+    Name 3,  !- c
+    Name 4,
+    Controller:OutdoorAir,
+    ;  !- c
+
+! comment AirLoopHVAC:ControllerList
+  AirLoopHVAC:ControllerList,
+    Thing 2,
+    controller:outdoorair,
+    Name 2,
+    controller:outdoorair,
+    Thing 3,
+    Controller:OutdoorAir,
+    Thing 5,
+    Name 7,
+    Thing 3,  !- c
+    Controller:WaterCoil,  !- c
+    Surface Int Convection Heat Rate per Area,
+    controller:outdoorair,
+    ZoneHVAC:EnergyRecoveryVentilator,
+    Controller:OutdoorAir,
+    BRANCH;  !- c
+
+! comment ZoneCrossMixing
+  ZoneCrossMixing,
+    ZoneCrossMixing 0,
+    Name 1,  !- c
+    Name 2,
+    airchanges/hour,
+    1.656,
+    .5,
+    0.0,
+    100000,
+    Name 8,
+    0,  !- c
+    Name 10;
+
+  SetpointManager:MultiZone:MaximumHumidity:Average,
+    Thing 1,
+    ,  !- c
+    0.988,
+    6,
+    ;
+
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0,
+    ,
+    Name 2,
+    ,
+    ,
+    Name 5,
+    ZhangHuang,
+    Thing 3,
+    Name 8,  !- c
+    ,
+    ;
+
+  METER:CUSTOMDECREMENT,
+    Thing 2,  !- c
+    Electricity,  !- c
+    Thing 4,  !- c
+    Thing 0,
+    Thing 5,
+    ,
+    Thing 1,
+    Thing 0,
+    ,
+    ,
+    Name 10;
+
+  Meter:CustomDecrement,
+    Thing 3,
+    Name 1,  !- c
+    HumidityRatio,
+    Thing 0,  !- c
+    Name 4,
+    Surface Ext Rad to Air Coeff,
+    Thing 0,  !- c
+    DistrictHeating,  !- c
+    Name 8,
+    Thing 3,  !- c
+    Name 10,
+    OUTPUT:METER:CUMULATIVE,  !- c
+    Name 12,  !- c
+    Surface Ext Rad to Ground Coeff,
+    ,
+    ;
+
+! comment Output:Meter:Cumulative
+  OUTPUT:METER:CUMULATIVE,
+    Thing 1;  !- c
+
+  ZoneHVAC:WindowAirConditioner,
+    ZoneHVAC:WindowAirConditi 0,
+    Name 1,
+    1.0,
+    1.0,  !- c
+    Thing 0,
+    ,
+    Name 6,
+    Name 7,
+    Fan:ConstantVolume;  !- c
+
+  SetpointManager:Warmest,
+    Thing 2;  !- c
+
+  RoomAirSettings:ThreeNodeDisplacementVentilation,
+    RoomAirSettings:ThreeNode 0,
+    CONTROLLER:MECHANICALVENTILATION,
+    1.0,
+    1.0,
+    1.1,
+    1.0;
+
+  Sizing:Zone,
+    Sizing:Zone 0,
+    6,
+    1,
+    ,
+    1,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    1.416,  !- c
+    4,
+    ,  !- c
+    0,
+    ,
+    0,
+    1.0;
+
+  ShadingProperty:Reflectance,
+    ShadingProperty:Reflectan 0,
+    1.0,
+    0.2,
+    1.530,  !- c
+    Thing 5;
+
+  AirLoopHVAC:OutdoorAirSystem:EquipmentList,
+    AirLoopHVAC:OutdoorAirSys 0,
+    ,
+    ,
+    Thing 5,
+    Thing 1,
+    Name 5,
+    <DELETE>,
+    Thing 1;
+
+! comment Coil:Heating:DX:SingleSpeed
+  Coil:Heating:DX:SingleSpeed,
+    Coil:Heating:DX:SingleSpe 0,  !- c
+    ,
+    0.0,
+    0.75,
+    1.800,
+    Name 5,
+    Thing 5,
+    Name 7,
+    Thing 5,
+    OUTPUT:METER:CUMULATIVE,
+    Name 10,  !- c
+    Name 11,
+    Thing 2,
+    -8.0,
+    ,
+    0.0,
+    1.971,
+    RESISTIVE,
+    Timed,
+    1.0,
+    1.0;
+
+  Output:Variable,,Surface Ext Outdoor Dry Bulb,RunPeriod;
+  Output:Variable,abc,Opaque Surface Inside Face Conduction Loss,RunPeriod;
+  Output:Variable,*,Surface Ext Rad to Sky Coeff [W],timestep;
+  Output:Variable,,Surface Int Adjacent Air Temperature,hourly;
+  Output:Variable,abc,old variable name,timestep;
+  Output:Variable,*,CondFD Inside Surface Heat Flux,RunPeriod;
+  Output:Variable,abc,DXSystem Cycling Part-Load Ratio,hourly;
+  Output:Variable,Thing 1,Surface Int Convection Coeff,hourly;
+  Output:Variable,abc,Surface Inside Temperature,RunPeriod;
+  Output:Variable,abc,CondFD Outside Heat Flux to Surface,hourly;
+  Output:Variable,*,Surface Ext Rad to Ground Coeff,timestep;
+  Output:Variable,,Surface Ext Convection Heat Rate,RunPeriod;
+  Output:Variable,*,CondFD Inside Heat Flux to Surface,RunPeriod;
+  Output:Variable,*,Surface Outside Temperature,hourly;
+  Output:Variable,,Surface Int Convection Heat Rate,RunPeriod;
+  Output:Variable,Thing 1,Surface Ext Thermal Radiation Heat Rate per Area,timestep;
+  Output:Variable,Thing 1,Surface Ext Convection Heat Loss to Outdoors,RunPeriod;
+  Output:Variable,,Surface Ext Convection Heat Rate per Area [W],RunPeriod;
+  Output:Variable,Thing 1,Surface Int Convection Heat Gain to Air,hourly;
+  Output:Variable,Thing 1,Surface Ext Rad to Air Coeff,hourly;
+  Output:Variable,abc,Surface Ext Thermal Radiation Heat Rate,timestep;
+  Output:Variable,Thing 1,CondFD Outside Surface Heat Flux,timestep;
+  Output:Variable,,Opaque Surface Inside Face Conduction [W],RunPeriod;
+  Output:Variable,,Opaque Surface Inside Face Conduction Gain,timestep;
+  Output:Variable,abc,DXSystem Compressor Speed Ratio [W],hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

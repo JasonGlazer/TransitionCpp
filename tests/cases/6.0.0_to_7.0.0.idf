@@ -1,0 +1,714 @@
+! fuzz 7-0-0 1
+  Version,6.0;
+  Refrigeration:TransferLoadList,
+    Refrigeration:TransferLoa 0,
+    Name 1,
+    Name 2,
+    Thing 2;
+
+  REFRIGERATION:TRANSFERLOADLIST,
+    Refrigeration:TransferLoa 1,
+    Thing 2,
+    Thing 1,
+    Name 3,
+    ,
+    RoomAir:TemperaturePattern:TwoGradient,
+    Outdoor Air Unit Heating Rate,
+    Thing 0,
+    " has the following caution ",
+    //TRIM(ArgIDFExtension)//;
+
+  GroundHeatExchanger:Pond,
+    GroundHeatExchanger:Pond 0,
+    Thing 2,
+    Thing 0,  !- c
+    Thing 3,
+    2,
+    11,
+    685.8462,  !- c
+    12,  !- c
+    1.0,
+    ,
+    3,
+    1.0e+05,  !- c
+    3;
+
+  SolarCollector:FlatPlate:PhotovoltaicThermal,
+    SolarCollector:FlatPlate: 0,
+    Name 1,
+    Thing 4,
+    Thing 5,  !- c
+    water,
+    Name 5,
+    Name 6,
+    Schedule:Day:Hourly,  !- c
+    Ideal Loads Air Sensible Cooling Energy,
+    716.1000;  !- c
+
+  SolarCollector:FlatPlate:PhotovoltaicThermal,
+    SolarCollector:FlatPlate: 1;
+
+  HVACTemplate:System:UnitaryHeatPump:AirToAir,
+    Thing 4,  !- c
+    Name 1,
+    ,  !- c
+    .5,
+    ,
+    1.5E-3,
+    OUTPUT:VARIABLE,
+    BlowThrough,
+    0,
+    0.648,  !- c
+    1.0,
+    1.0,
+    SINGLESPEEDDX,
+    old variable name,  !- c
+    6,
+    0.670,  !- c
+    53.4459,
+    SingleSpeedDXHeatPump,
+    Thing 0,
+    0.695,
+    ,
+    1.0,
+    1.0,  !- c
+    Resistive,
+    OnDemand,
+    0.058333,
+    Gas,
+    Ideal Loads Air Sensible Cooling Rate,
+    ,
+    ,  !- c
+    1.150,
+    0.0,
+    1.122,
+    -11.1044,
+    Version,
+    fixeddewpointanddrybulb,
+    nolockout,
+    0.329,  !- c
+    1.0,
+    .5,
+    ,
+    Name 41,
+    RunPeriodControl:SpecialDays,  !- c
+    CycleOnAny,
+    Thing 4,
+    None,  !- c
+    1,
+    519.2638,  !- c
+    ElectricSteam,
+    Outdoor Air Unit Heating Rate,  !- c
+    ,
+    1.210,
+    Name 52,
+    1.0;
+
+! comment Output:Table:TimeBins
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0,
+    EvaporativeCooler:Indirect:WetCoil,
+    1,
+    1.0e+05,
+    ,
+    SetpointManager:FollowGroundTemperature;
+
+  FluidProperties:GlycolConcentrations,
+    FluidProperties:GlycolCon 0,
+    PropyleneGlycol,
+    1,
+    Name 3,
+    PropyleneGlycol,
+    0,
+    Thing 5,
+    propyleneglycol,
+    ,
+    Site:GroundTemperature:Shallow,
+    Name 10,
+    ,
+    Outdoor Air Unit Heating Rate,  !- c
+    Name 13,
+    735.3164,
+    SIZING:ZONE,
+    ,
+    1.0,
+    SolarCollector:FlatPlate:Water,
+    propyleneglycol,
+    1,
+    Thing 3,
+    EthyleneGlycol,
+    100000,
+    Thing 3,
+    PROPYLENEGLYCOL,
+    511.1956,
+    Name 27,
+    EthyleneGlycol,
+    1.5E-3;
+
+! comment FluidProperties:GlycolConcentrations
+  FLUIDPROPERTIES:GLYCOLCONCENTRATIONS,
+    Thing 4;
+
+  PLANTLOOP,
+    PlantLoop 0;
+
+  PlantLoop,
+    PlantLoop 1,  !- c
+    ;
+
+  Coil:Heating:WaterToAirHeatPump:ParameterEstimation,
+    Coil:Heating:WaterToAirHe 0;
+
+! comment Output:Meter:Cumulative
+  Output:Meter:Cumulative,
+    Thing 1,
+    runperiod;
+
+  Generator:FuelCell,
+    Generator:FuelCell 0,
+    Thing 2,  !- c
+    HeaderedPumps:ConstantSpeed,
+    Refrigeration:Case,  !- c
+    Thing 5,
+    Name 5,
+    Ideal Loads Air Sensible Cooling Energy,
+    Thing 0,
+    Thing 4,
+    Name 9;
+
+  Generator:FuelCell,
+    Generator:FuelCell 1;
+
+  Generator:FuelCell,
+    Thing 4,
+    ThermostatSetpoint:ThermalComfort:Fanger:SingleHeatingOrCooling;
+
+! comment Pipe:Outdoor
+  Pipe:Outdoor,
+    Pipe:Outdoor 0;
+
+  GroundHeatExchanger:Vertical,
+    GroundHeatExchanger:Verti 0,
+    ZONEHVAC:PACKAGEDTERMINALHEATPUMP,
+    Name 2,
+    0.740,
+    6,
+    0.654,  !- c
+    ,
+    12.,  !- c
+    1.0,
+    -1,
+    1.0,
+    ,
+    1.962,
+    2,
+    8;
+
+! comment Sizing:Zone
+  Sizing:Zone,
+    Thing 4,  !- c
+    1.354;  !- c
+
+! comment Controller:MechanicalVentilation
+  Controller:MechanicalVentilation,
+    Controller:MechanicalVent 0,
+    Thing 5,  !- c
+    ,  !- c
+    INDOORAIRQUALITYPROCEDURE,
+    HVACTEMPLATE:SYSTEM:VAV,
+    100000,  !- c
+    12,
+    1.0,
+    1.0,
+    Name 9;  !- c
+
+  SetpointManager:MultiZone:Cooling:Average,
+    Thing 0,
+    Name 1,
+    ;
+
+! comment ZoneHVAC:WaterToAirHeatPump
+  ZoneHVAC:WaterToAirHeatPump,
+    Thing 2,
+    Ideal Loads Air Heating Rate,
+    Thing 1,
+    Thing 3,
+    Output:Diagnostics,
+    ,
+    -1,
+    0.75,
+    1.5E-3,
+    ,  !- c
+    0.0,
+    Fan:OnOff,  !- c
+    Name 12,
+    ,  !- c
+    Name 14,
+    Name 15,
+    Chiller:EngineDriven,
+    0.912,
+    1.0,
+    1.571,
+    9,
+    ,
+    Water,  !- c
+    12.,
+    1,
+    CHILLER:ABSORPTION:INDIRECT,
+    BlowThrough;
+
+  Chiller:Absorption,
+    Thing 1,  !- c
+    ,
+    1,
+    Thing 5,
+    Thing 3,
+    Thing 0,  !- c
+    ZONEHVAC:UNITVENTILATOR,  !- c
+    12.,
+    11,
+    258.1487;
+
+! comment Chiller:Absorption
+  Chiller:Absorption,
+    Thing 1,
+    autosize,
+    1.0e+05,
+    ,
+    Thing 5,
+    Name 5,
+    Thing 2,  !- c
+    1.0,
+    496.0431,
+    1.0,
+    0.0,
+    0.0,
+    .5,
+    1.960,  !- c
+    0.025,
+    753.4107,  !- c
+    ,
+    100000,
+    -51.1089,
+    1.0,
+    ,  !- c
+    Name 21,
+    VariableFlow,
+    HotWater,
+    .5,
+    1.0,
+    0;
+
+! comment AirflowNetwork:Distribution:Component:Coil
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT:COIL,
+    Thing 2,
+    Coil:Heating:Electric,
+    1.144,
+    1.0;
+
+  Output:EnergyManagementSystem,
+    Verbose,  !- c
+    NotByUniqueKeyNames,
+    ;
+
+  OUTPUT:ENERGYMANAGEMENTSYSTEM,
+    Verbose,
+    NotByUniqueKeyNames,  !- c
+    ErrorsOnly;
+
+! comment Output:EnergyManagementSystem
+  OUTPUT:ENERGYMANAGEMENTSYSTEM,
+    notbyuniquekeynames;
+
+  HVACTemplate:Zone:IdealLoadsAirSystem,
+    HVACTemplate:Zone:IdealLo 0;
+
+  HVACTemplate:Zone:IdealLoadsAirSystem,
+    HVACTemplate:Zone:IdealLo 1,
+    ;
+
+  AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass,
+    Thing 4,
+    old variable name,
+    3,
+    1.503,
+    1.0,
+    1.0e+05,
+    7,
+    -22.0548,
+    LeavingBoiler,
+    Thing 2,
+    ,
+    Name 11,  !- c
+    ,
+    Ideal Loads Air Total Cooling Energy,
+    Fan:ConstantVolume,
+    //TRIM(ArgIDFExtension)//,
+    ;
+
+  AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass,
+    AirLoopHVAC:UnitaryHeatCo 1,
+    Thing 0,  !- c
+    337.8690,
+    0.0,
+    7,
+    12.,
+    ,
+    1.0,  !- c
+    Name 8,
+    HVACTemplate:Zone:VAV,
+    ZONEHVAC:WATERTOAIRHEATPUMP,
+    Version,
+    Building,
+    AirflowNetwork:Distribution:Component:LeakageRatio,
+    Fan:ConstantVolume,  !- c
+    Thing 3,
+    BLOWTHROUGH,
+    Name 17,  !- c
+    coil:cooling:dx:twostagewithhumiditycontrolmode,
+    Name 19,
+    coil:heating:gas,
+    Thing 5;
+
+  AIRLOOPHVAC:UNITARYHEATCOOL:VAVCHANGEOVERBYPASS,
+    AirLoopHVAC:UnitaryHeatCo 2,
+    Thing 3,
+    0.865,
+    ,
+    ,
+    12.,
+    10,
+    698.0225,
+    OUTPUT:VARIABLE,
+    Thing 0,
+    Thing 4,
+    ,
+    EvaporativeFluidCooler:TwoSpeed,  !- c
+    Name 13;
+
+  SETPOINTMANAGER:SINGLEZONE:REHEAT,
+    SetpointManager:SingleZon 0,
+    temperature,
+    ,  !- c
+    11,
+    CHILLER:CONSTANTCOP,
+    OUTPUT:TABLE:TIMEBINS,
+    Thing 3,
+    Thing 4;
+
+! comment ZoneHVAC:IdealLoadsAirSystem
+  ZONEHVAC:IDEALLOADSAIRSYSTEM,
+    Thing 1,  !- c
+    Chiller:Absorption:Indirect,
+    1.873,
+    8,
+    ,
+    810.0426,
+    NoLimit,
+    1.823,
+    Limit,
+    0.0,
+    OUTDOORAIR,
+    814.1427;
+
+! comment SetpointManager:MixedAir
+  SetpointManager:MixedAir,
+    SetpointManager:MixedAir 0;  !- c
+
+  SetpointManager:WarmestTemperatureFlow,
+    SetpointManager:WarmestTe 0,
+    Name 1,
+    Thing 1,
+    -84.0660;
+
+  SetpointManager:WarmestTemperatureFlow,
+    Thing 1,
+    Temperature,
+    Thing 5;  !- c
+
+  SetpointManager:Warmest,
+    SetpointManager:Warmest 0,
+    Temperature,
+    PLANTLOOP,
+    6,
+    1.0,
+    MaximumTemperature,
+    Name 6;
+
+! comment Chiller:Electric:ReformulatedEIR
+  CHILLER:ELECTRIC:REFORMULATEDEIR,
+    Thing 4,
+    ,  !- c
+    1,
+    6.67,
+    10,
+    1.0,
+    119.7144,
+    ,
+    LeavingBoiler,  !- c
+    Name 9,
+    4,
+    1.0,  !- c
+    6,
+    1.934,
+    Thing 1,
+    ,
+    Name 16,  !- c
+    Name 17;
+
+  Chiller:Electric:ReformulatedEIR,
+    Chiller:Electric:Reformul 1,
+    0.75,
+    .5,  !- c
+    3,
+    1.0,
+    590.0010,
+    534.0429,
+    Name 7,
+    Thing 3,  !- c
+    Name 9,  !- c
+    0.1,
+    1.0,
+    1.5E-3,
+    1.5E-3,
+    Thing 1,
+    Name 15,
+    Thing 0,  !- c
+    Thing 2,  !- c
+    884.4905;
+
+  OUTPUT:VARIABLE,
+    Thing 2,
+    ,
+    Hourly,
+    Name 3;  !- c
+
+  Output:Variable,
+    Output:Variable 1,
+    Chiller:EngineDriven,
+    Daily,
+    Thing 4;
+
+  SetpointManager:Coldest,
+    SetpointManager:Coldest 0;
+
+  SETPOINTMANAGER:COLDEST,
+    SetpointManager:Coldest 1,  !- c
+    TEMPERATURE,
+    SETPOINTMANAGER:WARMEST,
+    20.,
+    753.8204;
+
+! comment HeatExchanger:Hydronic
+  HeatExchanger:Hydronic,
+    Thing 1,  !- c
+    Name 1,  !- c
+    CoolingTowerPerformance:YorkCalc,
+    ,
+    ,
+    Name 5,  !- c
+    Thing 0,
+    Outdoor Air Unit Heating Rate,
+    Water,
+    Thing 3,
+    DryBulbTemperature;
+
+  SetpointManager:OutdoorAirReset,
+    Thing 5,
+    temperature,
+    1.964,
+    322.9318,
+    1.0,
+    1.0,
+    Thing 2,
+    Ideal Loads Air Sensible Cooling Rate,
+    ;
+
+  SetpointManager:OutdoorAirReset,
+    SetpointManager:OutdoorAi 1,
+    Temperature,  !- c
+    ,
+    3,
+    10,
+    1.0,
+    Thing 4,  !- c
+    Thing 3,
+    0,
+    3;
+
+  SetpointManager:OutdoorAirReset,
+    SetpointManager:OutdoorAi 2,
+    Temperature;
+
+  ThermalStorage:Ice:Simple,
+    Thing 0,  !- c
+    ,
+    246.3391,
+    Chiller:Absorption,
+    Thing 3;
+
+  Floor:Adiabatic,
+    Floor:Adiabatic 0,
+    HVACTEMPLATE:SYSTEM:UNITARY,
+    PlantEquipmentOperationSchemes,
+    9,
+    757.8055,
+    10,
+    3,  !- c
+    .5,
+    128.5837,
+    1;
+
+  SetpointManager:SingleZone:Heating,
+    Thing 5,
+    Temperature,
+    autosize,
+    5,
+    ,
+    .mviold,
+    Thing 1,
+    Ideal Loads Air Total Cooling Energy;
+
+  HEATEXCHANGER:PLATE,
+    HeatExchanger:Plate 0,
+    Thing 5,  !- c
+    ,
+    GroundHeatTransfer:Slab:AutoGrid,
+    FluidProperties:GlycolConcentration,  !- c
+    Name 5;
+
+  CHILLER:ELECTRIC:EIR,
+    Thing 5,
+    1.0,
+    3,
+    805.3622,
+    29.4,
+    ,
+    ,
+    Thing 2,
+    Meter:Custom,  !- c
+    PIPE:UNDERGROUND,
+    0.1,  !- c
+    ,  !- c
+    ,
+    -87.4990,
+    Thing 2,
+    SETPOINTMANAGER:WARMEST,  !- c
+    Thing 1,
+    ,
+    AirCooled,
+    0.0,
+    637.9244,
+    7,
+    VariableFlow,
+    1.0,
+    Thing 5,
+    Cooled Beam  Chilled Water Consumption,
+    1.982;
+
+  Chiller:Electric:EIR,
+    Chiller:Electric:EIR 1,
+    12.,  !- c
+    1.167,
+    10,
+    29.4,
+    1.0,
+    0.704,  !- c
+    Thing 3,
+    Thing 2,
+    Name 9,
+    0.1,
+    ,
+    12,
+    2,
+    7.0,  !- c
+    old variable name,
+    Thing 4,
+    Site:GroundTemperature:Deep,
+    AirCooled,
+    0.0,  !- c
+    12,  !- c
+    1.385,
+    variableflow,
+    0.685,  !- c
+    Ideal Loads Air Heating Rate,
+    SETPOINTMANAGER:SINGLEZONE:HEATING,
+    1.0,  !- c
+    0.0,
+    2.0,
+    CHILLER:ELECTRIC;
+
+  SetpointManager:OutdoorAirPretreat,
+    Thing 2,
+    Temperature,
+    ,
+    1.0,
+    9,
+    1.0,  !- c
+    Cooled Beam  Chilled Water Consumption,
+    ,
+    Generator:FuelCell:Inverter,  !- c
+    ZoneControl:Thermostat,  !- c
+    Thing 1;
+
+! comment SetpointManager:OutdoorAirPretreat
+  SetpointManager:OutdoorAirPretreat,
+    Thing 5,
+    Name 1,  !- c
+    0.135,
+    -1,
+    1.828,
+    1.0,
+    EthyleneGlycol,
+    Name 7,
+    Thing 5,
+    SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,  !- c
+    ElectricLoadCenter:Inverter:Simple;  !- c
+
+  GROUNDHEATTRANSFER:BASEMENT:SIMPARAMETERS,
+    0.582;
+
+  ZoneHVAC:UnitHeater,
+    Thing 4,
+    Thing 1,
+    OutdoorAir,
+    Site:GroundReflectance,
+    Thing 4,
+    266.1850;
+
+  Output:Variable,Thing 1,Outdoor Air Unit Heating Rate,timestep;
+  Output:Variable,,Ideal Loads Air Sensible Cooling Rate [W],RunPeriod;
+  Output:Variable,*,Ideal Loads Air Sensible Cooling Energy,RunPeriod;
+  Output:Variable,abc,Ideal Loads Air Heating Rate,RunPeriod;
+  Output:Variable,abc,Ideal Loads Air Heating Energy,hourly;
+  Output:Variable,,Cooled Beam  Chilled Water Consumption,timestep;
+  Output:Variable,,old variable name,hourly;
+  Output:Variable,,Ideal Loads Air Total Cooling Rate,hourly;
+  Output:Variable,Thing 1,Ideal Loads Air Total Cooling Energy [W],timestep;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

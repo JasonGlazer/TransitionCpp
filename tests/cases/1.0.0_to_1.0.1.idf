@@ -1,0 +1,469 @@
+! fuzz 1-0-1 1
+  Version,1.0;
+  CHILLER:ENGINEDRIVEN,
+    Thing 0,
+    AIR COOLED,
+    0,
+    417.0920,
+    Thing 2,  !- c
+    ,
+    ,
+    Thing 1,  !- c
+    16.1780,
+    12.,
+    1.0e+05,  !- c
+    982.4030,
+    1.357,  !- c
+    ,
+    .5,
+    1,
+    1.0,
+    3,
+    1,
+    195.7872,
+    834.2517,
+    1.0,
+    autosize,
+    2,
+    ,
+    Thing 0,  !- c
+    Thing 5,
+    Coil:DX:CoolingBypassFactorEmpirical,
+    Thing 5,
+    HEAT RECOVERY LOOP,
+    9,
+    12,
+    104.1670,
+    1.5E-3,
+    GASOLINE,
+    ,
+    900.3151,
+    FluidPropertyConcentration,
+    ;
+
+  CONTROLLER:SIMPLE,
+    CONTROLLER:SIMPLE 0,
+    TEMP;  !- c
+
+  BOILER:SIMPLE,
+    Thing 0,
+    Name 1,  !- c
+    1.072,
+    1.0e+05,  !- c
+    1.0,
+    ,  !- c
+    2,
+    0.0;
+
+  ZONE SUPPLY AIR PATH,
+    ZONE SUPPLY AIR PATH 0;
+
+! comment ZONE SUPPLY AIR PATH
+  ZONE SUPPLY AIR PATH,
+    ZONE SUPPLY AIR PATH 1,
+    Thing 4;  !- c
+
+  ZONE SUPPLY AIR PATH,
+    Thing 5;
+
+! comment SYSTEM SIZING
+  SYSTEM SIZING,
+    Thing 5;  !- c
+
+  SYSTEM SIZING,
+    SYSTEM SIZING 1,
+    Thing 5,
+    BASEBOARD HEATER:WATER:CONVECTIVE,
+    TOTAL,
+    117.3246,
+    1.0,
+    ,
+    12,  !- c
+    ;
+
+! comment SYSTEM SIZING
+  SYSTEM SIZING,
+    Thing 0,
+    Thing 1,
+    Thing 2,  !- c
+    sensible,
+    337.7513,  !- c
+    93.2815;  !- c
+
+  LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    Thing 0;  !- c
+
+  DXSystem:AirLoop,
+    Thing 0,
+    Thing 1,
+    Name 2,  !- c
+    'Diesel Gen. Jacket Energy Recovery Available',
+    SYSTEM SIZING,  !- c
+    Thing 2,  !- c
+    Thing 0;
+
+! comment CHILLER:CONST COP
+  CHILLER:CONST COP,
+    Thing 1,  !- c
+    1.0,  !- c
+    7,
+    1.0;
+
+  CONDENSER LOOP,
+    Thing 1,  !- c
+    Water,
+    'Gas Turbine Chiller Heat Recovery Inlet Temp',  !- c
+    COIL:Water:SimpleCooling,
+    10,  !- c
+    1.5E-3,
+    6,
+    1.0,  !- c
+    1.0,
+    Thing 0,
+    Name 10,
+    Thing 5,
+    Thing 1,
+    Name 13,
+    Name 14,
+    Thing 1,
+    Name 16;
+
+  COMIS SURFACE DATA,
+    Thing 3,
+    Thing 2,
+    ,  !- c
+    1;
+
+! comment RunPeriod
+  RunPeriod,
+    12,
+    478.6362;
+
+  RunPeriod,
+    ;
+
+  SURFACE:HEATTRANSFER:SUB,
+    Surface:HeatTransfer:Sub 0;
+
+  Surface:HeatTransfer:Sub,
+    Thing 1,  !- c
+    Name 1,
+    Thing 5,
+    ,  !- c
+    Thing 1,
+    1.0;
+
+  Surface:HeatTransfer:Sub,
+    Surface:HeatTransfer:Sub 2;
+
+  DAYLIGHTING,
+    DAYLIGHTING 0,
+    COIL:Electric:Heating,
+    0,
+    0.0,
+    100000,
+    ,
+    10,
+    1.0,  !- c
+    -1,
+    262.9351,
+    1.847;
+
+! comment PLANT LOOP
+  PLANT LOOP,
+    PLANT LOOP 0,
+    Water,  !- c
+    Name 2,
+    ,
+    116.1095,
+    1.353,
+    ,
+    410.1410,
+    ,
+    Name 9,
+    ,
+    Name 11,
+    Name 12,
+    Name 13,  !- c
+    HUMIDIFIER:STEAM:ELECTRICAL,
+    Name 15,  !- c
+    ,
+    overloading;
+
+  CHILLER:ABSORPTION,
+    CHILLER:ABSORPTION 0,
+    1.022,  !- c
+    3,  !- c
+    ;
+
+  OtherSideCoefficients,
+    Thing 0,
+    5,
+    11,
+    3,
+    0.408,  !- c
+    8;
+
+! comment WATERHEATER:SIMPLE
+  WATERHEATER:SIMPLE,
+    Thing 3,
+    ,
+    202.5499,  !- c
+    0.0,  !- c
+    400.9601,
+    0.645,  !- c
+    540.8543,
+    783.6536;  !- c
+
+! comment CHILLER:BLAST
+  CHILLER:BLAST,
+    Thing 3,
+    100000,
+    0.75,  !- c
+    Name 3,  !- c
+    Thing 0,
+    Name 5,  !- c
+    DXSYSTEM:AIRLOOP,
+    .5,  !- c
+    1.0;
+
+! comment CHILLER:BLAST
+  CHILLER:BLAST,
+    Thing 4;  !- c
+
+  Report Variable,
+    Report Variable 0,
+    ,
+    Name 2;  !- c
+
+  Report Variable,
+    Thing 1,  !- c
+    Thing 4,  !- c
+    hourly,
+    'Two-Speed Tower Water Mass Flow Rate';
+
+! comment FURNACE:BLOWTHRU:HEATCOOL
+  FURNACE:BLOWTHRU:HEATCOOL,
+    Thing 1,
+    RunPeriod,
+    'Const COP Chiller Cond Water mass flow rate',
+    ,
+    contfancyccoil,
+    ,  !- c
+    0.0,
+    3,
+    PLANT LOOP,
+    1.0,  !- c
+    Thing 2,
+    'DX Coil Electric Power',
+    Thing 3,  !- c
+    'Fuel Consumption',
+    BASEBOARD HEATER:WATER:CONVECTIVE,
+    Name 15,
+    ,
+    Name 17;
+
+! comment FURNACE:BLOWTHRU:HEATCOOL
+  FURNACE:BLOWTHRU:HEATCOOL,
+    Thing 1,
+    'BLAST Chiller Cond Water Mass Flow Rate',  !- c
+    Name 2,  !- c
+    Name 3,
+    CycFanCycCoil,
+    -1,  !- c
+    1.0;
+
+! comment FURNACE:BLOWTHRU:HEATCOOL
+  FURNACE:BLOWTHRU:HEATCOOL,
+    Thing 4,
+    Thing 4,
+    ,
+    ,
+    contfancyccoil,
+    1.0,
+    1;
+
+  COIL:DX:BF-Empirical,
+    COIL:DX:BF-Empirical 0,
+    Name 1,
+    0.370,
+    ,
+    2,
+    1.5E-3;
+
+  COIL:DX:BF-EMPIRICAL,
+    COIL:DX:BF-Empirical 1;
+
+  SINGLE DUCT:SERIES PIU:REHEAT,
+    SINGLE DUCT:SERIES PIU:RE 0,
+    'EngineDriven Chiller Jacket Heat Recovery Available',
+    1.0,
+    1.0,  !- c
+    -49.2621,  !- c
+    AIR LOOP EQUIPMENT LIST,
+    .mvinew" ",
+    'EngineDriven Chiller Jacket Energy Recovery Available',  !- c
+    Name 8,
+    ;  !- c
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 0;
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 2,
+    'Gas Absorption Chiller Hot Water Flow Rate',
+    autosize,  !- c
+    0.375;
+
+! comment SINGLE DUCT:PARALLEL PIU:REHEAT
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    SINGLE DUCT:PARALLEL PIU: 2,
+    .mvi",
+    1.035,  !- c
+    1.0,
+    1.0,
+    1.869,
+    Thing 0,
+    Thing 5,
+    Thing 0;
+
+! comment HUMIDIFIER:STEAM:ELECTRICAL
+  HUMIDIFIER:STEAM:ELECTRICAL,
+    Thing 1,
+    COIL:WATER:SIMPLEHEATING,
+    1.0e+05,
+    1.0,
+    -1,
+    0.826,
+    Thing 5;
+
+  HUMIDIFIER:STEAM:ELECTRICAL,
+    Thing 3,
+    OnIfScheduleAllows,
+    9;  !- c
+
+  CURVE:BIQUADRATIC,
+    CURVE:BIQUADRATIC 0,  !- c
+    837.8333,
+    1.0e+05,  !- c
+    0.0,
+    100000,  !- c
+    1.0,
+    1.0;
+
+! comment CURVE:BIQUADRATIC
+  CURVE:BIQUADRATIC,
+    Thing 5,
+    1,  !- c
+    0.726,
+    1.225,
+    1.877;
+
+! comment COIL:Water:DetailedFlatCooling
+  COIL:Water:DetailedFlatCooling,
+    Thing 3,
+    'Gas Absorption Chiller Chilled Water Supply Temperature',
+    571.6848,
+    0.75,
+    5,
+    667.4608,
+    10,
+    ,
+    306.9576,
+    1.855,
+    700.6038,  !- c
+    5,  !- c
+    1.448,
+    1.699,  !- c
+    0.851,
+    255.2822,
+    ,  !- c
+    662.5837,
+    Name 18,
+    ,
+    GAS EQUIPMENT,  !- c
+    Thing 4;
+
+  COIL:Water:SimpleHeating,
+    COIL:Water:SimpleHeating 0,
+    REPORT:TABLE:MONTHLY;  !- c
+
+! comment COIL:Water:SimpleHeating
+  COIL:Water:SimpleHeating,
+    Thing 0,  !- c
+    SINGLE DUCT:VAV:REHEAT,
+    798.7271,
+    6,
+    Name 4,  !- c
+    'Electric Chiller Evap Water Mass Flow Rate',
+    'Gas Turbine Chiller Fuel Consumption Rate',
+    ;
+
+  CURVE:QUADRATIC,
+    CURVE:QUADRATIC 0,
+    585.5360,
+    291.4014,
+    ,  !- c
+    1.0e+05,
+    663.0949;  !- c
+
+  CURVE:QUADRATIC,
+    CURVE:QUADRATIC 1;
+
+! comment CURVE:QUADRATIC
+  CURVE:QUADRATIC,
+    Thing 2,
+    .5,  !- c
+    1.0,
+    ,
+    0;  !- c
+
+  GENERATOR:DIESEL,
+    GENERATOR:DIESEL 0,
+    1.0,
+    Name 2,
+    1.208,
+    ,  !- c
+    7,
+    DaylightSavingPeriod,
+    Thing 4,
+    ,  !- c
+    DAYLIGHTING,
+    Thing 3,  !- c
+    0.0,
+    0.558;
+
+  Report Variable,,'Gas Absorption Chiller Chilled Water Return Temperature' [W],timestep;
+  Report Variable,*,'Gas Absorption Chiller Cooling Energy',hourly;
+  Report Variable,abc,'Electric Chiller Cond Heat Trans Rate',RunPeriod;
+  Report Variable,*,'Absorption Chiller Evap Energy',hourly;
+  Report Variable,*,'Gas Absorption Chiller Condenser Energy' [W],RunPeriod;
+  Report Variable,abc,'Gas Turbine Chiller Evap Heat Trans',timestep;
+  Report Variable,*,'Gas Turbine Chiller Evap Water Mass Flow Rate' [W],hourly;
+  Report Variable,,'Variable Speed Pump Outlet Temp',timestep;
+  Report Variable,Thing 1,'Const COP Chiller Electric Consumption',RunPeriod;
+  Report Variable,*,'Gas Turbine Chiller Heat Recovered Lubricant Energy',timestep;
+  Report Variable,abc,'Two-Speed Tower Water Outlet Temp',RunPeriod;
+  Report Variable,*,'Gas Turbine Chiller Heat Recovery Mass Flow Rate',RunPeriod;
+  Report Variable,,'Two-Speed Tower Fan Electric Consumption',hourly;
+  Report Variable,Thing 1,'EngineDriven Chiller Cond Water Mass Flow Rate',RunPeriod;
+  Report Variable,,'Boiler Outlet Temp',RunPeriod;
+  Report Variable,abc,'Diesel Gen. Power',hourly;
+  Report Variable,*,'Gas Turbine Chiller Evap Water Inlet Temp',timestep;
+  Report Variable,abc,'Diesel Gen. Fuel Energy Use Rate',RunPeriod;
+  Report Variable,abc,'Boiler Mass Flow Rate',timestep;
+  Report Variable,*,'Diesel Gen. Heat Rec. Mass Flow',hourly;
+  Report Variable,,'Const COP Chiller Evap Water mass flow rate' [W],RunPeriod;
+  Report Variable,abc,'EngineDriven Chiller Evap Water Mass Flow Rate' [W],RunPeriod;
+  Report Variable,Thing 1,'GT Gen. Exhaust Energy Recovered' [W],hourly;
+  Report Variable,*,'Absorption Chiller Evap Water Mass Flow Rate',hourly;
+  Report Variable,Thing 1,'Gas Turbine Chiller Cond Water Mass Flow Rate',hourly;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

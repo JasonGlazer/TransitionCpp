@@ -1,0 +1,136 @@
+! fuzz 1-0-2 1
+  Version,1.0;
+  CONTROLLER LIST,
+    CONTROLLER LIST 0;
+
+  REPORT METER,
+    Thing 4;
+
+  Report Meter,
+    Report Meter 1;
+
+  LOAD RANGE BASED OPERATION,
+    LOAD RANGE BASED OPERATIO 0,
+    12,
+    ,
+    Thing 1,  !- c
+    1.0,
+    0.190,
+    .rviold",
+    1,
+    0.896,
+    .mvinew,
+    891.0369,  !- c
+    ,
+    ,
+    5,  !- c
+    3,
+    'old variable name',
+    1.0e+05;
+
+! comment COMIS AIR FLOW:Opening
+  COMIS AIR FLOW:Opening,
+    Thing 1,
+    1.964,
+    5;
+
+! comment MATERIAL:WINDOWGLASS
+  MATERIAL:WINDOWGLASS,
+    Thing 1,
+    Spectral,
+    OnIfHighGlare,
+    11,
+    3,
+    1.0,
+    1.285,
+    ,
+    0.0,  !- c
+    0.690,
+    0.0,
+    autosize;
+
+  MATERIAL:WINDOWGLASS,
+    MATERIAL:WINDOWGLASS 1;
+
+  HEATING LOAD RANGE BASED OPERATION,
+    Thing 4;  !- c
+
+  SINGLE HEATING COOLING SETPOINT,
+    Thing 2;
+
+  COOLING LOAD RANGE BASED OPERATION,
+    COOLING LOAD RANGE BASED  0,
+    509.8376,
+    1.0e+05,
+    Name 3,
+    1.866,
+    4,
+    ,
+    1.0,
+    ,
+    'old variable name',
+    1.5E-3,
+    1.815,
+    ,
+    8,
+    0.510,  !- c
+    Thing 0,  !- c
+    100000,  !- c
+    1.0,
+    Thing 2,
+    2,
+    ;
+
+  COOLING LOAD RANGE BASED OPERATION,
+    Thing 1,
+    1.0,
+    ,
+    Name 3,
+    autosize,
+    136.3218,
+    Name 6,
+    1.0e+05,
+    1,
+    Thing 4,
+    1.233,
+    552.1004,
+    mvi,  !- c
+    0.0,
+    1.0,  !- c
+    Name 15,
+    664.0483,
+    5,  !- c
+    Thing 1,
+    1.0,  !- c
+    -83.7021,
+    Name 21,
+    0;
+
+! comment CONSTRUCTION FROM WINDOW5 DATA FILE
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    CONSTRUCTION FROM WINDOW5 0;  !- c
+
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    CONSTRUCTION FROM WINDOW5 1;  !- c
+
+! comment CONSTRUCTION FROM WINDOW5 DATA FILE
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    CONSTRUCTION FROM WINDOW5 2;  !- c
+
+  REPORT VARIABLE,
+    Report Variable 0;  !- c
+
+  REPORT VARIABLE,
+    Report Variable 1,
+    'old variable name';  !- c
+
+  Report Variable,,'old variable name',RunPeriod;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

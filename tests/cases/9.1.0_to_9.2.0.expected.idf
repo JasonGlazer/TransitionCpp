@@ -1,0 +1,288 @@
+! fuzz 9-2-0 1
+
+  Version,9.2;
+
+! comment Refrigeration:AirChiller
+
+  REFRIGERATION:AIRCHILLER,
+    Refrigeration:AirChiller 0,  !- Name
+    Thing 0,                 !- Availability Schedule Name
+    ,                        !- Capacity Rating Type
+    ,                        !- Rated Unit Load Factor {W/K}
+    1.0e+05,                 !- Rated Capacity {W}
+    1.243,                   !- Rated Relative Humidity {percent}
+    10,                      !- Rated Cooling Source Temperature {C}
+    ,                        !- Rated Temperature Difference DT1 {deltaC}
+    12,                      !- Maximum Temperature Difference Between Inlet Air and Evaporating Temperature {deltaC}
+    367.5136,                !- Coil Material Correction Factor {dimensionless}
+    16.3307,                 !- Refrigerant Correction Factor {dimensionless}
+    ,                        !- Capacity Correction Curve Type
+    Thing 5,                 !- Capacity Correction Curve Name
+    12,                      !- SHR60 Correction Factor {dimensionless}
+    100000,                  !- Rated Total Heating Power {W}
+    Thing 1,                 !- Heating Power Schedule Name
+    VariableSpeed,           !- Fan Speed Control Type
+    1.804,                   !- Rated Fan Power {W}
+    8,                       !- Rated Air Flow {m3/s}
+    1.0,                     !- Minimum Fan Air Flow Ratio {dimensionless}
+    hotfluid,                !- Defrost Type
+    TemperatureTermination,  !- Defrost Control Type
+    Thing 0,                 !- Defrost Schedule Name
+    Name 23;                 !- Defrost Drip-Down Schedule Name
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 0,Environment;
+
+  PlantEquipmentOperation:HeatingLoad,
+    Thing 0,                 !- Name
+    100000,                  !- Load Range 1 Lower Limit {W}
+    8,                       !- Load Range 1 Upper Limit {W}
+    Thing 2,                 !- Range 1 Equipment List Name
+    0.342,                   !- Load Range 2 Lower Limit {W}
+    12.,                     !- Load Range 2 Upper Limit {W}
+    Thing 5;                 !- Range 2 Equipment List Name
+
+  GroundHeatTransfer:Slab:MatlProps,
+    1.208;                   !- RHO: Slab Material density {kg/m3}
+
+  GroundHeatTransfer:Slab:MatlProps,
+    ;                        !- RHO: Slab Material density {kg/m3}
+
+  Chiller:EngineDriven,
+    Chiller:EngineDriven 0,  !- Name
+    WaterCooled,             !- Condenser Type
+    ,                        !- Nominal Capacity {W}
+    7,                       !- Nominal COP {W/W}
+    DELETE,                  !- Chilled Water Inlet Node Name
+    ,                        !- Chilled Water Outlet Node Name
+    _IndependentVariable2,   !- Condenser Inlet Node Name
+    Name 7,                  !- Condenser Outlet Node Name
+    0.634,                   !- Minimum Part Load Ratio
+    1.200,                   !- Maximum Part Load Ratio
+    5,                       !- Optimum Part Load Ratio
+    autosize,                !- Design Condenser Inlet Temperature {C}
+    autosize,                !- Temperature Rise Coefficient
+    278.7190,                !- Design Chilled Water Outlet Temperature {C}
+    7,                       !- Design Chilled Water Flow Rate {m3/s}
+    -1,                      !- Design Condenser Water Flow Rate {m3/s}
+    1.0,                     !- Coefficient 1 of Capacity Ratio Curve
+    100000,                  !- Coefficient 2 of Capacity Ratio Curve
+    2,                       !- Coefficient 3 of Capacity Ratio Curve
+    0,                       !- Coefficient 1 of Power Ratio Curve
+    5,                       !- Coefficient 2 of Power Ratio Curve
+    0.038,                   !- Coefficient 3 of Power Ratio Curve
+    -1,                      !- Coefficient 1 of Full Load Ratio Curve
+    381.2710,                !- Coefficient 2 of Full Load Ratio Curve
+    941.2547,                !- Coefficient 3 of Full Load Ratio Curve
+    1.0,                     !- Chilled Water Outlet Temperature Lower Limit {C}
+    ,                        !- Fuel Use Curve Name
+    old variable name,       !- Jacket Heat Recovery Curve Name
+    FractionDischargedLMTD,  !- Lube Heat Recovery Curve Name
+    ,                        !- Total Exhaust Energy Curve Name
+    old variable name,       !- Exhaust Temperature Curve Name
+    3,                       !- Coefficient 1 of U-Factor Times Area Curve
+    1.595,                   !- Coefficient 2 of U-Factor Times Area Curve
+    ,                        !- Maximum Exhaust Flow per Unit of Power Output {(kg/s)/W}
+    ,                        !- Design Minimum Exhaust Temperature {C}
+    otherfuel2,              !- Fuel Type
+    ,                        !- Fuel Higher Heating Value {kJ/kg}
+    0.912,                   !- Design Heat Recovery Water Flow Rate {m3/s}
+    Thing 1,                 !- Heat Recovery Inlet Node Name
+    ,                        !- Heat Recovery Outlet Node Name
+    ConstantFlow,            !- Chiller Flow Mode
+    ,                        !- Maximum Temperature for Heat Recovery at Heat Recovery Outlet Node {C}
+    autosize;                !- Sizing Factor
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,  !- Name
+    ;                        !- Digits After Decimal
+
+  AIRFLOWNETWORK:OCCUPANTVENTILATIONCONTROL,
+    Thing 4;                 !- Name
+
+! comment AirflowNetwork:OccupantVentilationControl
+
+  AirflowNetwork:OccupantVentilationControl,
+    Thing 1;                 !- Name
+
+  FluidCooler:SingleSpeed,
+    FluidCooler:SingleSpeed 1,  !- Name
+    Name 1,                  !- Water Inlet Node Name
+    Name 2,                  !- Water Outlet Node Name
+    ,                        !- Performance Input Method
+    .5,                      !- Design Air Flow Rate U-factor Times Area Value {W/K}
+    3,                       !- Nominal Capacity {W}
+    autosize,                !- Design Entering Water Temperature {C}
+    1.282,                   !- Design Entering Air Temperature {C}
+    1.5E-3,                  !- Design Entering Air Wetbulb Temperature {C}
+    0.015,                   !- Design Water Flow Rate {m3/s}
+    233.3433,                !- Design Air Flow Rate {m3/s}
+    0,                       !- Design Air Flow Rate Fan Power {W}
+    Thing 0;                 !- Outdoor Air Inlet Node Name
+
+  HVACTemplate:Plant:Chiller,
+    Thing 3,                 !- Name
+    ,                        !- Chiller Type
+    1.664,                   !- Capacity {W}
+    3,                       !- Nominal COP {W/W}
+    ,                        !- Condenser Type
+    ,                        !- Priority
+    ;                        !- Sizing Factor
+
+! comment Connector:Splitter
+
+  Connector:Splitter,
+    Thing 2,                 !- Name
+    Thing 2,                 !- Inlet Branch Name
+    Name 2,                  !- Outlet Branch 1 Name
+    Thing 0,                 !- Outlet Branch 2 Name
+    Thing 0,                 !- Outlet Branch 3 Name
+    .rvinew,                 !- Outlet Branch 4 Name
+    RoomAir:TemperaturePattern:SurfaceMapping,  !- Outlet Branch 5 Name
+    old variable name,       !- Outlet Branch 6 Name
+    ,                        !- Outlet Branch 7 Name
+    Thing 1,                 !- Outlet Branch 8 Name
+    Name 10,                 !- Outlet Branch 9 Name
+    Thing 2,                 !- Outlet Branch 10 Name
+    ,                        !- Outlet Branch 11 Name
+    old variable name,       !- Outlet Branch 12 Name
+    Thing 3,                 !- Outlet Branch 13 Name
+    old variable name,       !- Outlet Branch 14 Name
+    Name 16,                 !- Outlet Branch 15 Name
+    Thing 5,                 !- Outlet Branch 16 Name
+    ,                        !- Outlet Branch 17 Name
+    WindowThermalModel:Params,  !- Outlet Branch 18 Name
+    Thing 4,                 !- Outlet Branch 19 Name
+    Thing 4,                 !- Outlet Branch 20 Name
+    ,                        !- Outlet Branch 21 Name
+    OUTPUT:METER,            !- Outlet Branch 22 Name
+    ;                        !- Outlet Branch 23 Name
+
+  AvailabilityManager:NightVentilation,
+    AvailabilityManager:Night 2,  !- Name
+    ,                        !- Applicability Schedule Name
+    Thing 2,                 !- Fan Schedule Name
+    Thing 5,                 !- Ventilation Temperature Schedule Name
+    1.0,                     !- Ventilation Temperature Difference {deltaC}
+    145.0854,                !- Ventilation Temperature Low Limit {C}
+    -1,                      !- Night Venting Flow Fraction
+    Thing 4;                 !- Control Zone Name
+
+  HVACTemplate:Plant:HotWaterLoop,
+    Thing 2,                 !- Name
+    Table:IndependentVariableList,  !- Pump Schedule Name
+    Intermittent,            !- Pump Control Type
+    Default,                 !- Hot Water Plant Operation Scheme Type
+    Thing 3,                 !- Hot Water Plant Equipment Operation Schemes Name
+    PlantLoop,               !- Hot Water Setpoint Schedule Name
+    82.0,                    !- Hot Water Design Setpoint {C}
+    constantflow,            !- Hot Water Pump Configuration
+    474.0373,                !- Hot Water Pump Rated Head {Pa}
+    None,                    !- Hot Water Setpoint Reset Type
+    0.333,                   !- Hot Water Setpoint at Outdoor Dry-Bulb Low {C}
+    0.982,                   !- Hot Water Reset Outdoor Dry-Bulb Low {C}
+    1.476,                   !- Hot Water Setpoint at Outdoor Dry-Bulb High {C}
+    10;                      !- Hot Water Reset Outdoor Dry-Bulb High {C}
+
+  Output:Meter:MeterFileOnly,Thing 1;
+
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    Thing 2,                 !- Name
+    ,                        !- Source Side Inlet Node Name
+    Name 2,                  !- Source Side Outlet Node Name
+    ,                        !- Load Side Inlet Node Name
+    Output:Surfaces:List,    !- Load Side Outlet Node Name
+    ,                        !- Reference Load Side Flow Rate {m3/s}
+    0,                       !- Reference Source Side Flow Rate {m3/s}
+    autosize,                !- Reference Cooling Capacity {W}
+    0.194,                   !- Reference Cooling Power Consumption {W}
+    6,                       !- Cooling Capacity Coefficient 1
+    100000,                  !- Cooling Capacity Coefficient 2
+    0,                       !- Cooling Capacity Coefficient 3
+    ,                        !- Cooling Capacity Coefficient 4
+    autosize,                !- Cooling Capacity Coefficient 5
+    0.0,                     !- Cooling Compressor Power Coefficient 1
+    1,                       !- Cooling Compressor Power Coefficient 2
+    0.993,                   !- Cooling Compressor Power Coefficient 3
+    964.7316,                !- Cooling Compressor Power Coefficient 4
+    1.0,                     !- Cooling Compressor Power Coefficient 5
+    ,                        !- Reference Coefficient of Performance
+    7,                       !- Sizing Factor
+    0.0;                     !- Companion Heating Heat Pump Name
+
+  HEATPUMP:WATERTOWATER:EQUATIONFIT:COOLING,
+    Thing 1,                 !- Name
+    ,                        !- Source Side Inlet Node Name
+    Name 2,                  !- Source Side Outlet Node Name
+    LMTDMassFlow,            !- Load Side Inlet Node Name
+    Thing 2,                 !- Load Side Outlet Node Name
+    2,                       !- Reference Load Side Flow Rate {m3/s}
+    0.0,                     !- Reference Source Side Flow Rate {m3/s}
+    12.,                     !- Reference Cooling Capacity {W}
+    -29.1033,                !- Reference Cooling Power Consumption {W}
+    -9.9677,                 !- Cooling Capacity Coefficient 1
+    1.0,                     !- Cooling Capacity Coefficient 2
+    1.5E-3,                  !- Cooling Capacity Coefficient 3
+    3,                       !- Cooling Capacity Coefficient 4
+    ,                        !- Cooling Capacity Coefficient 5
+    232.0959,                !- Cooling Compressor Power Coefficient 1
+    1.0,                     !- Cooling Compressor Power Coefficient 2
+    10,                      !- Cooling Compressor Power Coefficient 3
+    0.0,                     !- Cooling Compressor Power Coefficient 4
+    autosize;                !- Cooling Compressor Power Coefficient 5
+
+  Output:Variable,*,old variable name,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

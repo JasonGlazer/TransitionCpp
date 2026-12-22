@@ -1,0 +1,269 @@
+! fuzz 1-1-0 1
+
+  Version,
+    1.1;                     !- Version Identifier
+
+  LOAD RANGE EQUIPMENT LIST,
+    Thing 3,                 !- Equip List Name
+    Thing 4,                 !- KEY--Plant Equip 1
+    Thing 4,                 !- Equip Name 1
+    ,                        !- KEY--Plant Equip 2
+    InteriorShade,           !- Equip Name 2
+    LOAD RANGE BASED OPERATION,  !- KEY--Plant Equip 3
+    Thing 1,                 !- Equip Name 3
+    'Gas Absorption Chiller Cooling Electric Power',  !- KEY--Plant Equip 4
+    Thing 5;                 !- Equip Name 4
+
+  OTHER EQUIPMENT,
+    OTHER EQUIPMENT 0,       !- Zone Name
+    'Gas Absorption Chiller Cooling Part Load Ratio',  !- SCHEDULE Name
+    1.0,                     !- Design Level {W}
+    0.0,                     !- Fraction Latent
+    0,                       !- Fraction Radiant
+    0.954;                   !- Fraction Lost
+
+  COOLING LOAD RANGE BASED OPERATION,
+    Thing 3,                 !- Name
+    273.4248,                !- Load Range Lower Limit 1 {W}
+    .5,                      !- Load Range Upper Limit 1 {W}
+    ,                        !- Priority Control Equip List Name 1
+    175.8503,                !- Load Range Lower Limit 2 {W}
+    866.2596,                !- Load Range Upper Limit 2 {W}
+    Thing 1,                 !- Priority Control Equip List Name 2
+    1.0,                     !- Load Range Lower Limit 3 {W}
+    0.179,                   !- Load Range Upper Limit 3 {W}
+    Thing 3,                 !- Priority Control Equip List Name 3
+    5,                       !- Load Range Lower Limit 4 {W}
+    ,                        !- Load Range Upper Limit 4 {W}
+    Thing 4,                 !- Priority Control Equip List Name 4
+    12,                      !- Load Range Lower Limit 5 {W}
+    1.0,                     !- Load Range Upper Limit 5 {W}
+    'Purchased Air Cooling Energy',  !- Priority Control Equip List Name 5
+    1.0,                     !- Load Range Lower Limit 6 {W}
+    1.0,                     !- Load Range Upper Limit 6 {W}
+    ,                        !- Priority Control Equip List Name 6
+    5,                       !- Load Range Lower Limit 7 {W}
+    11,                      !- Load Range Upper Limit 7 {W}
+    ,                        !- Priority Control Equip List Name 7
+    ,                        !- Load Range Lower Limit 8 {W}
+    100000,                  !- Load Range Upper Limit 8 {W}
+    Name 24,                 !- Priority Control Equip List Name 8
+    10.5080,                 !- Load Range Lower Limit 9 {W}
+    1.0,                     !- Load Range Upper Limit 9 {W}
+    Thing 3,                 !- Priority Control Equip List Name 9
+    0.624,                   !- Load Range Lower Limit 10 {W}
+    399.2962,                !- Load Range Upper Limit 10 {W}
+    Thing 3;                 !- Priority Control Equip List Name 10
+
+  GENERATOR:IC ENGINE,
+    Thing 1,                 !- Generator Name
+    966.7489,                !- Rated Power Output {W}
+    Name 2,                  !- Electric Circuit Node
+    100000,                  !- Minimum Part Load Ratio
+    -1,                      !- Maximum Part Load Ratio
+    1.641,                   !- Opt Part Load Ratio
+    ,                        !- the Shaft Power curve
+    Thing 0,                 !- the Recovery Jacket Heat curve
+    Name 8,                  !- the Recovery Lube Heat curve
+    Thing 1,                 !- the Total Exhaust Energy curve
+    Name 10,                 !- the Exhaust Temperature curve
+    1.073,                   !- Coefficient1 of UA curve
+    ,                        !- Coefficient2 of UA curve
+    ,                        !- Maximum Exhaust Flow per W of Generator Output {(kg/s)/W}
+    ,                        !- Design Minimum Exhaust temp. (Steam Saturation Temperature) {C}
+    ,                        !- Fuel Heating Value {KJ/Kg}
+    0.0,                     !- Design heat recovery water flow rate {m3/s}
+    ,                        !- Heat_Recovery_Side_Inlet_Node
+    ,                        !- Heat_Recovery_Side_Outlet_Node
+    Diesel;                  !- fuel Type
+
+  GENERATOR:IC ENGINE,
+    GENERATOR:DIESEL 1,      !- Generator Name
+    6,                       !- Rated Power Output {W}
+    ,                        !- Electric Circuit Node
+    ,                        !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Opt Part Load Ratio
+    ,                        !- the Shaft Power curve
+    ,                        !- the Recovery Jacket Heat curve
+    ,                        !- the Recovery Lube Heat curve
+    ,                        !- the Total Exhaust Energy curve
+    ,                        !- the Exhaust Temperature curve
+    ,                        !- Coefficient1 of UA curve
+    ,                        !- Coefficient2 of UA curve
+    ,                        !- Maximum Exhaust Flow per W of Generator Output {(kg/s)/W}
+    ,                        !- Design Minimum Exhaust temp. (Steam Saturation Temperature) {C}
+    ,                        !- Fuel Heating Value {KJ/Kg}
+    0.0,                     !- Design heat recovery water flow rate {m3/s}
+    ,                        !- Heat_Recovery_Side_Inlet_Node
+    ,                        !- Heat_Recovery_Side_Outlet_Node
+    Diesel;                  !- fuel Type
+
+! comment GENERATOR:GAS TURBINE
+
+  GENERATOR:COMBUSTION TURBINE,
+    Thing 1,                 !- Generator Name
+    1.0,                     !- Rated Power Output {W}
+    Name 2,                  !- Electric Circuit Node
+    246.9347,                !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Opt Part Load Ratio
+    Name 6,                  !- Part Load Based Fuel Input curve
+    Thing 4,                 !- Temperature Based Fuel Input curve
+    Thing 0,                 !- Exhaust Flow curve
+    Name 9,                  !- Part Load Based Exhaust Temperature curve
+    Thing 4,                 !- Temperature Based Exhaust Temperature curve
+    Thing 0,                 !- Heat Recovery Lube Energy curve
+    0.75,                    !- Coefficient1 of UA curve
+    1.0e+05,                 !- Coefficient2 of UA curve
+    0.750,                   !- Maximum Exhaust Flow per W of Power Output {(Kg/s)/W}
+    1.0,                     !- Design Minimum Exhaust Temp (Steam Saturation Temperature) {C}
+    0,                       !- Design Air Inlet Temperature {C}
+    7,                       !- Fuel Heating Value {KJ/Kg}
+    0.775,                   !- Design heat recovery water flow rate {m3/s}
+    //TRIM(ArgIDFExtension)//,  !- Heat_Recovery_Side_Inlet_Node
+    Thing 0,                 !- Heat_Recovery_Side_Outlet_Node
+    NaturalGas;              !- fuel Type
+
+  Preprocessor Message,
+    Preprocessor Message 0,  !- preprocessor name
+    warning,                 !- error severity
+    ,                        !- message line 1
+    'Zone-Total Visible Heat Gain',  !- message line 2
+    ,                        !- message line 3
+    CONTROLLED ZONE EQUIP CONFIGURATION,  !- message line 4
+    'Gas Absorption Chiller Fraction of Period Running',  !- message line 5
+    Thing 1;                 !- message line 6
+
+  Preprocessor Message,
+    Thing 2,                 !- preprocessor name
+    severe,                  !- error severity
+    Daylighting:Simple;      !- message line 1
+
+  Preprocessor Message,
+    Thing 1,                 !- preprocessor name
+    ,                        !- error severity
+    Thing 4,                 !- message line 1
+    Name 3,                  !- message line 2
+    ,                        !- message line 3
+    Thing 3;                 !- message line 4
+
+! comment ELECTRIC LOAD CENTER:DISTRIBUTION
+
+  ELECTRIC LOAD CENTER:DISTRIBUTION,
+    Thing 2,                 !- Load Center Name
+    ... will be listed as comments on the new output file.,  !- Generator List Name
+    BASELOAD,                !- Generator Operation Scheme Type
+    0.0;                     !- Purchased Electrical Demand Limit for "Demand Limit" scheme {W}
+
+  ELECTRIC LOAD CENTER:DISTRIBUTION,
+    Thing 3,                 !- Load Center Name
+    Name 1,                  !- Generator List Name
+    BASELOAD,                !- Generator Operation Scheme Type
+    0.0;                     !- Purchased Electrical Demand Limit for "Demand Limit" scheme {W}
+
+! comment BRANCH
+
+  BRANCH,
+    Thing 3,                 !- Branch Name
+    0,                       !- Maximum Branch Flow Rate {m3/s}
+    ,                        !- Comp1 Type
+    rvi,                     !- Comp1 Name
+    ,                        !- Comp1 Inlet Node Name
+    Thing 1,                 !- Comp1 Outlet Node Name
+    ACTIVE,                  !- Comp1 Branch Control Type
+    Name 7,                  !- Comp2 Type
+    Name 8,                  !- Comp2 Name
+    SCHEDULE,                !- Comp2 Inlet Node Name
+    ;                        !- Comp2 Outlet Node Name
+
+! comment Report Variable
+
+  Report Variable,Thing 0,Thing 5,daily;
+
+  Report Variable,abc,'Gas Absorption Chiller Heating Electric Power',hourly;
+
+  Report Variable,Thing 1,'Zone-Total Latent Gain',RunPeriod;
+
+  Report Variable,*,'Zone-Total Convective Heat Gain',RunPeriod;
+
+  Report Variable,Thing 1,'Gas Absorption Chiller Heating Gas Consumption',RunPeriod;
+
+  Report Variable,*,'Zone-Total Radiant Heat Gain',RunPeriod;
+
+  Report Variable,Thing 1,'Zone-Total Lost Heat Gain',hourly;
+
+  Report Variable,abc,'Gas Absorption Chiller Cooling Gas Consumption Rate',RunPeriod;
+
+  Report Variable,abc,'Debug Unmet Plant Loop Demand',RunPeriod;
+
+  Report Variable,abc,'Gas Absorption Chiller Heating Part Load Ratio',hourly;
+
+  Report Variable,*,'Gas Absorption Chiller Heating Electric Consumption',RunPeriod;
+
+  Report Variable,Thing 1,'Gas Absorption Chiller Hot Water Outlet Temp',timestep;
+
+  Report Variable,Thing 1,'Gas Absorption Chiller Fraction of Period Running',timestep;
+
+  Report Variable,*,'Gas Absorption Chiller Cooling Electric Power',hourly;
+
+  Report Variable,*,'Gas Absorption Chiller Heating Rate',timestep;
+
+  Report Variable,abc,'Zone-Total Visible Heat Gain',timestep;
+
+  Report Variable,*,'Gas Absorption Chiller Cooling Electric Consumption',timestep;
+
+  Report Variable,Thing 1,'Gas Absorption Chiller Cooling Capacity',RunPeriod;
+
+  Report Variable,*,'Gas Absorption Chiller Cooling Part Load Ratio',hourly;
+
+  Report Variable,*,'PV Array Max Power Produced',hourly;
+
+  Report Variable,Thing 1,'Gas Absorption Chiller Hot Water Inlet Temp',timestep;
+
+  Report Variable,*,'Purchased Air Cooling Rate',timestep;
+
+  Report Variable,*,'Gas Absorption Chiller Hot Water Mass Flow Rate',timestep;
+
+  Report Variable,Thing 1,'Debug Plant Loop RemDemand',RunPeriod;
+
+  Report Variable,abc,'Gas Absorption Chiller Heating Capacity',hourly;
+
+  Report Variable,*,'Gas Absorption Chiller Heating Energy',hourly;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

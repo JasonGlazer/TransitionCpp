@@ -1,0 +1,887 @@
+! fuzz 8-8-0 1
+
+  Version,8.8;
+
+! comment ZoneGroup
+
+  ZONEGROUP,
+    ZoneGroup 0,             !- Name
+    ;                        !- Zone List Name
+
+! comment ZoneGroup
+
+  ZoneGroup,
+    Thing 0,                 !- Name
+    ;                        !- Zone List Name
+
+  ZONEGROUP,
+    Thing 0,                 !- Name
+    RoomAirSettings:ThreeNodeDisplacementVentilation,  !- Zone List Name
+    1;                       !- Zone List Multiplier
+
+  Foundation:Kiva:Settings,
+    1.73;                    !- Soil Conductivity {W/m-K}
+
+! comment AirTerminal:SingleDuct:ConstantVolume:CooledBeam
+
+  AIRTERMINAL:SINGLEDUCT:CONSTANTVOLUME:COOLEDBEAM,
+    Thing 1,                 !- Name
+    FLOOR:DETAILED,          !- Availability Schedule Name
+    Active,                  !- Cooled Beam Type
+    Warning,                 !- Supply Air Inlet Node Name
+    Name 4,                  !- Supply Air Outlet Node Name
+    old variable name,       !- Chilled Water Inlet Node Name
+    old variable name,       !- Chilled Water Outlet Node Name
+    864.4158,                !- Supply Air Volumetric Flow Rate {m3/s}
+    12.,                     !- Maximum Total Chilled Water Volumetric Flow Rate {m3/s}
+    2,                       !- Number of Beams
+    1.0,                     !- Beam Length {m}
+    1.0,                     !- Design Inlet Water Temperature {C}
+    ,                        !- Design Outlet Water Temperature {C}
+    ,                        !- Coil Surface Area per Coil Length {m2/m}
+    ,                        !- Model Parameter a
+    ,                        !- Model Parameter n1
+    ,                        !- Model Parameter n2
+    ,                        !- Model Parameter n3
+    ,                        !- Model Parameter a0 {m2/m}
+    ,                        !- Model Parameter K1
+    ,                        !- Model Parameter n
+    ,                        !- Coefficient of Induction Kin
+    ;                        !- Leaving Pipe Inside Diameter {m}
+
+  Meter:CustomDecrement,
+    Thing 5,                 !- Name
+    Generic,                 !- Fuel Type
+    Name 2;                  !- Source Meter Name
+
+  SurfaceProperty:ExposedFoundationPerimeter,
+    Thing 0,                 !- Surface Name
+    BySegment,               !- Exposed Perimeter Calculation Method
+    0.629,                   !- Total Exposed Perimeter {m}
+    1.0,                     !- Exposed Perimeter Fraction {dimensionless}
+    No,                      !- Surface Segment 1 Exposed
+    Yes,                     !- Surface Segment 2 Exposed
+    Yes,                     !- Surface Segment 3 Exposed
+    No,                      !- Surface Segment 4 Exposed
+    Yes,                     !- Surface Segment 5 Exposed
+    Yes,                     !- Surface Segment 6 Exposed
+    Yes,                     !- Surface Segment 7 Exposed
+    ;                        !- Surface Segment 8 Exposed
+
+! comment SurfaceProperty:ExposedFoundationPerimeter
+
+  SurfaceProperty:ExposedFoundationPerimeter,
+    SurfaceProperty:ExposedFo 1,  !- Surface Name
+    BySegment,               !- Exposed Perimeter Calculation Method
+    256.1258,                !- Total Exposed Perimeter {m}
+    0.514,                   !- Exposed Perimeter Fraction {dimensionless}
+    Yes,                     !- Surface Segment 1 Exposed
+    no,                      !- Surface Segment 2 Exposed
+    yes,                     !- Surface Segment 3 Exposed
+    No,                      !- Surface Segment 4 Exposed
+    YES,                     !- Surface Segment 5 Exposed
+    Yes,                     !- Surface Segment 6 Exposed
+    Yes,                     !- Surface Segment 7 Exposed
+    No,                      !- Surface Segment 8 Exposed
+    Yes,                     !- Surface Segment 9 Exposed
+    yes;                     !- Surface Segment 10 Exposed
+
+! comment FaultModel:Fouling:Chiller
+
+  FaultModel:Fouling:Chiller,
+    Thing 3,                 !- Name
+    ,                        !- Availability Schedule Name
+    " has the following caution ",  !- Severity Schedule Name
+    chiller:electric:eir,    !- Chiller Object Type
+    Name 4,                  !- Chiller Object Name
+    ;                        !- Fouling Factor {dimensionless}
+
+  FaultModel:Fouling:Chiller,
+    FaultModel:Fouling:Chille 2,  !- Name
+    Name 1,                  !- Availability Schedule Name
+    ,                        !- Severity Schedule Name
+    CHILLER:ELECTRIC:EIR,    !- Chiller Object Type
+    Thing 5,                 !- Chiller Object Name
+    0.411;                   !- Fouling Factor {dimensionless}
+
+! comment HVACTemplate:Zone:VAV:FanPowered
+
+  HVACTemplate:Zone:VAV:FanPowered,
+    HVACTemplate:Zone:VAV:Fan 0,  !- Zone Name
+    ,                        !- Template VAV System Name
+    old variable name,       !- Template Thermostat Name
+    493.2735,                !- Primary Supply Air Maximum Flow Rate {m3/s}
+    3,                       !- Zone Heating Sizing Factor
+    ,                        !- Zone Cooling Sizing Factor
+    685.4325,                !- Primary Supply Air Minimum Flow Fraction
+    84.7200,                 !- Secondary Supply Air Maximum Flow Rate {m3/s}
+    Parallel,                !- Flow Type
+    0.251,                   !- Parallel Fan On Flow Fraction
+    Flow/Area,               !- Outdoor Air Method
+    12,                      !- Outdoor Air Flow Rate per Person {m3/s}
+    4,                       !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    ,                        !- Outdoor Air Flow Rate per Zone {m3/s}
+    ,                        !- Reheat Coil Type
+    ,                        !- Reheat Coil Availability Schedule Name
+    0.7,                     !- Fan Total Efficiency
+    0.404,                   !- Fan Delta Pressure {Pa}
+    0,                       !- Fan Motor Efficiency
+    WindowMaterial:Blind:EquivalentLayer,  !- Supply Plenum Name
+    ,                        !- Return Plenum Name
+    None,                    !- Baseboard Heating Type
+    Name 22,                 !- Baseboard Heating Availability Schedule Name
+    0,                       !- Baseboard Heating Capacity {W}
+    SystemSupplyAirTemperature,  !- Zone Cooling Design Supply Air Temperature Input Method
+    4,                       !- Zone Cooling Design Supply Air Temperature {C}
+    ,                        !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    SupplyAirTemperature,    !- Zone Heating Design Supply Air Temperature Input Method
+    0,                       !- Zone Heating Design Supply Air Temperature {C}
+    11,                      !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    Thing 2;                 !- Zone PIU Fan Schedule Name
+
+  WindowMaterial:Blind,
+    WindowMaterial:Blind 0,  !- Name
+    Horizontal,              !- Slat Orientation
+    1.0,                     !- Slat Width {m}
+    947.5365,                !- Slat Separation {m}
+    -1,                      !- Slat Thickness {m}
+    45,                      !- Slat Angle {deg}
+    221.0,                   !- Slat Conductivity {W/m-K}
+    ,                        !- Slat Beam Solar Transmittance
+    3,                       !- Front Side Slat Beam Solar Reflectance
+    0.75,                    !- Back Side Slat Beam Solar Reflectance
+    0,                       !- Slat Diffuse Solar Transmittance
+    1.0,                     !- Front Side Slat Diffuse Solar Reflectance
+    3,                       !- Back Side Slat Diffuse Solar Reflectance
+    1.341,                   !- Slat Beam Visible Transmittance
+    330.3300,                !- Front Side Slat Beam Visible Reflectance
+    1.0,                     !- Back Side Slat Beam Visible Reflectance
+    5,                       !- Slat Diffuse Visible Transmittance
+    932.0122,                !- Front Side Slat Diffuse Visible Reflectance
+    ,                        !- Back Side Slat Diffuse Visible Reflectance
+    741.1191,                !- Slat Infrared Hemispherical Transmittance
+    182.8861,                !- Front Side Slat Infrared Hemispherical Emissivity
+    0.9,                     !- Back Side Slat Infrared Hemispherical Emissivity
+    1.954,                   !- Blind to Glass Distance {m}
+    1.0,                     !- Blind Top Opening Multiplier
+    3,                       !- Blind Bottom Opening Multiplier
+    1.0,                     !- Blind Left Side Opening Multiplier
+    922.9585,                !- Blind Right Side Opening Multiplier
+    1.733,                   !- Minimum Slat Angle {deg}
+    731.2004;                !- Maximum Slat Angle {deg}
+
+! comment WindowMaterial:Blind
+
+  WindowMaterial:Blind,
+    WindowMaterial:Blind 1,  !- Name
+    ,                        !- Slat Orientation
+    -61.9789,                !- Slat Width {m}
+    5.1685,                  !- Slat Separation {m}
+    127.9476,                !- Slat Thickness {m}
+    1.0,                     !- Slat Angle {deg}
+    221.0,                   !- Slat Conductivity {W/m-K}
+    ,                        !- Slat Beam Solar Transmittance
+    1,                       !- Front Side Slat Beam Solar Reflectance
+    406.1745,                !- Back Side Slat Beam Solar Reflectance
+    900.9872,                !- Slat Diffuse Solar Transmittance
+    ,                        !- Front Side Slat Diffuse Solar Reflectance
+    2,                       !- Back Side Slat Diffuse Solar Reflectance
+    3,                       !- Slat Beam Visible Transmittance
+    100000,                  !- Front Side Slat Beam Visible Reflectance
+    1.0,                     !- Back Side Slat Beam Visible Reflectance
+    0,                       !- Slat Diffuse Visible Transmittance
+    1.0,                     !- Front Side Slat Diffuse Visible Reflectance
+    ,                        !- Back Side Slat Diffuse Visible Reflectance
+    1.658,                   !- Slat Infrared Hemispherical Transmittance
+    1.681,                   !- Front Side Slat Infrared Hemispherical Emissivity
+    ,                        !- Back Side Slat Infrared Hemispherical Emissivity
+    1.048,                   !- Blind to Glass Distance {m}
+    338.5195,                !- Blind Top Opening Multiplier
+    0.0,                     !- Blind Bottom Opening Multiplier
+    0.5,                     !- Blind Left Side Opening Multiplier
+    1.0,                     !- Blind Right Side Opening Multiplier
+    5,                       !- Minimum Slat Angle {deg}
+    1.0;                     !- Maximum Slat Angle {deg}
+
+  SurfaceConvectionAlgorithm:Inside:UserCurve,
+    Thing 0;                 !- Name
+
+! comment Coil:Cooling:DX:TwoSpeed
+
+  Coil:Cooling:DX:TwoSpeed,
+    Coil:Cooling:DX:TwoSpeed 0,  !- Name
+    Thing 0,                 !- Availability Schedule Name
+    1.0e+05,                 !- High Speed Gross Rated Total Cooling Capacity {W}
+    0,                       !- High Speed Rated Sensible Heat Ratio
+    206.9479,                !- High Speed Gross Rated Cooling COP {W/W}
+    12,                      !- High Speed Rated Air Flow Rate {m3/s}
+    1.0,                     !- Unit Internal Static Air Pressure {Pa}
+    ,                        !- Air Inlet Node Name
+    old variable name,       !- Air Outlet Node Name
+    old variable name,       !- Total Cooling Capacity Function of Temperature Curve Name
+    Pump:VariableSpeed:Condensate,  !- Total Cooling Capacity Function of Flow Fraction Curve Name
+    Report Variable Dictionary,  !- Energy Input Ratio Function of Temperature Curve Name
+    Thing 3,                 !- Energy Input Ratio Function of Flow Fraction Curve Name
+    FLOOR:DETAILED,          !- Part Load Fraction Correlation Curve Name
+    488.8139,                !- Low Speed Gross Rated Total Cooling Capacity {W}
+    1.0,                     !- Low Speed Gross Rated Sensible Heat Ratio
+    3.0,                     !- Low Speed Gross Rated Cooling COP {W/W}
+    ,                        !- Low Speed Rated Air Flow Rate {m3/s}
+    ,                        !- Low Speed Total Cooling Capacity Function of Temperature Curve Name
+    Thing 0,                 !- Low Speed Energy Input Ratio Function of Temperature Curve Name
+    DecayCurvesFromComponentLoadsSummary,  !- Condenser Air Inlet Node Name
+    AIRCOOLED,               !- Condenser Type
+    ,                        !- Minimum Outdoor Dry-Bulb Temperature for Compressor Operation {C}
+    1.5E-3,                  !- High Speed Evaporative Condenser Effectiveness {dimensionless}
+    100000,                  !- High Speed Evaporative Condenser Air Flow Rate {m3/s}
+    1.642,                   !- High Speed Evaporative Condenser Pump Rated Power Consumption {W}
+    autosize,                !- Low Speed Evaporative Condenser Effectiveness {dimensionless}
+    ,                        !- Low Speed Evaporative Condenser Air Flow Rate {m3/s}
+    259.9269,                !- Low Speed Evaporative Condenser Pump Rated Power Consumption {W}
+    Thing 3,                 !- Supply Water Storage Tank Name
+    ;                        !- Condensate Collection Water Storage Tank Name
+
+! comment Output:Meter:MeterFileOnly
+
+  Output:Meter:MeterFileOnly,Output:Meter:MeterFileOnl 0,;
+
+  Coil:Cooling:DX:VariableSpeed,
+    Thing 4,                 !- Name
+    Thing 1,                 !- Indoor Air Inlet Node Name
+    Name 2,                  !- Indoor Air Outlet Node Name
+    791.1956,                !- Number of Speeds {dimensionless}
+    12,                      !- Nominal Speed Level {dimensionless}
+    12.,                     !- Gross Rated Total Cooling Capacity At Selected Nominal Speed Level {W}
+    2,                       !- Rated Air Flow Rate At Selected Nominal Speed Level {m3/s}
+    ,                        !- Nominal Time for Condensate to Begin Leaving the Coil {s}
+    ,                        !- Initial Moisture Evaporation Rate Divided by Steady-State AC Latent Capacity {dimensionless}
+    Name 9,                  !- Energy Part Load Fraction Curve Name
+    Thing 5,                 !- Condenser Air Inlet Node Name
+    ,                        !- Condenser Type
+    1.0,                     !- Evaporative Condenser Pump Rated Power Consumption {W}
+    789.9165,                !- Crankcase Heater Capacity {W}
+    830.4968,                !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+    ,                        !- Minimum Outdoor Dry-Bulb Temperature for Compressor Operation {C}
+    old variable name,       !- Supply Water Storage Tank Name
+    old variable name,       !- Condensate Collection Water Storage Tank Name
+    8,                       !- Basin Heater Capacity {W/K}
+    6.8189,                  !- Basin Heater Setpoint Temperature {C}
+    ,                        !- Basin Heater Operating Schedule Name
+    1.5E-3,                  !- Speed 1 Reference Unit Gross Rated Total Cooling Capacity {W}
+    9,                       !- Speed 1 Reference Unit Gross Rated Sensible Heat Ratio {dimensionless}
+    576.6040,                !- Speed 1 Reference Unit Gross Rated Cooling COP {dimensionless}
+    1.0,                     !- Speed 1 Reference Unit Rated Air Flow Rate {m3/s}
+    778.6962,                !- Speed 1 Reference Unit Rated Condenser Air Flow Rate {m3/s}
+    4,                       !- Speed 1 Reference Unit Rated Pad Effectiveness of Evap Precooling {dimensionless}
+    old variable name,       !- Speed 1 Total Cooling Capacity Function of Temperature Curve Name
+    ,                        !- Speed 1 Total Cooling Capacity Function of Air Flow Fraction Curve Name
+    Name 28,                 !- Speed 1 Energy Input Ratio Function of Temperature Curve Name
+    Thing 4;                 !- Speed 1 Energy Input Ratio Function of Air Flow Fraction Curve Name
+
+  Coil:Cooling:DX:VariableSpeed,
+    Coil:Cooling:DX:VariableS 2,  !- Name
+    Thing 5,                 !- Indoor Air Inlet Node Name
+    ,                        !- Indoor Air Outlet Node Name
+    ,                        !- Number of Speeds {dimensionless}
+    2,                       !- Nominal Speed Level {dimensionless}
+    243.7811,                !- Gross Rated Total Cooling Capacity At Selected Nominal Speed Level {W}
+    0.239,                   !- Rated Air Flow Rate At Selected Nominal Speed Level {m3/s}
+    666.6118,                !- Nominal Time for Condensate to Begin Leaving the Coil {s}
+    0,                       !- Initial Moisture Evaporation Rate Divided by Steady-State AC Latent Capacity {dimensionless}
+    Thing 4,                 !- Energy Part Load Fraction Curve Name
+    old variable name,       !- Condenser Air Inlet Node Name
+    EvaporativelyCooled,     !- Condenser Type
+    705.9700,                !- Evaporative Condenser Pump Rated Power Consumption {W}
+    10,                      !- Crankcase Heater Capacity {W}
+    ,                        !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+    ,                        !- Minimum Outdoor Dry-Bulb Temperature for Compressor Operation {C}
+    Thing 1,                 !- Supply Water Storage Tank Name
+    old variable name,       !- Condensate Collection Water Storage Tank Name
+    2,                       !- Basin Heater Capacity {W/K}
+    -48.4035,                !- Basin Heater Setpoint Temperature {C}
+    SurfaceConvectionAlgorithm:Outside,  !- Basin Heater Operating Schedule Name
+    autosize,                !- Speed 1 Reference Unit Gross Rated Total Cooling Capacity {W}
+    1.0,                     !- Speed 1 Reference Unit Gross Rated Sensible Heat Ratio {dimensionless}
+    1.0,                     !- Speed 1 Reference Unit Gross Rated Cooling COP {dimensionless}
+    2,                       !- Speed 1 Reference Unit Rated Air Flow Rate {m3/s}
+    2,                       !- Speed 1 Reference Unit Rated Condenser Air Flow Rate {m3/s}
+    1.0,                     !- Speed 1 Reference Unit Rated Pad Effectiveness of Evap Precooling {dimensionless}
+    Thing 4,                 !- Speed 1 Total Cooling Capacity Function of Temperature Curve Name
+    Name 27,                 !- Speed 1 Total Cooling Capacity Function of Air Flow Fraction Curve Name
+    Thing 4,                 !- Speed 1 Energy Input Ratio Function of Temperature Curve Name
+    Name 29,                 !- Speed 1 Energy Input Ratio Function of Air Flow Fraction Curve Name
+    1.0,                     !- Speed 2 Reference Unit Gross Rated Total Cooling Capacity {W}
+    0.264,                   !- Speed 2 Reference Unit Gross Rated Sensible Heat Ratio {dimensionless}
+    1.5E-3,                  !- Speed 2 Reference Unit Gross Rated Cooling COP {dimensionless}
+    autosize,                !- Speed 2 Reference Unit Rated Air Flow Rate {m3/s}
+    1.485,                   !- Speed 2 Reference Unit Rated Condenser Air Flow Rate {m3/s}
+    1.0,                     !- Speed 2 Reference Unit Rated Pad Effectiveness of Evap Precooling {dimensionless}
+    Name 36,                 !- Speed 2 Total Cooling Capacity Function of Temperature Curve Name
+    Name 37,                 !- Speed 2 Total Cooling Capacity Function of Air Flow Fraction Curve Name
+    Thing 1,                 !- Speed 2 Energy Input Ratio Function of Temperature Curve Name
+    UNITARYSYSTEMPERFORMANCE:MULTISPEED,  !- Speed 2 Energy Input Ratio Function of Air Flow Fraction Curve Name
+    0.395,                   !- Speed 3 Reference Unit Gross Rated Total Cooling Capacity {W}
+    1.0,                     !- Speed 3 Reference Unit Gross Rated Sensible Heat Ratio {dimensionless}
+    0.506,                   !- Speed 3 Reference Unit Gross Rated Cooling COP {dimensionless}
+    1.0e+05,                 !- Speed 3 Reference Unit Rated Air Flow Rate {m3/s}
+    12.,                     !- Speed 3 Reference Unit Rated Condenser Air Flow Rate {m3/s}
+    12.,                     !- Speed 3 Reference Unit Rated Pad Effectiveness of Evap Precooling {dimensionless}
+    Name 46,                 !- Speed 3 Total Cooling Capacity Function of Temperature Curve Name
+    old variable name,       !- Speed 3 Total Cooling Capacity Function of Air Flow Fraction Curve Name
+    Name 48,                 !- Speed 3 Energy Input Ratio Function of Temperature Curve Name
+    Thing 4,                 !- Speed 3 Energy Input Ratio Function of Air Flow Fraction Curve Name
+    ,                        !- Speed 4 Reference Unit Gross Rated Total Cooling Capacity {W}
+    891.7622,                !- Speed 4 Reference Unit Gross Rated Sensible Heat Ratio {dimensionless}
+    10,                      !- Speed 4 Reference Unit Gross Rated Cooling COP {dimensionless}
+    12.,                     !- Speed 4 Reference Unit Rated Air Flow Rate {m3/s}
+    ,                        !- Speed 4 Reference Unit Rated Condenser Air Flow Rate {m3/s}
+    0.348,                   !- Speed 4 Reference Unit Rated Pad Effectiveness of Evap Precooling {dimensionless}
+    Coil:Heating:WaterToAirHeatPump:VariableSpeedEquationFit,  !- Speed 4 Total Cooling Capacity Function of Temperature Curve Name
+    HVACTemplate:Zone:Unitary,  !- Speed 4 Total Cooling Capacity Function of Air Flow Fraction Curve Name
+    Thing 2,                 !- Speed 4 Energy Input Ratio Function of Temperature Curve Name
+    Name 59;                 !- Speed 4 Energy Input Ratio Function of Air Flow Fraction Curve Name
+
+  Table:TwoIndependentVariables,
+    Table:TwoIndependentVaria 0,  !- Name
+    ,                        !- Curve Type
+    linearinterpolationoftable,  !- Interpolation Method
+    0,                       !- Minimum Value of X
+    ,                        !- Maximum Value of X
+    1.0,                     !- Minimum Value of Y
+    ,                        !- Maximum Value of Y
+    0,                       !- Minimum Table Output
+    852.4726,                !- Maximum Table Output
+    MassFlow,                !- Input Unit Type for X
+    power,                   !- Input Unit Type for Y
+    Dimensionless,           !- Output Unit Type
+    1.864,                   !- Normalization Reference
+    ,                        !- External File Name
+    ,                        !- X Value #1
+    0.0,                     !- Y Value #1
+    1,                       !- Output Value #1
+    0.983,                   !- X Value #2
+    10,                      !- Y Value #2
+    ,                        !- Output Value #2
+    2,                       !- X Value #3
+    859.8486,                !- Y Value #3
+    1.0,                     !- Output Value #3
+    1.0e+05,                 !- X Value #4
+    ,                        !- Y Value #4
+    1.0,                     !- Output Value #4
+    100000,                  !- <none>
+    ,                        !- <none>
+    1.0,                     !- <none>
+    0.645,                   !- <none>
+    1.282,                   !- <none>
+    ,                        !- <none>
+    1,                       !- <none>
+    100000,                  !- <none>
+    3,                       !- <none>
+    ,                        !- <none>
+    -4.9234,                 !- <none>
+    5,                       !- <none>
+    .5,                      !- <none>
+    7,                       !- <none>
+    2,                       !- <none>
+    1.0,                     !- <none>
+    1.721,                   !- <none>
+    12.,                     !- <none>
+    1.0,                     !- <none>
+    1.0,                     !- <none>
+    1.354,                   !- <none>
+    1.0,                     !- <none>
+    544.7307,                !- <none>
+    autosize,                !- <none>
+    5,                       !- <none>
+    0.505,                   !- <none>
+    4,                       !- <none>
+    1.0,                     !- <none>
+    0.674,                   !- <none>
+    0.398,                   !- <none>
+    ,                        !- <none>
+    ,                        !- <none>
+    1,                       !- <none>
+    675.3722,                !- <none>
+    0;                       !- <none>
+
+! comment CoilSystem:Cooling:DX:HeatExchangerAssisted
+
+  CoilSystem:Cooling:DX:HeatExchangerAssisted,
+    Thing 2,                 !- Name
+    heatexchanger:desiccant:balancedflow,  !- Heat Exchanger Object Type
+    Name 2,                  !- Heat Exchanger Name
+    Coil:Cooling:DX:VariableSpeed,  !- Cooling Coil Object Type
+    Name 4;                  !- Cooling Coil Name
+
+  Coil:Cooling:DX:TwoStageWithHumidityControlMode,
+    Coil:Cooling:DX:TwoStageW 0,  !- Name
+    TABLE:TWOINDEPENDENTVARIABLES,  !- Availability Schedule Name
+    old variable name,       !- Air Inlet Node Name
+    old variable name,       !- Air Outlet Node Name
+    328.5751,                !- Crankcase Heater Capacity {W}
+    1.354,                   !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+    565.3516,                !- Number of Capacity Stages
+    0.899,                   !- Number of Enhanced Dehumidification Modes
+    coilperformance:dx:cooling,  !- Normal Mode Stage 1 Coil Performance Object Type
+    DELETE,                  !- Normal Mode Stage 1 Coil Performance Name
+    ;                        !- Normal Mode Stage 1+2 Coil Performance Object Type
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 2,                 !- Output:Variable Index Key Name
+    Output:VariableDictionary,  !- Output:Variable Name
+    Name 2,                  !- FMU File Name
+    ,                        !- FMU Instance Name
+    old variable name;       !- FMU Variable Name
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 0,                 !- Output:Variable Index Key Name
+    .mvi,                    !- Output:Variable Name
+    WindowMaterial:Blind:EquivalentLayer,  !- FMU File Name
+    Name 3,                  !- FMU Instance Name
+    Thing 0;                 !- FMU Variable Name
+
+! comment Meter:Custom
+
+  Meter:Custom,
+    Meter:Custom 0,          !- Name
+    PropaneGas,              !- Fuel Type
+    Name 2,                  !- Key Name 1
+    old variable name,       !- Output Variable or Meter Name 1
+    Thing 1,                 !- Key Name 2
+    ,                        !- Output Variable or Meter Name 2
+    ,                        !- Key Name 3
+    Thing 2,                 !- Output Variable or Meter Name 3
+    Thing 1;                 !- Key Name 4
+
+  GeometryTransform,
+    XY,                      !- Plane of Transform
+    ,                        !- Current Aspect Ratio
+    298.6987;                !- New Aspect Ratio
+
+  GeometryTransform,
+    XY,                      !- Plane of Transform
+    1.418,                   !- Current Aspect Ratio
+    0.0;                     !- New Aspect Ratio
+
+! comment GeometryTransform
+
+  GeometryTransform,
+    XY,                      !- Plane of Transform
+    ,                        !- Current Aspect Ratio
+    0;                       !- New Aspect Ratio
+
+  Schedule:Day:Interval,
+    Schedule:Day:Interval 0, !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    no,                      !- Interpolate to Timestep
+    Thing 1,                 !- Time 1
+    1.0,                     !- Value Until Time 1
+    .mvi,                    !- Time 2
+    1.0,                     !- Value Until Time 2
+    RoomAirSettings:AirflowNetwork,  !- Time 3
+    1.0e+05,                 !- Value Until Time 3
+    Thing 1,                 !- Time 4
+    4,                       !- Value Until Time 4
+    Thing 1,                 !- Time 5
+    0.75,                    !- Value Until Time 5
+    Thing 0,                 !- Time 6
+    1.0,                     !- Value Until Time 6
+    DELETE,                  !- Time 7
+    ,                        !- Value Until Time 7
+    ,                        !- Time 8
+    1.044,                   !- Value Until Time 8
+    CurrencyType,            !- Time 9
+    524.8141,                !- Value Until Time 9
+    ,                        !- Time 10
+    1.0,                     !- Value Until Time 10
+    Thing 2,                 !- Time 11
+    0,                       !- Value Until Time 11
+    old variable name,       !- Time 12
+    -1,                      !- Value Until Time 12
+    Name 27,                 !- Time 13
+    1.142,                   !- Value Until Time 13
+    METER:CUSTOMDECREMENT,   !- Time 14
+    5,                       !- Value Until Time 14
+    Name 31,                 !- Time 15
+    1.0,                     !- Value Until Time 15
+    ,                        !- Time 16
+    -1,                      !- Value Until Time 16
+    Name 35,                 !- Time 17
+    1.5E-3,                  !- Value Until Time 17
+    ExternalInterface:FunctionalMockupUnitImport:To:Actuator,  !- Time 18
+    autosize,                !- Value Until Time 18
+    Name 39,                 !- Time 19
+    4,                       !- Value Until Time 19
+    Name 41,                 !- Time 20
+    12.,                     !- Value Until Time 20
+    Thing 0,                 !- Time 21
+    1.0,                     !- Value Until Time 21
+    Thing 4,                 !- Time 22
+    ,                        !- Value Until Time 22
+    Thing 2,                 !- Time 23
+    .5,                      !- Value Until Time 23
+    COIL:COOLING:DX:MULTISPEED,  !- Time 24
+    1.0,                     !- Value Until Time 24
+    Name 51,                 !- Time 25
+    ,                        !- Value Until Time 25
+    ZONECONTROL:CONTAMINANTCONTROLLER,  !- Time 26
+    1,                       !- Value Until Time 26
+    old variable name,       !- Time 27
+    1.744,                   !- Value Until Time 27
+    Name 57,                 !- Time 28
+    705.5400,                !- Value Until Time 28
+    Name 59;                 !- Time 29
+
+  SCHEDULE:DAY:INTERVAL,
+    Schedule:Day:Interval 1, !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    Yes,                     !- Interpolate to Timestep
+    SurfaceContaminantSourceAndSink:Generic:DepositionVelocitySink,  !- Time 1
+    0,                       !- Value Until Time 1
+    old variable name,       !- Time 2
+    0.75,                    !- Value Until Time 2
+    old variable name,       !- Time 3
+    1.184,                   !- Value Until Time 3
+    Name 9,                  !- Time 4
+    100000,                  !- Value Until Time 4
+    Thing 5,                 !- Time 5
+    3;                       !- Value Until Time 5
+
+  Schedule:Day:Interval,
+    Thing 4,                 !- Name
+    Thing 2,                 !- Schedule Type Limits Name
+    No,                      !- Interpolate to Timestep
+    Name 3,                  !- Time 1
+    ,                        !- Value Until Time 1
+    Name 5,                  !- Time 2
+    -83.7983,                !- Value Until Time 2
+    Thing 2;                 !- Time 3
+
+  OUTPUT:TABLE:MONTHLY,
+    Output:Table:Monthly 0,  !- Name
+    .5,                      !- Digits After Decimal
+    Thing 3,                 !- Variable or Meter 1 Name
+    MinimumDuringHoursShown, !- Aggregation Type for Variable or Meter 1
+    WindowGap:SupportPillar, !- Variable or Meter 2 Name
+    ,                        !- Aggregation Type for Variable or Meter 2
+    Thing 1,                 !- Variable or Meter 3 Name
+    valuewhenmaximumorminimum,  !- Aggregation Type for Variable or Meter 3
+    old variable name,       !- Variable or Meter 4 Name
+    hoursnonpositive,        !- Aggregation Type for Variable or Meter 4
+    ,                        !- Variable or Meter 5 Name
+    maximum,                 !- Aggregation Type for Variable or Meter 5
+    ,                        !- Variable or Meter 6 Name
+    Name 13,                 !- Aggregation Type for Variable or Meter 6
+    Thing 4,                 !- Variable or Meter 7 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 7
+    Name 16,                 !- Variable or Meter 8 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 8
+    Thing 5,                 !- Variable or Meter 9 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 9
+    Name 20,                 !- Variable or Meter 10 Name
+    ,                        !- Aggregation Type for Variable or Meter 10
+    PipingSystem:Underground:PipeSegment,  !- Variable or Meter 11 Name
+    ,                        !- Aggregation Type for Variable or Meter 11
+    FOUNDATION:KIVA:SETTINGS,!- Variable or Meter 12 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 12
+    Generator:FuelCell:WaterSupply,  !- Variable or Meter 13 Name
+    SumOrAverage,            !- Aggregation Type for Variable or Meter 13
+    Thing 3,                 !- Variable or Meter 14 Name
+    SumOrAverageDuringHoursShown,  !- Aggregation Type for Variable or Meter 14
+    Thing 0,                 !- Variable or Meter 15 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 15
+    old variable name,       !- Variable or Meter 16 Name
+    ,                        !- Aggregation Type for Variable or Meter 16
+    Name 34,                 !- Variable or Meter 17 Name
+    Name 35,                 !- Aggregation Type for Variable or Meter 17
+    Thing 2,                 !- Variable or Meter 18 Name
+    HoursNonPositive,        !- Aggregation Type for Variable or Meter 18
+    old variable name,       !- Variable or Meter 19 Name
+    ,                        !- Aggregation Type for Variable or Meter 19
+    ,                        !- Variable or Meter 20 Name
+    valuewhenmaximumorminimum,  !- Aggregation Type for Variable or Meter 20
+    Reallocate,              !- Variable or Meter 21 Name
+    MAXIMUMDURINGHOURSSHOWN, !- Aggregation Type for Variable or Meter 21
+    Curve:Quadratic,         !- Variable or Meter 22 Name
+    ,                        !- Aggregation Type for Variable or Meter 22
+    ,                        !- Variable or Meter 23 Name
+    ,                        !- Aggregation Type for Variable or Meter 23
+    Thing 3,                 !- Variable or Meter 24 Name
+    SUMORAVERAGEDURINGHOURSSHOWN,  !- Aggregation Type for Variable or Meter 24
+    Name 50,                 !- Variable or Meter 25 Name
+    ;                        !- Aggregation Type for Variable or Meter 25
+
+  DEMANDMANAGER:VENTILATION,
+    DemandManager:Ventilation 0,  !- Name
+    AirTerminal:SingleDuct:UserDefined,  !- Availability Schedule Name
+    FixedRate,               !- Limit Control
+    6,                       !- Minimum Limit Duration {minutes}
+    ,                        !- Fixed Rate {m3/s}
+    3,                       !- Reduction Ratio
+    881.4795,                !- Limit Step Change
+    RotateOne,               !- Selection Control
+    1.0,                     !- Rotation Duration {minutes}
+    Thing 4;                 !- Controller Outdoor Air 1 Name
+
+  DEMANDMANAGER:VENTILATION,
+    Thing 2,                 !- Name
+    ,                        !- Availability Schedule Name
+    ReductionRatio,          !- Limit Control
+    ,                        !- Minimum Limit Duration {minutes}
+    1.0,                     !- Fixed Rate {m3/s}
+    0.027,                   !- Reduction Ratio
+    1.153,                   !- Limit Step Change
+    All,                     !- Selection Control
+    3,                       !- Rotation Duration {minutes}
+    ,                        !- Controller Outdoor Air 1 Name
+    Thing 2,                 !- Controller Outdoor Air 2 Name
+    ComponentCost:LineItem,  !- Controller Outdoor Air 3 Name
+    Thing 5,                 !- Controller Outdoor Air 4 Name
+    Thing 0,                 !- Controller Outdoor Air 5 Name
+    Name 14,                 !- Controller Outdoor Air 6 Name
+    ,                        !- Controller Outdoor Air 7 Name
+    .rvi,                    !- Controller Outdoor Air 8 Name
+    FixedRunTime,            !- Controller Outdoor Air 9 Name
+    ;                        !- Controller Outdoor Air 10 Name
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Thing 1,                 !- Key Value
+    Thing 3,                 !- Variable Name
+    ,                        !- Interval Start
+    1.652,                   !- Interval Size
+    1.0,                     !- Interval Count
+    Thing 3,                 !- Schedule Name
+    energy;                  !- Variable Type
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Thing 2,                 !- Key Value
+    Thing 3,                 !- Variable Name
+    ,                        !- Interval Start
+    1.042,                   !- Interval Size
+    11,                      !- Interval Count
+    ,                        !- Schedule Name
+    POWER;                   !- Variable Type
+
+  ZoneHVAC:PackagedTerminalHeatPump,
+    Thing 4,                 !- Name
+    old variable name,       !- Availability Schedule Name
+    Name 2,                  !- Air Inlet Node Name
+    Name 3,                  !- Air Outlet Node Name
+    ,                        !- Outdoor Air Mixer Object Type
+    Floor,                   !- Outdoor Air Mixer Name
+    12,                      !- Cooling Supply Air Flow Rate {m3/s}
+    ,                        !- Heating Supply Air Flow Rate {m3/s}
+    4,                       !- No Load Supply Air Flow Rate {m3/s}
+    1.900,                   !- Cooling Outdoor Air Flow Rate {m3/s}
+    1.373,                   !- Heating Outdoor Air Flow Rate {m3/s}
+    0.073,                   !- No Load Outdoor Air Flow Rate {m3/s}
+    Fan:SystemModel,         !- Supply Air Fan Object Type
+    old variable name,       !- Supply Air Fan Name
+    Coil:Heating:DX:VariableSpeed,  !- Heating Coil Object Type
+    Name 15,                 !- Heating Coil Name
+    0.001,                   !- Heating Convergence Tolerance {dimensionless}
+    Coil:Cooling:DX:SingleSpeed,  !- Cooling Coil Object Type
+    Name 19,                 !- Cooling Coil Name
+    0.001,                   !- Cooling Convergence Tolerance {dimensionless}
+    ,                        !- Supplemental Heating Coil Object Type
+    AirflowNetwork:Distribution:Component:Fan,  !- Supplemental Heating Coil Name
+    ,                        !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    1.0,                     !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+    DrawThrough,             !- Fan Placement
+    Thing 5,                 !- Supply Air Fan Operating Mode Schedule Name
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,  !- Availability Manager List Name
+    Thing 1;                 !- Design Specification ZoneHVAC Sizing Object Name
+
+  Output:Meter:Cumulative:MeterFileOnly,Thing 5;
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 1;
+
+! comment ZoneProperty:UserViewFactors:bySurfaceName
+
+  ZoneProperty:UserViewFactors:bySurfaceName,
+    Thing 3,                 !- Zone Name
+    Thing 5,                 !- From Surface 1
+    Thing 1,                 !- To Surface 1
+    -19.8377,                !- View Factor 1
+    old variable name,       !- From Surface 2
+    Coil:Heating:Desuperheater;  !- To Surface 2
+
+! comment ZoneProperty:UserViewFactors:bySurfaceName
+
+  ZONEPROPERTY:USERVIEWFACTORS:BYSURFACENAME,
+    ZoneProperty:UserViewFact 1,  !- Zone Name
+    Thing 3,                 !- From Surface 1
+    UNITARYSYSTEMPERFORMANCE:MULTISPEED,  !- To Surface 1
+    -1,                      !- View Factor 1
+    GroundHeatTransfer:Slab:Materials,  !- From Surface 2
+    Name 5,                  !- To Surface 2
+    ,                        !- View Factor 2
+    Thing 4,                 !- From Surface 3
+    ,                        !- To Surface 3
+    ,                        !- View Factor 3
+    Name 10,                 !- From Surface 4
+    Thing 0,                 !- To Surface 4
+    279.2513,                !- View Factor 4
+    Name 13,                 !- From Surface 5
+    ZoneHVAC:LowTemperatureRadiant:VariableFlow,  !- To Surface 5
+    1,                       !- View Factor 5
+    Name 16,                 !- From Surface 6
+    Thing 5,                 !- To Surface 6
+    0.200,                   !- View Factor 6
+    Name 19,                 !- From Surface 7
+    Thing 3,                 !- To Surface 7
+    ,                        !- View Factor 7
+    ,                        !- From Surface 8
+    Thing 3,                 !- To Surface 8
+    1,                       !- View Factor 8
+    old variable name,       !- From Surface 9
+    Thing 3,                 !- To Surface 9
+    4,                       !- View Factor 9
+    old variable name,       !- From Surface 10
+    Name 29,                 !- To Surface 10
+    autosize,                !- View Factor 10
+    DELETE,                  !- From Surface 11
+    Thing 3,                 !- To Surface 11
+    1.0,                     !- View Factor 11
+    Thing 1,                 !- From Surface 12
+    Name 35,                 !- To Surface 12
+    0,                       !- View Factor 12
+    Site:GroundReflectance,  !- From Surface 13
+    File is already at latest version.  No new diff file made.,  !- To Surface 13
+    ,                        !- View Factor 13
+    ,                        !- From Surface 14
+    Thing 0,                 !- To Surface 14
+    0.0,                     !- View Factor 14
+    ,                        !- From Surface 15
+    Thing 3,                 !- To Surface 15
+    5,                       !- View Factor 15
+    Name 46,                 !- From Surface 16
+    old variable name,       !- To Surface 16
+    645.4535,                !- View Factor 16
+    Name 49,                 !- From Surface 17
+    Name 50,                 !- To Surface 17
+    1.0,                     !- View Factor 17
+    Thing 2,                 !- From Surface 18
+    Thing 5,                 !- To Surface 18
+    1.0,                     !- View Factor 18
+    Thing 3,                 !- From Surface 19
+    Name 56,                 !- To Surface 19
+    ,                        !- View Factor 19
+    Thing 2,                 !- From Surface 20
+    Thing 2;                 !- To Surface 20
+
+  ZONEPROPERTY:USERVIEWFACTORS:BYSURFACENAME,
+    ZoneProperty:UserViewFact 2;  !- Zone Name
+
+! comment Site:SolarAndVisibleSpectrum
+
+  Site:SolarAndVisibleSpectrum,
+    Thing 4,                 !- Name
+    Default,                 !- Spectrum Data Method
+    Thing 0,                 !- Solar Spectrum Data Object Name
+    Thing 0;                 !- Visible Spectrum Data Object Name
+
+  AirflowNetwork:ZoneControl:PressureController,
+    Thing 1,                 !- Name
+    Thing 3,                 !- Control Zone Name
+    ,                        !- Control Object Type
+    OUTPUT:VARIABLE,         !- Control Object Name
+    ,                        !- Pressure Control Availability Schedule Name
+    Thing 2;                 !- Pressure Setpoint Schedule Name
+
+  Output:Variable,Thing 0,Name 1,hourly;
+
+  EXTERNALINTERFACE,
+    FUNCTIONALMOCKUPUNITIMPORT;  !- Name of External Interface
+
+  Output:Table:Annual,
+    Output:Table:Annual 0,   !- Name
+    Name 1,                  !- Filter
+    HVACTemplate:System:Unitary,  !- Schedule Name
+    Thing 2,                 !- Variable or Meter or EMS Variable or Field 1 Name
+    HourInTenBinsZeroToMax,  !- Aggregation Type for Variable or Meter 1
+    1.179,                   !- Digits After Decimal 1
+    ,                        !- Variable or Meter or EMS Variable or Field 2 Name
+    ,                        !- Aggregation Type for Variable or Meter 2
+    2;                       !- Digits After Decimal 2
+
+  ZoneControl:ContaminantController,
+    ZoneControl:ContaminantCo 0,  !- Name
+    Thing 1,                 !- Zone Name
+    Name 2,                  !- Carbon Dioxide Control Availability Schedule Name
+    ,                        !- Carbon Dioxide Setpoint Schedule Name
+    ,                        !- Minimum Carbon Dioxide Concentration Schedule Name
+    ;                        !- Maximum Carbon Dioxide Concentration Schedule Name
+
+  ZoneControl:ContaminantController,
+    Thing 0,                 !- Name
+    old variable name,       !- Zone Name
+    old variable name,       !- Carbon Dioxide Control Availability Schedule Name
+    Thing 2,                 !- Carbon Dioxide Setpoint Schedule Name
+    ,                        !- Minimum Carbon Dioxide Concentration Schedule Name
+    ,                        !- Maximum Carbon Dioxide Concentration Schedule Name
+    old variable name,       !- Generic Contaminant Control Availability Schedule Name
+    old variable name;       !- Generic Contaminant Setpoint Schedule Name
+
+  Output:Variable,*,old variable name,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

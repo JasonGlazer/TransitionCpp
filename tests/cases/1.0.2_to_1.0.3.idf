@@ -1,0 +1,150 @@
+! fuzz 1-0-3 1
+  Version,1.0;
+  ZONE CONTROL:THERMOSTATIC,
+    Thing 2,
+    .rviold",
+    REPORT CUMULATIVE METER,
+    Name 3,
+    Thing 2,
+    ,
+    OnIfHighOutsideAirTemp,
+    SINGLE HEATING COOLING SETPOINT,  !- c
+    .rvi",
+    Single Heating Cooling Setpoint,
+    COIL:Electric:Heating;
+
+  ZONE CONTROL:THERMOSTATIC,
+    ZONE CONTROL:THERMOSTATIC 1,  !- c
+    FluidPropertySaturated,
+    VERSION;  !- c
+
+  ExteriorLights,
+    Thing 2;  !- c
+
+  ExteriorLights,
+    Thing 3,
+    MovableInsulation,
+    1.0;  !- c
+
+  EXTERIORLIGHTS,
+    ExteriorLights 2,
+    SINGLE DUCT:SERIES PIU:REHEAT,
+    1;
+
+  RunPeriod,
+    1.265,
+    423.7900,
+    1.0;
+
+  RunPeriod,
+    100000,
+    0.75,
+    .5,
+    1.0e+05,
+    ,  !- c
+    ,
+    No;  !- c
+
+! comment COOLING LOAD RANGE BASED OPERATION
+  COOLING LOAD RANGE BASED OPERATION,
+    COOLING LOAD RANGE BASED  0,  !- c
+    ,
+    12;
+
+  MATERIAL:WINDOWGASMIXTURE,
+    MATERIAL:WINDOWGASMIXTURE 0,  !- c
+    12,
+    1.0,
+    Xenon,  !- c
+    1.0,
+    Krypton,
+    594.4164,  !- c
+    ,
+    915.8404,
+    Krypton,
+    100000;
+
+  MATERIAL:WINDOWGASMIXTURE,
+    MATERIAL:WINDOWGASMIXTURE 1,
+    ,
+    ,  !- c
+    Name 3,
+    1,
+    Xenon,
+    ;
+
+  MATERIAL:WINDOWGASMIXTURE,
+    MATERIAL:WINDOWGASMIXTURE 2,
+    12,
+    1.0e+05,
+    Name 3,  !- c
+    1.0,
+    Argon,
+    -1,
+    Argon,
+    ,
+    Argon,
+    3;  !- c
+
+  REPORT METER,
+    Report Meter 0;
+
+  Report Meter,
+    Thing 4;  !- c
+
+  REPORT METER,
+    Report Meter 2;
+
+  DAYLIGHTING,
+    DAYLIGHTING 0,
+    'old variable name',
+    1.101,  !- c
+    3,
+    ,
+    1.0,
+    461.5283,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    811.3311,  !- c
+    500,
+    500,  !- c
+    ,  !- c
+    1,
+    0.112,
+    ,
+    1.0,  !- c
+    1.0,
+    ;
+
+  Surface:Shading:Detached:Fixed,
+    Surface:Shading:Detached: 0;  !- c
+
+  Surface:Shading:Detached:Fixed,
+    Thing 5;
+
+! comment Surface:Shading:Detached:Fixed
+  Surface:Shading:Detached:Fixed,
+    Surface:Shading:Detached: 2,
+    Name 1,
+    4,  !- c
+    662.2546,
+    1.0e+05,
+    1.0,
+    1.0,
+    3,
+    110.9768,
+    2;
+
+  Report Variable,*,'old variable name',hourly;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

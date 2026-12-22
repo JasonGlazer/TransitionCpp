@@ -1,0 +1,789 @@
+! fuzz 8-4-0 1
+
+  Version,8.4;
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0, !- Key Value
+    OUTPUT:TABLE:TIMEBINS,   !- Variable Name
+    0,                       !- Interval Start
+    0.255,                   !- Interval Size
+    0.261;                   !- Interval Count
+
+  PlantEquipmentList,
+    Thing 0;                 !- Name
+
+! comment PlantEquipmentList
+
+  PlantEquipmentList,
+    Thing 3,                 !- Name
+    Name 1,                  !- Equipment 1 Object Type
+    Thing 4,                 !- Equipment 1 Name
+    Zone Mixing Receiving Air Mass Flow Rate,  !- Equipment 2 Object Type
+    Zone Exhaust Air Mass Flow Rate,  !- Equipment 2 Name
+    Name 5,                  !- Equipment 3 Object Type
+    Name 6,                  !- Equipment 3 Name
+    Name 7,                  !- Equipment 4 Object Type
+    Name 8,                  !- Equipment 4 Name
+    Thing 1,                 !- Equipment 5 Object Type
+    Zone Supply Air Mass Flow Rate,  !- Equipment 5 Name
+    Name 11,                 !- Equipment 6 Object Type
+    Name 12,                 !- Equipment 6 Name
+    Thing 3,                 !- Equipment 7 Object Type
+    Thing 3,                 !- Equipment 7 Name
+    Curve:Quadratic,         !- Equipment 8 Object Type
+    CurrencyType,            !- Equipment 8 Name
+    ,                        !- Equipment 9 Object Type
+    ,                        !- Equipment 9 Name
+    VERSION,                 !- Equipment 10 Object Type
+    Name 20;                 !- Equipment 10 Name
+
+! comment PlantEquipmentList
+
+  PlantEquipmentList,
+    PlantEquipmentList 2,    !- Name
+    Thing 5,                 !- Equipment 1 Object Type
+    ,                        !- Equipment 1 Name
+    Thing 0,                 !- Equipment 2 Object Type
+    ,                        !- Equipment 2 Name
+    Name 5,                  !- Equipment 3 Object Type
+    Thing 4,                 !- Equipment 3 Name
+    Name 7,                  !- Equipment 4 Object Type
+    Thing 1,                 !- Equipment 4 Name
+    Zone Mixing Receiving Air Mass Flow Rate,  !- Equipment 5 Object Type
+    ,                        !- Equipment 5 Name
+    Thing 0,                 !- Equipment 6 Object Type
+    Regular,                 !- Equipment 6 Name
+    Thing 3,                 !- Equipment 7 Object Type
+    Name 14,                 !- Equipment 7 Name
+    Name 15,                 !- Equipment 8 Object Type
+    Zone Exhaust Air Mass Flow Rate,  !- Equipment 8 Name
+    AirTerminal:SingleDuct:ConstantVolume:FourPipeInduction,  !- Equipment 9 Object Type
+    Thing 4,                 !- Equipment 9 Name
+    Thing 0,                 !- Equipment 10 Object Type
+    Thing 3;                 !- Equipment 10 Name
+
+  WaterHeater:HeatPump:PumpedCondenser,
+    Thing 5,                 !- Name
+    Regular,                 !- Availability Schedule Name
+    ZoneHVAC:RefrigerationChillerSet,  !- Compressor Setpoint Temperature Schedule Name
+    .5,                      !- Dead Band Temperature Difference {deltaC}
+    Forkeq,                  !- Condenser Water Inlet Node Name
+    Thing 4,                 !- Condenser Water Outlet Node Name
+    907.1958,                !- Condenser Water Flow Rate {m3/s}
+    440.9932,                !- Evaporator Air Flow Rate {m3/s}
+    Name 8,                  !- Inlet Air Configuration
+    Thing 2,                 !- Air Inlet Node Name
+    Thing 0,                 !- Air Outlet Node Name
+    Thing 0,                 !- Outdoor Air Node Name
+    Zone Mixing Source Air Mass Flow Rate,  !- Exhaust Air Node Name
+    Thing 3,                 !- Inlet Air Temperature Schedule Name
+    Thing 2,                 !- Inlet Air Humidity Schedule Name
+    Name 15,                 !- Inlet Air Zone Name
+    WATERHEATER:MIXED,       !- Tank Object Type
+    .rviold,                 !- Tank Name
+    Name 18,                 !- Tank Use Side Inlet Node Name
+    Name 19,                 !- Tank Use Side Outlet Node Name
+    COIL:WATERHEATING:AIRTOWATERHEATPUMP:PUMPED,  !- DX Coil Object Type
+    Zone Mixing Source Air Mass Flow Rate,  !- DX Coil Name
+    0,                       !- Minimum Inlet Air Temperature for Compressor Operation {C}
+    ,                        !- Maximum Inlet Air Temperature for Compressor Operation {C}
+    ,                        !- Compressor Location
+    Thing 3,                 !- Compressor Ambient Temperature Schedule Name
+    Fan:OnOff,               !- Fan Object Type
+    Thing 0,                 !- Fan Name
+    BlowThrough,             !- Fan Placement
+    0.666,                   !- On Cycle Parasitic Electric Load {W}
+    ,                        !- Off Cycle Parasitic Electric Load {W}
+    Outdoors,                !- Parasitic Heat Rejection Location
+    Thing 2,                 !- Inlet Air Mixer Node Name
+    Thing 5,                 !- Outlet Air Splitter Node Name
+    Name 33,                 !- Inlet Air Mixer Schedule Name
+    ,                        !- Tank Element Control Logic
+    ;                        !- Control Sensor 1 Height In Stratified Tank {m}
+
+  METER:CUSTOMDECREMENT,
+    Meter:CustomDecrement 0, !- Name
+    ,                        !- Fuel Type
+    Name 2,                  !- Source Meter Name
+    ,                        !- Key Name 1
+    ,                        !- Output Variable or Meter Name 1
+    .rvi,                    !- Key Name 2
+    Output:VariableDictionary,  !- Output Variable or Meter Name 2
+    Thing 5,                 !- Key Name 3
+    Thing 1,                 !- Output Variable or Meter Name 3
+    Thing 4,                 !- Key Name 4
+    Name 10,                 !- Output Variable or Meter Name 4
+    Thing 3,                 !- Key Name 5
+    Thing 1,                 !- Output Variable or Meter Name 5
+    ,                        !- Key Name 6
+    Zone Exhaust Air Mass Flow Rate,  !- Output Variable or Meter Name 6
+    HVACTEMPLATE:PLANT:HOTWATERLOOP,  !- Key Name 7
+    .mvi,                    !- Output Variable or Meter Name 7
+    Zone Air Mass Balance Supply Mass Flow Rate,  !- Key Name 8
+    Zone Mixing Receiving Air Mass Flow Rate,  !- Output Variable or Meter Name 8
+    Thing 2,                 !- Key Name 9
+    Thing 3,                 !- Output Variable or Meter Name 9
+    Zone Air Mass Balance Exhaust Mass Flow Rate,  !- Key Name 10
+    Thing 4,                 !- Output Variable or Meter Name 10
+    Name 23,                 !- Key Name 11
+    File is already at latest version.  No new diff file made.,  !- Output Variable or Meter Name 11
+    Thing 1,                 !- Key Name 12
+    Thing 2,                 !- Output Variable or Meter Name 12
+    Name 27,                 !- Key Name 13
+    ,                        !- Output Variable or Meter Name 13
+    Name 29,                 !- Key Name 14
+    Thing 0,                 !- Output Variable or Meter Name 14
+    Thing 3,                 !- Key Name 15
+    Thing 1,                 !- Output Variable or Meter Name 15
+    ,                        !- Key Name 16
+    ProportionalControlBasedonOccupancySchedule,  !- Output Variable or Meter Name 16
+    Thing 2,                 !- Key Name 17
+    OUTPUT:METER:METERFILEONLY,  !- Output Variable or Meter Name 17
+    Thing 0,                 !- Key Name 18
+    WATERHEATER:STRATIFIED,  !- Output Variable or Meter Name 18
+    Thing 5,                 !- Key Name 19
+    ,                        !- Output Variable or Meter Name 19
+    Name 41,                 !- Key Name 20
+    Name 42,                 !- Output Variable or Meter Name 20
+    Thing 4,                 !- Key Name 21
+    " has the following caution ",  !- Output Variable or Meter Name 21
+    Thing 1,                 !- Key Name 22
+    Zone Mixing Source Air Mass Flow Rate;  !- Output Variable or Meter Name 22
+
+  ZoneAirHeatBalanceAlgorithm,
+    ThirdOrderBackwardDifference;  !- Algorithm
+
+  ZoneAirHeatBalanceAlgorithm,
+    AnalyticalSolution;      !- Algorithm
+
+! comment Output:Meter:MeterFileOnly
+
+  Output:Meter:MeterFileOnly,Output:Meter:MeterFileOnl 0,Environment;
+
+  OUTPUTCONTROL:TABLE:STYLE,
+    CommaAndHTML;            !- Column Separator
+
+! comment Branch
+
+  BRANCH,
+    Branch 1,                !- Name
+    ,                        !- Maximum Flow Rate {m3/s}
+    ,                        !- Pressure Drop Curve Name
+    ,                        !- Component 1 Object Type
+    rvi,                     !- Component 1 Name
+    HVACTEMPLATE:PLANT:MIXEDWATERLOOP,  !- Component 1 Inlet Node Name
+    ENERGYMANAGEMENTSYSTEM:SENSOR,  !- Component 1 Outlet Node Name
+    .rvinew;                 !- Component 1 Branch Control Type
+
+  EvaporativeCooler:Direct:ResearchSpecial,
+    EvaporativeCooler:Direct: 0,  !- Name
+    Name 1,                  !- Availability Schedule Name
+    1.0,                     !- Cooler Design Effectiveness
+    SITE:GROUNDDOMAIN:SLAB,  !- Effectiveness Flow Ratio Modifier Curve Name
+    Autosize,                !- Primary Air Design Flow Rate {m3/s}
+    8,                       !- Recirculating Water Pump Design Power {W}
+    9,                       !- Water Pump Power Sizing Factor {W/(m3/s)}
+    Zone Return Air Mass Flow Rate,  !- Water Pump Power Modifier Curve Name
+    OUTPUT:METER:CUMULATIVE, !- Air Inlet Node Name
+    Thing 1,                 !- Air Outlet Node Name
+    ,                        !- Sensor Node Name
+    Thing 5,                 !- Water Supply Storage Tank Name
+    2,                       !- Drift Loss Fraction
+    10,                      !- Blowdown Concentration Ratio
+    ,                        !- Evaporative Operation Minimum Drybulb Temperature
+    12.,                     !- Evaporative Operation Maximum Limit Wetbulb Temperature
+    0.745;                   !- Evaporative Operation Maximum Limit Drybulb Temperature
+
+  EvaporativeCooler:Direct:ResearchSpecial,
+    Thing 0,                 !- Name
+    ;                        !- Availability Schedule Name
+
+! comment WindowProperty:AirflowControl
+
+  WINDOWPROPERTY:AIRFLOWCONTROL,
+    WindowProperty:AirflowCon 0,  !- Name
+    OutdoorAir,              !- Airflow Source
+    OutdoorAir,              !- Airflow Destination
+    ,                        !- Maximum Flow Rate {m3/s-m}
+    AlwaysOnAtMaximumFlow,   !- Airflow Control Type
+    No,                      !- Airflow Is Scheduled
+    EVAPORATIVECOOLER:DIRECT:RESEARCHSPECIAL;  !- Airflow Multiplier Schedule Name
+
+  CURVE:CUBIC,
+    Thing 4,                 !- Name
+    979.1155,                !- Coefficient1 Constant
+    1.5E-3,                  !- Coefficient2 x
+    1.0,                     !- Coefficient3 x**2
+    1,                       !- Coefficient4 x**3
+    252.3303,                !- Minimum Value of x
+    631.0127,                !- Maximum Value of x
+    0.900,                   !- Minimum Curve Output
+    9,                       !- Maximum Curve Output
+    Temperature,             !- Input Unit Type for X
+    dimensionless;           !- Output Unit Type
+
+  HVACTemplate:Plant:MixedWaterLoop,
+    Thing 4,                 !- Name
+    Thing 2,                 !- Pump Schedule Name
+    Continuous,              !- Pump Control Type
+    USERDEFINED,             !- Operation Scheme Type
+    ,                        !- Equipment Operation Schemes Name
+    Name 5,                  !- High Temperature Setpoint Schedule Name
+    2,                       !- High Temperature Design Setpoint {C}
+    Zone Mass Balance Infiltration Air Mass Flow Rate,  !- Low Temperature Setpoint Schedule Name
+    ,                        !- Low Temperature Design Setpoint {C}
+    CONSTANTFLOW,            !- Water Pump Configuration
+    0.827;                   !- Water Pump Rated Head {Pa}
+
+  GlazedDoor,
+    GlazedDoor 0,            !- Name
+    ,                        !- Construction Name
+    Thing 0,                 !- Building Surface Name
+    Thing 2,                 !- Shading Control Name
+    .rviold",                !- Frame and Divider Name
+    114.7025,                !- Multiplier
+    .5,                      !- Starting X Coordinate {m}
+    0.0,                     !- Starting Z Coordinate {m}
+    .5,                      !- Length {m}
+    204.8446;                !- Height {m}
+
+  ZoneHVAC:EquipmentList,
+    ZoneHVAC:EquipmentList 0,!- Name
+    Name 1,                  !- Zone Equipment 1 Object Type
+    .mvi" ",                 !- Zone Equipment 1 Name
+    ,                        !- Zone Equipment 1 Cooling Sequence
+    1.0,                     !- Zone Equipment 1 Heating or No-Load Sequence
+    ZoneHVAC:Baseboard:Convective:Electric,  !- Zone Equipment 2 Object Type
+    Name 6,                  !- Zone Equipment 2 Name
+    .5,                      !- Zone Equipment 2 Cooling Sequence
+    12.,                     !- Zone Equipment 2 Heating or No-Load Sequence
+    ZoneHVAC:RefrigerationChillerSet,  !- Zone Equipment 3 Object Type
+    Thing 4,                 !- Zone Equipment 3 Name
+    1.0,                     !- Zone Equipment 3 Cooling Sequence
+    ,                        !- Zone Equipment 3 Heating or No-Load Sequence
+    zonehvac:watertoairheatpump,  !- Zone Equipment 4 Object Type
+    Zone Infiltration Air Mass Flow Balance Status,  !- Zone Equipment 4 Name
+    0.485,                   !- Zone Equipment 4 Cooling Sequence
+    837.2545,                !- Zone Equipment 4 Heating or No-Load Sequence
+    zonehvac:airdistributionunit,  !- Zone Equipment 5 Object Type
+    ,                        !- Zone Equipment 5 Name
+    12,                      !- Zone Equipment 5 Cooling Sequence
+    1.0,                     !- Zone Equipment 5 Heating or No-Load Sequence
+    ,                        !- Zone Equipment 6 Object Type
+    Thing 0,                 !- Zone Equipment 6 Name
+    ,                        !- Zone Equipment 6 Cooling Sequence
+    0.117,                   !- Zone Equipment 6 Heating or No-Load Sequence
+    ZONEHVAC:TERMINALUNIT:VARIABLEREFRIGERANTFLOW,  !- Zone Equipment 7 Object Type
+    ,                        !- Zone Equipment 7 Name
+    1.0,                     !- Zone Equipment 7 Cooling Sequence
+    11,                      !- Zone Equipment 7 Heating or No-Load Sequence
+    ZoneHVAC:LowTemperatureRadiant:Electric,  !- Zone Equipment 8 Object Type
+    Thing 3,                 !- Zone Equipment 8 Name
+    365.7044,                !- Zone Equipment 8 Cooling Sequence
+    672.1727,                !- Zone Equipment 8 Heating or No-Load Sequence
+    ZoneHVAC:RefrigerationChillerSet,  !- Zone Equipment 9 Object Type
+    Curve:QuadLinear,        !- Zone Equipment 9 Name
+    0.746,                   !- Zone Equipment 9 Cooling Sequence
+    ,                        !- Zone Equipment 9 Heating or No-Load Sequence
+    Name 37,                 !- Zone Equipment 10 Object Type
+    Thing 4,                 !- Zone Equipment 10 Name
+    1.0,                     !- Zone Equipment 10 Cooling Sequence
+    .5,                      !- Zone Equipment 10 Heating or No-Load Sequence
+    Name 41,                 !- Zone Equipment 11 Object Type
+    Zone Mass Balance Infiltration Air Mass Flow Rate,  !- Zone Equipment 11 Name
+    ,                        !- Zone Equipment 11 Cooling Sequence
+    569.8092,                !- Zone Equipment 11 Heating or No-Load Sequence
+    ZoneHVAC:Baseboard:RadiantConvective:Water,  !- Zone Equipment 12 Object Type
+    Zone Mixing Source Air Mass Flow Rate,  !- Zone Equipment 12 Name
+    515.6501,                !- Zone Equipment 12 Cooling Sequence
+    1.106,                   !- Zone Equipment 12 Heating or No-Load Sequence
+    ,                        !- Zone Equipment 13 Object Type
+    .rvi,                    !- Zone Equipment 13 Name
+    1,                       !- Zone Equipment 13 Cooling Sequence
+    1.0,                     !- Zone Equipment 13 Heating or No-Load Sequence
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,  !- Zone Equipment 14 Object Type
+    MATERIAL,                !- Zone Equipment 14 Name
+    5,                       !- Zone Equipment 14 Cooling Sequence
+    8,                       !- Zone Equipment 14 Heating or No-Load Sequence
+    ,                        !- Zone Equipment 15 Object Type
+    Thing 1,                 !- Zone Equipment 15 Name
+    0.234;                   !- Zone Equipment 15 Cooling Sequence
+
+  Site:SpectrumData,
+    Site:SpectrumData 0,     !- Name
+    Solar,                   !- Spectrum Data Type
+    4,                       !- Wavelength {micron}
+    0.906,                   !- Spectrum
+    642.4777,                !- Wavelength {micron}
+    ,                        !- Spectrum
+    717.7942,                !- Wavelength {micron}
+    ,                        !- Spectrum
+    1.0e+05,                 !- <none>
+    ,                        !- <none>
+    1.5E-3,                  !- <none>
+    ,                        !- <none>
+    1.0,                     !- <none>
+    ,                        !- <none>
+    0.031,                   !- <none>
+    1.0,                     !- <none>
+    699.2889,                !- <none>
+    397.9971,                !- <none>
+    .5,                      !- <none>
+    12.,                     !- <none>
+    .5,                      !- <none>
+    797.5053,                !- <none>
+    2,                       !- <none>
+    1.0,                     !- <none>
+    1.066,                   !- <none>
+    1.0,                     !- <none>
+    1.499,                   !- <none>
+    0.113,                   !- <none>
+    80.5620;                 !- <none>
+
+  Site:SpectrumData,
+    Thing 5,                 !- Name
+    Name 1,                  !- Spectrum Data Type
+    1.0,                     !- Wavelength {micron}
+    466.7578,                !- Spectrum
+    ,                        !- Wavelength {micron}
+    608.9019,                !- Spectrum
+    9,                       !- Wavelength {micron}
+    1.789,                   !- Spectrum
+    12.,                     !- <none>
+    11,                      !- <none>
+    1.0,                     !- <none>
+    11,                      !- <none>
+    1.0,                     !- <none>
+    1,                       !- <none>
+    autosize,                !- <none>
+    100000,                  !- <none>
+    autosize,                !- <none>
+    1,                       !- <none>
+    1.0,                     !- <none>
+    7,                       !- <none>
+    ,                        !- <none>
+    autosize,                !- <none>
+    .5,                      !- <none>
+    ,                        !- <none>
+    1.0e+05,                 !- <none>
+    ,                        !- <none>
+    ,                        !- <none>
+    1.392,                   !- <none>
+    6,                       !- <none>
+    1.0,                     !- <none>
+    569.1283,                !- <none>
+    0,                       !- <none>
+    0.75,                    !- <none>
+    -1,                      !- <none>
+    6,                       !- <none>
+    117.6956,                !- <none>
+    ,                        !- <none>
+    0.0,                     !- <none>
+    1.0,                     !- <none>
+    100000,                  !- <none>
+    0,                       !- <none>
+    ,                        !- <none>
+    1,                       !- <none>
+    1.5E-3,                  !- <none>
+    875.0585,                !- <none>
+    1.0,                     !- <none>
+    -1,                      !- <none>
+    1.093,                   !- <none>
+    11,                      !- <none>
+    842.9437,                !- <none>
+    0.614,                   !- <none>
+    9,                       !- <none>
+    2,                       !- <none>
+    1.231,                   !- <none>
+    766.4480,                !- <none>
+    3,                       !- <none>
+    0.389,                   !- <none>
+    0.858,                   !- <none>
+    1.0e+05,                 !- <none>
+    0.480;                   !- <none>
+
+  PlantEquipmentOperation:OutdoorRelativeHumidity,
+    PlantEquipmentOperation:O 0,  !- Name
+    12.,                     !- Relative Humidity Range 1 Lower Limit {percent}
+    1.328,                   !- Relative Humidity Range 1 Upper Limit {percent}
+    ,                        !- Range 1 Equipment List Name
+    48.8810,                 !- Relative Humidity Range 2 Lower Limit {percent}
+    0.75,                    !- Relative Humidity Range 2 Upper Limit {percent}
+    ,                        !- Range 2 Equipment List Name
+    1.0,                     !- Relative Humidity Range 3 Lower Limit {percent}
+    12.,                     !- Relative Humidity Range 3 Upper Limit {percent}
+    Thing 5,                 !- Range 3 Equipment List Name
+    ,                        !- Relative Humidity Range 4 Lower Limit {percent}
+    ,                        !- Relative Humidity Range 4 Upper Limit {percent}
+    SolarCollectorPerformance:FlatPlate,  !- Range 4 Equipment List Name
+    2;                       !- Relative Humidity Range 5 Lower Limit {percent}
+
+  PlantEquipmentOperation:OutdoorRelativeHumidity,
+    Thing 0,                 !- Name
+    1.0,                     !- Relative Humidity Range 1 Lower Limit {percent}
+    6,                       !- Relative Humidity Range 1 Upper Limit {percent}
+    ;                        !- Range 1 Equipment List Name
+
+! comment ZoneCrossMixing
+
+  ZoneCrossMixing,
+    Thing 1,                 !- Name
+    .mvinew,                 !- Zone Name
+    Thing 1,                 !- Schedule Name
+    AirChanges/Hour,         !- Design Flow Rate Calculation Method
+    1.0,                     !- Design Flow Rate {m3/s}
+    712.9082,                !- Flow Rate per Zone Floor Area {m3/s-m2}
+    1.775,                   !- Flow Rate per Person {m3/s-person}
+    912.2487,                !- Air Changes per Hour {1/hr}
+    ;                        !- Source Zone Name
+
+  OUTPUT:METER:CUMULATIVE,Thing 5,Timestep;
+
+  OUTPUT:METER:CUMULATIVE:METERFILEONLY,Thing 0,Daily;
+
+  OUTPUT:METER:CUMULATIVE:METERFILEONLY,Output:Meter:Cumulative:M 1,Timestep;
+
+  CoilSystem:Cooling:Water:HeatExchangerAssisted,
+    Thing 2,                 !- Name
+    ,                        !- Heat Exchanger Object Type
+    Name 2,                  !- Heat Exchanger Name
+    Coil:Cooling:Water,      !- Cooling Coil Object Type
+    Name 4;                  !- Cooling Coil Name
+
+! comment CoilSystem:Cooling:Water:HeatExchangerAssisted
+
+  CoilSystem:Cooling:Water:HeatExchangerAssisted,
+    Thing 0,                 !- Name
+    heatexchanger:airtoair:flatplate,  !- Heat Exchanger Object Type
+    Name 2,                  !- Heat Exchanger Name
+    Coil:Cooling:Water,      !- Cooling Coil Object Type
+    Thing 3;                 !- Cooling Coil Name
+
+  CoilSystem:Cooling:Water:HeatExchangerAssisted,
+    CoilSystem:Cooling:Water: 2,  !- Name
+    ,                        !- Heat Exchanger Object Type
+    ,                        !- Heat Exchanger Name
+    ,                        !- Cooling Coil Object Type
+    ;                        !- Cooling Coil Name
+
+! comment Site:GroundDomain:Basement
+
+  Site:GroundDomain:Basement,
+    Site:GroundDomain:Basemen 0,  !- Name
+    100000,                  !- Ground Domain Depth {m}
+    1.0,                     !- Aspect Ratio
+    0.413,                   !- Perimeter Offset {m}
+    ,                        !- Soil Thermal Conductivity {W/m-K}
+    12,                      !- Soil Density {kg/m3}
+    999.1904,                !- Soil Specific Heat {J/kg-K}
+    6,                       !- Soil Moisture Content Volume Fraction {percent}
+    50,                      !- Soil Moisture Content Volume Fraction at Saturation {percent}
+    Site:GroundTemperature:Undisturbed:KusudaAchenbach,  !- Undisturbed Ground Temperature Model Type
+    KATemp 1,                !- Undisturbed Ground Temperature Model Name
+    1.224,                   !- Evapotranspiration Ground Cover Parameter
+    Coil:Heating:Gas,        !- Basement Floor Boundary Condition Model Name
+    No,                      !- Horizontal Insulation
+    Zone Supply Air Mass Flow Rate,  !- Horizontal Insulation Material Name
+    Perimeter,               !- Horizontal Insulation Extents
+    12.,                     !- Perimeter Horizontal Insulation Width {m}
+    2,                       !- Basement Wall Depth {m}
+    .rvi,                    !- Basement Wall Boundary Condition Model Name
+    YES,                     !- Vertical Insulation
+    .rvi,                    !- Basement Wall Vertical Insulation Material Name
+    ,                        !- Vertical Insulation Depth {m}
+    Hourly,                  !- Simulation Timestep
+    4;                       !- Mesh Density Parameter
+
+  Site:GroundTemperature:Undisturbed:KusudaAchenbach,
+    KATemp 1,                !- Name
+    ,                        !- Soil Thermal Conductivity {W/m-K}
+    12,                      !- Soil Density {kg/m3}
+    999.1904,                !- Soil Specific Heat {J/kg-K}
+    0,                       !- Average Soil Surface Temperature {C}
+    ,                        !- Average Amplitude of Surface Temperature {deltaC}
+    453.1769;                !- Phase Shift of Minimum Surface Temperature {days}
+
+  Site:GroundDomain:Basement,
+    Thing 1,                 !- Name
+    ,                        !- Ground Domain Depth {m}
+    237.3660,                !- Aspect Ratio
+    1.0,                     !- Perimeter Offset {m}
+    731.1031,                !- Soil Thermal Conductivity {W/m-K}
+    1.0,                     !- Soil Density {kg/m3}
+    1.0,                     !- Soil Specific Heat {J/kg-K}
+    1.0,                     !- Soil Moisture Content Volume Fraction {percent}
+    100000,                  !- Soil Moisture Content Volume Fraction at Saturation {percent}
+    Site:GroundTemperature:Undisturbed:KusudaAchenbach,  !- Undisturbed Ground Temperature Model Type
+    KATemp 2,                !- Undisturbed Ground Temperature Model Name
+    476.2367,                !- Evapotranspiration Ground Cover Parameter
+    Zone Mixing Source Air Mass Flow Rate,  !- Basement Floor Boundary Condition Model Name
+    Yes,                     !- Horizontal Insulation
+    Thing 2,                 !- Horizontal Insulation Material Name
+    Perimeter,               !- Horizontal Insulation Extents
+    ,                        !- Perimeter Horizontal Insulation Width {m}
+    ,                        !- Basement Wall Depth {m}
+    ,                        !- Basement Wall Boundary Condition Model Name
+    No,                      !- Vertical Insulation
+    .rvi" ",                 !- Basement Wall Vertical Insulation Material Name
+    0.325,                   !- Vertical Insulation Depth {m}
+    Hourly,                  !- Simulation Timestep
+    ;                        !- Mesh Density Parameter
+
+  Site:GroundTemperature:Undisturbed:KusudaAchenbach,
+    KATemp 2,                !- Name
+    731.1031,                !- Soil Thermal Conductivity {W/m-K}
+    1.0,                     !- Soil Density {kg/m3}
+    1.0,                     !- Soil Specific Heat {J/kg-K}
+    1.845,                   !- Average Soil Surface Temperature {C}
+    1.261,                   !- Average Amplitude of Surface Temperature {deltaC}
+    ;                        !- Phase Shift of Minimum Surface Temperature {days}
+
+  GROUNDHEATEXCHANGER:HORIZONTALTRENCH,
+    GroundHeatExchanger:Horiz 0,  !- Name
+    Name 1,                  !- Inlet Node Name
+    .rvi,                    !- Outlet Node Name
+    0.75,                    !- Design Flow Rate {m3/s}
+    0.566,                   !- Trench Length in Pipe Axial Direction {m}
+    1.715,                   !- Number of Trenches
+    1.0,                     !- Horizontal Spacing Between Pipes {m}
+    572.4518,                !- Pipe Inner Diameter {m}
+    ,                        !- Pipe Outer Diameter {m}
+    12,                      !- Burial Depth {m}
+    1.0,                     !- Soil Thermal Conductivity {W/m-K}
+    1.0,                     !- Soil Density {kg/m3}
+    9,                       !- Soil Specific Heat {J/kg-K}
+    0.3895,                  !- Pipe Thermal Conductivity {W/m-K}
+    1.0e+05,                 !- Pipe Density {kg/m3}
+    2405,                    !- Pipe Specific Heat {J/kg-K}
+    30,                      !- Soil Moisture Content Percent {percent}
+    1.0,                     !- Soil Moisture Content Percent at Saturation {percent}
+    Site:GroundTemperature:Undisturbed:KusudaAchenbach,  !- Undisturbed Ground Temperature Model Type
+    KATemp 3,                !- Undisturbed Ground Temperature Model Name
+    100000;                  !- Evapotranspiration Ground Cover Parameter
+
+  Site:GroundTemperature:Undisturbed:KusudaAchenbach,
+    KATemp 3,                !- Name
+    1.0,                     !- Soil Thermal Conductivity {W/m-K}
+    1.0,                     !- Soil Density {kg/m3}
+    9,                       !- Soil Specific Heat {J/kg-K}
+    1.0,                     !- Average Soil Surface Temperature {C}
+    0.0,                     !- Average Amplitude of Surface Temperature {deltaC}
+    35.1155;                 !- Phase Shift of Minimum Surface Temperature {days}
+
+  HVACTemplate:Plant:HotWaterLoop,
+    Thing 1,                 !- Name
+    Thing 3,                 !- Pump Schedule Name
+    Intermittent,            !- Pump Control Type
+    default,                 !- Hot Water Plant Operation Scheme Type
+    ,                        !- Hot Water Plant Equipment Operation Schemes Name
+    WATERHEATER:STRATIFIED,  !- Hot Water Setpoint Schedule Name
+    826.1364,                !- Hot Water Design Setpoint {C}
+    ConstantFlow,            !- Hot Water Pump Configuration
+    1.0,                     !- Hot Water Pump Rated Head {Pa}
+    ,                        !- Hot Water Setpoint Reset Type
+    82.2,                    !- Hot Water Setpoint at Outdoor Dry-Bulb Low {C}
+    3,                       !- Hot Water Reset Outdoor Dry-Bulb Low {C}
+    1.0,                     !- Hot Water Setpoint at Outdoor Dry-Bulb High {C}
+    1.892;                   !- Hot Water Reset Outdoor Dry-Bulb High {C}
+
+! comment HVACTemplate:Plant:HotWaterLoop
+
+  HVACTEMPLATE:PLANT:HOTWATERLOOP,
+    Thing 0,                 !- Name
+    ,                        !- Pump Schedule Name
+    ,                        !- Pump Control Type
+    UserDefined,             !- Hot Water Plant Operation Scheme Type
+    LifeCycleCost:RecurringCosts,  !- Hot Water Plant Equipment Operation Schemes Name
+    .mvinew,                 !- Hot Water Setpoint Schedule Name
+    589.4922,                !- Hot Water Design Setpoint {C}
+    ConstantFlow,            !- Hot Water Pump Configuration
+    1.0,                     !- Hot Water Pump Rated Head {Pa}
+    ,                        !- Hot Water Setpoint Reset Type
+    154.2716,                !- Hot Water Setpoint at Outdoor Dry-Bulb Low {C}
+    1,                       !- Hot Water Reset Outdoor Dry-Bulb Low {C}
+    65.6,                    !- Hot Water Setpoint at Outdoor Dry-Bulb High {C}
+    10.0,                    !- Hot Water Reset Outdoor Dry-Bulb High {C}
+    SinglePump,              !- Hot Water Pump Type
+    Yes,                     !- Supply Side Bypass Pipe
+    Yes,                     !- Demand Side Bypass Pipe
+    Water,                   !- Fluid Type
+    1.875,                   !- Loop Design Delta Temperature {deltaC}
+    1.0,                     !- Maximum Outdoor Dry Bulb Temperature {C}
+    Optimal;                 !- Load Distribution Scheme
+
+  Output:Meter,Output:Meter 0,Hourly;
+
+  Output:Meter,Output:Meter 1;
+
+  Output:Meter,Output:Meter 2;
+
+  RoomAirSettings:UnderFloorAirDistributionInterior,
+    Thing 1,                 !- Zone Name
+    2,                       !- Number of Diffusers
+    1.0,                     !- Power per Plume {W}
+    183.4085,                !- Design Effective Area of Diffuser {m2}
+    ,                        !- Diffuser Slot Angle from Vertical {deg}
+    1.0,                     !- Thermostat Height {m}
+    ,                        !- Comfort Height {m}
+    1.0,                     !- Temperature Difference Threshold for Reporting {deltaC}
+    Custom,                  !- Floor Diffuser Type
+    0.692,                   !- Transition Height {m}
+    0.0,                     !- Coefficient A
+    1.003,                   !- Coefficient B
+    autosize,                !- Coefficient C
+    ,                        !- Coefficient D
+    .5;                      !- Coefficient E
+
+  HeatExchanger:AirToAir:FlatPlate,
+    Thing 3,                 !- Name
+    ,                        !- Availability Schedule Name
+    CROSSFLOWBOTHUNMIXED,    !- Flow Arrangement Type
+    Yes,                     !- Economizer Lockout
+    1.0e+05,                 !- Ratio of Supply to Secondary hA Values
+    0,                       !- Nominal Supply Air Flow Rate {m3/s}
+    -1,                      !- Nominal Supply Air Inlet Temperature {C}
+    12.,                     !- Nominal Supply Air Outlet Temperature {C}
+    10,                      !- Nominal Secondary Air Flow Rate {m3/s}
+    0.0,                     !- Nominal Secondary Air Inlet Temperature {C}
+    0.75,                    !- Nominal Electric Power {W}
+    Report Variable Dictionary,  !- Supply Air Inlet Node Name
+    Name 12,                 !- Supply Air Outlet Node Name
+    Name 13,                 !- Secondary Air Inlet Node Name
+    old variable name;       !- Secondary Air Outlet Node Name
+
+  SCHEDULE:YEAR,
+    Thing 3,                 !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    Thing 2,                 !- Schedule:Week Name 1
+    554.9996,                !- Start Month 1
+    1.0,                     !- Start Day 1
+    440.8705,                !- End Month 1
+    770.7903;                !- End Day 1
+
+  Schedule:Year,
+    Schedule:Year 1,         !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    Thing 0,                 !- Schedule:Week Name 1
+    1.5E-3,                  !- Start Month 1
+    10,                      !- Start Day 1
+    0.617,                   !- End Month 1
+    4.4777,                  !- End Day 1
+    Name 7,                  !- Schedule:Week Name 2
+    ,                        !- Start Month 2
+    ,                        !- Start Day 2
+    ,                        !- End Month 2
+    0,                       !- End Day 2
+    Thing 1,                 !- Schedule:Week Name 3
+    -1,                      !- Start Month 3
+    3,                       !- Start Day 3
+    12,                      !- End Month 3
+    ,                        !- End Day 3
+    Thing 4,                 !- Schedule:Week Name 4
+    0.75,                    !- Start Month 4
+    ,                        !- Start Day 4
+    7,                       !- End Month 4
+    ,                        !- End Day 4
+    MATERIAL;                !- Schedule:Week Name 5
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,  !- Name
+    538.3678,                !- Digits After Decimal
+    Name 2,                  !- Variable or Meter 1 Name
+    Name 3,                  !- Aggregation Type for Variable or Meter 1
+    Name 4,                  !- Variable or Meter 2 Name
+    ,                        !- Aggregation Type for Variable or Meter 2
+    ,                        !- Variable or Meter 3 Name
+    ;                        !- Aggregation Type for Variable or Meter 3
+
+  Output:Table:Monthly,
+    Thing 5,                 !- Name
+    12.,                     !- Digits After Decimal
+    Name 2,                  !- Variable or Meter 1 Name
+    MinimumDuringHoursShown, !- Aggregation Type for Variable or Meter 1
+    Name 4,                  !- Variable or Meter 2 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 2
+    Name 6,                  !- Variable or Meter 3 Name
+    HoursNonZero;            !- Aggregation Type for Variable or Meter 3
+
+  Output:Table:Monthly,
+    Thing 5,                 !- Name
+    882.5227,                !- Digits After Decimal
+    Thing 1,                 !- Variable or Meter 1 Name
+    ,                        !- Aggregation Type for Variable or Meter 1
+    Thing 0,                 !- Variable or Meter 2 Name
+    HoursNonPositive,        !- Aggregation Type for Variable or Meter 2
+    ,                        !- Variable or Meter 3 Name
+    ;                        !- Aggregation Type for Variable or Meter 3
+
+  Output:Variable,abc,old variable name,hourly;
+
+  Output:Variable,*,Zone Air Mass Balance Infiltration Mass Flow Rate,RunPeriod;
+
+  Output:Variable,Thing 1,Zone Air Mass Balance Supply Mass Flow Rate,hourly;
+
+  Output:Variable,abc,Zone Air Mass Balance Mixing Receiving Mass Flow Rate,RunPeriod;
+
+  Output:Variable,abc,Zone Air Mass Balance Mixing Source Mass Flow Rate,hourly;
+
+  Output:Variable,Thing 1,Zone Air Mass Balance Infiltration Status,hourly;
+
+  Output:Variable,*,Zone Air Mass Balance Return Mass Flow Rate,hourly;
+
+  Output:Variable,*,Zone Air Mass Balance Exhaust Mass Flow Rate,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

@@ -1,0 +1,285 @@
+! fuzz 1-2-1 2
+
+  Version,
+    1.2.1;                   !- Version Identifier
+
+  BUILDING,
+    BUILDING 0,              !- Building Name
+    1.0,                     !- North Axis {deg}
+    Suburbs,                 !- Terrain
+    0.449,                   !- Loads Convergence Tolerance Value {W}
+    3,                       !- Temperature Convergence Tolerance Value {deltaC}
+    FullExterior,            !- Solar Distribution
+    0.879;                   !- Maximum Number of Warmup Days
+
+! comment BUILDING
+
+  BUILDING,
+    Thing 3,                 !- Building Name
+    0.0,                     !- North Axis {deg}
+    Ocean,                   !- Terrain
+    1.0e+05,                 !- Loads Convergence Tolerance Value {W}
+    .4,                      !- Temperature Convergence Tolerance Value {deltaC}
+    MinimalShadowing,        !- Solar Distribution
+    ;                        !- Maximum Number of Warmup Days
+
+  BUILDING,
+    Thing 5,                 !- Building Name
+    0.0,                     !- North Axis {deg}
+    Suburbs,                 !- Terrain
+    1.0,                     !- Loads Convergence Tolerance Value {W}
+    1.944,                   !- Temperature Convergence Tolerance Value {deltaC}
+    MinimalShadowing,        !- Solar Distribution
+    1.628;                   !- Maximum Number of Warmup Days
+
+! comment COMIS STANDARD CONDITIONS FOR CRACK DATA
+
+  COMIS STANDARD CONDITIONS FOR CRACK DATA,
+    0.562,                   !- Standard temperature for crack data {C}
+    1.0,                     !- Standard barometric pressure for crack data {kPa}
+    1.330;                   !- Standard humidity ratio for crack data {g/kg}
+
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    SET POINT MANAGER:SINGLE  0,  !- Name
+    ,                        !- Control variable
+    ,                        !- Schedule name
+    Name 3,                  !- Name of the set point Node or Node List
+    Name 4;                  !- Control zone air node name
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 0;  !- Meter_Name
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 1,  !- Meter_Name
+    TIMESTEP;                !- Reporting_Frequency
+
+  HEATPUMP:WATERTOWATER COOLING,
+    Thing 3,                 !- Water to Water Heat Pump Name
+    Name 1,                  !- Source Side Inlet Node
+    ,                        !- Source Side Outlet Node
+    GENERATOR:COMBUSTION TURBINE,  !- Load Side Inlet Node
+    ,                        !- Load Side Outlet Node
+    1.5E-3,                  !- COP
+    217.6941,                !- Nominal Capacity {W}
+    ,                        !- Min PLR
+    0,                       !- Max PLR
+    0.489,                   !- optimum PLR
+    1,                       !- Load side Volumetric Flow Rate {m3/s}
+    ,                        !- Source Side Volumetric Flow Rate {m3/s}
+    1.0,                     !- Load side Heat Transfer Coefficient {W/K}
+    917.7496,                !- Source Side Heat Transfer Coefficient {W/K}
+    0,                       !- Piston Displacement {m3/s}
+    0,                       !- Compressor Clearance Factor %
+    .5,                      !- Compressor Suction And Discharge Pressure Drop {Pa}
+    9,                       !- Superheating {C}
+    ,                        !- Constant Part Of Electro Mechanical Power Losses {W}
+    ,                        !- Loss Factor
+    1.0,                     !- High Pressure Cut off {Pa}
+    -60.8416,                !- LowPressure Cut off {Pa}
+    0.75;                    !- Heat pump unit's cycle time {hr}
+
+! comment CONTROLLER:SIMPLE
+
+  CONTROLLER:SIMPLE,
+    Thing 1,                 !- Name
+    ,                        !- Control variable
+    REVERSE,                 !- Action
+    FLOW,                    !- Actuator variable
+    Thing 0,                 !- Control_Node
+    Thing 5,                 !- Actuator_Node
+    3,                       !- Controller Convergence Tolerance: delta temp from setpoint temp {deltaC}
+    12,                      !- Max Actuated Flow {m3/s}
+    0;                       !- Min Actuated Flow {m3/s}
+
+  CONTROLLER:SIMPLE,
+    Thing 1,                 !- Name
+    ,                        !- Control variable
+    NORMAL,                  !- Action
+    FLOW,                    !- Actuator variable
+    Name 4,                  !- Control_Node
+    ,                        !- Actuator_Node
+    1.0,                     !- Controller Convergence Tolerance: delta temp from setpoint temp {deltaC}
+    1.0,                     !- Max Actuated Flow {m3/s}
+    1.998;                   !- Min Actuated Flow {m3/s}
+
+  CONTROLLER:SIMPLE,
+    CONTROLLER:SIMPLE 2,     !- Name
+    ,                        !- Control variable
+    ,                        !- Action
+    ,                        !- Actuator variable
+    ,                        !- Control_Node
+    ,                        !- Actuator_Node
+    ,                        !- Controller Convergence Tolerance: delta temp from setpoint temp {deltaC}
+    ,                        !- Max Actuated Flow {m3/s}
+    ;                        !- Min Actuated Flow {m3/s}
+
+  ZONE SPLITTER,
+    ZONE SPLITTER 0,         !- Splitter Name
+    Thing 4,                 !- Inlet_Node
+    ,                        !- Outlet_Node_1
+    Name 3,                  !- Outlet_Node_2
+    ,                        !- Outlet_Node_3
+    ,                        !- Outlet_Node_4
+    Thing 5,                 !- Outlet_Node_5
+    WATER,                   !- Outlet_Node_6
+    ,                        !- Outlet_Node_7
+    //TRIM(ArgIDFExtension)//,  !- Outlet_Node_8
+    Thing 5,                 !- Outlet_Node_9
+    Thing 0,                 !- Outlet_Node_10
+    .rviold",                !- Outlet_Node_11
+    Thing 4,                 !- Outlet_Node_12
+    COIL:DX:MultiSpeed:CoolingEmpirical,  !- Outlet_Node_13
+    AIR PRIMARY LOOP,        !- Outlet_Node_14
+    Thing 1,                 !- Outlet_Node_15
+    Thing 4,                 !- Outlet_Node_16
+    old variable name,       !- Outlet_Node_17
+    ;                        !- Outlet_Node_18
+
+! comment DESICCANT DEHUMIDIFIER:SOLID
+
+  DESICCANT DEHUMIDIFIER:SOLID,
+    Thing 4,                 !- Name
+    DAYLIGHTING:DElight:Complex Fenestration,  !- Availability Schedule
+    YES,                     !- Process Air Inlet Node
+    old variable name,       !- Process Air Outlet Node
+    ,                        !- Regen Air Inlet Node
+    Thing 5,                 !- Regen Fan Inlet Node
+    leaving humrat:bypass,   !- Control Type
+    1.0,                     !- Leaving Max Humidity Ratio Setpoint
+    1.0,                     !- Nominal Process Air Flow Rate {m3/s}
+    11,                      !- Nominal Process Air Velocity {m/s}
+    -1,                      !- Rotor Power {W}
+    Name 11,                 !- Regen Coil Type
+    ,                        !- Regen Coil Name
+    Name 13,                 !- Regen Fan Type
+    " may need manual change to work.,  !- Regen Fan Name
+    default,                 !- Performance Model
+    Thing 4,                 !- Leaving Dry Bulb fTW Curve
+    ,                        !- Leaving Dry Bulb fV Curve
+    ,                        !- Leaving Humidity Ratio fTW Curve
+    Name 19,                 !- Leaving Humidity Ratio fV Curve
+    CONTROLLED ZONE EQUIP CONFIGURATION,  !- Regen Energy fTW Curve
+    Thing 3,                 !- Regen Energy fV Curve
+    old variable name,       !- Regen Velocity fTW Curve
+    Thing 0,                 !- Regen Velocity fV Curve
+    1.0;                     !- Nominal Regen Temperature {C}
+
+  Report:Table:Monthly,
+    Report:Table:Monthly 0,  !- Name
+    1.934,                   !- DigitsAfterDecimal
+    old variable name,       !- VariableOrMeterName01
+    HoursZero,               !- AggregationType01
+    Thing 5,                 !- VariableOrMeterName02
+    Name 5,                  !- AggregationType02
+    Thing 5,                 !- VariableOrMeterName03
+    HoursNegative,           !- AggregationType03
+    mvi,                     !- VariableOrMeterName04
+    HOURSPOSITIVE,           !- AggregationType04
+    Name 10,                 !- VariableOrMeterName05
+    ,                        !- AggregationType05
+    old variable name,       !- VariableOrMeterName06
+    ValueWhenMaxMin,         !- AggregationType06
+    Thing 2,                 !- VariableOrMeterName07
+    SumOrAverage,            !- AggregationType07
+    ,                        !- VariableOrMeterName08
+    SumOrAverage,            !- AggregationType08
+    Thing 5,                 !- VariableOrMeterName09
+    Name 19,                 !- AggregationType09
+    CONNECTION COMPONENT:PLANTLOOP,  !- VariableOrMeterName10
+    ValueWhenMaxMin,         !- AggregationType10
+    Name 22,                 !- VariableOrMeterName11
+    ,                        !- AggregationType11
+    Name 24,                 !- VariableOrMeterName12
+    hourszero,               !- AggregationType12
+    Name 26,                 !- VariableOrMeterName13
+    SumOrAverage,            !- AggregationType13
+    Thing 1,                 !- VariableOrMeterName14
+    MINIMUM;                 !- AggregationType14
+
+  Report:Table:Monthly,
+    Thing 1,                 !- Name
+    ;                        !- DigitsAfterDecimal
+
+  SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN OFF,
+    SYSTEM AVAILABILITY MANAG 0,  !- Name
+    ,                        !- Sensor Node
+    455.5331;                !- Temperature {C}
+
+  WindowShadingControl,
+    Thing 4,                 !- User Supplied Shading Control Name
+    SwitchableGlazing,       !- Shading Type
+    Name 2,                  !- Name of construction with shading
+    GlareOrHorizontalSolar,  !- Shading Control Type
+    Name 4,                  !- Schedule Name
+    0.822,                   !- SetPoint {W/m2, W or deg C}
+    No,                      !- Shading Control Is Scheduled
+    NO,                      !- Glare Control Is Active
+    COMIS Zone Data,         !- Material Name of Shading Device
+    ScheduledSlatAngle,      !- Type of Slat Angle Control for Blinds
+    Thing 0;                 !- Slat Angle Schedule Name
+
+  WindowShadingControl,
+    Thing 0,                 !- User Supplied Shading Control Name
+    BetweenGlassShade,       !- Shading Type
+    Thing 4,                 !- Name of construction with shading
+    onnight/ondayifcoolingandhighsolaronwindow,  !- Shading Control Type
+    Name 4,                  !- Schedule Name
+    ,                        !- SetPoint {W/m2, W or deg C}
+    No,                      !- Shading Control Is Scheduled
+    No,                      !- Glare Control Is Active
+    Thing 2,                 !- Material Name of Shading Device
+    BlockBeamSolar,          !- Type of Slat Angle Control for Blinds
+    GROUND HEAT EXCHANGER:SURFACE,  !- Slat Angle Schedule Name
+    autosize;                !- SetPoint2 {W/m2 or deg C}
+
+  LIGHTS,
+    Thing 5,                 !- Zone Name
+    Thing 0,                 !- SCHEDULE Name
+    ,                        !- Design Level {W}
+    0,                       !- Return Air Fraction
+    ,                        !- Fraction Radiant
+    46.9321,                 !- Fraction Visible
+    57.8971,                 !- Fraction Replaceable
+    GeneralLights,           !- LightsEndUseKey
+    ,                        !- Return Air Fraction Is Calculated from Plenum Temperature
+    217.0574,                !- Coefficient #1 of Equation for Return Air Fraction vs. Plenum Temperature
+    6;                       !- Coefficient #2 of Equation for Return Air Fraction vs. Plenum Temperature {1/K}
+
+  Report Variable,*,old variable name,RunPeriod;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

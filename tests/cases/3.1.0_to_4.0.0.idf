@@ -1,0 +1,480 @@
+! fuzz 4-0-0 1
+  Version,3.1;
+  OUTPUT:METER,
+    Output:Meter 0,  !- c
+    Hourly;
+
+  WindowProperty:ShadingControl,
+    WindowProperty:ShadingCon 0,  !- c
+    exteriorshade,
+    Thing 2,
+    OnIfHighZoneAirTemperature,
+    CHILLER COMP VOLUMETRIC EFFICIENCY,
+    760.2563,
+    No,
+    No,
+    Thing 5,
+    BlockBeamSolar,
+    BRANCH;
+
+! comment Coil:Heating:WaterToAirHeatPump:EquationFit
+  Coil:Heating:WaterToAirHeatPump:EquationFit,
+    Thing 0,
+    RatedReturnGasTemperature,
+    Thing 2,
+    ... will be listed as comments on the new output file.,
+    Thing 0,
+    1.0e+05,
+    68.8148,
+    0.0,
+    7,  !- c
+    8,
+    autosize,
+    0,
+    9,
+    1.0,
+    1,
+    ,
+    0.323,  !- c
+    1.0,
+    1.5E-3;  !- c
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 3,  !- c
+    ANNUAL;  !- c
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 2;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 0,
+    Hourly;
+
+! comment Generator:FuelCell
+  Generator:FuelCell,
+    Thing 1;
+
+! comment Generator:FuelCell
+  Generator:FuelCell,
+    Thing 0,
+    Name 1;
+
+! comment Coil:Cooling:DX:MultiSpeed
+  COIL:COOLING:DX:MULTISPEED,
+    Thing 0,
+    Name 1,
+    CHILLER REFRIGERANT MASS FLOW RATE,  !- c
+    UF UCSD PLUME POWER FROM WINDOWS,  !- c
+    Name 4,
+    RUNPERIOD,
+    AirCooled,
+    Thing 1,
+    Thing 2,
+    No,
+    ,
+    0.513,
+    11,
+    PROPANEGAS,  !- c
+    0.525,  !- c
+    1.0,
+    1.417,
+    3.0,
+    207.3451,
+    Name 19,
+    WaterHeater:Stratified,
+    mvi,
+    Name 22,
+    Thing 2,
+    1.0,
+    7,
+    6,
+    12,  !- c
+    ,
+    Thing 2,
+    910.3490,
+    6,
+    10,
+    100000,  !- c
+    274.0086,
+    1.216,
+    1.0,  !- c
+    CHILLER COMP VOLUMETRIC FLOW RATE,
+    ElectricLoadCenter:Distribution,
+    Thing 3,
+    Name 40,
+    Name 41,
+    513.0789,
+    12,
+    5,
+    4,
+    1.0,
+    Thing 2,
+    4,
+    1,
+    992.5409,
+    2,
+    0,
+    ,
+    1.101,
+    Thing 3,
+    IDF;
+
+  Coil:Cooling:DX:MultiSpeed,
+    Coil:Cooling:DX:MultiSpee 1,
+    Thing 5,
+    ,
+    Name 3,  !- c
+    CyclingFanAndCompressor,  !- c
+    RatedSubcooling,
+    EvaporativelyCooled,  !- c
+    ,
+    ExteriorShade,
+    yes;
+
+  Coil:Cooling:DX:MultiSpeed,
+    Thing 1,
+    RatedLiquidTemperature,
+    ,
+    Thing 5,
+    ,
+    OUTPUT:VARIABLE,
+    aircooled,
+    Thing 4,  !- c
+    ,
+    No,
+    No,
+    1.0,
+    1.988,
+    NaturalGas,
+    6,
+    1.791,  !- c
+    0.842,
+    -6.9673,
+    812.6846,
+    Thing 0,  !- c
+    Thing 5,
+    ,  !- c
+    WINDOWPROPERTY:SHADINGCONTROL,  !- c
+    Cold Air Damper Position,  !- c
+    ,
+    1.0,
+    1.458,
+    0.422,  !- c
+    0.0,
+    Name 29,
+    701.7791,
+    0.964,
+    .5,  !- c
+    815.7560,
+    ,
+    12.,
+    0.198,
+    Refrigeration:CaseAndWalkInList,
+    Thing 2,
+    Thing 4,
+    Name 40,
+    Thing 0,
+    460.8197,
+    1.0,
+    ,
+    ,
+    8,
+    ,
+    9,  !- c
+    0.673,  !- c
+    0.0,
+    1.5E-3,
+    4,
+    3.0;
+
+  COIL:COOLING:DX:TWOSPEED,
+    Thing 5,
+    Cold Air Damper Position,
+    1.0,
+    ,  !- c
+    1.0,
+    0,  !- c
+    CHILLER COND EFFECTIVENESS,
+    Name 7,
+    Zone Mechanical Ventilation Total Volume of Outside Air,
+    Name 9,
+    OUTPUT:METER:METERFILEONLY,
+    4.0,
+    Coil:Heating:WaterToAirHeatPump:EquationFit,
+    cyclingfanandcompressor,  !- c
+    12.,
+    ,
+    1.903,
+    autosize,
+    Name 18,
+    Name 19,
+    Zone Mechanical Ventilation Volume Flow Rate,
+    EVAPORATIVELYCOOLED,  !- c
+    1.0,
+    100000,
+    307.5269,
+    ,
+    12.,  !- c
+    506.8232;
+
+  COIL:COOLING:DX:TWOSPEED,
+    Coil:Cooling:DX:TwoSpeed 1,
+    Name 1,
+    1.0,
+    100000,
+    ,
+    ,
+    Thing 0,
+    ,
+    Name 8,
+    Name 9,
+    RatedReturnGasTemperature,
+    Thing 4,  !- c
+    Name 12,
+    VariableSpeedFanAndCompressor,
+    1.0,
+    2,
+    1.466,  !- c
+    1.0,
+    Thing 3,
+    Name 19,
+    Name 20,
+    EvaporativelyCooled,
+    0.9;
+
+  Coil:Cooling:DX:TwoSpeed,
+    Coil:Cooling:DX:TwoSpeed 2,
+    Name 1,  !- c
+    5,
+    1,
+    1.0,
+    -1,
+    Thing 1,
+    Name 7,
+    BRANCH,
+    UF UCSD PLUME POWER FROM WINDOWS,
+    DemandManagerAssignmentList,
+    PlantEquipmentList,
+    Thing 0,
+    VARIABLESPEEDFANANDCOMPRESSOR,
+    1.5E-3,  !- c
+    0.200,
+    1.0,
+    296.0160,
+    Thing 5,
+    REFRIGERATION:COMPRESSOR,
+    ChillerHeater:Absorption:DirectFired,  !- c
+    EvaporativelyCooled,  !- c
+    1,
+    -1,
+    1.0,  !- c
+    0.521,
+    .5,
+    3;
+
+  FluidProperties:Concentration,
+    FluidProperties:Concentra 0;
+
+  FluidProperties:Concentration,
+    Thing 3;  !- c
+
+  Coil:Cooling:DX:SingleSpeed,
+    Thing 4,
+    ,
+    1.0,
+    autosize,  !- c
+    1.0,
+    1.353,
+    GlobalGeometryRules,  !- c
+    DETAILS,
+    UF UCSD POWER IN PLUMES,
+    COIL:COOLING:DX:SINGLESPEED,  !- c
+    ,
+    ,
+    ,  !- c
+    ;  !- c
+
+  Curve:Linear,
+    Curve:Linear 0,  !- c
+    ,
+    ,
+    1.121,
+    1.770,  !- c
+    0.307,  !- c
+    1.0;  !- c
+
+  CURVE:LINEAR,
+    Thing 2,  !- c
+    7,
+    ,  !- c
+    238.9697,
+    811.0426,
+    809.9768,
+    ;
+
+! comment Output:Variable
+  Output:Variable,
+    Output:Variable 0;
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 3,
+    CHILLER COND EFFECTIVENESS,
+    Annual,
+    Report Variable Dictionary;  !- c
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0,
+    ExteriorShade,
+    autosize,
+    1.0,
+    187.7296,
+    Hot Air Damper Position;
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1,
+    Name 1,
+    ,  !- c
+    1.0,
+    1,
+    Thing 0;
+
+! comment NodeList
+  NodeList,
+    Thing 2,  !- c
+    Thing 3,
+    Thing 4;
+
+! comment Coil:Heating:DX:MultiSpeed
+  Coil:Heating:DX:MultiSpeed,
+    Thing 5,
+    COIL:HEATING:WATERTOAIRHEATPUMP:EQUATIONFIT,  !- c
+    OUTPUT:TABLE:TIMEBINS,
+    Thing 0,
+    Name 4,
+    1.0,
+    0.0,
+    ,
+    ,
+    338.1300,
+    Resistive,  !- c
+    Timed,
+    1.0,
+    0.0,
+    ,
+    ,
+    1.0,
+    1.511,
+    0.492,
+    8,
+    ExteriorInsulatingShade,
+    Thing 0,
+    Name 22,
+    Damper Position,
+    Thing 3,  !- c
+    0,  !- c
+    Name 26,
+    243.1597,
+    ,
+    1.677,
+    Output:Diagnostics,
+    ,  !- c
+    Name 32,
+    Name 33,
+    Thing 0,  !- c
+    8,
+    OnIfHighHorizontalSolar;
+
+  RunPeriod,
+    233.0831,  !- c
+    1.207,
+    ,
+    1.0e+05,
+    ,
+    No,  !- c
+    Yes,
+    Yes,
+    Yes,  !- c
+    Yes,
+    789.7494;
+
+  RunPeriod,
+    780.8542,
+    1,
+    698.1487,
+    0.552,
+    FRIDAY,  !- c
+    YES,
+    No,
+    Yes,
+    Yes,
+    YES,  !- c
+    1;  !- c
+
+! comment Coil:Heating:DX:SingleSpeed
+  Coil:Heating:DX:SingleSpeed,
+    Coil:Heating:DX:SingleSpe 0,  !- c
+    CHILLER COMP VOLUMETRIC EFFICIENCY,
+    1.0,
+    351.6513;
+
+  Refrigeration:System,
+    Refrigeration:System 0,  !- c
+    ,
+    Thing 1,  !- c
+    UF UCSD PLUME POWER FROM WINDOWS,
+    1.288,
+    Thing 4;
+
+  SETPOINTMANAGER:SCHEDULED,
+    SetpointManager:Scheduled 0;
+
+  Output:Variable,Thing 1,Zone Mechanical Ventilation Volume Flow Rate,hourly;
+  Output:Variable,Thing 1,UF UCSD SUPPLY AIR TEMP,RunPeriod;
+  Output:Variable,,CHILLER REFRIGERANT MASS FLOW RATE [W],timestep;
+  Output:Variable,,Damper Position,timestep;
+  Output:Variable,Thing 1,CHILLER COMP VOLUMETRIC FLOW RATE [W],hourly;
+  Output:Variable,abc,UF UCSD POWER IN PLUMES,hourly;
+  Output:Variable,abc,UF UCSD PLUME POWER FROM WINDOWS,timestep;
+  Output:Variable,,Cold Air Damper Position [W],hourly;
+  Output:Variable,,UF UCSD SYS FLOW RATE [W],timestep;
+  Output:Variable,,Zone Infiltration Volume,hourly;
+  Output:Variable,,Refrigeration System Total Cases Heat Transfer Rate [W],hourly;
+  Output:Variable,*,CHILLER COMP VOLUMETRIC EFFICIENCY,hourly;
+  Output:Variable,*,CHILLER COND EFFECTIVENESS,RunPeriod;
+  Output:Variable,,old variable name,RunPeriod;
+  Output:Variable,*,System Node VolFlowRate,hourly;
+  Output:Variable,abc,View Factor To Outside Shelf [W],hourly;
+  Output:Variable,*,Hot Air Damper Position,timestep;
+  Output:Variable,abc,CHILLER EVAP EFFECTIVENESS,RunPeriod;
+  Output:Variable,*,Zone Mechanical Ventilation Total Volume of Outside Air [W],RunPeriod;
+  Output:Variable,Thing 1,Zone Mechanical Ventilation Total Mass of Outside Air [W],timestep;
+  Output:Variable,*,Zone Ventilation Volume [W],RunPeriod;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

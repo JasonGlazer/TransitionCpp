@@ -1,0 +1,913 @@
+! fuzz 25-2-0 1
+  Version,25.1;
+! comment Foundation:Kiva
+  Foundation:Kiva,
+    Foundation:Kiva 0,
+    784.0551,  !- c
+    Thing 4,
+    10,
+    autosize,
+    GroundHeatTransfer:Basement:Interior,
+    .5,  !- c
+    Thing 3,
+    4,  !- c
+    1.191,
+    Name 10,
+    1.115,
+    0.2,  !- c
+    906.2618,  !- c
+    ,  !- c
+    ,
+    0.805,
+    Hot Water Thermal Storage Temperature Node 9,
+    588.9454,
+    ,  !- c
+    0.804,
+    Site:WaterMainsTemperature,
+    ,
+    762.8137,
+    ,
+    Chilled Water Thermal Storage Final Tank Temperature,
+    autosize,
+    1.723,
+    0.0,
+    Thing 3,
+    -1,
+    0.75,
+    101.7872,
+    Chilled Water Thermal Storage Final Temperature Node 7,
+    1.5E-3,
+    ,
+    0.272,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    0.75,
+    100000,
+    .5,
+    OUTPUT:VARIABLE,
+    -1,
+    autosize,
+    46.6635,
+    Hot Water Thermal Storage Final Temperature Node 7,
+    1,
+    0.75,
+    autosize,
+    Thing 1,
+    ,  !- c
+    0.582,
+    283.0416,  !- c
+    Chilled Water Thermal Storage Source Side Inlet Temperature,
+    351.8155,
+    10,  !- c
+    0.353;
+
+  HVACTemplate:System:VRF,
+    HVACTemplate:System:VRF 0,
+    ".,
+    4,
+    0,
+    674.3026,
+    ,
+    3;
+
+  Output:Meter,
+    Thing 1;
+
+  DemandManagerAssignmentList,
+    Thing 2;
+
+  Curve:RectangularHyperbola2,
+    Curve:RectangularHyperbol 0,
+    8,  !- c
+    11,
+    2,
+    autosize,
+    1.335,
+    4,  !- c
+    1,
+    DIMENSIONLESS;
+
+  Curve:RectangularHyperbola2,
+    Thing 4;
+
+! comment Coil:Cooling:DX:VariableRefrigerantFlow
+  Coil:Cooling:DX:VariableRefrigerantFlow,
+    Coil:Cooling:DX:VariableR 0,
+    Thing 5,
+    393.9629,
+    ,
+    ,
+    OUTPUT:METER,
+    Thing 1,
+    ,
+    VERSION,
+    Thing 0;
+
+  Coil:Cooling:DX:VariableRefrigerantFlow,
+    Coil:Cooling:DX:VariableR 1,
+    Chilled Water Thermal Storage Source Side Inlet Temperature,  !- c
+    3,
+    2,
+    1.0,
+    DELETE,
+    Thing 3,
+    ,
+    ;
+
+  UtilityCost:Charge:Block,
+    Thing 0,  !- c
+    ZoneHVAC:LowTemperatureRadiant:VariableFlow:Design,
+    Thing 5,
+    Summer,  !- c
+    Name 4;
+
+! comment Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit
+  Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit,
+    Thing 4,
+    ,
+    RoomAirSettings:UnderFloorAirDistributionInterior,
+    ;
+
+  COIL:COOLING:WATERTOAIRHEATPUMP:VARIABLESPEEDEQUATIONFIT,
+    Thing 5,
+    Name 1,
+    Hot Water Thermal Storage Temperature Node 4,  !- c
+    COIL:WATERHEATING:AIRTOWATERHEATPUMP:WRAPPED,
+    WindowMaterial:GlazingGroup:Thermochromic,
+    2,
+    12,
+    12,
+    100000,
+    ,
+    5,
+    778.2440,  !- c
+    ,
+    0.518,
+    1.348,
+    ,
+    COIL:HEATING:DX:VARIABLESPEED,
+    100000,
+    82.5142,
+    1.0,
+    1.5E-3,  !- c
+    ,
+    Name 22,
+    ,
+    Thing 4,  !- c
+    ELECTRICLOADCENTER:DISTRIBUTION,  !- c
+    ,
+    AirflowNetwork:Distribution:Component:ConstantPressureDrop,
+    1.059,
+    Hot Water Thermal Storage Use Side Heat Transfer Energy;
+
+  Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit,
+    Thing 2,
+    ,
+    old variable name,
+    Thing 1,  !- c
+    Thing 2,
+    1.0,
+    0.454,
+    1.667,
+    483.7463,  !- c
+    1.828,
+    282.8109,
+    12.,
+    6,
+    4,  !- c
+    ,
+    0,
+    ,
+    939.6394,
+    1.0,
+    1.0,
+    0.697,
+    1.0e+05,
+    Chilled Water Thermal Storage Temperature Node 5,
+    Material:RoofVegetation,  !- c
+    Name 24,  !- c
+    Chilled Water Thermal Storage Temperature Node 7,
+    DEMANDMANAGERASSIGNMENTLIST,
+    ,  !- c
+    .5,  !- c
+    HVACTemplate:System:Unitary;
+
+  METER:CUSTOMDECREMENT,
+    Thing 0,  !- c
+    otherfuel1,
+    Thing 5,
+    Curve:QuadLinear,
+    Thing 5,
+    Name 5,  !- c
+    Name 6,
+    HeatPump:WaterToWater:EquationFit:Cooling,
+    ,
+    Thing 0,
+    Thing 4;
+
+! comment OutputControl:ReportingTolerances
+  OUTPUTCONTROL:REPORTINGTOLERANCES,
+    10,
+    0;  !- c
+
+! comment OutputControl:ReportingTolerances
+  OutputControl:ReportingTolerances,
+    ;  !- c
+
+  OutputControl:ReportingTolerances,
+    0.954;  !- c
+
+  Space,
+    Thing 1,
+    Name 1,
+    1.0,  !- c
+    1.0,  !- c
+    1.523,
+    Thing 4,  !- c
+    Name 6,
+    Name 7,
+    Thing 2;
+
+  SPACE,
+    Thing 0,
+    Hot Water Thermal Storage Final Tank Temperature,
+    415.0276,  !- c
+    3,
+    100000;
+
+  Space,
+    Space 2,
+    METER:CUSTOM,
+    0.015,  !- c
+    1.0,
+    0.695,  !- c
+    ;
+
+  DemandManager:Ventilation,
+    Thing 1,
+    Hot Water Thermal Storage Temperature Node 9,
+    FixedRate,
+    1.0,
+    1.547,
+    ,
+    94.1555,
+    ROTATEONE,  !- c
+    0.75,
+    OUTPUT:METER:CUMULATIVE,  !- c
+    Chilled Water Thermal Storage Final Temperature Node 4,
+    Thing 1;
+
+  Coil:Cooling:DX:VariableSpeed,
+    Thing 3,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Name 2,
+    ,  !- c
+    2,
+    0.0,
+    0,  !- c
+    1,
+    ,
+    2.5,
+    1.0,
+    ,
+    Thing 3,
+    Chilled Water Thermal Storage Temperature Node 10,
+    EvaporativelyCooled,
+    1.0,  !- c
+    .5,
+    Thing 1,
+    ,
+    2,
+    METER:CUSTOMDECREMENT,
+    rvi,  !- c
+    462.4254,
+    2.0,
+    Name 24,
+    ,
+    9,
+    ,
+    ,
+    1.0,
+    934.4,
+    2,  !- c
+    3,
+    Name 33,
+    Thing 5,
+    Thing 3,
+    Thing 0,
+    100000,
+    1.748,  !- c
+    1.0,
+    0.616,
+    230.9949,
+    934.4,
+    4,  !- c
+    1.0,  !- c
+    Name 45,  !- c
+    Thing 1,  !- c
+    Name 47,
+    OUTPUT:METER,
+    0.787,
+    0,
+    -38.8582,  !- c
+    1.0,
+    773.3,
+    ,
+    0.443,
+    0.523,
+    Chilled Water Thermal Storage Temperature Node 8,  !- c
+    Name 58,
+    Thing 1;
+
+  Output:Meter:Cumulative,
+    Thing 0;
+
+  Output:Meter:Cumulative,
+    Thing 3,  !- c
+    Annual;
+
+  Output:Meter:Cumulative,
+    Thing 4,
+    RUNPERIOD;
+
+! comment Coil:WaterHeating:AirToWaterHeatPump:Wrapped
+  Coil:WaterHeating:AirToWaterHeatPump:Wrapped,
+    Coil:WaterHeating:AirToWa 0,  !- c
+    0,
+    1.0,
+    0,  !- c
+    1.336,
+    1.0e+05,
+    1.0,
+    1,
+    No,  !- c
+    Thing 1,  !- c
+    Thing 1,
+    ,
+    Name 12,
+    12.,
+    DryBulbTemperature;
+
+! comment Coil:WaterHeating:AirToWaterHeatPump:Wrapped
+  Coil:WaterHeating:AirToWaterHeatPump:Wrapped,
+    Thing 1,
+    1.186,
+    100000,
+    1.129;  !- c
+
+! comment Coil:Heating:DX:VariableSpeed
+  Coil:Heating:DX:VariableSpeed,
+    Coil:Heating:DX:VariableS 0,  !- c
+    rvi,
+    .mvinew,
+    2,
+    ,
+    3,  !- c
+    100000,
+    Thing 5,
+    Refrigeration:Condenser:EvaporativeCooled,  !- c
+    0,
+    1.0,
+    1.0,  !- c
+    1.0,
+    Thing 2,  !- c
+    10.0,  !- c
+    ReverseCycle,
+    ONDEMAND,  !- c
+    -11.6071,
+    ,
+    1.490,
+    1.5E-3,
+    -1,
+    ,
+    1.995,
+    ... will be listed as comments on the new output file.,
+    Name 25,  !- c
+    Hot Water Thermal Storage Use Side Heat Transfer Energy,
+    Thing 1,
+    9,
+    4,
+    3,
+    773.3,
+    567.9318,
+    AirTerminal:DualDuct:VAV,  !- c
+    GROUNDHEATEXCHANGER:SYSTEM;
+
+  Shading:Overhang:Projection,
+    Shading:Overhang:Projecti 0;  !- c
+
+! comment Shading:Overhang:Projection
+  Shading:Overhang:Projection,
+    Shading:Overhang:Projecti 1,
+    Exterior:Lights,
+    888.3198;
+
+  Shading:Overhang:Projection,
+    Thing 0,
+    OUTPUT:METER:METERFILEONLY;  !- c
+
+  Coil:Cooling:WaterToAirHeatPump:ParameterEstimation,
+    Coil:Cooling:WaterToAirHe 0,
+    scroll,
+    R22,  !- c
+    1,
+    0,
+    1.925,
+    0.0,
+    0.985,
+    759.7149,
+    Thing 0,
+    Name 10,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,
+    Chilled Water Thermal Storage Source Side Outlet Temperature,
+    -98.6768,
+    11,
+    338.4754,
+    1.0,
+    0.0,
+    ,
+    ,
+    1.0,
+    1.0e+05,  !- c
+    7,
+    ,
+    826.3249,  !- c
+    319.8677,
+    0.0,
+    ,
+    1.0,
+    1.728,
+    6;  !- c
+
+  COIL:COOLING:WATERTOAIRHEATPUMP:PARAMETERESTIMATION,
+    Thing 2,
+    Name 1,
+    Hot Water Thermal Storage Final Temperature Node 3,
+    938.2732,
+    2,  !- c
+    439.9380,
+    0.0,
+    1,
+    370.3946,
+    Thing 2,
+    ,
+    OUTPUT:TABLE:MONTHLY,
+    PhotovoltaicPerformance:Sandia,
+    1.0,
+    1.0,
+    0.908,  !- c
+    1.0e+05,
+    1.0,
+    1.0,
+    11,
+    216.5714,
+    0,
+    0.411,
+    1.887,
+    0,
+    1.928,
+    ,  !- c
+    Thing 2,
+    683.8370,
+    1.5E-3,
+    ;  !- c
+
+  Coil:Cooling:WaterToAirHeatPump:ParameterEstimation,
+    Thing 3,
+    Scroll,  !- c
+    Thing 3,
+    1.0,
+    797.6466,
+    ,
+    1.0e+05,
+    750.3613,
+    0.218,
+    Name 9,
+    Thing 5,  !- c
+    ZoneHVAC:RefrigerationChillerSet,
+    Thing 1,
+    autosize,
+    1.101,
+    -1,  !- c
+    0,
+    0.245,
+    679.8424,
+    1.0,
+    0.142,
+    1.5E-3,
+    1.647,
+    0.75,  !- c
+    539.6196,
+    336.5713,  !- c
+    1.161,
+    Thing 2,
+    ,
+    100000,
+    ;
+
+  CondenserEquipmentList,
+    CondenserEquipmentList 0,
+    VERSION,
+    Thing 1,
+    Shading:Overhang:Projection,  !- c
+    Hot Water Thermal Storage Temperature Node 2,
+    Name 5,
+    VERSION,
+    Thing 0,
+    Chilled Water Thermal Storage Temperature Node 10,
+    Thing 5,  !- c
+    Thing 4;
+
+! comment DistrictHeating:Water
+  DISTRICTHEATING:WATER,
+    Thing 3,
+    Thing 4,  !- c
+    Chilled Water Thermal Storage Temperature Node 8,
+    85.7906,
+    ".;
+
+! comment Output:Table:Monthly
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,
+    1.0,
+    Thing 1,  !- c
+    HoursNegative,  !- c
+    SetpointManager:CondenserEnteringReset:Ideal,
+    Name 5,  !- c
+    Thing 4,
+    Maximum,
+    ,
+    Name 9,
+    Name 10,
+    ,
+    Hot Water Thermal Storage Final Temperature Node 8,
+    HoursNonNegative,
+    COIL:WATERHEATING:AIRTOWATERHEATPUMP:PUMPED,
+    MinimumDuringHoursShown,
+    Daylighting:DELight:ComplexFenestration,
+    HOURSNEGATIVE,
+    AirLoopHVAC:ZoneMixer,
+    Name 19,
+    Thing 2,  !- c
+    HoursNonZero,
+    Name 22,
+    SumOrAverage,
+    Processing IDF -- Processing idf objects complete.,  !- c
+    HoursNonZero,
+    Hot Water Thermal Storage Source Side Mass Flow Rate,  !- c
+    Name 27,
+    Hot Water Thermal Storage Temperature Node 4,  !- c
+    HoursNonNegative,
+    Thing 2,
+    ,
+    Name 32,
+    HOURSNONNEGATIVE,
+    VERSION,
+    HOURSZERO,
+    Name 36,
+    ,
+    Thing 0,  !- c
+    Name 39,
+    Name 40,
+    HoursPositive,
+    Thing 0,
+    Name 43,
+    Thing 5,
+    HOURSNONZERO,
+    Hot Water Thermal Storage Final Temperature Node 1,
+    ,  !- c
+    COIL:WATERHEATING:AIRTOWATERHEATPUMP:PUMPED,  !- c
+    HoursNonPositive,  !- c
+    Name 50,
+    sumoraverageduringhoursshown;
+
+  GROUNDHEATEXCHANGER:VERTICAL:SINGLE,
+    GroundHeatExchanger:Verti 0;  !- c
+
+  ZoneHVAC:HybridUnitaryHVAC,
+    Thing 3,
+    Name 1,
+    Name 2,
+    ElectricLoadCenter:Inverter:Simple,
+    Name 4,
+    Name 5,
+    Name 6,  !- c
+    automatic,
+    Chilled Water Thermal Storage Temperature Node 8,  !- c
+    Name 9,
+    Name 10;
+
+! comment SurfaceProperty:LocalEnvironment
+  SurfaceProperty:LocalEnvironment,
+    SurfaceProperty:LocalEnvi 0,
+    Thing 1,  !- c
+    Thing 2;
+
+  SurfaceProperty:LocalEnvironment,
+    SurfaceProperty:LocalEnvi 1,
+    Thing 5,
+    Chilled Water Thermal Storage Temperature Node 10,
+    Name 3,  !- c
+    Name 4,
+    Thing 4;  !- c
+
+  Coil:Cooling:WaterToAirHeatPump:EquationFit,
+    Coil:Cooling:WaterToAirHe 0,
+    COIL:HEATING:WATERTOAIRHEATPUMP:VARIABLESPEEDEQUATIONFIT,
+    ELECTRICLOADCENTER:DISTRIBUTION,  !- c
+    Thing 3;
+
+  GroundHeatExchanger:Vertical:Properties,
+    Thing 2,  !- c
+    1.138,
+    ,
+    1.221,
+    649.3242,
+    3,
+    1.394,
+    849.6608,
+    0.032,
+    1.0,
+    ;
+
+  AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed,
+    Thing 4,
+    AirflowNetwork:Distribution:Component:Fan,
+    Thing 5,
+    Name 3,
+    Name 4,  !- c
+    Fan:ConstantVolume,
+    Zone Opaque Surface Inside Faces Total Conduction Heat Gain Rate,
+    Name 7,
+    Chilled Water Thermal Storage Temperature Node 4,
+    ,
+    mvi,  !- c
+    697.6428,
+    coil:cooling:dx:multispeed,
+    ,
+    Name 14,
+    Thing 1,
+    975.7989,
+    3,
+    ,
+    3,  !- c
+    1.0,
+    ,
+    Hot Water Thermal Storage Source Side Heat Transfer Rate,
+    Hot Water Thermal Storage Final Temperature Node 8,  !- c
+    autosize,
+    1.0,
+    100000,  !- c
+    0.0,
+    ,
+    ,
+    1.0,
+    0.75,
+    10,
+    1.0,
+    ;
+
+  ZoneHVAC:Baseboard:RadiantConvective:Water,
+    ZoneHVAC:Baseboard:Radian 0,  !- c
+    Hot Water Thermal Storage Final Temperature Node 3,
+    Thing 3,
+    <DELETE>,  !- c
+    COIL:HEATING:WATERTOAIRHEATPUMP:EQUATIONFIT,
+    12,
+    9,
+    .5,
+    ;
+
+  ZoneHVAC:Baseboard:RadiantConvective:Water,
+    ZoneHVAC:Baseboard:Radian 1,
+    Thing 2,
+    Thing 2,
+    Hot Water Thermal Storage Temperature Node 1,
+    Name 4,
+    1.0,
+    1.0,
+    0,
+    152.9883,  !- c
+    Thing 2,
+    0.041,  !- c
+    Name 11,
+    ,
+    ,  !- c
+    12,  !- c
+    Name 15,  !- c
+    487.4561,
+    Name 17,
+    7,
+    Name 19,  !- c
+    8,  !- c
+    Thing 2,  !- c
+    5;
+
+! comment GroundHeatTransfer:Slab:MatlProps
+  GroundHeatTransfer:Slab:MatlProps,
+    2300,
+    1200,  !- c
+    1.380,
+    1.0,
+    1.5E-3;
+
+  Coil:WaterHeating:AirToWaterHeatPump:Pumped,
+    Coil:WaterHeating:AirToWa 0,  !- c
+    11,  !- c
+    10,
+    1.0,
+    1.487,
+    1.0,
+    317.7521,
+    -1,
+    401.3524,
+    No,
+    ,
+    No,  !- c
+    0,
+    0.2,
+    SetpointManager:SingleZone:Cooling,
+    WindowMaterial:Drape:EquivalentLayer,
+    Thing 4,
+    GroundHeatExchanger:HorizontalTrench,
+    ,
+    Name 19,  !- c
+    0.249,
+    WetBulbTemperature;
+
+  Coil:WaterHeating:AirToWaterHeatPump:Pumped,
+    Thing 0,
+    1.0,
+    276.3274,
+    4,  !- c
+    1,
+    479.7839,
+    4,  !- c
+    905.6009,
+    7.0002,
+    No,
+    No,
+    ,
+    1.0,  !- c
+    577.7296,
+    Chiller:Electric:ReformulatedEIR,
+    Thing 5,  !- c
+    ,
+    Name 17,
+    1.0,
+    Thing 2,
+    1,
+    WetBulbTemperature;
+
+  Coil:WaterHeating:AirToWaterHeatPump:Pumped,
+    Thing 1,  !- c
+    1.0,
+    3.2,
+    ,  !- c
+    1.5E-3,
+    7,  !- c
+    892.0095,
+    1.0,
+    963.0756,
+    Yes,
+    ,
+    No,
+    1.864,
+    1.424,
+    Chilled Water Thermal Storage Source Side Heat Transfer Energy;
+
+  Foundation:Kiva:Settings,
+    ,
+    257.6275,
+    1.0,
+    863.3196,
+    1.0,
+    1.242,
+    ,
+    GroundWater,
+    2;
+
+  Foundation:Kiva:Settings,
+    1.702;
+
+  Coil:Cooling:Water:DetailedGeometry,
+    Thing 2,
+    Chilled Water Thermal Storage Final Temperature Node 2,
+    ,
+    -1,
+    ,  !- c
+    176.4194;
+
+  Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed,
+    Thing 5,  !- c
+    38.3101,
+    0.0,  !- c
+    11,
+    19.7,
+    1.0,
+    ,
+    0,
+    12,
+    Yes,
+    NO,
+    No,
+    129.5839,
+    ,
+    ... will be listed as comments on the new output file.,
+    File is already at latest version.  No new diff file made.,
+    Thing 5,
+    0.559,
+    ,
+    1,
+    WetBulbTemperature,
+    AirTerminal:SingleDuct:ConstantVolume:FourPipeBeam,  !- c
+    1.5E-3,  !- c
+    1.909,  !- c
+    2,  !- c
+    2,
+    ,
+    1.0,
+    Output:Table:Annual,
+    Thing 5,  !- c
+    ElectricLoadCenter:Storage:Converter,  !- c
+    Thing 5,
+    ,
+    ,
+    1.5E-3,
+    12.,
+    .5,
+    10,
+    1.0,
+    1.5E-3,
+    Thing 1,
+    Name 41,
+    ,  !- c
+    ,
+    Name 44,
+    ,
+    ,
+    1.0,
+    8,  !- c
+    423.5454,
+    1.0,
+    1.0,
+    Chilled Water Thermal Storage Use Side Inlet Temperature,
+    Hot Water Thermal Storage Final Temperature Node 5,
+    Name 54,
+    Chilled Water Thermal Storage Use Side Heat Transfer Rate,  !- c
+    Thing 2,
+    ZoneVentilation:DesignFlowRate,
+    -1,  !- c
+    0.668;
+
+  Output:Variable,Thing 1,Chilled Water Thermal Storage Temperature Node 10,timestep;
+  Output:Variable,Thing 1,Hot Water Thermal Storage Use Side Mass Flow Rate [W],timestep;
+  Output:Variable,,Hot Water Thermal Storage Final Temperature Node 5,RunPeriod;
+  Output:Variable,abc,Hot Water Thermal Storage Temperature Node 1,RunPeriod;
+  Output:Variable,*,Hot Water Thermal Storage Final Temperature Node 7 [W],timestep;
+  Output:Variable,Thing 1,Chilled Water Thermal Storage Final Temperature Node 7,hourly;
+  Output:Variable,Thing 1,Chilled Water Thermal Storage Final Temperature Node 9,timestep;
+  Output:Variable,abc,Hot Water Thermal Storage Temperature Node 6,RunPeriod;
+  Output:Variable,Thing 1,Chilled Water Thermal Storage Temperature Node 5 [W],timestep;
+  Output:Variable,Thing 1,Zone Opaque Surface Inside Faces Total Conduction Heat Gain Energy,RunPeriod;
+  Output:Variable,Thing 1,Hot Water Thermal Storage Final Temperature Node 9,hourly;
+  Output:Variable,,Chilled Water Thermal Storage Final Tank Temperature [W],RunPeriod;
+  Output:Variable,,Chilled Water Thermal Storage Use Side Outlet Temperature [W],timestep;
+  Output:Variable,,Chilled Water Thermal Storage Final Temperature Node 10 [W],timestep;
+  Output:Variable,*,Hot Water Thermal Storage Final Temperature Node 6,hourly;
+  Output:Variable,abc,Zone Opaque Surface Inside Faces Total Conduction Heat Loss Rate,RunPeriod;
+  Output:Variable,abc,Chilled Water Thermal Storage Final Temperature Node 6 [W],timestep;
+  Output:Variable,,Chilled Water Thermal Storage Temperature Node 9,timestep;
+  Output:Variable,,Hot Water Thermal Storage Final Temperature Node 8,timestep;
+  Output:Variable,Thing 1,Hot Water Thermal Storage Final Temperature Node 3,timestep;
+  Output:Variable,*,Hot Water Thermal Storage Temperature Node 9,hourly;
+  Output:Variable,,Hot Water Thermal Storage Source Side Heat Transfer Rate,timestep;
+  Output:Variable,abc,Hot Water Thermal Storage Temperature Node 8,hourly;
+  Output:Variable,,Hot Water Thermal Storage Use Side Heat Transfer Energy,hourly;
+  Output:Variable,abc,Hot Water Thermal Storage Final Temperature Node 1,timestep;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

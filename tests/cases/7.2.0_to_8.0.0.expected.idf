@@ -1,0 +1,1142 @@
+! fuzz 8-0-0 1
+
+  Version,8.0;
+
+  CondenserEquipmentList,
+    Thing 1,                 !- Name
+    Name 1,                  !- Equipment 1 Object Type
+    ZONEHVAC:HIGHTEMPERATURERADIANT,  !- Equipment 1 Name
+    VSAirtoAirHP Cooling Coil Evap Condenser Water Consumption,  !- Equipment 2 Object Type
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Equipment 2 Name
+    Thing 2,                 !- Equipment 3 Object Type
+    NaturalGas,              !- Equipment 3 Name
+    ,                        !- Equipment 4 Object Type
+    ;                        !- Equipment 4 Name
+
+  AirConditioner:VariableRefrigerantFlow,
+    Thing 1,                 !- Heat Pump Name
+    Name 1,                  !- Availability Schedule Name
+    1.0e+05,                 !- Rated Total Cooling Capacity {W}
+    3.3,                     !- Rated Cooling COP {W/W}
+    1.0,                     !- Minimum Outdoor Temperature in Cooling Mode {C}
+    1.0,                     !- Maximum Outdoor Temperature in Cooling Mode {C}
+    DELETE,                  !- Cooling Capacity Ratio Modifier Function of Low Temperature Curve Name
+    Name 7,                  !- Cooling Capacity Ratio Boundary Curve Name
+    CH4 Pollution From Coal, !- Cooling Capacity Ratio Modifier Function of High Temperature Curve Name
+    Thing 0,                 !- Cooling Energy Input Ratio Modifier Function of Low Temperature Curve Name
+    ,                        !- Cooling Energy Input Ratio Boundary Curve Name
+    Thing 1,                 !- Cooling Energy Input Ratio Modifier Function of High Temperature Curve Name
+    Name 12,                 !- Cooling Energy Input Ratio Modifier Function of Low Part-Load Ratio Curve Name
+    VERSION,                 !- Cooling Energy Input Ratio Modifier Function of High Part-Load Ratio Curve Name
+    CO Pollution From Natural Gas,  !- Cooling Combination Ratio Correction Factor Curve Name
+    SHADING:BUILDING:DETAILED,  !- Cooling Part-Load Fraction Correlation Curve Name
+    1.5E-3,                  !- Rated Total Heating Capacity {W}
+    1.144,                   !- Rated Total Heating Capacity Sizing Ratio {W/W}
+    1.0,                     !- Rated Heating COP {W/W}
+    1.039,                   !- Minimum Outdoor Temperature in Heating Mode {C}
+    0.590,                   !- Maximum Outdoor Temperature in Heating Mode {C}
+    AirLoopHVAC Heat Recovery Bypass Status,  !- Heating Capacity Ratio Modifier Function of Low Temperature Curve Name
+    Forkeq,                  !- Heating Capacity Ratio Boundary Curve Name
+    Name 23,                 !- Heating Capacity Ratio Modifier Function of High Temperature Curve Name
+    Name 24,                 !- Heating Energy Input Ratio Modifier Function of Low Temperature Curve Name
+    Thing 0,                 !- Heating Energy Input Ratio Boundary Curve Name
+    Thing 2,                 !- Heating Energy Input Ratio Modifier Function of High Temperature Curve Name
+    DryBulbTemperature,      !- Heating Performance Curve Outdoor Temperature Type
+    8.0,                     !- Heating Energy Input Ratio Modifier Function of Low Part-Load Ratio Curve Name
+    Thing 0,                 !- Heating Energy Input Ratio Modifier Function of High Part-Load Ratio Curve Name
+    Thing 5,                 !- Heating Combination Ratio Correction Factor Curve Name
+    Thing 2,                 !- Heating Part-Load Fraction Correlation Curve Name
+    4,                       !- Minimum Heat Pump Part-Load Ratio
+    Thing 5,                 !- Zone Name for Master Thermostat Location
+    LOADPRIORITY,            !- Master Thermostat Priority Control Type
+    Name 35,                 !- Thermostat Priority Schedule Name
+    Thing 0,                 !- Zone Terminal Unit List Name
+    No,                      !- Heat Pump Waste Heat Recovery
+    12,                      !- Equivalent Piping Length used for Piping Correction Factor in Cooling Mode {m}
+    12,                      !- Vertical Height used for Piping Correction Factor {m}
+    Thing 5,                 !- Piping Correction Factor for Length in Cooling Mode Curve Name
+    725.2412,                !- Piping Correction Factor for Height in Cooling Mode Coefficient
+    1.5E-3,                  !- Equivalent Piping Length used for Piping Correction Factor in Heating Mode {m}
+    ,                        !- Piping Correction Factor for Length in Heating Mode Curve Name
+    ,                        !- Piping Correction Factor for Height in Heating Mode Coefficient
+    ,                        !- Crankcase Heater Power per Compressor {W}
+    1.0,                     !- Number of Compressors
+    1.0,                     !- Ratio of Compressor Size to Total Compressor Capacity
+    100000,                  !- Maximum Outdoor Dry-bulb Temperature for Crankcase Heater {C}
+    RESISTIVE,               !- Defrost Strategy
+    Timed,                   !- Defrost Control
+    Thing 0,                 !- Defrost Energy Input Ratio Modifier Function of Temperature Curve Name
+    0.330,                   !- Defrost Time Period Fraction
+    0.0,                     !- Resistive Defrost Heater Capacity {W}
+    126.6550,                !- Maximum Outdoor Dry-bulb Temperature for Defrost Operation {C}
+    EvaporativelyCooled,     !- Condenser Type
+    Zone Opaque Surface Inside Face Conduction Loss,  !- Condenser Inlet Node Name
+    ZoneHVAC:FourPipeFanCoil,!- Condenser Outlet Node Name
+    9,                       !- Water Condenser Volume Flow Rate {m3/s}
+    148.9103;                !- Evaporative Condenser Effectiveness {dimensionless}
+
+  SteamEquipment,
+    Thing 4,                 !- Name
+    Name 1,                  !- Zone Name
+    Thing 1,                 !- Schedule Name
+    Watts/Area,              !- Design Level Calculation Method
+    ,                        !- Design Level {W}
+    1.0,                     !- Power per Zone Floor Area {W/m2}
+    -33.3321,                !- Power per Person {W/Person}
+    1.0,                     !- Fraction Latent
+    0.506,                   !- Fraction Radiant
+    755.6977,                !- Fraction Lost
+    ;                        !- End-Use Subcategory
+
+  ZoneGroup,
+    ZoneGroup 0,             !- Name
+    Name 1;                  !- Zone List Name
+
+  ZoneGroup,
+    Thing 3,                 !- Name
+    Time Not Comfortable Summer Or Winter Clothes,  !- Zone List Name
+    1.0;                     !- Zone List Multiplier
+
+  Boiler:HotWater,
+    Thing 5,                 !- Name
+    Name 1,                  !- Fuel Type
+    0.037,                   !- Nominal Capacity {W}
+    12.,                     !- Nominal Thermal Efficiency
+    EnteringBoiler,          !- Efficiency Curve Temperature Evaluation Variable
+    Thing 3,                 !- Normalized Boiler Efficiency Curve Name
+    140.2094,                !- Design Water Outlet Temperature {C}
+    1.463,                   !- Design Water Flow Rate {m3/s}
+    0.0,                     !- Minimum Part Load Ratio
+    1.5E-3,                  !- Maximum Part Load Ratio
+    0.525,                   !- Optimum Part Load Ratio
+    ,                        !- Boiler Water Inlet Node Name
+    PlateFrame,              !- Boiler Water Outlet Node Name
+    0.519,                   !- Water Outlet Upper Temperature Limit {C}
+    ;                        !- Boiler Flow Mode
+
+  Boiler:HotWater,
+    Boiler:HotWater 1,       !- Name
+    Name 1,                  !- Fuel Type
+    3,                       !- Nominal Capacity {W}
+    1,                       !- Nominal Thermal Efficiency
+    LeavingBoiler,           !- Efficiency Curve Temperature Evaluation Variable
+    Thing 0,                 !- Normalized Boiler Efficiency Curve Name
+    1.561,                   !- Design Water Outlet Temperature {C}
+    259.4598,                !- Design Water Flow Rate {m3/s}
+    ,                        !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    0.069,                   !- Optimum Part Load Ratio
+    Name 11,                 !- Boiler Water Inlet Node Name
+    Coil:Cooling:DX:SingleSpeed,  !- Boiler Water Outlet Node Name
+    ,                        !- Water Outlet Upper Temperature Limit {C}
+    ,                        !- Boiler Flow Mode
+    ,                        !- Parasitic Electric Load {W}
+    1.475;                   !- Sizing Factor
+
+  Boiler:HotWater,
+    Boiler:HotWater 2,       !- Name
+    PropaneGas,              !- Fuel Type
+    44.7783,                 !- Nominal Capacity {W}
+    0,                       !- Nominal Thermal Efficiency
+    LeavingBoiler,           !- Efficiency Curve Temperature Evaluation Variable
+    Thing 3,                 !- Normalized Boiler Efficiency Curve Name
+    0.75,                    !- Design Water Outlet Temperature {C}
+    578.4687,                !- Design Water Flow Rate {m3/s}
+    1.0,                     !- Minimum Part Load Ratio
+    658.8681,                !- Maximum Part Load Ratio
+    0,                       !- Optimum Part Load Ratio
+    Wind Turbine Tip Speed Ratio,  !- Boiler Water Inlet Node Name
+    PLANTEQUIPMENTLIST;      !- Boiler Water Outlet Node Name
+
+  ThermostatSetpoint:ThermalComfort:Fanger:SingleHeatingOrCooling,
+    Thing 1,                 !- Name
+    Thing 5;                 !- Fanger Thermal Comfort Schedule Name
+
+  Shading:Zone:Detailed,
+    Thing 1,                 !- Name
+    OUTPUT:TABLE:TIMEBINS,   !- Base Surface Name
+    ,                        !- Transmittance Schedule Name
+    ,                        !- Number of Vertices
+
+  Shading:Zone:Detailed,
+    Thing 0,                 !- Name
+    Thing 1,                 !- Base Surface Name
+    Thing 2,                 !- Transmittance Schedule Name
+    1,                       !- Number of Vertices
+    -1,0.0,0.0;  !- X,Y,Z ==> Vertex 1 {m}
+
+! comment Wall:Detailed
+
+  Wall:Detailed,
+    Wall:Detailed 0,         !- Name
+    Name 1,                  !- Construction Name
+    Hydronic Low Temp Radiant Heating Rate,  !- Zone Name
+    Name 3,                  !- Outside Boundary Condition
+    Ideal Loads Zone Sensible Cooling Rate,  !- Outside Boundary Condition Object
+    NoSun,                   !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    903.5032,                !- View Factor to Ground
+    1,                       !- Number of Vertices
+    0.0,1.0,1.0;  !- X,Y,Z ==> Vertex 1 {m}
+
+  Wall:Detailed,
+    Wall:Detailed 1,         !- Name
+    Exhaust Fired Absorption Chiller Heating Thermal Energy Consumption Rate,  !- Construction Name
+    Zone People Convective Heat Gain Rate,  !- Zone Name
+    surface,                 !- Outside Boundary Condition
+    Coil:Heating:DX:VariableSpeed,  !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    ,                        !- View Factor to Ground
+    1,                       !- Number of Vertices
+    ,,;  !- X,Y,Z ==> Vertex 1 {m}
+
+! comment SolarCollector:IntegralCollectorStorage
+
+  SOLARCOLLECTOR:INTEGRALCOLLECTORSTORAGE,
+    SolarCollector:IntegralCo 0,  !- Name
+    Thing 5,                 !- IntegralCollectorStorageParameters Name
+    Thing 5,                 !- Surface Name
+    AMBIENTAIR,              !- Bottom Surface Boundary Conditions Type
+    Thing 1,                 !- Boundary Condition Model Name
+    Chiller Loop Losses,     !- Inlet Node Name
+    Thing 1,                 !- Outlet Node Name
+    1.869;                   !- Maximum Flow Rate {m3/s}
+
+! comment SolarCollector:IntegralCollectorStorage
+
+  SolarCollector:IntegralCollectorStorage,
+    SolarCollector:IntegralCo 2,  !- Name
+    ,                        !- IntegralCollectorStorageParameters Name
+    ,                        !- Surface Name
+    AmbientAir,              !- Bottom Surface Boundary Conditions Type
+    Name 4,                  !- Boundary Condition Model Name
+    Refrigeration Secondary Loop Coolant Vol Flow,  !- Inlet Node Name
+    Name 6,                  !- Outlet Node Name
+    0.684;                   !- Maximum Flow Rate {m3/s}
+
+  Curve:Triquadratic,
+    Thing 0,                 !- Name
+    2,                       !- Coefficient1 Constant
+    1.0,                     !- Coefficient2 x**2
+    227.8956,                !- Coefficient3 x
+    -25.9223,                !- Coefficient4 y**2
+    1.693,                   !- Coefficient5 y
+    0,                       !- Coefficient6 z**2
+    1.0,                     !- Coefficient7 z
+    681.7708,                !- Coefficient8 x**2*y**2
+    0.752,                   !- Coefficient9 x*y
+    0.589;                   !- Coefficient10 x*y**2
+
+! comment Curve:Triquadratic
+
+  Curve:Triquadratic,
+    Curve:Triquadratic 1;    !- Name
+
+! comment Output:Meter:MeterFileOnly
+
+  Output:Meter:MeterFileOnly,Output:Meter:MeterFileOnl 0;
+
+  Output:Meter:MeterFileOnly,Output:Meter:MeterFileOnl 1,Hourly;
+
+  Output:Meter:MeterFileOnly,Output:Meter:MeterFileOnl 2;
+
+  Chiller:ConstantCOP,
+    Thing 3,                 !- Name
+    1.0,                     !- Nominal Capacity {W}
+    3,                       !- Nominal COP {W/W}
+    1.740,                   !- Design Chilled Water Flow Rate {m3/s}
+    0.75,                    !- Design Condenser Water Flow Rate {m3/s}
+    Thing 5,                 !- Chilled Water Inlet Node Name
+    ,                        !- Chilled Water Outlet Node Name
+    Ideal Loads Outdoor Air Total Heating Rate,  !- Condenser Inlet Node Name
+    Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit,  !- Condenser Outlet Node Name
+    AirCooled,               !- Condenser Type
+    ,                        !- Chiller Flow Mode
+    2,                       !- Sizing Factor
+    0.409,                   !- Basin Heater Capacity {W/K}
+    0;                       !- Basin Heater Setpoint Temperature {C}
+
+  AirflowNetwork:Distribution:Component:Fan,
+    Thing 2,                 !- Fan Name
+    ;                        !- Supply Fan Object Type
+
+  AirflowNetwork:Distribution:Component:Fan,
+    Thing 5,                 !- Fan Name
+    Fan:ConstantVolume;      !- Supply Fan Object Type
+
+  PipingSystem:Underground:PipeCircuit,
+    PipingSystem:Underground: 0,  !- Name
+    1.5E-3,                  !- Pipe Thermal Conductivity {W/m-K}
+    951.9667,                !- Pipe Density {kg/m3}
+    autosize,                !- Pipe Specific Heat {J/kg-K}
+    0,                       !- Pipe Inner Diameter {m}
+    1.805,                   !- Pipe Outer Diameter {m}
+    100000,                  !- Design Flow Rate {m3/s}
+    Name 7,                  !- Circuit Inlet Node
+    Name 8,                  !- Circuit Outlet Node
+    0.249,                   !- Convergence Criterion for the Inner Radial Iteration Loop {deltaC}
+    691.3644,                !- Maximum Iterations in the Inner Radial Iteration Loop
+    1,                       !- Number of Soil Nodes in the Inner Radial Near Pipe Mesh Region
+    825.7648,                !- Radial Thickness of Inner Radial Near Pipe Mesh Region
+    1,                       !- Number of Pipe Segments Entered for this Pipe Circuit
+    Thing 4,                 !- Pipe Segment 1
+    Name 15,                 !- Pipe Segment 2
+    Thing 3,                 !- Pipe Segment 3
+    SurfaceConvectionAlgorithm:Inside,  !- Pipe Segment 4
+    CHILLER:ABSORPTION,      !- Pipe Segment 5
+    Thing 0;                 !- Pipe Segment 6
+
+  PipingSystem:Underground:PipeCircuit,
+    PipingSystem:Underground: 1,  !- Name
+    .5,                      !- Pipe Thermal Conductivity {W/m-K}
+    autosize,                !- Pipe Density {kg/m3}
+    8,                       !- Pipe Specific Heat {J/kg-K}
+    111.8868,                !- Pipe Inner Diameter {m}
+    736.4761,                !- Pipe Outer Diameter {m}
+    ,                        !- Design Flow Rate {m3/s}
+    HVACTemplate:System:DedicatedOutdoorAir,  !- Circuit Inlet Node
+    Name 8,                  !- Circuit Outlet Node
+    1.0,                     !- Convergence Criterion for the Inner Radial Iteration Loop {deltaC}
+    1.0,                     !- Maximum Iterations in the Inner Radial Iteration Loop
+    3,                       !- Number of Soil Nodes in the Inner Radial Near Pipe Mesh Region
+    0.406,                   !- Radial Thickness of Inner Radial Near Pipe Mesh Region
+    2,                       !- Number of Pipe Segments Entered for this Pipe Circuit
+    Thing 2;                 !- Pipe Segment 1
+
+  PipingSystem:Underground:PipeCircuit,
+    Thing 3,                 !- Name
+    1.029,                   !- Pipe Thermal Conductivity {W/m-K}
+    ,                        !- Pipe Density {kg/m3}
+    ,                        !- Pipe Specific Heat {J/kg-K}
+    5,                       !- Pipe Inner Diameter {m}
+    1.0,                     !- Pipe Outer Diameter {m}
+    1.0,                     !- Design Flow Rate {m3/s}
+    Time Heating Setpoint Not Met While Occupied Any Zone,  !- Circuit Inlet Node
+    ,                        !- Circuit Outlet Node
+    ,                        !- Convergence Criterion for the Inner Radial Iteration Loop {deltaC}
+    ,                        !- Maximum Iterations in the Inner Radial Iteration Loop
+    3,                       !- Number of Soil Nodes in the Inner Radial Near Pipe Mesh Region
+    0.028,                   !- Radial Thickness of Inner Radial Near Pipe Mesh Region
+    12.,                     !- Number of Pipe Segments Entered for this Pipe Circuit
+    ElectricLoadCenter:Generators,  !- Pipe Segment 1
+    Generator Heat Loss Energy to Zone,  !- Pipe Segment 2
+    ENERGYMANAGEMENTSYSTEM:METEREDOUTPUTVARIABLE,  !- Pipe Segment 3
+    ZoneHVAC:EnergyRecoveryVentilator:Controller,  !- Pipe Segment 4
+    Name 18;                 !- Pipe Segment 5
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0, !- Key Value
+    HeatExchanger:Plate,     !- Variable Name
+    1.0,                     !- Interval Start
+    217.0223,                !- Interval Size
+    1.714,                   !- Interval Count
+    AirTerminal:SingleDuct:ConstantVolume:Reheat,  !- Schedule Name
+    TEMPERATURE;             !- Variable Type
+
+  GroundHeatTransfer:Control,
+    GroundHeatTransfer:Contro 0,  !- Name
+    no;                      !- Run Basement Preprocessor
+
+  GroundHeatTransfer:Control,
+    Thing 2,                 !- Name
+    no,                      !- Run Basement Preprocessor
+    Yes;                     !- Run Slab Preprocessor
+
+  GROUNDHEATTRANSFER:CONTROL,
+    GroundHeatTransfer:Contro 2,  !- Name
+    NO,                      !- Run Basement Preprocessor
+    No;                      !- Run Slab Preprocessor
+
+! comment Shading:Site:Detailed
+
+  Shading:Site:Detailed,
+    Shading:Site:Detailed 0, !- Name
+    PlateFrame,              !- Transmittance Schedule Name
+    ,                        !- Number of Vertices
+    93.5431,7,1.521,  !- X,Y,Z ==> Vertex 1 {m}
+    0.0,1.0,691.6245,  !- X,Y,Z ==> Vertex 2 {m}
+    0.0,932.6552,3;  !- X,Y,Z ==> Vertex 3 {m}
+
+! comment Chiller:Absorption
+
+ Output:PreprocessorMessage,Conversion 7.2 => 8.0,Warning,
+CHILLER:ABSORPTION="Chiller:Absorption 0",
+ defaults for this object have changed. See InputOutputReference document for details.;
+  CHILLER:ABSORPTION,
+    Chiller:Absorption 0,    !- Name
+    7,                       !- Nominal Capacity {W}
+    0.886,                   !- Nominal Pumping Power {W}
+    Thing 5,                 !- Chilled Water Inlet Node Name
+    Thing 4,                 !- Chilled Water Outlet Node Name
+    HAMT Profile Construction Cell 7 Temperature,  !- Condenser Inlet Node Name
+    ,                        !- Condenser Outlet Node Name
+    ,                        !- Minimum Part Load Ratio
+    1.0,                     !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    8,                       !- Design Condenser Inlet Temperature {C}
+    ,                        !- Design Chilled Water Flow Rate {m3/s}
+    1.336,                   !- Design Condenser Water Flow Rate {m3/s}
+    1.0,                     !- Coefficient 1 of the Hot Water or Steam Use Part Load Ratio Curve
+    2,                       !- Coefficient 2 of the Hot Water or Steam Use Part Load Ratio Curve
+    ,                        !- Coefficient 3 of the Hot Water or Steam Use Part Load Ratio Curve
+    0.75,                    !- Coefficient 1 of the Pump Electric Use Part Load Ratio Curve
+    877.7131,                !- Coefficient 2 of the Pump Electric Use Part Load Ratio Curve
+    80.3924,                 !- Coefficient 3 of the Pump Electric Use Part Load Ratio Curve
+    ,                        !- Chilled Water Outlet Temperature Lower Limit {C}
+    OUTPUT:TABLE:MONTHLY,    !- Generator Inlet Node Name
+    Thing 0,                 !- Generator Outlet Node Name
+    LeavingSetpointModulated,!- Chiller Flow Mode
+    steam,                   !- Generator Heat Source Type
+    0.990,                   !- Design Generator Fluid Flow Rate {m3/s}
+    ,                        !- Degree of Subcooling in Steam Generator {C}
+    ;                        !- Sizing Factor
+
+  Chiller:CombustionTurbine,
+    Chiller:CombustionTurbine 0,  !- Name
+    ,                        !- Condenser Type
+    .5,                      !- Nominal Capacity {W}
+    .5,                      !- Nominal COP {W/W}
+    Name 4,                  !- Chilled Water Inlet Node Name
+    Thing 1,                 !- Chilled Water Outlet Node Name
+    Thing 3,                 !- Condenser Inlet Node Name
+    Name 7,                  !- Condenser Outlet Node Name
+    1.0e+05,                 !- Minimum Part Load Ratio
+    33.5964,                 !- Maximum Part Load Ratio
+    0.300,                   !- Optimum Part Load Ratio
+    1.5E-3,                  !- Design Condenser Inlet Temperature {C}
+    1,                       !- Temperature Rise Coefficient
+    1.0,                     !- Design Chilled Water Outlet Temperature {C}
+    11,                      !- Design Chilled Water Flow Rate {m3/s}
+    1.0e+05,                 !- Design Condenser Water Flow Rate {m3/s}
+    2,                       !- Coefficient 1 of Capacity Ratio Curve
+    5,                       !- Coefficient 2 of Capacity Ratio Curve
+    1.315,                   !- Coefficient 3 of Capacity Ratio Curve
+    ,                        !- Coefficient 1 of Power Ratio Curve
+    ,                        !- Coefficient 2 of Power Ratio Curve
+    ,                        !- Coefficient 3 of Power Ratio Curve
+    ,                        !- Coefficient 1 of Full Load Ratio Curve
+    ,                        !- Coefficient 2 of Full Load Ratio Curve
+    ,                        !- Coefficient 3 of Full Load Ratio Curve
+    ,                        !- Chilled Water Outlet Temperature Lower Limit {C}
+    ,                        !- Coefficient 1 of Fuel Input Curve
+    ,                        !- Coefficient 2 of Fuel Input Curve
+    ,                        !- Coefficient 3 of Fuel Input Curve
+    ,                        !- Coefficient 1 of Temperature Based Fuel Input Curve
+    ,                        !- Coefficient 2 of Temperature Based Fuel Input Curve
+    ,                        !- Coefficient 3 of Temperature Based Fuel Input Curve
+    ,                        !- Coefficient 1 of Exhaust Flow Curve
+    ,                        !- Coefficient 2 of Exhaust Flow Curve
+    ,                        !- Coefficient 3 of Exhaust Flow Curve
+    ,                        !- Coefficient 1 of Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 2 of Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 3 of Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 1 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 2 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 3 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 1 of Recovery Lube Heat Curve
+    ,                        !- Coefficient 2 of Recovery Lube Heat Curve
+    ,                        !- Coefficient 3 of Recovery Lube Heat Curve
+    ,                        !- Coefficient 1 of U-Factor Times Area Curve
+    ,                        !- Coefficient 2 of U-Factor Times Area Curve
+    ,                        !- Gas Turbine Engine Capacity {W}
+    ,                        !- Maximum Exhaust Flow per Unit of Power Output {(kg/s)/W}
+    ,                        !- Design Steam Saturation Temperature {C}
+    ,                        !- Fuel Higher Heating Value {kJ/kg}
+    ,                        !- Design Heat Recovery Water Flow Rate {m3/s}
+    ,                        !- Heat Recovery Inlet Node Name
+    ,                        !- Heat Recovery Outlet Node Name
+    ,                        !- Chiller Flow Mode
+    ,                        !- Fuel Type
+    ;                        !- Heat Recovery Maximum Temperature {C}
+
+  GeometryTransform,
+    XY,                      !- Plane of Transform
+    ,                        !- Current Aspect Ratio
+    1.0;                     !- New Aspect Ratio
+
+  HeatExchanger:FluidToFluid,
+    Thing 2,                 !- Name
+    ,                        !- Availability Schedule Name
+    ,                        !- Loop Demand Side Inlet Node Name
+    Name 5,                  !- Loop Demand Side Outlet Node Name
+    160.4125,                !- Loop Demand Side Design Flow Rate {m3/s}
+    Name 6,                  !- Loop Supply Side Inlet Node Name
+    OUTPUT:VARIABLE,         !- Loop Supply Side Outlet Node Name
+    ,                        !- Loop Supply Side Design Flow Rate {m3/s}
+    Ideal,                   !- Heat Exchange Model Type
+    ,                        !- Heat Exchanger U-Factor Times Area Value {W/k}
+    CoolingSetpointOnOffWithComponentOverride,  !- Control Type
+    OUTPUT:VARIABLE,         !- Heat Exchanger Setpoint Node Name
+    0.0,                     !- Minimum Temperature Difference to Activate Heat Exchanger {deltaC}
+    FreeCooling,             !- Heat Transfer Metering End Use Type
+    ,                        !- Component Override Loop Supply Side Inlet Node Name
+    Thing 0,                 !- Component Override Loop Demand Side Inlet Node Name
+    SCHEDULE;                !- Component Override Cooling Control Temperature Mode
+
+  SetpointManager:Scheduled,
+    Thing 2,                 !- Name
+    Temperature,             !- Control Variable
+    Generator Gasoline Consumption Rate,  !- Schedule Name
+    OUTPUT:VARIABLE;         !- Setpoint Node or NodeList Name
+
+  Site:GroundTemperature:BuildingSurface,1.0,,0,1.878,,18,18,1.398,-42.4392,,1.0,2;
+
+  Site:GroundTemperature:BuildingSurface,,0.935,1,5,18,12,1.0,0.593,2,324.3682,1.0,;
+
+! comment Site:GroundTemperature:BuildingSurface
+
+  SITE:GROUNDTEMPERATURE:BUILDINGSURFACE,1.0,,,,,,,,,,,;
+
+  FenestrationSurface:Detailed,
+    FenestrationSurface:Detai 0,  !- Name
+    ,                        !- Surface Type
+    Output:EnvironmentalImpactFactors,  !- Construction Name
+    COIL:HEATING:DX:MULTISPEED,  !- Building Surface Name
+    ,                        !- Outside Boundary Condition Object
+    0.75,                    !- View Factor to Ground
+    AirTerminal:SingleDuct:UserDefined,  !- Shading Control Name
+    Name 7,                  !- Frame and Divider Name
+    12,                      !- Multiplier
+    0,                       !- Number of Vertices
+
+  FenestrationSurface:Detailed,
+    Thing 4,                 !- Name
+    Name 1,                  !- Surface Type
+    Thing 4,                 !- Construction Name
+    BOILER:HOTWATER,         !- Building Surface Name
+    SetpointManager:Scheduled,  !- Outside Boundary Condition Object
+    3,                       !- View Factor to Ground
+    Name 6,                  !- Shading Control Name
+    Thing 3,                 !- Frame and Divider Name
+    1.0,                     !- Multiplier
+    2,                       !- Number of Vertices
+    1.0,0.799,12,  !- X,Y,Z ==> Vertex 1 {m}
+    501.9199,0.0,9;  !- X,Y,Z ==> Vertex 2 {m}
+
+  FENESTRATIONSURFACE:DETAILED,
+    Thing 5,                 !- Name
+    ,                        !- Surface Type
+    CHILLER:ELECTRIC,        !- Construction Name
+    DX Coil Total Cooling Energy,  !- Building Surface Name
+    Name 4,                  !- Outside Boundary Condition Object
+    autosize,                !- View Factor to Ground
+    ,                        !- Shading Control Name
+    Name 7,                  !- Frame and Divider Name
+    ,                        !- Multiplier
+    247,                     !- Number of Vertices
+    1.358,100000,1.464,  !- X,Y,Z ==> Vertex 1 {m}
+    1.0,1.0,2,  !- X,Y,Z ==> Vertex 2 {m}
+    0.0,1.0e+05,883.9419,  !- X,Y,Z ==> Vertex 3 {m}
+    12,,,  !- X,Y,Z ==> Vertex 4 {m}
+    ,,,  !- X,Y,Z ==> Vertex 5
+    ,,,  !- X,Y,Z ==> Vertex 6
+    ,,,  !- X,Y,Z ==> Vertex 7
+    ,,,  !- X,Y,Z ==> Vertex 8
+    ,,,  !- X,Y,Z ==> Vertex 9
+    ,,,  !- X,Y,Z ==> Vertex 10
+    ,,,  !- X,Y,Z ==> Vertex 11
+    ,,,  !- X,Y,Z ==> Vertex 12
+    ,,,  !- X,Y,Z ==> Vertex 13
+    ,,,  !- X,Y,Z ==> Vertex 14
+    ,,,  !- X,Y,Z ==> Vertex 15
+    ,,,  !- X,Y,Z ==> Vertex 16
+    ,,,  !- X,Y,Z ==> Vertex 17
+    ,,,  !- X,Y,Z ==> Vertex 18
+    ,,,  !- X,Y,Z ==> Vertex 19
+    ,,,  !- X,Y,Z ==> Vertex 20
+    ,,,  !- X,Y,Z ==> Vertex 21
+    ,,,  !- X,Y,Z ==> Vertex 22
+    ,,,  !- X,Y,Z ==> Vertex 23
+    ,,,  !- X,Y,Z ==> Vertex 24
+    ,,,  !- X,Y,Z ==> Vertex 25
+    ,,,  !- X,Y,Z ==> Vertex 26
+    ,,,  !- X,Y,Z ==> Vertex 27
+    ,,,  !- X,Y,Z ==> Vertex 28
+    ,,,  !- X,Y,Z ==> Vertex 29
+    ,,,  !- X,Y,Z ==> Vertex 30
+    ,,,  !- X,Y,Z ==> Vertex 31
+    ,,,  !- X,Y,Z ==> Vertex 32
+    ,,,  !- X,Y,Z ==> Vertex 33
+    ,,,  !- X,Y,Z ==> Vertex 34
+    ,,,  !- X,Y,Z ==> Vertex 35
+    ,,,  !- X,Y,Z ==> Vertex 36
+    ,,,  !- X,Y,Z ==> Vertex 37
+    ,,,  !- X,Y,Z ==> Vertex 38
+    ,,,  !- X,Y,Z ==> Vertex 39
+    ,,,  !- X,Y,Z ==> Vertex 40
+    ,,,  !- X,Y,Z ==> Vertex 41
+    ,,,  !- X,Y,Z ==> Vertex 42
+    ,,,  !- X,Y,Z ==> Vertex 43
+    ,,,  !- X,Y,Z ==> Vertex 44
+    ,,,  !- X,Y,Z ==> Vertex 45
+    ,,,  !- X,Y,Z ==> Vertex 46
+    ,,,  !- X,Y,Z ==> Vertex 47
+    ,,,  !- X,Y,Z ==> Vertex 48
+    ,,,  !- X,Y,Z ==> Vertex 49
+    ,,,  !- X,Y,Z ==> Vertex 50
+    ,,,  !- X,Y,Z ==> Vertex 51
+    ,,,  !- X,Y,Z ==> Vertex 52
+    ,,,  !- X,Y,Z ==> Vertex 53
+    ,,,  !- X,Y,Z ==> Vertex 54
+    ,,,  !- X,Y,Z ==> Vertex 55
+    ,,,  !- X,Y,Z ==> Vertex 56
+    ,,,  !- X,Y,Z ==> Vertex 57
+    ,,,  !- X,Y,Z ==> Vertex 58
+    ,,,  !- X,Y,Z ==> Vertex 59
+    ,,,  !- X,Y,Z ==> Vertex 60
+    ,,,  !- X,Y,Z ==> Vertex 61
+    ,,,  !- X,Y,Z ==> Vertex 62
+    ,,,  !- X,Y,Z ==> Vertex 63
+    ,,,  !- X,Y,Z ==> Vertex 64
+    ,,,  !- X,Y,Z ==> Vertex 65
+    ,,,  !- X,Y,Z ==> Vertex 66
+    ,,,  !- X,Y,Z ==> Vertex 67
+    ,,,  !- X,Y,Z ==> Vertex 68
+    ,,,  !- X,Y,Z ==> Vertex 69
+    ,,,  !- X,Y,Z ==> Vertex 70
+    ,,,  !- X,Y,Z ==> Vertex 71
+    ,,,  !- X,Y,Z ==> Vertex 72
+    ,,,  !- X,Y,Z ==> Vertex 73
+    ,,,  !- X,Y,Z ==> Vertex 74
+    ,,,  !- X,Y,Z ==> Vertex 75
+    ,,,  !- X,Y,Z ==> Vertex 76
+    ,,,  !- X,Y,Z ==> Vertex 77
+    ,,,  !- X,Y,Z ==> Vertex 78
+    ,,,  !- X,Y,Z ==> Vertex 79
+    ,,,  !- X,Y,Z ==> Vertex 80
+    ,,,  !- X,Y,Z ==> Vertex 81
+    ,,,  !- X,Y,Z ==> Vertex 82
+    ,,,  !- X,Y,Z ==> Vertex 83
+    ,,,  !- X,Y,Z ==> Vertex 84
+    ,,,  !- X,Y,Z ==> Vertex 85
+    ,,,  !- X,Y,Z ==> Vertex 86
+    ,,,  !- X,Y,Z ==> Vertex 87
+    ,,,  !- X,Y,Z ==> Vertex 88
+    ,,,  !- X,Y,Z ==> Vertex 89
+    ,,,  !- X,Y,Z ==> Vertex 90
+    ,,,  !- X,Y,Z ==> Vertex 91
+    ,,,  !- X,Y,Z ==> Vertex 92
+    ,,,  !- X,Y,Z ==> Vertex 93
+    ,,,  !- X,Y,Z ==> Vertex 94
+    ,,,  !- X,Y,Z ==> Vertex 95
+    ,,,  !- X,Y,Z ==> Vertex 96
+    ,,,  !- X,Y,Z ==> Vertex 97
+    ,,,  !- X,Y,Z ==> Vertex 98
+    ,,,  !- X,Y,Z ==> Vertex 99
+    ,,,  !- X,Y,Z ==> Vertex 100
+    ,,,  !- X,Y,Z ==> Vertex 101
+    ,,,  !- X,Y,Z ==> Vertex 102
+    ,,,  !- X,Y,Z ==> Vertex 103
+    ,,,  !- X,Y,Z ==> Vertex 104
+    ,,,  !- X,Y,Z ==> Vertex 105
+    ,,,  !- X,Y,Z ==> Vertex 106
+    ,,,  !- X,Y,Z ==> Vertex 107
+    ,,,  !- X,Y,Z ==> Vertex 108
+    ,,,  !- X,Y,Z ==> Vertex 109
+    ,,,  !- X,Y,Z ==> Vertex 110
+    ,,,  !- X,Y,Z ==> Vertex 111
+    ,,,  !- X,Y,Z ==> Vertex 112
+    ,,,  !- X,Y,Z ==> Vertex 113
+    ,,,  !- X,Y,Z ==> Vertex 114
+    ,,,  !- X,Y,Z ==> Vertex 115
+    ,,,  !- X,Y,Z ==> Vertex 116
+    ,,,  !- X,Y,Z ==> Vertex 117
+    ,,,  !- X,Y,Z ==> Vertex 118
+    ,,,  !- X,Y,Z ==> Vertex 119
+    ,,,  !- X,Y,Z ==> Vertex 120
+    ,,,  !- X,Y,Z ==> Vertex 121
+    ,,,  !- X,Y,Z ==> Vertex 122
+    ,,,  !- X,Y,Z ==> Vertex 123
+    ,,,  !- X,Y,Z ==> Vertex 124
+    ,,,  !- X,Y,Z ==> Vertex 125
+    ,,,  !- X,Y,Z ==> Vertex 126
+    ,,,  !- X,Y,Z ==> Vertex 127
+    ,,,  !- X,Y,Z ==> Vertex 128
+    ,,,  !- X,Y,Z ==> Vertex 129
+    ,,,  !- X,Y,Z ==> Vertex 130
+    ,,,  !- X,Y,Z ==> Vertex 131
+    ,,,  !- X,Y,Z ==> Vertex 132
+    ,,,  !- X,Y,Z ==> Vertex 133
+    ,,,  !- X,Y,Z ==> Vertex 134
+    ,,,  !- X,Y,Z ==> Vertex 135
+    ,,,  !- X,Y,Z ==> Vertex 136
+    ,,,  !- X,Y,Z ==> Vertex 137
+    ,,,  !- X,Y,Z ==> Vertex 138
+    ,,,  !- X,Y,Z ==> Vertex 139
+    ,,,  !- X,Y,Z ==> Vertex 140
+    ,,,  !- X,Y,Z ==> Vertex 141
+    ,,,  !- X,Y,Z ==> Vertex 142
+    ,,,  !- X,Y,Z ==> Vertex 143
+    ,,,  !- X,Y,Z ==> Vertex 144
+    ,,,  !- X,Y,Z ==> Vertex 145
+    ,,,  !- X,Y,Z ==> Vertex 146
+    ,,,  !- X,Y,Z ==> Vertex 147
+    ,,,  !- X,Y,Z ==> Vertex 148
+    ,,,  !- X,Y,Z ==> Vertex 149
+    ,,,  !- X,Y,Z ==> Vertex 150
+    ,,,  !- X,Y,Z ==> Vertex 151
+    ,,,  !- X,Y,Z ==> Vertex 152
+    ,,,  !- X,Y,Z ==> Vertex 153
+    ,,,  !- X,Y,Z ==> Vertex 154
+    ,,,  !- X,Y,Z ==> Vertex 155
+    ,,,  !- X,Y,Z ==> Vertex 156
+    ,,,  !- X,Y,Z ==> Vertex 157
+    ,,,  !- X,Y,Z ==> Vertex 158
+    ,,,  !- X,Y,Z ==> Vertex 159
+    ,,,  !- X,Y,Z ==> Vertex 160
+    ,,,  !- X,Y,Z ==> Vertex 161
+    ,,,  !- X,Y,Z ==> Vertex 162
+    ,,,  !- X,Y,Z ==> Vertex 163
+    ,,,  !- X,Y,Z ==> Vertex 164
+    ,,,  !- X,Y,Z ==> Vertex 165
+    ,,,  !- X,Y,Z ==> Vertex 166
+    ,,,  !- X,Y,Z ==> Vertex 167
+    ,,,  !- X,Y,Z ==> Vertex 168
+    ,,,  !- X,Y,Z ==> Vertex 169
+    ,,,  !- X,Y,Z ==> Vertex 170
+    ,,,  !- X,Y,Z ==> Vertex 171
+    ,,,  !- X,Y,Z ==> Vertex 172
+    ,,,  !- X,Y,Z ==> Vertex 173
+    ,,,  !- X,Y,Z ==> Vertex 174
+    ,,,  !- X,Y,Z ==> Vertex 175
+    ,,,  !- X,Y,Z ==> Vertex 176
+    ,,,  !- X,Y,Z ==> Vertex 177
+    ,,,  !- X,Y,Z ==> Vertex 178
+    ,,,  !- X,Y,Z ==> Vertex 179
+    ,,,  !- X,Y,Z ==> Vertex 180
+    ,,,  !- X,Y,Z ==> Vertex 181
+    ,,,  !- X,Y,Z ==> Vertex 182
+    ,,,  !- X,Y,Z ==> Vertex 183
+    ,,,  !- X,Y,Z ==> Vertex 184
+    ,,,  !- X,Y,Z ==> Vertex 185
+    ,,,  !- X,Y,Z ==> Vertex 186
+    ,,,  !- X,Y,Z ==> Vertex 187
+    ,,,  !- X,Y,Z ==> Vertex 188
+    ,,,  !- X,Y,Z ==> Vertex 189
+    ,,,  !- X,Y,Z ==> Vertex 190
+    ,,,  !- X,Y,Z ==> Vertex 191
+    ,,,  !- X,Y,Z ==> Vertex 192
+    ,,,  !- X,Y,Z ==> Vertex 193
+    ,,,  !- X,Y,Z ==> Vertex 194
+    ,,,  !- X,Y,Z ==> Vertex 195
+    ,,,  !- X,Y,Z ==> Vertex 196
+    ,,,  !- X,Y,Z ==> Vertex 197
+    ,,,  !- X,Y,Z ==> Vertex 198
+    ,,,  !- X,Y,Z ==> Vertex 199
+    ,,,  !- X,Y,Z ==> Vertex 200
+    ,,,  !- X,Y,Z ==> Vertex 201
+    ,,,  !- X,Y,Z ==> Vertex 202
+    ,,,  !- X,Y,Z ==> Vertex 203
+    ,,,  !- X,Y,Z ==> Vertex 204
+    ,,,  !- X,Y,Z ==> Vertex 205
+    ,,,  !- X,Y,Z ==> Vertex 206
+    ,,,  !- X,Y,Z ==> Vertex 207
+    ,,,  !- X,Y,Z ==> Vertex 208
+    ,,,  !- X,Y,Z ==> Vertex 209
+    ,,,  !- X,Y,Z ==> Vertex 210
+    ,,,  !- X,Y,Z ==> Vertex 211
+    ,,,  !- X,Y,Z ==> Vertex 212
+    ,,,  !- X,Y,Z ==> Vertex 213
+    ,,,  !- X,Y,Z ==> Vertex 214
+    ,,,  !- X,Y,Z ==> Vertex 215
+    ,,,  !- X,Y,Z ==> Vertex 216
+    ,,,  !- X,Y,Z ==> Vertex 217
+    ,,,  !- X,Y,Z ==> Vertex 218
+    ,,,  !- X,Y,Z ==> Vertex 219
+    ,,,  !- X,Y,Z ==> Vertex 220
+    ,,,  !- X,Y,Z ==> Vertex 221
+    ,,,  !- X,Y,Z ==> Vertex 222
+    ,,,  !- X,Y,Z ==> Vertex 223
+    ,,,  !- X,Y,Z ==> Vertex 224
+    ,,,  !- X,Y,Z ==> Vertex 225
+    ,,,  !- X,Y,Z ==> Vertex 226
+    ,,,  !- X,Y,Z ==> Vertex 227
+    ,,,  !- X,Y,Z ==> Vertex 228
+    ,,,  !- X,Y,Z ==> Vertex 229
+    ,,,  !- X,Y,Z ==> Vertex 230
+    ,,,  !- X,Y,Z ==> Vertex 231
+    ,,,  !- X,Y,Z ==> Vertex 232
+    ,,,  !- X,Y,Z ==> Vertex 233
+    ,,,  !- X,Y,Z ==> Vertex 234
+    ,,,  !- X,Y,Z ==> Vertex 235
+    ,,,  !- X,Y,Z ==> Vertex 236
+    ,,,  !- X,Y,Z ==> Vertex 237
+    ,,,  !- X,Y,Z ==> Vertex 238
+    ,,,  !- X,Y,Z ==> Vertex 239
+    ,,,  !- X,Y,Z ==> Vertex 240
+    ,,,  !- X,Y,Z ==> Vertex 241
+    ,,,  !- X,Y,Z ==> Vertex 242
+    ,,,  !- X,Y,Z ==> Vertex 243
+    ,,,  !- X,Y,Z ==> Vertex 244
+    ,,,  !- X,Y,Z ==> Vertex 245
+    ,,,  !- X,Y,Z ==> Vertex 246
+    ,,;  !- X,Y,Z ==> Vertex 247
+
+  ENERGYMANAGEMENTSYSTEM:METEREDOUTPUTVARIABLE,
+    EnergyManagementSystem:Me 2,  !- Name
+    Name 1,                  !- EMS Variable Name
+    ZoneTimestep,            !- Update Frequency
+    Name 3,                  !- EMS Program or Subroutine Name
+    FuelOil#2,               !- Resource Type
+    HVAC,                    !- Group Type
+    heatrecovery,            !- End-Use Category
+    ,                        !- End-Use Subcategory
+    ;                        !- Units
+
+  ZoneInfiltration:DesignFlowRate,
+    ZoneInfiltration:DesignFl 0,  !- Name
+    Thing 2,                 !- Zone or ZoneList Name
+    ,                        !- Schedule Name
+    Flow/Area,               !- Design Flow Rate Calculation Method
+    0.0,                     !- Design Flow Rate {m3/s}
+    ,                        !- Flow per Zone Floor Area {m3/s-m2}
+    ,                        !- Flow per Exterior Surface Area {m3/s-m2}
+    1.0,                     !- Air Changes per Hour {1/hr}
+    ,                        !- Constant Term Coefficient
+    ,                        !- Temperature Term Coefficient
+    1.0,                     !- Velocity Term Coefficient
+    1.0;                     !- Velocity Squared Term Coefficient
+
+  HeatExchanger:FluidToFluid,
+    HeatExchanger:Plate 1,   !- Name
+    ,                        !- Availability Schedule Name
+    CO Pollution From Coal,  !- Loop Demand Side Inlet Node Name
+    Name 4,                  !- Loop Demand Side Outlet Node Name
+    ,                        !- Loop Demand Side Design Flow Rate {m3/s}
+    RunPeriod,               !- Loop Supply Side Inlet Node Name
+    ,                        !- Loop Supply Side Outlet Node Name
+    ,                        !- Loop Supply Side Design Flow Rate {m3/s}
+    CrossFlowBothUnMixed,    !- Heat Exchange Model Type
+    ,                        !- Heat Exchanger U-Factor Times Area Value {W/k}
+    UncontrolledOn,          !- Control Type
+    ,                        !- Heat Exchanger Setpoint Node Name
+    ,                        !- Minimum Temperature Difference to Activate Heat Exchanger {deltaC}
+    LoopToLoop,              !- Heat Transfer Metering End Use Type
+    ,                        !- Component Override Loop Supply Side Inlet Node Name
+    ,                        !- Component Override Loop Demand Side Inlet Node Name
+    ;                        !- Component Override Cooling Control Temperature Mode
+
+! comment AirflowNetwork:MultiZone:Component:ZoneExhaustFan
+
+  AirflowNetwork:MultiZone:Component:ZoneExhaustFan,
+    Thing 2,                 !- Name
+    1.0,                     !- Air Mass Flow Coefficient When the Zone Exhaust Fan is Off at Reference Conditions {kg/s}
+    1.0;                     !- Air Mass Flow Exponent When the Zone Exhaust Fan is Off {dimensionless}
+
+  AirflowNetwork:MultiZone:Component:ZoneExhaustFan,
+    Thing 1,                 !- Name
+    0.521,                   !- Air Mass Flow Coefficient When the Zone Exhaust Fan is Off at Reference Conditions {kg/s}
+    0,                       !- Air Mass Flow Exponent When the Zone Exhaust Fan is Off {dimensionless}
+    .rvinew" ";              !- Reference Crack Conditions
+
+! comment Branch
+
+  Branch,
+    Thing 2,                 !- Name
+    1.689,                   !- Maximum Flow Rate {m3/s}
+    Daylighting:DELight:Controls,  !- Pressure Drop Curve Name
+    Thing 0,                 !- Component 1 Object Type
+    Thing 2,                 !- Component 1 Name
+    Thing 0,                 !- Component 1 Inlet Node Name
+    Exterior Cavity Air Changes per Hour Passive,  !- Component 1 Outlet Node Name
+    Name 7,                  !- Component 1 Branch Control Type
+    ,                        !- Component 2 Object Type
+    Thing 0,                 !- Component 2 Name
+    ,                        !- Component 2 Inlet Node Name
+    Thing 5,                 !- Component 2 Outlet Node Name
+    Water Heater Source Energy,  !- Component 2 Branch Control Type
+    Name 13,                 !- Component 3 Object Type
+    Name 14,                 !- Component 3 Name
+    Thing 0,                 !- Component 3 Inlet Node Name
+    Thing 4,                 !- Component 3 Outlet Node Name
+    Thing 1,                 !- Component 3 Branch Control Type
+    WatertoAirHP Load Side Total Heat Transfer Rate,  !- Component 4 Object Type
+    Thing 3;                 !- Component 4 Name
+
+! comment Branch
+
+  Branch,
+    Branch 1,                !- Name
+    1.0,                     !- Maximum Flow Rate {m3/s}
+    Name 2,                  !- Pressure Drop Curve Name
+    Thing 2,                 !- Component 1 Object Type
+    Thing 2,                 !- Component 1 Name
+    Name 5,                  !- Component 1 Inlet Node Name
+    Thing 3,                 !- Component 1 Outlet Node Name
+    Thing 0,                 !- Component 1 Branch Control Type
+    Name 8,                  !- Component 2 Object Type
+    BUILDINGSURFACE:DETAILED,!- Component 2 Name
+    Thing 0,                 !- Component 2 Inlet Node Name
+    ;                        !- Component 2 Outlet Node Name
+
+! comment CoilSystem:Cooling:Water:HeatExchangerAssisted
+
+  CoilSystem:Cooling:Water:HeatExchangerAssisted,
+    CoilSystem:Cooling:Water: 0,  !- Name
+    HeatExchanger:AirToAir:FlatPlate,  !- Heat Exchanger Object Type
+    Thing 3,                 !- Heat Exchanger Name
+    ,                        !- Cooling Coil Object Type
+    METER:CUSTOMDECREMENT;   !- Cooling Coil Name
+
+  ShadowCalculation,
+    AverageOverDaysInFrequency,  !- Calculation Method
+    0.75;                    !- Calculation Frequency
+
+  SHADOWCALCULATION,
+    AverageOverDaysInFrequency,  !- Calculation Method
+    470.7666;                !- Calculation Frequency
+
+! comment ShadowCalculation
+
+  ShadowCalculation,
+    AverageOverDaysInFrequency,  !- Calculation Method
+    316.8335,                !- Calculation Frequency
+    15000,                   !- Maximum Figures in Shadow Overlap Calculations
+    ConvexWeilerAtherton,    !- Polygon Clipping Algorithm
+    Name 3;                  !- Sky Diffuse Modeling Algorithm
+
+  Output:Variable,*,Water Heater Temperature Node 9,hourly;
+
+  Output:Variable,abc,System Node Generic Air Contaminant Concentration,RunPeriod;
+
+  Output:Variable,Thing 1,Refrigeration Walk In Zone Sensible Heating Energy,hourly;
+
+  Output:Variable,abc,Baseboard Radiant Heating Energy,hourly;
+
+  Output:Variable,abc,Zone Radiant HVAC Moisture Condensation Time,timestep;
+
+  Output:Variable,*,Environmental Impact Electricity PM2.5 Emissions Mass,RunPeriod;
+
+  Output:Variable,*,Chiller Evaporator Inlet Temperature,timestep;
+
+  Output:Variable,*,Cooling Coil Evaporative Condenser Pump Electric Energy,timestep;
+
+  Output:Variable,*,Environmental Impact Gasoline CO Emissions Mass,hourly;
+
+  Output:Variable,*,Cooling Coil Air Inlet Temperature,RunPeriod;
+
+  Output:Variable,*,Zone Thermal Comfort Pierce Model Discomfort Index,RunPeriod;
+
+  Output:Variable,*,Zone Water to Air Heat Pump Sensible Heating Rate,hourly;
+
+  Output:Variable,Thing 1,Room Air Zone Temperature Stratification Fraction,timestep;
+
+  Output:Variable,*,Refrigeration Zone Air Chiller Heater Electric Power,RunPeriod;
+
+  Output:Variable,abc,Room Air Zone Recommended Minimum Flow Fraction,RunPeriod;
+
+  Output:Variable,abc,System Node Last Timestep Enthalpy,RunPeriod;
+
+  Output:Variable,Thing 1,Surface Window Inside Reveal Reflected Diffuse Frame Solar Radiation Rate,timestep;
+
+  Output:Variable,*,Air System Simulation Iteration Count,hourly;
+
+  Output:Variable,*,Ice Thermal Storage Cooling Rate,timestep;
+
+  Output:Variable,Thing 1,Site Outdoor Air Humidity Ratio,timestep;
+
+  Output:Variable,abc,Zone Ventilator Latent Cooling Energy,RunPeriod;
+
+  Output:Variable,*,Water Heater Steam Energy,RunPeriod;
+
+  Output:Variable,*,HAMT Surface Relative Humidity Cell 9,hourly;
+
+  Output:Variable,*,Heating Coil Electric Energy,RunPeriod;
+
+  Output:Variable,*,Chilled Water Thermal Storage Source Side Inlet Temperature,timestep;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+
+ Output:PreprocessorMessage,Conversion 7.2 => 8.0,Warning,
+rvi file associated with this input is being processed. Review for accuracy.;
+
+==== .rvi
+eplusout.eso
+eplusout.csv
+Refrigeration Air Chiller System Total Suction Pipe Heat Gain Energy
+Cooling Coil Source Side Outlet Temperature
+Heating Coil Source Side Outlet Temperature
+Cooling Coil Crankcase Heater Electric Energy
+Chiller Heater Heating Outlet Temperature
+Zone Ideal Loads Zone Sensible Cooling Rate
+Environmental Impact Fuel Oil #1 CO2 Emissions Mass
+Environmental Impact Coal N2O Emissions Mass
+Zone Water to Air Heat Pump Electric Energy
+Refrigeration Zone Air Chiller Zone Heating Energy
+Cooling Coil Electric Energy
+Boiler FuelOil#2 Energy
+Refrigeration Transcritical System Net Rejected Heat Transfer Energy
+Zone Air Heat Balance Deviation Rate
+Lights Visible Radiation Heating Rate
+HAMT Surface Relative Humidity Cell 7
+Refrigeration Case Return Air Sensible Heating Energy
+AFN Surface Venting Inside Setpoint Temperature
+VRF Heat Pump Cooling FuelOil#1 Rate
+Refrigeration Zone Air Chiller Zone Sensible Cooling Energy
+Pump Shaft Power
+Cooling Tower Basin Heater Electric Power
+Zone Ideal Loads Supply Air Latent Heating Energy
+Generator DC Storage Charging Power
+Water Heater On Cycle Parasitic Tank Heat Transfer Energy
+Surface Other Side Conditions Modeled Convection Heat Transfer Coefficient
+HAMT Surface Water Content Cell 32
+Surface Outside Face Incident Ground Diffuse Solar Radiation Rate per Area
+Water Heater Final Temperature Node 8
+Chiller Heat Recovery Inlet Temperature
+Chiller Heater Cooling Electric Power
+Chilled Water Thermal Storage Temperature Node 3
+Zone Ideal Loads Zone Total Heating Energy
+Zone Other Equipment Total Heating Rate
+Zone Packaged Terminal Heat Pump Total Heating Energy
+Environmental Impact Coal PM2.5 Emissions Mass
+Chiller Heater Heating Source Heat Transfer Rate
+Cooling Coil Source Side Heat Transfer Energy
+Unitary System Total Heating Rate
+Refrigeration Secondary Loop Estimated Refrigerant Inventory Mass
+Refrigeration System Condenser Evaporated Water Volume Flow Rate
+Earth Tube Air Flow Mass
+Water Heater Heater 2 Heating Energy
+Unitary System Compressor Part Load Ratio
+Gas Equipment Gas Energy
+Pipe Fluid Heat Transfer Rate
+Water to Water Heat Pump Source Side Outlet Temperature
+Zone Unit Heater Fan Electric Energy
+Heating Coil Steam Outlet Temperature
+Plant Loop Pressure Difference
+Unitary System Latent Heating Rate
+Zone Packaged Terminal Air Conditioner Total Cooling Rate
+Air System Solar Collector Total Heating Energy
+Generator Power Module Entering Air Temperature
+Baseboard Hot Water Mass Flow Rate
+Surface Inside Face Exterior Windows Incident Beam Solar Radiation Rate
+Zone Predicted Sensible Load to Setpoint Heat Transfer Rate
+Baseboard Radiant Heating Energy
+Refrigeration Air Chiller Compressor Rack Return Air Sensible Heating Rate
+Cooling Tower Fan Cycling Ratio
+Refrigeration Air Chiller System Average Compressor COP
+0
+==== .mvi
+eplusout.eso
+eplusout.csv
+Refrigeration Zone Air Chiller Zone Sensible Cooling Rate
+Zone Air CO2 Setpoint Concentration
+Water Heater Heater 2 Runtime Fraction
+Refrigeration Case Lighting Electric Power
+Zone Ideal Loads Zone Total Heating Rate
+Water Heater On Cycle Ancillary Electric Energy
+HAMT Surface Temperature Cell 21
+Heating Coil Electric Energy
+Cooling Coil Source Side Mass Flow Rate
+Heating Coil Source Side Mass Flow Rate
+Cooling Coil Dehumidification Mode
+Plant Load Profile Heating Energy
+Refrigeration Air Chiller Compressor Rack Electric Power
+Water Heater On Cycle Parasitic FuelOil#1 Energy
+Fluid Heat Exchanger Operation Status
+Water Heater Source Side Inlet Temperature
+Ice Thermal Storage End Fraction
+Zone Baseboard Electric Energy
+Zone Mixing Total Heat Loss Energy
+Fluid Heat Exchanger Loop Demand Side Outlet Temperature
+Electric Storage Discharge Energy
+Water Heater Pump Electric Energy
+Refrigeration Case Return Air Sensible Cooling Energy
+Plant Common Pipe Primary to Secondary Mass Flow Rate
+Demand Manager Heat Balance Iteration Count
+Zone Radiant HVAC Heating Energy
+Cooling Coil Latent Cooling Energy
+Dehumidifier Electric Energy
+Chiller Heater Heating FuelOil#2 Energy
+Zone Mechanical Ventilation Heating Load Increase Due to Overcooling Energy
+HAMT Surface Temperature Cell 6
+Chilled Water Thermal Storage Use Side Heat Transfer Rate
+Cooling Coil Air Inlet Humidity Ratio
+Heating Coil Air Inlet Humidity Ratio
+AFN Linkage Node 2 to Node 1 Mass Flow Rate
+Solar Collector Outside Face Suction Velocity
+Plant Supply Side Heating Demand Rate
+Zone Ventilated Slab Radiant Heating Energy
+Plant Demand Side Loop Pressure Difference
+Surface Window Transmitted Beam Solar Radiation Rate
+Water Heater Heater 2 Heating Energy
+AFN Zone Infiltration Sensible Heat Loss Rate
+Water to Water Heat Pump Source Side Outlet Temperature
+AFN Linkage Node 1 to 2 Average Mass Flow Rate
+Cooling Tower Basin Heater Electric Energy
+Generator Gasoline Energy
+Cooling Tower Storage Tank Water Volume Flow Rate
+Refrigeration Compressor Rack Condenser Fan Electric Energy
+Cooling Coil Electric Power
+Heating Coil Electric Power
+Cooling Tower Storage Tank Water Volume Flow Rate
+Cooling Coil Part Load Ratio
+Heating Coil Part Load Ratio
+Pump Fluid Heat Gain Energy
+Cooling Coil Part Load Ratio
+Heating Coil Part Load Ratio
+Cooling Coil Total Cooling Rate
+Heating Coil Heating Rate
+Zone Gas Equipment Total Heating Rate
+Water Heater On Cycle Parasitic FuelOil#1 Rate
+Zone Ideal Loads Heat Recovery Latent Cooling Energy
+HAMT Surface Water Content Cell 26
+Zone Air Heat Balance System Convective Heat Gain Rate
+Site Daylighting Model Sky Clearness
+Generator Exhaust Heat Recovery Energy
+Refrigeration Air Chiller System Total High Stage Compressor Electric Power
+0

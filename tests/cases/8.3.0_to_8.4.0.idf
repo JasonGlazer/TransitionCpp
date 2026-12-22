@@ -1,0 +1,799 @@
+! fuzz 8-4-0 1
+  Version,8.3;
+! comment Output:Table:TimeBins
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0,
+    OUTPUT:TABLE:TIMEBINS,
+    0,
+    0.255,
+    0.261;
+
+  PlantEquipmentList,
+    Thing 0;
+
+! comment PlantEquipmentList
+  PlantEquipmentList,
+    Thing 3,  !- c
+    Name 1,
+    Thing 4,
+    Zone Mixing Receiving Air Mass Flow Rate,
+    Zone Exhaust Air Mass Flow Rate,
+    Name 5,  !- c
+    Name 6,
+    Name 7,
+    Name 8,  !- c
+    Thing 1,  !- c
+    Zone Supply Air Mass Flow Rate,
+    Name 11,
+    Name 12,
+    Thing 3,
+    Thing 3,  !- c
+    Curve:Quadratic,
+    CurrencyType,
+    ,  !- c
+    ,  !- c
+    VERSION,
+    Name 20;
+
+! comment PlantEquipmentList
+  PlantEquipmentList,
+    PlantEquipmentList 2,
+    Thing 5,
+    ,
+    Thing 0,
+    ,
+    Name 5,
+    Thing 4,
+    Name 7,  !- c
+    Thing 1,
+    Zone Mixing Receiving Air Mass Flow Rate,  !- c
+    ,
+    Thing 0,
+    Regular,
+    Thing 3,
+    Name 14,
+    Name 15,
+    Zone Exhaust Air Mass Flow Rate,  !- c
+    AirTerminal:SingleDuct:ConstantVolume:FourPipeInduction,
+    Thing 4,
+    Thing 0,
+    Thing 3;
+
+  WaterHeater:HeatPump,
+    Thing 5,
+    Regular,  !- c
+    ZoneHVAC:RefrigerationChillerSet,
+    .5,  !- c
+    Forkeq,
+    Thing 4,
+    907.1958,
+    440.9932,
+    Name 8,  !- c
+    Thing 2,
+    Thing 0,
+    Thing 0,
+    Zone Mixing Source Air Mass Flow Rate,  !- c
+    Thing 3,
+    Thing 2,
+    Name 15,  !- c
+    WATERHEATER:MIXED,  !- c
+    .rviold,  !- c
+    Name 18,
+    Name 19,
+    Coil:WaterHeating:AirToWaterHeatPump,
+    Zone Mixing Source Air Mass Flow Rate,
+    0,
+    ,  !- c
+    Thing 3,
+    Fan:OnOff,
+    Thing 0,
+    BlowThrough,
+    0.666,  !- c
+    ,  !- c
+    Outdoors,
+    Thing 2,  !- c
+    Thing 5,
+    Name 33,
+    UseOutlet;
+
+  METER:CUSTOMDECREMENT,
+    Meter:CustomDecrement 0,
+    ,
+    Name 2,  !- c
+    ,
+    ,  !- c
+    .rvi,
+    Output:VariableDictionary,
+    Thing 5,
+    Thing 1,
+    Thing 4,  !- c
+    Name 10,  !- c
+    Thing 3,
+    Thing 1,
+    ,  !- c
+    Zone Exhaust Air Mass Flow Rate,  !- c
+    HVACTEMPLATE:PLANT:HOTWATERLOOP,  !- c
+    .mvi,
+    Zone Supply Air Mass Flow Rate,
+    Zone Mixing Receiving Air Mass Flow Rate,
+    Thing 2,
+    Thing 3,  !- c
+    Zone Exhaust Air Mass Flow Rate,
+    Thing 4,
+    Name 23,
+    File is already at latest version.  No new diff file made.,
+    Thing 1,
+    Thing 2,
+    Name 27,
+    ,  !- c
+    Name 29,
+    Thing 0,
+    Thing 3,
+    Thing 1,  !- c
+    ,
+    ProportionalControlBasedonOccupancySchedule,
+    Thing 2,
+    OUTPUT:METER:METERFILEONLY,
+    Thing 0,
+    WATERHEATER:STRATIFIED,
+    Thing 5,
+    ,
+    Name 41,
+    Name 42,
+    Thing 4,
+    " has the following caution ",
+    Thing 1,
+    Zone Mixing Source Air Mass Flow Rate;
+
+! comment ZoneHVAC:Baseboard:RadiantConvective:Steam
+  ZoneHVAC:Baseboard:RadiantConvective:Steam,
+    ZoneHVAC:Baseboard:Radian 0,
+    Thing 2,
+    Name 2,
+    Thing 4,
+    HeatingDesignCapacity,
+    9,  !- c
+    .5,
+    1.0,
+    ;  !- c
+
+  ZoneAirHeatBalanceAlgorithm,
+    ThirdOrderBackwardDifference;
+
+  ZoneAirHeatBalanceAlgorithm,
+    AnalyticalSolution;
+
+! comment Output:Meter:MeterFileOnly
+  Output:Meter:MeterFileOnly,
+    Output:Meter:MeterFileOnl 0,
+    Environment;
+
+  OUTPUTCONTROL:TABLE:STYLE,
+    CommaAndHTML;
+
+  Branch,
+    Branch 0;  !- c
+
+! comment Branch
+  BRANCH,
+    Branch 1,  !- c
+    ,  !- c
+    ,  !- c
+    ,
+    rvi,
+    HVACTEMPLATE:PLANT:MIXEDWATERLOOP,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    .rvinew;
+
+  EvaporativeCooler:Direct:ResearchSpecial,
+    EvaporativeCooler:Direct: 0,
+    Name 1,
+    1.0,
+    SITE:GROUNDDOMAIN:SLAB,
+    8,
+    9,  !- c
+    Zone Return Air Mass Flow Rate,
+    OUTPUT:METER:CUMULATIVE,
+    Thing 1,  !- c
+    ,
+    Thing 5,
+    2,
+    10,
+    ,
+    12.,
+    0.745;
+
+  EvaporativeCooler:Direct:ResearchSpecial,
+    Thing 0;  !- c
+
+! comment WindowProperty:AirflowControl
+  WINDOWPROPERTY:AIRFLOWCONTROL,
+    WindowProperty:AirflowCon 0,
+    OutdoorAir,
+    OutdoorAir,
+    ,
+    AlwaysOnAtMaximumFlow,
+    No,
+    EVAPORATIVECOOLER:DIRECT:RESEARCHSPECIAL;
+
+  Curve:Cubic,
+    Curve:Cubic 0;
+
+  CURVE:CUBIC,
+    Thing 4,
+    979.1155,
+    1.5E-3,
+    1.0,
+    1,
+    252.3303,
+    631.0127,
+    0.900,
+    9,
+    Temperature,
+    dimensionless;  !- c
+
+  Curve:Cubic,
+    Curve:Cubic 2,
+    0.337,
+    11;
+
+  HVACTemplate:Plant:MixedWaterLoop,
+    Thing 4,
+    Thing 2,
+    Continuous,
+    USERDEFINED,  !- c
+    ,
+    Name 5,
+    2,
+    Zone Mass Balance Infiltration Air Mass Flow Rate,
+    ,  !- c
+    CONSTANTFLOW,
+    0.827;
+
+  GlazedDoor,
+    GlazedDoor 0,
+    ,
+    Thing 0,
+    Thing 2,
+    .rviold",  !- c
+    114.7025,
+    .5,
+    0.0,
+    .5,
+    204.8446;
+
+  WaterHeater:Stratified,
+    Thing 3;
+
+  WaterHeater:Stratified,
+    Thing 5,
+    General,
+    1.0,  !- c
+    2,
+    VerticalCylinder,
+    1.097,
+    3,
+    Simultaneous,
+    SITE:GROUNDDOMAIN:BASEMENT;  !- c
+
+  ZoneHVAC:EquipmentList,
+    ZoneHVAC:EquipmentList 0,
+    Name 1,
+    .mvi" ",
+    ,
+    1.0,
+    ZoneHVAC:Baseboard:Convective:Electric,  !- c
+    Name 6,
+    .5,
+    12.,
+    ZoneHVAC:RefrigerationChillerSet,
+    Thing 4,  !- c
+    1.0,
+    ,
+    zonehvac:watertoairheatpump,
+    Zone Infiltration Air Mass Flow Balance Status,
+    0.485,  !- c
+    837.2545,
+    zonehvac:airdistributionunit,
+    ,  !- c
+    12,
+    1.0,
+    ,
+    Thing 0,  !- c
+    ,
+    0.117,
+    ZONEHVAC:TERMINALUNIT:VARIABLEREFRIGERANTFLOW,  !- c
+    ,
+    1.0,  !- c
+    11,
+    ZoneHVAC:LowTemperatureRadiant:Electric,
+    Thing 3,
+    365.7044,
+    672.1727,
+    ZoneHVAC:RefrigerationChillerSet,
+    Curve:QuadLinear,  !- c
+    0.746,
+    ,
+    Name 37,
+    Thing 4,
+    1.0,
+    .5,
+    Name 41,
+    Zone Mass Balance Infiltration Air Mass Flow Rate,  !- c
+    ,
+    569.8092,
+    ZoneHVAC:Baseboard:RadiantConvective:Water,
+    Zone Mixing Source Air Mass Flow Rate,
+    515.6501,
+    1.106,
+    ,  !- c
+    .rvi,
+    1,
+    1.0,
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    MATERIAL,
+    5,
+    8,
+    ,
+    Thing 1,
+    0.234;
+
+  Site:SpectrumData,
+    Site:SpectrumData 0,
+    Solar,
+    4,
+    0.906,
+    642.4777,
+    ,  !- c
+    717.7942,
+    ,
+    1.0e+05,
+    ,
+    1.5E-3,
+    ,
+    1.0,
+    ,
+    0.031,  !- c
+    1.0,
+    699.2889,
+    397.9971,
+    .5,
+    12.,
+    .5,  !- c
+    797.5053,
+    2,  !- c
+    1.0,
+    1.066,  !- c
+    1.0,
+    1.499,
+    0.113,  !- c
+    80.5620;
+
+  Site:SpectrumData,
+    Thing 5,
+    Name 1,
+    1.0,
+    466.7578,
+    ,  !- c
+    608.9019,
+    9,
+    1.789,
+    12.,
+    11,
+    1.0,  !- c
+    11,  !- c
+    1.0,
+    1,
+    autosize,
+    100000,
+    autosize,
+    1,
+    1.0,
+    7,
+    ,
+    autosize,
+    .5,  !- c
+    ,
+    1.0e+05,
+    ,
+    ,
+    1.392,
+    6,
+    1.0,
+    569.1283,
+    0,
+    0.75,  !- c
+    -1,
+    6,
+    117.6956,
+    ,
+    0.0,
+    1.0,
+    100000,  !- c
+    0,
+    ,
+    1,
+    1.5E-3,
+    875.0585,  !- c
+    1.0,
+    -1,  !- c
+    1.093,
+    11,  !- c
+    842.9437,
+    0.614,
+    9,
+    2,  !- c
+    1.231,  !- c
+    766.4480,
+    3,
+    0.389,  !- c
+    0.858,
+    1.0e+05,
+    0.480;
+
+  PlantEquipmentOperation:OutdoorRelativeHumidity,
+    PlantEquipmentOperation:O 0,
+    12.,
+    1.328,
+    ,
+    48.8810,
+    0.75,
+    ,  !- c
+    1.0,
+    12.,
+    Thing 5,  !- c
+    ,
+    ,
+    SolarCollectorPerformance:FlatPlate,  !- c
+    2;
+
+  PlantEquipmentOperation:OutdoorRelativeHumidity,
+    Thing 0,
+    1.0,  !- c
+    6,
+    ;
+
+! comment ZoneCrossMixing
+  ZoneCrossMixing,
+    Thing 1,
+    .mvinew,
+    Thing 1,
+    AirChanges/Hour,
+    1.0,
+    712.9082,
+    1.775,
+    912.2487,  !- c
+    ;
+
+  EnergyManagementSystem:Sensor,
+    Thing 5,
+    ;
+
+  OUTPUT:METER:CUMULATIVE,
+    Thing 5,
+    Timestep;
+
+! comment SetpointManager:MultiZone:Cooling:Average
+  SetpointManager:MultiZone:Cooling:Average,
+    SetpointManager:MultiZone 0,
+    Zone Return Air Mass Flow Rate,  !- c
+    1.0,
+    0;
+
+  SetpointManager:MultiZone:Cooling:Average,
+    Thing 1,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    0.060,
+    18.;  !- c
+
+  OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Thing 0,
+    Daily;
+
+  OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Output:Meter:Cumulative:M 1,
+    Timestep;
+
+  CoilSystem:Cooling:Water:HeatExchangerAssisted,
+    Thing 2,
+    ,
+    Name 2,
+    Coil:Cooling:Water,
+    Name 4;  !- c
+
+! comment CoilSystem:Cooling:Water:HeatExchangerAssisted
+  CoilSystem:Cooling:Water:HeatExchangerAssisted,
+    Thing 0,  !- c
+    heatexchanger:airtoair:flatplate,
+    Name 2,
+    Coil:Cooling:Water,
+    Thing 3;
+
+  CoilSystem:Cooling:Water:HeatExchangerAssisted,
+    CoilSystem:Cooling:Water: 2,  !- c
+    ,  !- c
+    ,
+    ,
+    ;
+
+! comment Site:GroundDomain:Basement
+  Site:GroundDomain:Basement,
+    Site:GroundDomain:Basemen 0,
+    100000,
+    1.0,
+    0.413,
+    ,  !- c
+    12,  !- c
+    999.1904,
+    6,
+    50,  !- c
+    0,
+    ,
+    453.1769,
+    1.224,  !- c
+    Coil:Heating:Gas,
+    No,
+    Zone Supply Air Mass Flow Rate,  !- c
+    Perimeter,
+    12.,  !- c
+    2,
+    .rvi,
+    YES,
+    .rvi,
+    ,
+    Hourly,
+    4;
+
+! comment Site:GroundDomain:Basement
+  Site:GroundDomain:Basement,
+    Site:GroundDomain:Basemen 1,
+    1.250,
+    6,
+    1.668,
+    0.330,  !- c
+    533.6437,
+    599.4475,
+    1.0;
+
+  Site:GroundDomain:Basement,
+    Thing 1,
+    ,
+    237.3660,  !- c
+    1.0,
+    731.1031,
+    1.0,
+    1.0,
+    1.0,
+    100000,  !- c
+    1.845,  !- c
+    1.261,
+    ,
+    476.2367,
+    Zone Mixing Source Air Mass Flow Rate,  !- c
+    Yes,
+    Thing 2,
+    Perimeter,  !- c
+    ,
+    ,  !- c
+    ,
+    No,
+    .rvi" ",
+    0.325,
+    Hourly,
+    ;
+
+  OUTPUT:VARIABLE,
+    Thing 0;
+
+  Output:Variable,
+    Thing 1;  !- c
+
+! comment Output:Variable
+  Output:Variable,
+    Output:Variable 2;
+
+  GROUNDHEATEXCHANGER:HORIZONTALTRENCH,
+    GroundHeatExchanger:Horiz 0,  !- c
+    Name 1,
+    .rvi,
+    0.75,
+    0.566,
+    1.715,  !- c
+    1.0,
+    572.4518,  !- c
+    ,
+    12,
+    1.0,  !- c
+    1.0,  !- c
+    9,
+    0.3895,
+    1.0e+05,  !- c
+    2405,
+    30,
+    1.0,
+    1.0,
+    0.0,
+    35.1155,  !- c
+    100000;
+
+  HVACTemplate:Plant:HotWaterLoop,
+    Thing 1,
+    Thing 3,  !- c
+    Intermittent,
+    default,  !- c
+    ,
+    WATERHEATER:STRATIFIED,
+    826.1364,  !- c
+    ConstantFlow,
+    1.0,
+    ,
+    82.2,  !- c
+    3,
+    1.0,
+    1.892;  !- c
+
+! comment HVACTemplate:Plant:HotWaterLoop
+  HVACTEMPLATE:PLANT:HOTWATERLOOP,
+    Thing 0,
+    ,  !- c
+    ,
+    UserDefined,
+    LifeCycleCost:RecurringCosts,
+    .mvinew,
+    589.4922,
+    ConstantFlow,
+    1.0,
+    ,
+    154.2716,
+    1,
+    65.6,  !- c
+    10.0,
+    SinglePump,
+    Yes,
+    Yes,
+    Water,  !- c
+    1.875,  !- c
+    1.0,
+    Optimal;  !- c
+
+  Output:Meter,
+    Output:Meter 0,
+    Hourly;
+
+  Output:Meter,
+    Output:Meter 1;
+
+  Output:Meter,
+    Output:Meter 2;
+
+  RoomAirSettings:UnderFloorAirDistributionInterior,
+    Thing 1,
+    2,
+    1.0,
+    183.4085,  !- c
+    ,
+    1.0,
+    ,
+    1.0,
+    Custom,  !- c
+    0.692,
+    0.0,
+    1.003,
+    autosize,
+    ,
+    .5;
+
+  HeatExchanger:AirToAir:FlatPlate,
+    Thing 3,
+    ,
+    CROSSFLOWBOTHUNMIXED,  !- c
+    Yes,
+    1.0e+05,  !- c
+    0,
+    -1,
+    12.,
+    10,
+    0.0,
+    0.75,
+    Report Variable Dictionary,
+    Name 12,
+    Name 13,
+    old variable name;
+
+  SCHEDULE:YEAR,
+    Thing 3,
+    Name 1,
+    Thing 2,
+    554.9996,
+    1.0,  !- c
+    440.8705,
+    770.7903;
+
+  Schedule:Year,
+    Schedule:Year 1,
+    Name 1,
+    Thing 0,
+    1.5E-3,  !- c
+    10,  !- c
+    0.617,  !- c
+    4.4777,
+    Name 7,
+    ,
+    ,
+    ,
+    0,
+    Thing 1,
+    -1,
+    3,
+    12,  !- c
+    ,
+    Thing 4,
+    0.75,
+    ,  !- c
+    7,
+    ,
+    MATERIAL;  !- c
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,
+    538.3678,  !- c
+    Name 2,
+    Name 3,
+    Name 4,  !- c
+    ,
+    ;  !- c
+
+  Output:Table:Monthly,
+    Thing 5,
+    12.,
+    Name 2,
+    MinimumDuringHoursShown,
+    Name 4,  !- c
+    HoursNegative,  !- c
+    Name 6,
+    HoursNonZero;
+
+  Output:Table:Monthly,
+    Thing 5,
+    882.5227,
+    Thing 1,
+    ,
+    Thing 0,
+    HoursNonPositive,  !- c
+    ;
+
+  Output:Variable,abc,old variable name [W],hourly;
+  Output:Variable,*,Zone Mass Balance Infiltration Air Mass Flow Rate [W],RunPeriod;
+  Output:Variable,Thing 1,Zone Supply Air Mass Flow Rate,hourly;
+  Output:Variable,abc,Zone Mixing Receiving Air Mass Flow Rate,RunPeriod;
+  Output:Variable,abc,Zone Mixing Source Air Mass Flow Rate,hourly;
+  Output:Variable,Thing 1,Zone Infiltration Air Mass Flow Balance Status,hourly;
+  Output:Variable,,Zone Return Air Mass Flow Rate [W],hourly;
+  Output:Variable,*,Zone Exhaust Air Mass Flow Rate [W],hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

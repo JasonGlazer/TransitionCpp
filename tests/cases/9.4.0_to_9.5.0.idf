@@ -1,0 +1,1055 @@
+! fuzz 9-5-0 1
+  Version,9.4;
+  ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:STEAM,
+    ZoneHVAC:Baseboard:Radian 0,
+    Thing 5,
+    .rviold,
+    old variable name,
+    HeatingDesignCapacity,
+    26.9138,
+    1.0,  !- c
+    .5,
+    311.7219,
+    0,
+    1.0,
+    -1,
+    1.0,  !- c
+    Curve:Bicubic,
+    195.1262,  !- c
+    old variable name,
+    602.4048,
+    Thing 3,  !- c
+    1.255,
+    " has the following caution ",
+    1.0,  !- c
+    ,
+    860.5242;
+
+! comment ZoneHVAC:Baseboard:RadiantConvective:Steam
+  ZoneHVAC:Baseboard:RadiantConvective:Steam,
+    Thing 3,
+    old variable name,
+    ,  !- c
+    AirflowNetwork:MultiZone:Surface:Crack,
+    CapacityPerFloorArea,
+    1.398,
+    1.0,
+    0.658,
+    12,
+    1.832,
+    1.0;
+
+  ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:STEAM,
+    Thing 2,
+    old variable name,
+    Reallocate,
+    <DELETE>,
+    ,  !- c
+    4,  !- c
+    ,
+    894.6677,
+    0.011,
+    100000,
+    341.7354,
+    1.0,  !- c
+    0.75,
+    Name 13,
+    1.970,
+    Thing 3,
+    1.0,
+    Thing 5,  !- c
+    1.0,  !- c
+    Name 19,
+    autosize,
+    HEATPUMP:WATERTOWATER:EQUATIONFIT:HEATING,  !- c
+    1.0,
+    old variable name,
+    11,
+    Name 25,
+    1.0,
+    ,
+    12.,
+    HEATPUMP:WATERTOWATER:EQUATIONFIT:COOLING,
+    1.901,
+    Processing IDF -- Processing idf objects complete.,
+    1.362,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    730.8356,
+    ,
+    12.,
+    Thing 2,
+    1.416,
+    Processing IDF -- Processing idf objects complete.,
+    1.0,
+    old variable name,
+    0.0,
+    METER:CUSTOM,
+    5,  !- c
+    .mvinew,
+    1.0,
+    old variable name,
+    11,
+    Thing 3,
+    1.782,
+    Thing 2,
+    1.0e+05,
+    Name 53,
+    6.7072,
+    Thing 4,  !- c
+    .5,  !- c
+    Thing 3,
+    2,
+    ;  !- c
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0;
+
+  PlantComponent:UserDefined,
+    Thing 3,
+    old variable name,  !- c
+    0,  !- c
+    Thing 4,
+    Thing 1,
+    meetsloadwithnominalcapacity,
+    needsflowandturnsloopon,
+    .mviold,
+    ,
+    Thing 5,  !- c
+    Name 10,
+    ,
+    NeedsFlowAndTurnsLoopOn;
+
+  PlantComponent:UserDefined,
+    Thing 4,  !- c
+    old variable name,
+    0.75,  !- c
+    Name 3,
+    Name 4,
+    meetsloadwithpassivecapacity,
+    ReceivesWhateverFlowAvailable,
+    ,  !- c
+    Name 8,
+    Thing 2,
+    ChillerHeaterPerformance:Electric:EIR,
+    ,
+    NEEDSFLOWANDTURNSLOOPON,
+    GroundHeatTransfer:Basement:SurfaceProps;
+
+  SurfaceContaminantSourceAndSink:Generic:DepositionVelocitySink,
+    Thing 4;
+
+  SURFACECONTAMINANTSOURCEANDSINK:GENERIC:DEPOSITIONVELOCITYSINK,
+    SurfaceContaminantSourceA 1,  !- c
+    OBJECTNAMEHERE;
+
+  SurfaceContaminantSourceAndSink:Generic:DepositionVelocitySink,
+    SurfaceContaminantSourceA 2,  !- c
+    Thing 2,
+    1.0,
+    Name 3;
+
+  Coil:Cooling:WaterToAirHeatPump:EquationFit,
+    Coil:Cooling:WaterToAirHe 0,
+    Thing 5,
+    ,  !- c
+    Output:Meter,
+    Name 4,
+    1.5E-3,
+    0.0;
+
+  DemandManagerAssignmentList,
+    Thing 2;
+
+  OUTPUT:VARIABLE,
+    Thing 0;  !- c
+
+! comment Output:Meter:Cumulative
+  OUTPUT:METER:CUMULATIVE,
+    Thing 4;
+
+  Output:Meter:Cumulative,
+    Thing 0;
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    ExternalInterface:Functio 0,
+    Thing 2,
+    Thing 2,
+    Thing 5,
+    Thing 1;
+
+  CoolingTowerPerformance:CoolTools,
+    Thing 4,
+    0.678,
+    1.0e+05,
+    10,
+    8,
+    ,  !- c
+    1.0,
+    275.2003,
+    1.0,
+    8,
+    412.3390,
+    0,
+    ,  !- c
+    1.0,  !- c
+    100000,
+    ,
+    2,  !- c
+    3,
+    1.0,
+    24.1547,
+    0.0,
+    1.5E-3,
+    1.0,
+    0.75,
+    2,
+    1.0,
+    95.5572,  !- c
+    819.2334,
+    100000,
+    1.0e+05;
+
+  COOLINGTOWERPERFORMANCE:COOLTOOLS,
+    CoolingTowerPerformance:C 1,
+    906.3571,  !- c
+    ,
+    0.500,  !- c
+    2,
+    ,
+    0.0,  !- c
+    0,
+    ,
+    2,
+    1,
+    0.75,  !- c
+    1.0e+05,
+    ,
+    0.75,
+    195.5750,
+    5,  !- c
+    0.75,  !- c
+    ,
+    2,
+    936.8797,
+    1.143,
+    1,
+    1.0,
+    autosize,
+    0.555,
+    ,  !- c
+    ,
+    1.800,  !- c
+    2,
+    1.225,
+    -1,  !- c
+    0.75,  !- c
+    0.507,  !- c
+    1.0,
+    ,
+    3,  !- c
+    659.4489,
+    1.940,
+    ,
+    ,
+    670.5143,
+    1.0,
+    autosize;
+
+  COOLINGTOWERPERFORMANCE:COOLTOOLS,
+    CoolingTowerPerformance:C 2,
+    1,  !- c
+    0.75,
+    1,  !- c
+    ,
+    1.0,  !- c
+    11,
+    0.0,
+    0.75,
+    -1,
+    11,
+    ,
+    ,  !- c
+    1,
+    5,
+    0.963,
+    .5,
+    520.2607,
+    7,
+    1.0,
+    1.0,
+    12.,
+    910.0766,
+    ,  !- c
+    ,  !- c
+    100000,
+    1.0,
+    0.430,
+    ,
+    206.7127,  !- c
+    0,
+    8,
+    ,
+    ,  !- c
+    394.9125,  !- c
+    0,
+    12.,
+    0.75,
+    3,
+    938.3206,
+    3,
+    8,
+    1.0e+05,
+    ;
+
+  HVACTemplate:Zone:IdealLoadsAirSystem,
+    Thing 5,
+    CONSTRUCTION:AIRBOUNDARY,
+    Thing 1,
+    558.3215,
+    1.5E-3,
+    ,
+    1.0,
+    NoLimit,
+    ,
+    1.0,
+    LIMITFLOWRATEANDCAPACITY,
+    1.860,
+    ,
+    Thing 3,  !- c
+    Name 14,
+    Humidistat,
+    9,  !- c
+    1.0,
+    None,
+    0.0,
+    Maximum,
+    0.00944,  !- c
+    1.513;
+
+! comment Construction:InternalSource
+  CONSTRUCTION:INTERNALSOURCE,
+    Thing 3,
+    0.75,
+    3,  !- c
+    .5,
+    1,
+    ,  !- c
+    Thing 4;
+
+! comment Construction:InternalSource
+  Construction:InternalSource,
+    Construction:InternalSour 1,
+    0,
+    1.0,  !- c
+    ,
+    5,
+    0.0,  !- c
+    Name 6,
+    Name 7,
+    Name 8,
+    Thing 0,
+    ZoneHVAC:Baseboard:RadiantConvective:Water:Design,
+    ,  !- c
+    Name 12,
+    Reallocate,
+    Thing 5;
+
+! comment HeatPump:WaterToWater:EquationFit:Cooling
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    HeatPump:WaterToWater:Equ 0,
+    Thing 3,
+    Name 2,
+    old variable name,
+    SequentialLoad,
+    1.0,
+    1.924,  !- c
+    1.0,
+    1.526,
+    1.0,
+    ,
+    autosize,
+    557.9504,
+    1.0e+05,
+    1.878,  !- c
+    .5,
+    100000,
+    1.0;
+
+! comment HeatPump:WaterToWater:EquationFit:Cooling
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    Thing 3,
+    Thing 4,
+    Thing 4,
+    Thing 2,
+    Thing 3,  !- c
+    1.0,
+    2,
+    6,
+    747.6002,
+    ,
+    1.0,  !- c
+    0.063,
+    ,
+    ,
+    12,
+    821.1797,
+    -5.3792,  !- c
+    0,
+    1.0,
+    ;
+
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    HeatPump:WaterToWater:Equ 2,
+    old variable name,  !- c
+    Thing 3,  !- c
+    Thing 2,
+    Name 4,
+    12.,
+    1.5E-3,
+    ,
+    1.0,
+    0.360,
+    1,
+    ,
+    1.247,
+    ,  !- c
+    100000,  !- c
+    ,
+    ,
+    0,  !- c
+    ;  !- c
+
+  ZoneHVAC:LowTemperatureRadiant:ConstantFlow,
+    ZoneHVAC:LowTemperatureRa 0,  !- c
+    old variable name,
+    Thing 1,
+    Thing 3,
+    ISOStandard,
+    1.0,
+    0.016,  !- c
+    5,
+    0.35,
+    ,
+    1.0,
+    1,
+    ZONEHVAC:LOWTEMPERATURERADIANT:VARIABLEFLOW,  !- c
+    1.0,
+    -47.0844;
+
+! comment Meter:Custom
+  Meter:Custom,
+    Meter:Custom 0,
+    Name 1,
+    Name 2,
+    ,
+    Thing 4,
+    Thing 3,
+    old variable name,
+    Thing 4,
+    .mvi,
+    Thing 1,
+    Name 10,  !- c
+    Thing 3,  !- c
+    Thing 4,
+    ,
+    <DELETE>,  !- c
+    ,
+    MaterialProperty:HeatAndMoistureTransfer:SorptionIsotherm,
+    Name 17,
+    old variable name,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,
+    old variable name,
+    ,
+    old variable name,
+    old variable name,  !- c
+    Thing 5,
+    Name 25,
+    OUTPUT:METER:METERFILEONLY,  !- c
+    ,  !- c
+    old variable name,
+    Thing 5,
+    ,
+    Thing 5,
+    Thing 5,
+    Name 33,
+    Name 34,  !- c
+    old variable name,
+    Thing 2,
+    AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass,
+    Thing 4,
+    ,
+    ,  !- c
+    ,
+    old variable name,  !- c
+    Name 43,  !- c
+    old variable name,
+    OBJECTNAMEHERE,  !- c
+    Name 46,  !- c
+    Name 47,
+    SurfaceProperties:VaporCoefficients,
+    old variable name,
+    Thing 4,  !- c
+    Name 51,
+    Thing 1,
+    Thing 2,
+    Thing 0,
+    Name 55,  !- c
+    ,
+    Thing 2,  !- c
+    Thing 5,
+    OUTPUT:METER:CUMULATIVE;
+
+! comment Meter:Custom
+  METER:CUSTOM,
+    Meter:Custom 1,
+    ,
+    old variable name,  !- c
+    ,
+    0.0,
+    Name 5,  !- c
+    Shading:Building,
+    ,  !- c
+    ConstructionProperty:InternalHeatSource,
+    ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,  !- c
+    Thing 0,
+    Name 11,  !- c
+    Schedule:Constant,
+    Name 13,
+    Thing 5,
+    old variable name,
+    Thing 1,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Refrigeration:SecondarySystem,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Thing 0,
+    Thing 5,
+    Thing 0,
+    old variable name,
+    Name 24,
+    .rvinew,
+    Thing 5,
+    Thing 2,
+    Name 28,
+    .mviold,
+    Name 30,
+    Thing 0,
+    Thing 0,
+    ,
+    Name 34,
+    Name 35,
+    ,
+    Name 37,
+    Thing 4,  !- c
+    Thing 5,
+    old variable name,
+    Thing 1,
+    Thing 3,
+    Name 43,
+    rvi,
+    Thing 2,  !- c
+    Name 46,
+    .rvi,
+    Thing 0,
+    ZONEAIRMASSFLOWCONSERVATION,
+    GroundHeatExchanger:System,
+    old variable name,  !- c
+    SurfaceConvectionAlgorithm:Inside:UserCurve,
+    ,  !- c
+    Name 54,
+    Name 55,
+    Coil:Cooling:Water,  !- c
+    ZONEHVAC:LOWTEMPERATURERADIANT:VARIABLEFLOW,  !- c
+    DEMANDMANAGERASSIGNMENTLIST,
+    Name 59;
+
+  Meter:Custom,
+    Thing 2;
+
+  PlantEquipmentOperationSchemes,
+    PlantEquipmentOperationSc 0,
+    PlantEquipmentOperation:UserDefined,
+    Thing 0,
+    Thing 3,
+    ,
+    Forkeq,
+    Name 6,
+    PlantEquipmentOperation:OutdoorDryBulb,
+    Name 8,
+    .mvinew,  !- c
+    plantequipmentoperation:componentsetpoint,
+    Name 11,
+    Parametric:FileNameSuffix,
+    PlantEquipmentOperation:OutdoorDryBulb,  !- c
+    Thing 5,  !- c
+    ,  !- c
+    PlantEquipmentOperation:CoolingLoad;  !- c
+
+! comment PlantEquipmentOperationSchemes
+  PlantEquipmentOperationSchemes,
+    Thing 2,
+    PLANTEQUIPMENTOPERATION:HEATINGLOAD,  !- c
+    Thing 5,
+    old variable name,
+    PLANTEQUIPMENTOPERATION:OUTDOORDEWPOINTDIFFERENCE,
+    Thing 0,  !- c
+    Name 6,
+    PLANTEQUIPMENTOPERATION:OUTDOORDRYBULB,
+    Thing 4,
+    ,
+    Name 10,
+    Thing 3,
+    METER:CUSTOM,
+    PlantEquipmentOperation:OutdoorDryBulb,  !- c
+    Name 14,
+    Thing 1,
+    PlantEquipmentOperation:OutdoorDewpointDifference,
+    Thing 2,
+    GroundHeatTransfer:Slab:Materials,
+    PlantEquipmentOperation:Uncontrolled,
+    ,  !- c
+    ,
+    PLANTEQUIPMENTOPERATION:COMPONENTSETPOINT;
+
+! comment ElectricLoadCenter:Distribution
+  ELECTRICLOADCENTER:DISTRIBUTION,
+    Thing 4,
+    Thing 5,
+    Name 2,
+    1.0,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Thing 4,
+    DirectCurrentWithInverterACStorage,
+    Name 7,
+    Thing 1,
+    OUTPUT:METER:CUMULATIVE,
+    FacilityDemandLeveling,  !- c
+    Name 11,
+    ,  !- c
+    1.0,  !- c
+    ,
+    ,
+    WindowProperty:FrameAndDivider,  !- c
+    ,  !- c
+    Name 18,  !- c
+    .5,  !- c
+    ;
+
+  ElectricLoadCenter:Distribution,
+    ElectricLoadCenter:Distri 1;
+
+  ELECTRICLOADCENTER:DISTRIBUTION,
+    Thing 4,
+    Thing 5,  !- c
+    Name 2,
+    10,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,  !- c
+    ZoneRefrigerationDoorMixing,
+    DirectCurrentWithInverterDCStorage,
+    Thing 3,
+    Name 8,
+    Name 9,
+    trackmeterdemandstoreexcessonsite,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Name 12,
+    0.0,
+    851.1882,
+    ,
+    Thing 5,
+    0.806,
+    Thing 2,
+    0.496,
+    ;
+
+  WindowMaterial:Shade,
+    Thing 1,
+    1.0,
+    8,
+    autosize,
+    1.0,
+    0;  !- c
+
+! comment Refrigeration:Condenser:Cascade
+  REFRIGERATION:CONDENSER:CASCADE,
+    Refrigeration:Condenser:C 0,  !- c
+    7,
+    0,
+    1.5E-3,
+    fixed;
+
+! comment Output:Meter
+  Output:Meter,
+    Output:Meter 0;  !- c
+
+  Output:Meter,
+    Thing 2,
+    Hourly;
+
+  AirflowNetwork:MultiZone:ReferenceCrackConditions,
+    AirflowNetwork:MultiZone: 0,
+    1.054,
+    2,  !- c
+    1.883;
+
+  AirflowNetwork:MultiZone:ReferenceCrackConditions,
+    AirflowNetwork:MultiZone: 1,
+    1.0,
+    0.938,
+    ;
+
+! comment AirflowNetwork:MultiZone:ReferenceCrackConditions
+  AirflowNetwork:MultiZone:ReferenceCrackConditions,
+    Thing 4,
+    20,
+    101325,
+    0;
+
+  RoomAir:TemperaturePattern:TwoGradient,
+    RoomAir:TemperaturePatter 0,
+    10,
+    1.0,
+    0.736,
+    ,
+    ,
+    7,  !- c
+    SensibleCoolingLoad,
+    0.517,
+    3;  !- c
+
+  HEATPUMP:WATERTOWATER:PARAMETERESTIMATION:HEATING,
+    HeatPump:WaterToWater:Par 0,
+    ,
+    ,
+    ELECTRICLOADCENTER:DISTRIBUTION,
+    ,
+    .5,  !- c
+    112.9802,  !- c
+    103.9537,  !- c
+    1.0,
+    ,
+    606.1515,
+    1.5E-3,
+    0,
+    6,
+    .5,  !- c
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.195;
+
+  SurfaceProperties:VaporCoefficients,
+    Thing 0,  !- c
+    No;
+
+! comment GasEquipment
+  GasEquipment,
+    Thing 0,
+    Processing IDF -- Processing idf objects complete.,
+    Construction,
+    Watts/Area,
+    0.75,
+    1.0,
+    1.0,  !- c
+    839.9968,  !- c
+    756.4240,
+    0;
+
+  GASEQUIPMENT,
+    Thing 1,
+    old variable name,
+    Thing 2,
+    EquipmentLevel,
+    ,
+    5,
+    1.0,
+    ,
+    ,
+    877.8526,  !- c
+    ,
+    Thing 4;
+
+  GASEQUIPMENT,
+    Thing 0,
+    OUTPUT:METER:METERFILEONLY,  !- c
+    ,
+    EquipmentLevel,
+    ,
+    0.75,
+    1.432,
+    0,
+    0,
+    9,
+    1.394,  !- c
+    Thing 0;
+
+  Coil:Cooling:DX:VariableRefrigerantFlow:FluidTemperatureControl,
+    Coil:Cooling:DX:VariableR 0,
+    Name 1,  !- c
+    Thing 0,
+    Name 3,
+    0,
+    ,
+    460.7647,
+    PlantEquipmentOperation:OutdoorWetBulb,
+    Thing 2;
+
+  COIL:COOLING:DX:VARIABLEREFRIGERANTFLOW:FLUIDTEMPERATURECONTROL,
+    Coil:Cooling:DX:VariableR 1,
+    Thing 2,
+    Thing 3,
+    Thing 4,
+    0.845,
+    ;
+
+  Coil:Cooling:DX:VariableRefrigerantFlow:FluidTemperatureControl,
+    Thing 5,  !- c
+    Thing 0,  !- c
+    Thing 3,  !- c
+    old variable name,
+    1.0,  !- c
+    1.0,  !- c
+    499.9454,
+    Name 7,
+    COIL:HEATING:WATERTOAIRHEATPUMP:EQUATIONFIT;  !- c
+
+  HVACTemplate:System:ConstantVolume,
+    Thing 1,
+    Name 1,
+    ,
+    252.8907,  !- c
+    0.827,
+    0.9,
+    12.,
+    ,
+    HeatExchangerAssistedChilledWater,
+    ,
+    FixedSetpoint,
+    Thing 0,
+    7,
+    Thing 0,
+    352.3960,
+    7,  !- c
+    0.893,  !- c
+    766.4137,
+    None,
+    ;
+
+  HVACTemplate:System:ConstantVolume,
+    HVACTemplate:System:Const 1,
+    ScheduleTypeLimits;
+
+! comment HVACTemplate:System:ConstantVolume
+  HVACTemplate:System:ConstantVolume,
+    Thing 5,
+    .mvi,
+    5,
+    0.930,
+    600,
+    0.9,
+    1.0,
+    blowthrough,
+    ,
+    Regular,  !- c
+    FixedSetpoint,  !- c
+    old variable name,
+    12.8,  !- c
+    Name 13,
+    ,
+    1.0,
+    0.736,
+    0.973,
+    Gas,
+    old variable name,
+    FixedSetpoint,
+    Thing 4,
+    4,
+    Name 23,
+    6,
+    7.8,
+    1.0,
+    1.0,
+    401.5368,
+    ,  !- c
+    0.0,  !- c
+    ,
+    ,  !- c
+    7.2,  !- c
+    ZoneHVAC:LowTemperatureRadiant:VariableFlow:Design,
+    -63.4251,
+    0.0,
+    0.597,
+    257.8466,
+    ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:WATER,
+    DifferentialEnthalpy,
+    0.720,  !- c
+    734.0425,
+    .5,
+    -1,
+    Name 45,
+    Coil:Heating:DX:VariableRefrigerantFlow:FluidTemperatureControl,
+    CycleOnAnyZoneFansOnly,
+    Thing 3,
+    SENSIBLE,
+    ,  !- c
+    12,
+    PLATE,
+    exhaustonly,
+    CoolReheat,
+    Output:VariableDictionary,
+    0.472,
+    Thing 0,
+    ElectricSteam,
+    Name 59,
+    1,  !- c
+    ,
+    Thing 4,
+    1,
+    Name 64,
+    yes,  !- c
+    1.0,  !- c
+    2,
+    8,  !- c
+    1.0;
+
+  WaterHeater:Sizing,
+    Thing 0,
+    RESIDENTIALHUD-FHAMINIMUM,
+    212.2675,  !- c
+    0.75,
+    ,  !- c
+    .5,  !- c
+    1.476,
+    407.1633,
+    0.080,  !- c
+    1.0,
+    ,
+    1.5E-3,  !- c
+    8,
+    ;
+
+  WaterHeater:Sizing,
+    Thing 0,
+    PerUnit,
+    916.8705,  !- c
+    915.3076,
+    ,
+    10,
+    1.663,  !- c
+    0,
+    ,
+    925.9263,
+    8,  !- c
+    561.3592,
+    0.75,  !- c
+    ,  !- c
+    0.401,
+    913.9253;  !- c
+
+  Coil:Cooling:DX:TwoStageWithHumidityControlMode,
+    Thing 5,
+    Thing 5,  !- c
+    Name 2,
+    ,
+    9,
+    autosize;
+
+! comment Coil:Cooling:DX:TwoStageWithHumidityControlMode
+  Coil:Cooling:DX:TwoStageWithHumidityControlMode,
+    Thing 1,
+    AirLoopHVAC:UnitaryHeatCool,
+    Name 2,
+    old variable name,
+    1.0,
+    ,  !- c
+    1,
+    ,
+    CoilPerformance:DX:Cooling,
+    .mviold,
+    CoilPerformance:DX:Cooling,
+    old variable name,
+    Name 12,
+    Name 13,  !- c
+    coilperformance:dx:cooling,
+    Thing 4,
+    ,
+    Thing 1,  !- c
+    642.9579;  !- c
+
+  Construction:AirBoundary,
+    Thing 5,  !- c
+    InteriorWindow,
+    GROUPEDZONES,
+    SimpleMixing,
+    1.0,  !- c
+    ZoneGroup;
+
+  DaylightingDevice:Shelf,
+    DaylightingDevice:Shelf 0,
+    Thing 0,
+    old variable name,
+    Thing 3,
+    old variable name,  !- c
+    7;
+
+! comment DaylightingDevice:Shelf
+  DaylightingDevice:Shelf,
+    Thing 0,
+    Thing 3,
+    Name 2,  !- c
+    Name 3,
+    Name 4;
+
+  DaylightingDevice:Shelf,
+    Thing 5;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 3,
+    Daily;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 2,  !- c
+    ;
+
+  HeatBalanceAlgorithm,
+    CombinedHeatAndMoistureFiniteElement,
+    1.065,
+    ,
+    0;
+
+! comment HVACSystemRootFindingAlgorithm
+  HVACSystemRootFindingAlgorithm,
+    RegulaFalsiThenBisection,
+    110.7753;
+
+! comment HVACSystemRootFindingAlgorithm
+  HVACSystemRootFindingAlgorithm,
+    RegulaFalsi;  !- c
+
+  Output:Variable,Thing 1,old variable name [W],hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

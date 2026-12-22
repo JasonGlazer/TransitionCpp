@@ -1,0 +1,603 @@
+! fuzz 1-3-0 1
+
+  Version,
+    1.3;                     !- Version Identifier
+
+  Report Variable,Report Variable 0,SINGLE DUCT:CONST VOLUME:REHEAT;
+
+  AIRFLOWNETWORK:MULTIZONE:COMPONENT DETAILED OPENING,
+    Thing 1,                 !- Detailed Opening Name
+    374.4981,                !- Air Mass Flow Coefficient When Opening is Closed {kg/s-m}
+    0.75,                    !- Air Mass Flow Exponent When Opening is Closed {dimensionless}
+    216.8994,                !- Type of Large Vertical Opening (LVO)
+    0.75,                    !- Extra crack length for LVO type 1 with multiple openable parts, or Height of pivoting axis for LVO type 2 {m}
+    ,                        !- Number of Sets of Opening Factor Data
+    1.0;                     !- Opening factor #1 {dimensionless}
+
+  FluidPropertySuperheated,
+    Thing 4,                 !- fluid name (R11, R12, etc.)
+    SPECIFICHEAT,            !- fluid property type
+    Thing 2,                 !- temperatures list name
+    970.0393,                !- pressure {Pa}
+    12.,12.,11,1.0,10,10,0,
+    208.8603,,0.752,100000,12,1.706,1.563,
+    9;
+
+  FluidPropertySuperheated,
+    FluidPropertySuperheated 1,  !- fluid name (R11, R12, etc.)
+    DENSITY,                 !- fluid property type
+    ,                        !- temperatures list name
+    ,                        !- pressure {Pa}
+
+  FluidPropertySuperheated,
+    Thing 4,                 !- fluid name (R11, R12, etc.)
+    ENTHALPY,                !- fluid property type
+    Name 2,                  !- temperatures list name
+    3,                       !- pressure {Pa}
+    585.7781,,767.0808,3,12.,0.0,1.0,
+    1.221,,3,10,284.9496,,1.319,
+    1,0.482,355.4991,0.246,779.0423,0.230,674.3799,
+    3,,autosize,7,3,4,.5,
+    2,1.5E-3,1,154.9269,9.7677,0.610,,
+    1.0e+05,6,1.718,,1.0,,0.958,
+    1,,1,1.0e+05,,8,1.0,
+    0,2.9315,538.6356,,12,1,1.178;
+
+  BUILDING,
+    Thing 1,                 !- Building Name
+    1.0,                     !- North Axis {deg}
+    ,                        !- Terrain
+    ,                        !- Loads Convergence Tolerance Value {W}
+    .4,                      !- Temperature Convergence Tolerance Value {deltaC}
+    MinimalShadowing,        !- Solar Distribution
+    1.0;                     !- Maximum Number of Warmup Days
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 0, !- Key_Value
+    FAN:SIMPLE:ConstVolume,  !- Variable_Name
+    ,                        !- IntervalStart
+    ,                        !- IntervalSize
+    ;                        !- IntervalCount
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 1, !- Key_Value
+    ,                        !- Variable_Name
+    ,                        !- IntervalStart
+    ,                        !- IntervalSize
+    ,                        !- IntervalCount
+    ADS Duct Leak Latent Loss;  !- Schedule Name
+
+! comment LOW TEMP RADIANT SYSTEM:ELECTRIC
+
+  LOW TEMP RADIANT SYSTEM:ELECTRIC,
+    Thing 1;                 !- name of electric resistance low temperature radiant system
+
+! comment COMIS STANDARD CONDITIONS FOR CRACK DATA
+
+  AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,
+    ReferenceCrackConditions,!- Name of Reference Crack Conditions
+    6,                       !- Reference Temperature for Crack Data {C}
+    0,                       !- Reference Barometric Pressure for Crack Data {Pa}
+    8.202E-002;              !- Reference Humidity Ratio for Crack Data {kg/kg}
+
+  Report Meter,
+    Report Meter 0;          !- Meter_Name
+
+  Report Meter,
+    Thing 3,                 !- Meter_Name
+    hourly;                  !- Reporting_Frequency
+
+! comment Report Meter
+
+  Report Meter,
+    Thing 5;                 !- Meter_Name
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 0;  !- Meter_Name
+
+  Report MeterFileOnly,
+    Thing 0;                 !- Meter_Name
+
+! comment ADS Linkage Data
+
+  AIRFLOWNETWORK:DISTRIBUTION:LINKAGE,
+    Thing 3,                 !- Name of Linkage
+    Name 1,                  !- Node 1 Name
+    Name 3,                  !- Node 2 Name
+    DELETE,                  !- Component Name
+    Thing 2,                 !- Thermal Zone Name
+    ;                        !- Extended Field
+
+! comment CONSTRUCTION WITH INTERNAL SOURCE
+
+  CONSTRUCTION WITH INTERNAL SOURCE,
+    CONSTRUCTION WITH INTERNA 1,  !- Name
+    ,                        !- Source present after layer N1
+    ,                        !- Temperature calculation requested after layer N2
+    4,                       !- Dimensions for the CTF calculation
+    ,                        !- Tube Spacing {m}
+    Name 5,                  !- Outside Layer
+    Name 6,                  !- Layer #2
+    GENERATOR:FC:EXHAUST GAS TO WATER HEAT EXCHANGER,  !- Layer #3
+    ExteriorShade,           !- Layer #4
+    Name 9,                  !- Layer #5
+    AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,  !- Layer #6
+    ,                        !- Layer #7
+    Coil:WaterToAirHP:ParameterEstimation:Cooling,  !- Layer #8
+    ,                        !- Layer #9
+    ;                        !- Layer #10
+
+! comment COMIS Surface Data
+
+  AIRFLOWNETWORK:MULTIZONE:SURFACE,
+    COMIS Surface Data 0,    !- Name of Associated Heat Transfer Surface
+    COMPACT HVAC:ZONE:VAV,   !- Leakage Component Name
+    Thing 0,                 !- External Node Name
+    546.6782,                !- Window/Door Opening Factor, or Crack Factor {dimensionless}
+    ZONELEVEL,               !- Ventilation Control Mode
+    Cat09_ZoneSource:*,      !- Vent Temperature Schedule Name
+    1.0,                     !- Limit Value on Multiplier for Modulating Venting Open Factor {dimensionless}
+    583.8526,                !- Lower Value on Inside/Outside Temperature Difference for Modulating the Venting Open Factor {deltaC}
+    2,                       !- Upper Value on Inside/Outside Temperature Difference for Modulating the Venting Open Factor {deltaC}
+    9,                       !- Lower Value on Inside/Outside Enthalpy Difference for Modulating the Venting Open Factor {J/kg}
+    71.3364,                 !- Upper Value on Inside/Outside Enthalpy Difference for Modulating the Venting Open Factor {J/kg}
+    Thing 2;                 !- Venting Availability Schedule Name
+
+  WEEKSCHEDULE:COMPACT,
+    Thing 3,                 !- Name
+    ,                        !- For #1
+    EvapCooler:Direct:CelDekPad;  !- DayScheduleName #1
+
+! comment DEMAND MANAGER:THERMOSTATS
+
+  DEMAND MANAGER:THERMOSTATS,
+    Thing 3,                 !- Name
+    Name 1,                  !- Availability Schedule Name
+    off,                     !- Reset Control
+    0.75,                    !- Minimum Reset Duration {minutes}
+    100000,                  !- Maximum Heating Setpoint Reset {C}
+    1.660,                   !- Maximum Cooling Setpoint Reset {C}
+    1,                       !- Reset Step Change
+    ROTATE ONE,              !- Selection Control
+    10,                      !- Rotation Duration {minutes}
+    HEAT EXCHANGER:PLATE:FREE COOLING,  !- ZONE CONTROL:THERMOSTATIC Name 1
+    Thing 5,                 !- ZONE CONTROL:THERMOSTATIC Name 2
+    Name 11,                 !- ZONE CONTROL:THERMOSTATIC Name 3
+    100.0,                   !- ZONE CONTROL:THERMOSTATIC Name 4
+    Thing 1,                 !- ZONE CONTROL:THERMOSTATIC Name 5
+    ,                        !- ZONE CONTROL:THERMOSTATIC Name 6
+    Name 15,                 !- ZONE CONTROL:THERMOSTATIC Name 7
+    Name 16,                 !- ZONE CONTROL:THERMOSTATIC Name 8
+    OUTDOOR WETBULB TEMPERATURE DIFFERENCE BASED OPERATION,  !- ZONE CONTROL:THERMOSTATIC Name 9
+    Cat00_ZoneSource:*;      !- ZONE CONTROL:THERMOSTATIC Name 10
+
+! comment LIGHTS
+
+  LIGHTS,
+    LIGHTS 0,                !- Name
+    ADS MultiZone Flow Sensible Gain,  !- Zone Name
+    Thing 2,                 !- SCHEDULE Name
+    878.5676,                !- Design Level {W}
+    1.5E-3,                  !- Return Air Fraction
+    0.698,                   !- Fraction Radiant
+    808.8235,                !- Fraction Visible
+    0,                       !- Fraction Replaceable
+    GeneralLights,           !- End-Use Subcategory
+    No;                      !- Return Air Fraction Is Calculated from Plenum Temperature
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    SINGLE DUCT:PARALLEL PIU: 1,  !- terminal box name
+    Name 1,                  !- unit availability schedule
+    -1,                      !- maximum primary air volume flow rate {m3/s}
+    ,                        !- maximum secondary air volume flow rate {m3/s}
+    100000,                  !- minimum primary air flow fraction
+    814.5933,                !- fan on flow fraction
+    Name 6,                  !- terminal box supply air inlet node
+    Thing 1,                 !- terminal box secondary air inlet node
+    Thing 2,                 !- terminal box outlet node
+    Name 9,                  !- Reheat coil air node inlet node
+    ,                        !- Zone Mixer component name
+    Name 11,                 !- Fan component name
+    COIL:Water:SimpleHeating,!- Reheat Coil object
+    ,                        !- Reheat Coil name
+    3,                       !- Max Reheat Water Flow {m3/s}
+    0.0,                     !- Min Reheat Water Flow {m3/s}
+    Thing 0,                 !- reheat water control node
+    ;                        !- Convergence Tolerance
+
+! comment SINGLE DUCT:PARALLEL PIU:REHEAT
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 2,                 !- terminal box name
+    ,                        !- unit availability schedule
+    ,                        !- maximum primary air volume flow rate {m3/s}
+    ,                        !- maximum secondary air volume flow rate {m3/s}
+    550.0145,                !- minimum primary air flow fraction
+    ,                        !- fan on flow fraction
+    AirflowNetwork 1,        !- terminal box supply air inlet node
+    Thing 3,                 !- terminal box secondary air inlet node
+    ,                        !- terminal box outlet node
+    ADS Duct Conduction Sensible Gain,  !- Reheat coil air node inlet node
+    Name 10,                 !- Zone Mixer component name
+    LOW TEMP RADIANT SYSTEM:ELECTRIC,  !- Fan component name
+    COIL:Gas:Heating,        !- Reheat Coil object
+    ,                        !- Reheat Coil name
+    218.6839,                !- Max Reheat Water Flow {m3/s}
+    ,                        !- Min Reheat Water Flow {m3/s}
+    ,                        !- reheat water control node
+    1.0;                     !- Convergence Tolerance
+
+  COIL:WATERTOAIRHP:COOLING,
+    Thing 4,                 !- Heat Pump Cooling Coil Name
+    Name 1,                  !- Compressor Type
+    Thing 2,                 !- Source Side Fluid name
+    Thing 0,                 !- Refrigerant Type
+    217.8549,                !- Design Source Side Flow Rate of Heat Pump {m3/s}
+    100000,                  !- Nominal HP Cooling Coil Capacity {W}
+    1.326,                   !- Nominal Time for Condensate Removal to Begin {s}
+    3,                       !- Ratio of Initial Moisture Evaporation Rate and Steady-state Latent Capacity {dimensionless}
+    12.,                     !- High Pressure CutOff {Pa}
+    ,                        !- Low Pressure CutOff {Pa}
+    ADS Duct Conduction Sensible Loss Rate,  !- Heat Pump Cooling Coil Water Inlet Node Name
+    Thing 2,                 !- Heat Pump Cooling Coil Water Outlet Node Name
+    ,                        !- Cooling Coil Air Inlet Node Name
+    DUAL DUCT:CONST VOLUME,  !- Cooling Coil Air Outlet Node Name
+    12,                      !- Parameter 1 (Load Side Outside Surface Heat Transfer Coefficient) {W/K}
+    688.2754,                !- Parameter 2 (Load Side Total Heat Transfer Coefficient) {W/K}
+    1.0,                     !- Parameter 3 (Superheat Temperature) {C}
+    588.5886,                !- Parameter 4 (Compressor Power Losses) {W}
+    0.0,                     !- Parameter 5 (Compressor Efficiency)
+    ,                        !- Parameter 6
+    ,                        !- Parameter 7
+    1.0,                     !- Parameter 8
+    9,                       !- Parameter 9
+    ;                        !- Parameter 10
+
+  AIRFLOWNETWORK SIMULATION,
+    Thing 0,                 !- AirflowNetwork Simulation Name
+    No MultiZone or Distribution,  !- AirflowNetwork Control
+    Surface-Average Calculation,  !- Wind Pressure Coefficient Type
+    ,                        !- AirflowNetwork Wind Pressure Coefficient Array Name
+    LowRise,                 !- Building Type
+    ,                        !- Maximum number of iterations {dimensionless}
+    ,                        !- Initialization flag {dimensionless}
+    ,                        !- Relative airflow convergence tolerance {dimensionless}
+    ,                        !- Absolute airflow convergence tolerance {kg/s}
+    ,                        !- Convergence acceleration limit {dimensionless}
+    10,                      !- Reference height for recorded wind data {m}
+    0.14,                    !- Wind velocity profile exponent {dimensionless}
+    0.0,                     !- Azimuth Angle of Long Axis of Building {deg}
+    1.0;                     !- Ratio of Building Width Along Short Axis to Width Along Long Axis
+
+  AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,
+    ReferenceCrackConditions,!- Name of Reference Crack Conditions
+    20.0,                    !- Reference Temperature for Crack Data {C}
+    101325,                  !- Reference Barometric Pressure for Crack Data {Pa}
+    0.0;                     !- Reference Humidity Ratio for Crack Data {kg/kg}
+
+  AIRFLOWNETWORK:MULTIZONE:SITE WIND CONDITIONS,
+    0.0,                     !- Wind Direction {deg}
+    0.18;                    !- Exponent of Wind Velocity Profile {dimensionless}
+
+  AIRFLOWNETWORK SIMULATION,
+    ADS SIMULATION 1,        !- AirflowNetwork Simulation Name
+    No MultiZone or Distribution,  !- AirflowNetwork Control
+    Surface-Average Calculation,  !- Wind Pressure Coefficient Type
+    ,                        !- AirflowNetwork Wind Pressure Coefficient Array Name
+    LowRise,                 !- Building Type
+    6,                       !- Maximum number of iterations {dimensionless}
+    ,                        !- Initialization flag {dimensionless}
+    150.2695,                !- Relative airflow convergence tolerance {dimensionless}
+    1.682,                   !- Absolute airflow convergence tolerance {kg/s}
+    ,                        !- Convergence acceleration limit {dimensionless}
+    10,                      !- Reference height for recorded wind data {m}
+    0.14,                    !- Wind velocity profile exponent {dimensionless}
+    0.0,                     !- Azimuth Angle of Long Axis of Building {deg}
+    1.0;                     !- Ratio of Building Width Along Short Axis to Width Along Long Axis
+
+  AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,
+    ReferenceCrackConditions,!- Name of Reference Crack Conditions
+    20.0,                    !- Reference Temperature for Crack Data {C}
+    101325,                  !- Reference Barometric Pressure for Crack Data {Pa}
+    0.0;                     !- Reference Humidity Ratio for Crack Data {kg/kg}
+
+  AIRFLOWNETWORK:MULTIZONE:SITE WIND CONDITIONS,
+    0.0,                     !- Wind Direction {deg}
+    0.18;                    !- Exponent of Wind Velocity Profile {dimensionless}
+
+! comment ADS SIMULATION
+
+  AIRFLOWNETWORK SIMULATION,
+    Thing 3,                 !- AirflowNetwork Simulation Name
+    MultiZone with Distribution only during Fan Operation,  !- AirflowNetwork Control
+    Surface-Average Calculation,  !- Wind Pressure Coefficient Type
+    ,                        !- AirflowNetwork Wind Pressure Coefficient Array Name
+    LowRise,                 !- Building Type
+    ,                        !- Maximum number of iterations {dimensionless}
+    ,                        !- Initialization flag {dimensionless}
+    1,                       !- Relative airflow convergence tolerance {dimensionless}
+    596.9217,                !- Absolute airflow convergence tolerance {kg/s}
+    1.0,                     !- Convergence acceleration limit {dimensionless}
+    10,                      !- Reference height for recorded wind data {m}
+    0.14,                    !- Wind velocity profile exponent {dimensionless}
+    0.0,                     !- Azimuth Angle of Long Axis of Building {deg}
+    1.0;                     !- Ratio of Building Width Along Short Axis to Width Along Long Axis
+
+  AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,
+    ReferenceCrackConditions,!- Name of Reference Crack Conditions
+    20.0,                    !- Reference Temperature for Crack Data {C}
+    101325,                  !- Reference Barometric Pressure for Crack Data {Pa}
+    0.0;                     !- Reference Humidity Ratio for Crack Data {kg/kg}
+
+  AIRFLOWNETWORK:MULTIZONE:SITE WIND CONDITIONS,
+    0.0,                     !- Wind Direction {deg}
+    0.18;                    !- Exponent of Wind Velocity Profile {dimensionless}
+
+  WindowShadingControl,
+    WindowShadingControl 0,  !- User Supplied Shading Control Name
+    ,                        !- Shading Type
+    Name 2,                  !- Name of construction with shading
+    OnIfHighZoneAirTemp,     !- Shading Control Type
+    ,                        !- Schedule Name
+    9,                       !- SetPoint {W/m2, W or deg C}
+    No,                      !- Shading Control Is Scheduled
+    Yes,                     !- Glare Control Is Active
+    Coil:WaterToAirHP:ParameterEstimation:Cooling,  !- Material Name of Shading Device
+    FIXEDSLATANGLE,          !- Type of Slat Angle Control for Blinds
+    Zone Electric Equipment Cat22*,  !- Slat Angle Schedule Name
+    -1;                      !- SetPoint2 {W/m2 or deg C}
+
+! comment COMIS Zone Data
+
+  AIRFLOWNETWORK:MULTIZONE:ZONE,
+    COMIS Zone Data 0,       !- Name of Associated Thermal Zone
+    TEMPERATURE,             !- Ventilation Control Mode
+    UNIT VENTILATOR,         !- Vent Temperature Schedule Name
+    0.812,                   !- Limit Value on Multiplier for Modulating Venting Open Factor {dimensionless}
+    ,                        !- Lower Value on Inside/Outside Temperature Difference for Modulating the Venting Open Factor {deltaC}
+    ,                        !- Upper Value on Inside/Outside Temperature Difference for Modulating the Venting Open Factor {deltaC}
+    ,                        !- Lower Value on Inside/Outside Enthalpy Difference for Modulating the Venting Open Factor {J/kg}
+    ;                        !- Upper Value on Inside/Outside Enthalpy Difference for Modulating the Venting Open Factor {J/kg}
+
+  ExteriorLights,
+    Thing 5,                 !- Name
+    Thing 5,                 !- SCHEDULE Name
+    133.6567;                !- Design Level {W}
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS MultiZone Flow Latent Gain",
+ conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Gain",
+ has the following caution "AirflowNetwork Infiltration Latent Gain".;
+
+  Report Variable,*,AirflowNetwork Infiltration Latent Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS MultiZone Flow Latent Gain",
+ conversion to Report Variable (new)="AirflowNetwork Mixing Latent Gain",
+ has the following caution "AirflowNetwork Mixing Latent Gain".;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Duct Diffusion Latent Loss Rate",
+ conversion to Report Variable (new)="AirflowNetwork Duct Diffusion Latent Loss Rate",
+ has the following caution "AirflowNetwork Duct Diffusion Latent Loss Rate".;
+
+  Report Variable,*,AirflowNetwork Duct Diffusion Latent Loss Rate,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Duct Leak Sensible Loss",
+ conversion to Report Variable (new)="AirflowNetwork Duct Leak Sensible Loss",
+ has the following caution "AirflowNetwork Duct Leak Sensible Loss".;
+
+  Report Variable,Thing 1,AirflowNetwork Duct Leak Sensible Loss,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Loss",
+ conversion to Report Variable (new)="AirflowNetwork Distribution Latent Loss",
+ has the following caution "AirflowNetwork Distribution Latent Loss".;
+
+  Report Variable,*,AirflowNetwork Distribution Latent Loss,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Loss",
+ conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Loss",
+ has the following caution "AirflowNetwork Infiltration Latent Loss".;
+
+  Report Variable,*,AirflowNetwork Infiltration Latent Loss,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Loss",
+ conversion to Report Variable (new)="AirflowNetwork Mixing Latent Loss",
+ has the following caution "AirflowNetwork Mixing Latent Loss".;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Duct Diffusion Latent Gain Rate",
+ conversion to Report Variable (new)="AirflowNetwork Duct Diffusion Latent Gain Rate",
+ has the following caution "AirflowNetwork Duct Diffusion Latent Gain Rate".;
+
+  Report Variable,Thing 1,AirflowNetwork Duct Diffusion Latent Gain Rate,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Cat07_ZoneSource:*",
+ conversion to Report Variable (new)="Category 07:InteriorEquipment:",
+ has the following caution "Category 07:InteriorEquipment:".;
+
+  Report Variable,Thing 1,Category 07:InteriorEquipment:*,hourly;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Sensible Gain",
+ conversion to Report Variable (new)="AirflowNetwork Distribution Sensible Gain",
+ has the following caution "AirflowNetwork Distribution Sensible Gain".;
+
+  Report Variable,*,AirflowNetwork Distribution Sensible Gain,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Sensible Gain",
+ conversion to Report Variable (new)="AirflowNetwork Infiltration Sensible Gain",
+ has the following caution "AirflowNetwork Infiltration Sensible Gain".;
+
+  Report Variable,*,AirflowNetwork Infiltration Sensible Gain,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Sensible Gain",
+ conversion to Report Variable (new)="AirflowNetwork Mixing Sensible Gain",
+ has the following caution "AirflowNetwork Mixing Sensible Gain".;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Cat11_ZoneSource:*",
+ conversion to Report Variable (new)="Category 11:InteriorEquipment:",
+ has the following caution "Category 11:InteriorEquipment:".;
+
+  Report Variable,Thing 1,Category 11:InteriorEquipment:*,hourly;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Gain",
+ conversion to Report Variable (new)="AirflowNetwork Distribution Latent Gain",
+ has the following caution "AirflowNetwork Distribution Latent Gain".;
+
+  Report Variable,*,AirflowNetwork Distribution Latent Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Gain",
+ conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Gain",
+ has the following caution "AirflowNetwork Infiltration Latent Gain".;
+
+  Report Variable,*,AirflowNetwork Infiltration Latent Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Gain",
+ conversion to Report Variable (new)="AirflowNetwork Mixing Latent Gain",
+ has the following caution "AirflowNetwork Mixing Latent Gain".;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS MultiZone Flow Latent Loss Rate",
+ conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Loss Rate",
+ has the following caution "AirflowNetwork Infiltration Latent Loss Rate".;
+
+  Report Variable,abc,AirflowNetwork Infiltration Latent Loss Rate,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS MultiZone Flow Latent Loss Rate",
+ conversion to Report Variable (new)="AirflowNetwork Mixing Latent Loss Rate",
+ has the following caution "AirflowNetwork Mixing Latent Loss Rate".;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Zone Electric Equipment Cat17*",
+ conversion to Report Variable (new)="Zone Electric Equipment",
+ has the following caution "Zone Electric Equipment".;
+
+  Report Variable,abc,Zone Electric Equipment*,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Cat13_ZoneSource:*",
+ conversion to Report Variable (new)="Category 13:InteriorEquipment:",
+ has the following caution "Category 13:InteriorEquipment:".;
+
+  Report Variable,*,Category 13:InteriorEquipment:*,RunPeriod;
+
+  Report Variable,Thing 1,Inside Temp Setpoint for AirflowNetwork Venting,hourly;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Cat09_ZoneSource:*",
+ conversion to Report Variable (new)="Category 09:InteriorEquipment:",
+ has the following caution "Category 09:InteriorEquipment:".;
+
+  Report Variable,*,Category 09:InteriorEquipment:*,hourly;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Zone Electric Equipment Cat12*",
+ conversion to Report Variable (new)="Zone Electric Equipment",
+ has the following caution "Zone Electric Equipment".;
+
+  Report Variable,Thing 1,Zone Electric Equipment*,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Zone Electric Equipment Cat04*",
+ conversion to Report Variable (new)="Zone Electric Equipment",
+ has the following caution "Zone Electric Equipment".;
+
+  Report Variable,*,Zone Electric Equipment*,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Zone Electric Equipment Cat16*",
+ conversion to Report Variable (new)="Zone Electric Equipment",
+ has the following caution "Zone Electric Equipment".;
+
+  Report Variable,*,Zone Electric Equipment*,RunPeriod;
+
+  Report Variable,*,AirflowNetwork Volume Flow Rate from Node 2 to 1,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Loss Rate",
+ conversion to Report Variable (new)="AirflowNetwork Distribution Latent Loss Rate",
+ has the following caution "AirflowNetwork Distribution Latent Loss Rate".;
+
+  Report Variable,*,AirflowNetwork Distribution Latent Loss Rate,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Loss Rate",
+ conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Loss Rate",
+ has the following caution "AirflowNetwork Infiltration Latent Loss Rate".;
+
+  Report Variable,*,AirflowNetwork Infiltration Latent Loss Rate,timestep;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="ADS Total Latent Loss Rate",
+ conversion to Report Variable (new)="AirflowNetwork Mixing Latent Loss Rate",
+ has the following caution "AirflowNetwork Mixing Latent Loss Rate".;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="Zone Electric Equipment Cat08*",
+ conversion to Report Variable (new)="Zone Electric Equipment",
+ has the following caution "Zone Electric Equipment".;
+
+  Report Variable,abc,Zone Electric Equipment*,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
+Report Variable (old)="GeneralLights:Electricity*",
+ conversion to Report Variable (new)="InteriorLights:Electricity",
+ has the following caution "InteriorLights:Electricity".;
+
+  Report Variable,*,InteriorLights:Electricity*,RunPeriod;
+
+  Report Variable,*,AirflowNetwork Node Humidity Ratio,hourly;
+
+  Report Variable,abc,old variable name,RunPeriod;
+
+  Report Variable,*,AirflowNetwork Infiltration Latent Loss Rate,timestep;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

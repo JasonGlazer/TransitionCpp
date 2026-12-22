@@ -1,0 +1,570 @@
+! fuzz 2-2-0 2
+  Version,2.1;
+  CONTROLLER:STAND ALONE ERV,
+    Thing 1,
+    1.7834,
+    ,
+    11,
+    12.,
+    Name 5,  !- c
+    Thing 3;
+
+! comment Report Meter
+  Report Meter,
+    Report Meter 0,
+    timestep;
+
+  REPORT CUMULATIVE METERFILEONLY,
+    Thing 0,  !- c
+    Name 1;
+
+  REPORT CUMULATIVE METERFILEONLY,
+    Report Cumulative MeterFi 1,
+    MONTHLY;  !- c
+
+! comment SET POINT MANAGER:WARMEST TEMP FLOW
+  SET POINT MANAGER:WARMEST TEMP FLOW,
+    Thing 0,
+    Name 1,  !- c
+    FuelCell Fuel Energy Use Rate LHV,
+    10;  !- c
+
+  SET POINT MANAGER:WARMEST TEMP FLOW,
+    SET POINT MANAGER:WARMEST 1,  !- c
+    Name 1;
+
+  PV MODULE:SANDIA PARAMETERS,
+    Thing 1,
+    ,
+    1.065,  !- c
+    12.,
+    1.0,
+    0.0,  !- c
+    1.294,  !- c
+    0.226,
+    861.0461,
+    794.3894,  !- c
+    11,
+    264.4537,
+    0,
+    1.0;
+
+  ELECTRIC EQUIPMENT,
+    ELECTRIC EQUIPMENT 0,
+    REPORT CUMULATIVE METERFILEONLY,
+    VENTILATION;
+
+! comment OUTDOOR RHPERCENT RANGE BASED OPERATION
+  OUTDOOR RHPERCENT RANGE BASED OPERATION,
+    Thing 2,
+    0,  !- c
+    232.3674,
+    Name 3,
+    ,  !- c
+    1.283,
+    Name 6,
+    838.0118,
+    1.0,
+    Generator Total Heat Recovery Rate,  !- c
+    1.0,
+    2,
+    Name 12,
+    ,
+    795.4523,
+    Thing 0,
+    437.5860,
+    1.440,
+    ,
+    .5,
+    951.6073,
+    Thing 0,
+    .5,
+    6,  !- c
+    Thing 0,
+    ,
+    0.825,
+    Thing 5,
+    0.75,  !- c
+    745.7939,
+    Name 30;
+
+! comment OUTDOOR RHPERCENT RANGE BASED OPERATION
+  OUTDOOR RHPERCENT RANGE BASED OPERATION,
+    Thing 5,
+    -1,
+    1.0,
+    ExteriorNonInsulatingShade,
+    0.570,
+    0.0,
+    Thing 1;  !- c
+
+! comment CONTROLLER:OUTSIDE AIR
+  CONTROLLER:OUTSIDE AIR,
+    CONTROLLER:OUTSIDE AIR 0,
+    BYPASS,
+    no return air temp limit,
+    RETURN AIR ENTHALPY LIMIT,
+    ,
+    FIXED MINIMUM,
+    PACKAGEDTERMINAL:HEATPUMP:AIRTOAIR,
+    Name 7,
+    3,
+    11,
+    928.5017,
+    ,
+    3,  !- c
+    CHILLER:ELECTRIC:EIR,
+    Thing 3;
+
+  OTHER EQUIPMENT,
+    OTHER EQUIPMENT 0,
+    Thing 1,
+    Generator Fuel Energy Use Rate HHV;
+
+! comment EvapCooler:Direct:CelDekPad
+  EvapCooler:Direct:CelDekPad,
+    EvapCooler:Direct:CelDekP 0,
+    Name 1,
+    1.0,
+    1.0e+05,
+    1.0,  !- c
+    Name 5;
+
+  STEAM EQUIPMENT,
+    STEAM EQUIPMENT 0,
+    Name 1,
+    Thing 3,
+    1.0e+05,
+    0;  !- c
+
+  STEAM EQUIPMENT,
+    STEAM EQUIPMENT 1,
+    Thing 4,
+    Name 2,
+    81.1401,
+    0,
+    1.924;  !- c
+
+  CROSS MIXING,
+    CROSS MIXING 0,
+    Name 1,
+    COOLING TOWER:TWO SPEED,
+    ,
+    ,
+    4;
+
+! comment BRANCH
+  BRANCH,
+    Thing 3,
+    1.0,
+    Thing 2,
+    Debug Free Cooling Heat Exchanger Coupling Status,
+    Thing 5,
+    InteriorInsulatingShade,
+    BYPASS,
+    .rviold,
+    GAS EQUIPMENT,
+    Thing 4,
+    ,
+    ,
+    Thing 0;
+
+  REPORT METERFILEONLY,
+    Thing 3,
+    HOURLY;
+
+  BASEBOARD HEAT,
+    BASEBOARD HEAT 0,
+    ,
+    InteriorShade;
+
+  SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN OFF,
+    Thing 0,
+    Name 1,
+    -3.9396;
+
+  REPORT:TABLE:TIMEBINS,
+    Thing 5,
+    Thing 1,
+    1.0,
+    0.194,
+    1.0,
+    ;
+
+  Report Variable,
+    Report Variable 0,
+    COMPACT HVAC:SYSTEM:VAV;  !- c
+
+! comment Report Variable
+  REPORT VARIABLE,
+    Thing 3;
+
+! comment GENERATOR:FUEL CELL:POWER MODULE
+  GENERATOR:FUEL CELL:POWER MODULE,
+    Thing 3,
+    Annex42,
+    UNITARYSYSTEM:HEATPUMP:AIRTOAIR;  !- c
+
+  SET POINT MANAGER:SINGLE ZONE HEATING,
+    Thing 2,  !- c
+    TEMP,  !- c
+    ,  !- c
+    6,
+    Name 4,
+    Thing 0,
+    Schedule,
+    Thing 1;
+
+! comment GAS EQUIPMENT
+  GAS EQUIPMENT,
+    GAS EQUIPMENT 0;
+
+! comment SET POINT MANAGER:SCHEDULED:DUALSETPOINT
+  SET POINT MANAGER:SCHEDULED:DUALSETPOINT,
+    Thing 4;  !- c
+
+  SET POINT MANAGER:SCHEDULED:DUALSETPOINT,
+    SET POINT MANAGER:SCHEDUL 1;
+
+  SET POINT MANAGER:COLDEST,
+    Thing 0;  !- c
+
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    SET POINT MANAGER:SINGLE  0,  !- c
+    TEMP;
+
+! comment DIRECT AIR
+  DIRECT AIR,
+    Thing 0,
+    Thing 3;  !- c
+
+  DOMESTIC HOT WATER,
+    Thing 2;
+
+  GENERATOR:FUEL CELL,
+    Thing 2,
+    Thing 4,  !- c
+    HIGH TEMP RADIANT SYSTEM,  !- c
+    Name 3,
+    Name 4,  !- c
+    Thing 3,
+    Name 6,
+    Name 7,
+    Glare,
+    Generator Fuel Energy Use LHV;
+
+  WindowShadingControl,
+    WindowShadingControl 0,
+    ,  !- c
+    DUAL SETPOINT WITH DEADBAND,
+    OnIfHighHorizontalSolar,
+    ZONE MIXER,
+    705.8792,
+    YES,
+    No,
+    Name 8,
+    FixedSlatAngle,
+    Thing 2;  !- c
+
+  WindowShadingControl,
+    Thing 5,
+    ,
+    WATER HEATER:SIMPLE,
+    ,
+    CHILLER:COMBUSTION TURBINE,  !- c
+    ,
+    Yes,
+    No,
+    Thing 2,
+    SCHEDULEDSLATANGLE,
+    FuelCell Fuel Energy Use Rate LHV;  !- c
+
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    Thing 3,
+    Name 1,
+    Name 2,
+    Thing 3;  !- c
+
+  UnitarySystem:HeatPump:WaterToAir,
+    UnitarySystem:HeatPump:Wa 0,  !- c
+    Name 1,
+    ,
+    Surface:HeatTransfer:InternalMass,
+    3,
+    Generator Total Heat Recovery Rate,
+    100000,
+    FAN:Simple:OnOff,  !- c
+    ZONE VOLUME CAPACITANCE MULTIPLIER,
+    coil:watertoairhp:parameterestimation:heating,
+    ,
+    -97.8434,  !- c
+    COIL:WaterToAirHP:EquationFit:Cooling,
+    ,
+    0.001,
+    2.5,
+    1.0,
+    1.0,
+    1.0,
+    ,
+    ,  !- c
+    2,
+    116.2863,  !- c
+    DaylightIlluminance,
+    draw through,
+    cycfancyccomp;
+
+  UnitarySystem:HeatPump:WaterToAir,
+    UnitarySystem:HeatPump:Wa 1,
+    SET POINT MANAGER:SINGLE ZONE MIN HUM,
+    Thing 5,
+    Name 3,
+    0.200,  !- c
+    ,
+    473.1748,
+    Name 7,
+    Generator Fuel Energy Use Rate HHV,
+    coil:watertoairhp:parameterestimation:heating,  !- c
+    Thing 5,  !- c
+    1.0,
+    COIL:WaterToAirHP:ParameterEstimation:Cooling,
+    Name 13,
+    2,  !- c
+    2.5,
+    ,
+    1.0,
+    1.0,  !- c
+    Name 19,
+    Name 20,
+    145.3273,
+    0.526,  !- c
+    ,
+    draw through,
+    ContFanCycComp;  !- c
+
+  AIR CONDITIONER:WINDOW:CYCLING,
+    AIR CONDITIONER:WINDOW:CY 0,
+    Name 1,
+    1.901,
+    1.0,
+    Name 4,
+    Name 5,
+    ,
+    Name 7,
+    ,
+    Name 9,
+    Thing 4,
+    CycFanCycComp,  !- c
+    DRAW THROUGH,
+    0.001,
+    COIL:DX:CoolingHeatExchangerAssisted;
+
+! comment AIR CONDITIONER:WINDOW:CYCLING
+  AIR CONDITIONER:WINDOW:CYCLING,
+    Thing 5,  !- c
+    Name 1,
+    2,  !- c
+    11,
+    Generator Total Heat Recovery Rate,  !- c
+    Thing 3,
+    Generator Fuel Energy Use Rate HHV,
+    Name 7,
+    2.2,
+    Name 9,  !- c
+    ,
+    CONTFANCYCCOMP,
+    blow through,
+    ,
+    COIL:DX:COOLINGHEATEXCHANGERASSISTED;
+
+  SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN ON,
+    Thing 1;
+
+! comment PEOPLE
+  PEOPLE,
+    Thing 1,
+    ,
+    73.2862,
+    Thing 4,
+    100000,  !- c
+    Thing 1,
+    anglefactor,
+    Thing 1,  !- c
+    Name 8,
+    ,
+    Thing 0,
+    Pierce,  !- c
+    KSU,
+    FANGER,
+    399.5071,
+    No;  !- c
+
+  Coil:DX:MultiSpeed:Cooling,
+    Thing 5,
+    ,  !- c
+    Thing 5,
+    AIRFLOWNETWORK:DISTRIBUTION:NODE,
+    ,
+    Thing 2,
+    EVAP COOLED,
+    Until: 24:00,
+    Thing 1,
+    no,  !- c
+    Yes,
+    1.0,
+    ,
+    PROPANEGAS,
+    1.0,  !- c
+    1.0e+05,
+    2,
+    autosize,  !- c
+    1.0e+05,
+    old variable name,
+    Name 20,
+    Thing 3,  !- c
+    Name 22,  !- c
+    Thing 4,
+    1.739,
+    0.009,  !- c
+    autosize,
+    1,
+    1.0,
+    Name 29,  !- c
+    451.7094,
+    0.471,  !- c
+    1.0,
+    ,
+    410.5750,
+    664.1989,
+    ,  !- c
+    SET POINT MANAGER:OUTSIDE AIR PRETREAT,  !- c
+    ,
+    Thing 5,
+    FuelCell Fuel Energy Use Rate LHV,
+    MATERIAL:WINDOWGAS,
+    0,
+    0,  !- c
+    491.2654,
+    1.0,
+    6,  !- c
+    FuelCell Heat Recovery Energy,  !- c
+    0.9,
+    ,
+    1.0,
+    12.,  !- c
+    .5,  !- c
+    ,
+    1.0,
+    1.E+6,  !- c
+    CONTFANCYCCOMP,
+    SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN ON,
+    GENERATOR:PV:SIMPLE,
+    Thing 1;
+
+  Coil:DX:MultiSpeed:Cooling,
+    Coil:DX:MultiSpeed:Coolin 1,
+    ,  !- c
+    Thing 4,
+    PV MODULE:SANDIA PARAMETERS,
+    ,
+    Thing 3,
+    EVAP COOLED,
+    ,
+    ,  !- c
+    NO,  !- c
+    Yes,
+    autosize,  !- c
+    ,
+    ,
+    6;
+
+  HOT WATER EQUIPMENT,
+    Thing 0,
+    Generator Fuel Energy Use Rate LHV,
+    SolarOnWindow,  !- c
+    1.0,
+    1.209,
+    1.917,
+    0.650,  !- c
+    General;
+
+  COMPACT HVAC:SYSTEM:VAV,
+    COMPACT HVAC:SYSTEM:VAV 0,
+    ,
+    1.489,
+    1.0,
+    1.551,
+    0.262,  !- c
+    ,
+    1.0,
+    Chilled Water,
+    Thing 0,
+    Name 10,  !- c
+    845.6389,
+    Electric,
+    SET POINT MANAGER:OUTSIDE AIR,
+    Thing 0,
+    ,  !- c
+    0.925,
+    0.160,  !- c
+    NONE,
+    Thing 1,
+    ,
+    ,
+    922.2417,
+    1.0,  !- c
+    ,  !- c
+    1.0e+05,
+    FIXED MINIMUM,
+    .rvinew,
+    Return air enthalpy,
+    NO LOCKOUT,  !- c
+    3,
+    1.133,
+    9,
+    Thing 4,  !- c
+    Thing 0,
+    ,
+    Variable Speed Motor,
+    Stay Off,  !- c
+    Thing 3,
+    ,
+    1.134,
+    0.65,  !- c
+    ,
+    None,
+    none,  !- c
+    ,
+    11,
+    ,
+    PUMP:VARIABLE SPEED,
+    4,  !- c
+    ,
+    Generator Total Heat Recovery Rate,
+    ;
+
+  Report Variable,abc,Generator Rate of Heat Recovery,RunPeriod;
+  Report Variable,*,FuelCell Fuel Energy Use LHV,hourly;
+  Report Variable,Thing 1,Generator Total Heat Recovery Rate [W],RunPeriod;
+  Report Variable,,Generator Fuel Energy Use Rate HHV,timestep;
+  Report Variable,,Generator Fuel Energy Use LHV,RunPeriod;
+  Report Variable,*,Generator Total Heat Recovery Rate,RunPeriod;
+  Report Variable,*,FuelCell Heat Recovery Energy,hourly;
+  Report Variable,abc,Debug Free Cooling Heat Exchanger Coupling Status,hourly;
+  Report Variable,abc,FuelCell Heat Recovery Rate,hourly;
+  Report Variable,Thing 1,FuelCell Fuel Energy Use Rate LHV,timestep;
+  Report Variable,,PV Array Electric Energy Delivered,timestep;
+  Report Variable,*,Generator Fuel Energy Use Rate LHV,hourly;
+  Report Variable,Thing 1,PV Array Electric Power Delivered,timestep;
+  Report Variable,,old variable name,timestep;
+  Report Variable,Thing 1,FuelCell Fuel Energy Use HHV [W],timestep;
+  Report Variable,abc,Generator Fuel Energy Use HHV,RunPeriod;
+  Report Variable,Thing 1,FuelCell Fuel Energy Use Rate HHV,timestep;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

@@ -1,0 +1,150 @@
+! fuzz 1-0-2 1
+
+  Version,
+    1.0.2;                   !- Version Identifier
+
+  REPORT METER,
+    Thing 4;                 !- Meter_Name
+
+  Report Meter,
+    Report Meter 1;          !- Meter_Name
+
+  Heating Load Range Based Operation,
+    LOAD RANGE BASED OPERATIO 0,  !- Name
+    12,                      !- Load Range Lower Limit 1 {W}
+    ,                        !- Load Range Upper Limit 1 {W}
+    Thing 1,                 !- Priority Control Equip List Name 1
+    1.0,                     !- Load Range Lower Limit 2 {W}
+    0.190,                   !- Load Range Upper Limit 2 {W}
+    .rviold",                !- Priority Control Equip List Name 2
+    1,                       !- Load Range Lower Limit 3 {W}
+    0.896,                   !- Load Range Upper Limit 3 {W}
+    .mvinew,                 !- Priority Control Equip List Name 3
+    891.0369,                !- Load Range Lower Limit 4 {W}
+    ,                        !- Load Range Upper Limit 4 {W}
+    ,                        !- Priority Control Equip List Name 4
+    5,                       !- Load Range Lower Limit 5 {W}
+    3,                       !- Load Range Upper Limit 5 {W}
+    'old variable name',     !- Priority Control Equip List Name 5
+    1.0e+05;                 !- Load Range Lower Limit 6 {W}
+
+! comment MATERIAL:WINDOWGLASS
+
+  MATERIAL:WINDOWGLASS,
+    Thing 1,                 !- Name
+    Spectral,                !- Optical Data Type
+    OnIfHighGlare,           !- Name of Window Glass Spectral Data Set
+    11,                      !- Thickness {m}
+    3,                       !- Solar Transmittance at Normal Incidence
+    1.0,                     !- Solar Reflectance at Normal Incidence: Front Side
+    1.285,                   !- Solar Reflectance at Normal Incidence: Back Side
+    ,                        !- Visible Transmittance at Normal Incidence
+    0.0,                     !- Visible Reflectance at Normal Incidence: Front Side
+    0.690,                   !- Visible Reflectance at Normal Incidence: Back Side
+    0.0,                     !- IR Transmittance at Normal Incidence
+    autosize;                !- IR Hemispherical Emissivity: Front Side
+
+  SINGLE HEATING COOLING SETPOINT,
+    Thing 2;                 !- Name
+
+  COOLING LOAD RANGE BASED OPERATION,
+    COOLING LOAD RANGE BASED  0,  !- Name
+    509.8376,                !- Load Range Lower Limit 1 {W}
+    1.0e+05,                 !- Load Range Upper Limit 1 {W}
+    Name 3,                  !- Priority Control Equip List Name 1
+    1.866,                   !- Load Range Lower Limit 2 {W}
+    4,                       !- Load Range Upper Limit 2 {W}
+    ,                        !- Priority Control Equip List Name 2
+    1.0,                     !- Load Range Lower Limit 3 {W}
+    ,                        !- Load Range Upper Limit 3 {W}
+    'old variable name',     !- Priority Control Equip List Name 3
+    1.5E-3,                  !- Load Range Lower Limit 4 {W}
+    1.815,                   !- Load Range Upper Limit 4 {W}
+    ,                        !- Priority Control Equip List Name 4
+    8,                       !- Load Range Lower Limit 5 {W}
+    0.510,                   !- Load Range Upper Limit 5 {W}
+    Thing 0,                 !- Priority Control Equip List Name 5
+    100000,                  !- Load Range Lower Limit 6 {W}
+    1.0,                     !- Load Range Upper Limit 6 {W}
+    Thing 2,                 !- Priority Control Equip List Name 6
+    2,                       !- Load Range Lower Limit 7 {W}
+    ;                        !- Load Range Upper Limit 7 {W}
+
+  COOLING LOAD RANGE BASED OPERATION,
+    Thing 1,                 !- Name
+    1.0,                     !- Load Range Lower Limit 1 {W}
+    ,                        !- Load Range Upper Limit 1 {W}
+    Name 3,                  !- Priority Control Equip List Name 1
+    autosize,                !- Load Range Lower Limit 2 {W}
+    136.3218,                !- Load Range Upper Limit 2 {W}
+    Name 6,                  !- Priority Control Equip List Name 2
+    1.0e+05,                 !- Load Range Lower Limit 3 {W}
+    1,                       !- Load Range Upper Limit 3 {W}
+    Thing 4,                 !- Priority Control Equip List Name 3
+    1.233,                   !- Load Range Lower Limit 4 {W}
+    552.1004,                !- Load Range Upper Limit 4 {W}
+    mvi,                     !- Priority Control Equip List Name 4
+    0.0,                     !- Load Range Lower Limit 5 {W}
+    1.0,                     !- Load Range Upper Limit 5 {W}
+    Name 15,                 !- Priority Control Equip List Name 5
+    664.0483,                !- Load Range Lower Limit 6 {W}
+    5,                       !- Load Range Upper Limit 6 {W}
+    Thing 1,                 !- Priority Control Equip List Name 6
+    1.0,                     !- Load Range Lower Limit 7 {W}
+    -83.7021,                !- Load Range Upper Limit 7 {W}
+    Name 21,                 !- Priority Control Equip List Name 7
+    0;                       !- Load Range Lower Limit 8 {W}
+
+! comment CONSTRUCTION FROM WINDOW5 DATA FILE
+
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    CONSTRUCTION FROM WINDOW5 0;  !- Name
+
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    CONSTRUCTION FROM WINDOW5 1;  !- Name
+
+! comment CONSTRUCTION FROM WINDOW5 DATA FILE
+
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    CONSTRUCTION FROM WINDOW5 2;  !- Name
+
+  REPORT VARIABLE,Report Variable 1,'old variable name';
+
+  Report Variable,*,'old variable name',RunPeriod;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

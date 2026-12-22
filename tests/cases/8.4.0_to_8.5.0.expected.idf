@@ -1,0 +1,617 @@
+! fuzz 8-5-0 1
+
+  Version,8.5;
+
+! comment Refrigeration:Condenser:WaterCooled
+
+  REFRIGERATION:CONDENSER:WATERCOOLED,
+    Refrigeration:Condenser:W 0,  !- Name
+    51.0245,                 !- Rated Effective Total Heat Rejection Rate {W}
+    1.331,                   !- Rated Condensing Temperature {C}
+    730.4115,                !- Rated Subcooling Temperature Difference {deltaC}
+    2,                       !- Rated Water Inlet Temperature {C}
+    Thing 5,                 !- Water Inlet Node Name
+    Name 6,                  !- Water Outlet Node Name
+    VariableFlow,            !- Water-Cooled Loop Flow Type
+    VERSION,                 !- Water Outlet Temperature Schedule Name
+    0,                       !- Water Design Flow Rate {m3/s}
+    0.242,                   !- Water Maximum Flow Rate {m3/s}
+    ,                        !- Water Maximum Water Outlet Temperature {C}
+    87.3851,                 !- Water Minimum Water Inlet Temperature {C}
+    ... will be listed as comments on the new output file.,  !- End-Use Subcategory
+    -44.5311,                !- Condenser Refrigerant Operating Charge Inventory {kg}
+    1.049,                   !- Condensate Receiver Refrigerant Inventory {kg}
+    1.0;                     !- Condensate Piping Refrigerant Inventory {kg}
+
+  Refrigeration:Condenser:WaterCooled,
+    Thing 3,                 !- Name
+    2,                       !- Rated Effective Total Heat Rejection Rate {W}
+    1.0,                     !- Rated Condensing Temperature {C}
+    1.0,                     !- Rated Subcooling Temperature Difference {deltaC}
+    1.314,                   !- Rated Water Inlet Temperature {C}
+    Output:Table:TimeBins,   !- Water Inlet Node Name
+    Thing 2,                 !- Water Outlet Node Name
+    VariableFlow,            !- Water-Cooled Loop Flow Type
+    Electric Storage Charge State,  !- Water Outlet Temperature Schedule Name
+    ,                        !- Water Design Flow Rate {m3/s}
+    12,                      !- Water Maximum Flow Rate {m3/s}
+    1.0,                     !- Water Maximum Water Outlet Temperature {C}
+    532.5976,                !- Water Minimum Water Inlet Temperature {C}
+    .rviold",                !- End-Use Subcategory
+    2,                       !- Condenser Refrigerant Operating Charge Inventory {kg}
+    -1,                      !- Condensate Receiver Refrigerant Inventory {kg}
+    4;                       !- Condensate Piping Refrigerant Inventory {kg}
+
+  Output:Surfaces:Drawing,DXF,thickpolyline;
+
+! comment Shading:Building
+
+  SHADING:BUILDING,
+    Thing 0,                 !- Name
+    ,                        !- Azimuth Angle {deg}
+    1.123,                   !- Tilt Angle {deg}
+    1.0,                     !- Starting X Coordinate {m}
+    10,                      !- Starting Y Coordinate {m}
+    ,                        !- Starting Z Coordinate {m}
+    1.506;                   !- Length {m}
+
+! comment Site:SpectrumData
+
+  SITE:SPECTRUMDATA,
+    Thing 0,                 !- Name
+    Visible,                 !- Spectrum Data Type
+    0.671,                   !- Wavelength {micron}
+    936.5920,                !- Spectrum
+    ,                        !- Wavelength {micron}
+    1.146,                   !- Spectrum
+    1.0,                     !- Wavelength {micron}
+    32.4891,                 !- Spectrum
+    9,                       !- <none>
+    8,                       !- <none>
+    1.0e+05,                 !- <none>
+    0.441,                   !- <none>
+    6,                       !- <none>
+    -72.7153,                !- <none>
+    2,                       !- <none>
+    .5,                      !- <none>
+    ,                        !- <none>
+    1.423,                   !- <none>
+    0.0,                     !- <none>
+    ,                        !- <none>
+    ,                        !- <none>
+    52.9200,                 !- <none>
+    ,                        !- <none>
+    4,                       !- <none>
+    1.348,                   !- <none>
+    1.399,                   !- <none>
+    ,                        !- <none>
+    0.727,                   !- <none>
+    ,                        !- <none>
+    1.5E-3,                  !- <none>
+    505.1121,                !- <none>
+    3,                       !- <none>
+    11,                      !- <none>
+    816.4093,                !- <none>
+    1.0,                     !- <none>
+    1.131,                   !- <none>
+    ,                        !- <none>
+    ,                        !- <none>
+    1.0,                     !- <none>
+    ,                        !- <none>
+    12.,                     !- <none>
+    .5,                      !- <none>
+    2,                       !- <none>
+    1.531,                   !- <none>
+    0.0,                     !- <none>
+    929.0116,                !- <none>
+    10,                      !- <none>
+    0.484,                   !- <none>
+    0,                       !- <none>
+    1.0,                     !- <none>
+    719.3675,                !- <none>
+    12.,                     !- <none>
+    0.975,                   !- <none>
+    1.0,                     !- <none>
+    ,                        !- <none>
+    ,                        !- <none>
+    1.0,                     !- <none>
+    1.0e+05,                 !- <none>
+    100000,                  !- <none>
+    1.760;                   !- <none>
+
+! comment Meter:CustomDecrement
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Custom Decrement Meter (old)="Zone Coupled Surface Heat Flux",
+ conversion to Custom Meter (new)="GroundDomain Slab Zone Coupled Surface Heat Flux",
+ has the following caution "GroundDomain Slab Zone Coupled Surface Heat Flux".;
+
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0, !- Name
+    Gasoline,                !- Fuel Type
+    ,                        !- Source Meter Name
+    old variable name,       !- Key Name 1
+    Thing 3,                 !- Output Variable or Meter Name 1
+    Thing 3,                 !- Key Name 2
+    Thing 1,                 !- Output Variable or Meter Name 2
+    Thing 3,                 !- Key Name 3
+    ,                        !- Output Variable or Meter Name 3
+    GroundDomain Slab Zone Coupled Surface Heat Flux,  !- Key Name 4
+    Name 10,                 !- Output Variable or Meter Name 4
+    Thing 2,                 !- Key Name 5
+    Name 12,                 !- Output Variable or Meter Name 5
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,  !- Key Name 6
+    Thing 0,                 !- Output Variable or Meter Name 6
+    ,                        !- Key Name 7
+    Name 16,                 !- Output Variable or Meter Name 7
+    Name 17,                 !- Key Name 8
+    old variable name,       !- Output Variable or Meter Name 8
+    ,                        !- Key Name 9
+    Thing 4,                 !- Output Variable or Meter Name 9
+    OUTPUT:METER,            !- Key Name 10
+    ,                        !- Output Variable or Meter Name 10
+    .rvi,                    !- Key Name 11
+    Thing 1;                 !- Output Variable or Meter Name 11
+
+! comment Meter:CustomDecrement
+
+  METER:CUSTOMDECREMENT,
+    Meter:CustomDecrement 1, !- Name
+    Water,                   !- Fuel Type
+    Thing 2;                 !- Source Meter Name
+
+  DaylightingDevice:Tubular,
+    DaylightingDevice:Tubular 0,  !- Name
+    Electric Storage Charge State,  !- Dome Name
+    Floor Interface Heat Flux,  !- Diffuser Name
+    Chiller:Absorption:Indirect,  !- Construction Name
+    ,                        !- Diameter {m}
+    1.0,                     !- Total Length {m}
+    0.28,                    !- Effective Thermal Resistance {m2-K/W}
+    Name 7,                  !- Transition Zone 1 Name
+    3,                       !- Transition Zone 1 Length {m}
+    Name 9,                  !- Transition Zone 2 Name
+    3,                       !- Transition Zone 2 Length {m}
+    Wall Interface Temperature,  !- Transition Zone 3 Name
+    1.0,                     !- Transition Zone 3 Length {m}
+    Name 13,                 !- Transition Zone 4 Name
+    0;                       !- Transition Zone 4 Length {m}
+
+  DaylightingDevice:Tubular,
+    Thing 1,                 !- Name
+    OUTPUT:METER:METERFILEONLY,  !- Dome Name
+    Name 2,                  !- Diffuser Name
+    RoomAirSettings:UnderFloorAirDistributionInterior,  !- Construction Name
+    1.0,                     !- Diameter {m}
+    386.8387,                !- Total Length {m}
+    0.28,                    !- Effective Thermal Resistance {m2-K/W}
+    mvi,                     !- Transition Zone 1 Name
+    0,                       !- Transition Zone 1 Length {m}
+    Electric Storage Charge State,  !- Transition Zone 2 Name
+    6,                       !- Transition Zone 2 Length {m}
+    Name 11,                 !- Transition Zone 3 Name
+    134.7768;                !- Transition Zone 3 Length {m}
+
+! comment AirTerminal:SingleDuct:ConstantVolume:Reheat
+
+  AIRTERMINAL:SINGLEDUCT:CONSTANTVOLUME:REHEAT,
+    AirTerminal:SingleDuct:Co 1,  !- Name
+    ,                        !- Availability Schedule Name
+    Thing 5,                 !- Air Outlet Node Name
+    Thing 0,                 !- Air Inlet Node Name
+    0.0,                     !- Maximum Air Flow Rate {m3/s}
+    COIL:HEATING:GAS,        !- Reheat Coil Object Type
+    Name 7,                  !- Reheat Coil Name
+    1.975,                   !- Maximum Hot Water or Steam Flow Rate {m3/s}
+    ,                        !- Minimum Hot Water or Steam Flow Rate {m3/s}
+    9,                       !- Convergence Tolerance
+    3;                       !- Maximum Reheat Air Temperature {C}
+
+  Output:Table:Monthly,
+    Thing 3,                 !- Name
+    ,                        !- Digits After Decimal
+    Thing 4,                 !- Variable or Meter 1 Name
+    ;                        !- Aggregation Type for Variable or Meter 1
+
+  OUTPUT:TABLE:MONTHLY,
+    Output:Table:Monthly 1,  !- Name
+    1.0,                     !- Digits After Decimal
+    Thing 0,                 !- Variable or Meter 1 Name
+    sumoraverageduringhoursshown,  !- Aggregation Type for Variable or Meter 1
+    Thing 3,                 !- Variable or Meter 2 Name
+    Name 5;                  !- Aggregation Type for Variable or Meter 2
+
+! comment Output:Table:Monthly
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Output Table Monthly (old)="Floor Interface Temperature",
+ conversion to Output Table Monthly (new)="GroundDomain Basement Floor Interface Temperature",
+ has the following caution "GroundDomain Basement Floor Interface Temperature".;
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 2,  !- Name
+    1.5E-3,                  !- Digits After Decimal
+    Thing 1,                 !- Variable or Meter 1 Name
+    sumoraverage,            !- Aggregation Type for Variable or Meter 1
+    Thing 0,                 !- Variable or Meter 2 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 2
+    GroundDomain Basement Floor Interface Temperature,  !- Variable or Meter 3 Name
+    ValueWhenMaximumOrMinimum,  !- Aggregation Type for Variable or Meter 3
+    Thing 1,                 !- Variable or Meter 4 Name
+    HoursPositive;           !- Aggregation Type for Variable or Meter 4
+
+  Table:TwoIndependentVariables,
+    Thing 5,                 !- Name
+    BiQuadratic,             !- Curve Type
+    EvaluateCurveToLimits,   !- Interpolation Method
+    1.0,                     !- Minimum Value of X
+    1.0e+05,                 !- Maximum Value of X
+    ,                        !- Minimum Value of Y
+    0.006,                   !- Maximum Value of Y
+    -26.8713,                !- Minimum Table Output
+    1.0e+05,                 !- Maximum Table Output
+    Dimensionless,           !- Input Unit Type for X
+    DIMENSIONLESS,           !- Input Unit Type for Y
+    Dimensionless,           !- Output Unit Type
+    813.0527,                !- Normalization Reference
+    463.2496,                !- X Value #1
+    ,                        !- Y Value #1
+    1,                       !- Output Value #1
+    ,                        !- X Value #2
+    188.9128,                !- Y Value #2
+    ,                        !- Output Value #2
+    607.4728,                !- X Value #3
+    1.5E-3,                  !- Y Value #3
+    12.,                     !- Output Value #3
+    1.0e+05,                 !- X Value #4
+    1.0e+05,                 !- Y Value #4
+    10,                      !- Output Value #4
+    ,                        !- <none>
+    -1,                      !- <none>
+    ,                        !- <none>
+    71.2603,                 !- <none>
+    814.6385,                !- <none>
+    ,                        !- <none>
+    943.2124;                !- <none>
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 0,  !- Output:Variable Index Key Name
+    Thing 4,                 !- Output:Variable Name
+    Thing 2,                 !- FMU File Name
+    Thing 3,                 !- FMU Instance Name
+    Thing 1;                 !- FMU Variable Name
+
+  AirTerminal:SingleDuct:ParallelPIU:Reheat,
+    AirTerminal:SingleDuct:Pa 0,  !- Name
+    Name 1,                  !- Availability Schedule Name
+    1.0,                     !- Maximum Primary Air Flow Rate {m3/s}
+    1.0,                     !- Maximum Secondary Air Flow Rate {m3/s}
+    0.990,                   !- Minimum Primary Air Flow Fraction
+    12.,                     !- Fan On Flow Fraction
+    ,                        !- Supply Air Inlet Node Name
+    AIRTERMINAL:SINGLEDUCT:SERIESPIU:REHEAT,  !- Secondary Air Inlet Node Name
+    Thing 4,                 !- Outlet Node Name
+    ,                        !- Reheat Coil Air Inlet Node Name
+    Thing 2,                 !- Zone Mixer Name
+    Electric Storage Charge State,  !- Fan Name
+    Coil:Heating:Water,      !- Reheat Coil Object Type
+    Thing 2,                 !- Reheat Coil Name
+    0.127,                   !- Maximum Hot Water or Steam Flow Rate {m3/s}
+    1,                       !- Minimum Hot Water or Steam Flow Rate {m3/s}
+    9;                       !- Convergence Tolerance
+
+! comment Schedule:Week:Compact
+
+  Schedule:Week:Compact,
+    Thing 3,                 !- Name
+    Name 1,                  !- DayType List 1
+    Thing 5;                 !- Schedule:Day Name 1
+
+  ZoneHVAC:UnitHeater,
+    ZoneHVAC:UnitHeater 0,   !- Name
+    Name 1,                  !- Availability Schedule Name
+    Name 2,                  !- Air Inlet Node Name
+    Zone Coupled Surface Heat Flux,  !- Air Outlet Node Name
+    Name 4,                  !- Supply Air Fan Object Type
+    ZoneHVAC:WindowAirConditioner,  !- Supply Air Fan Name
+    0.435,                   !- Maximum Supply Air Flow Rate {m3/s}
+    Coil:Heating:Water,      !- Heating Coil Object Type
+    ,                        !- Heating Coil Name
+    ,                        !- Supply Air Fan Operating Mode Schedule Name
+    Name 10;                 !- Supply Air Fan Operation During No Heating
+
+! comment Output:Meter
+
+  Output:Meter,Thing 2,;
+
+  Output:Meter,Output:Meter 1,Hourly;
+
+  Output:Meter,Output:Meter 2;
+
+  OutputControl:IlluminanceMap:Style,
+    Comma;                   !- Column Separator
+
+  Output:Meter:MeterFileOnly,Thing 3,Annual;
+
+  EnvironmentalImpactFactors,
+    0.244,                   !- District Heating Efficiency
+    272.1357,                !- District Cooling COP {W/W}
+    ,                        !- Steam Conversion Efficiency
+    165.0876,                !- Total Carbon Equivalent Emission Factor From N2O {kg/kg}
+    2,                       !- Total Carbon Equivalent Emission Factor From CH4 {kg/kg}
+    0.2727;                  !- Total Carbon Equivalent Emission Factor From CO2 {kg/kg}
+
+  EnvironmentalImpactFactors,
+    7,                       !- District Heating Efficiency
+    1.974,                   !- District Cooling COP {W/W}
+    0.25,                    !- Steam Conversion Efficiency
+    1.0,                     !- Total Carbon Equivalent Emission Factor From N2O {kg/kg}
+    1.0,                     !- Total Carbon Equivalent Emission Factor From CH4 {kg/kg}
+    1.0;                     !- Total Carbon Equivalent Emission Factor From CO2 {kg/kg}
+
+  EnvironmentalImpactFactors,
+    47.8162;                 !- District Heating Efficiency
+
+! comment AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat
+
+  AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat,
+    AirTerminal:SingleDuct:VA 0,  !- Name
+    Name 1,                  !- Availability Schedule Name
+    Name 2,                  !- Damper Air Outlet Node Name
+    Name 3,                  !- Air Inlet Node Name
+    ,                        !- Maximum Air Flow Rate {m3/s}
+    182.7374,                !- Zone Minimum Air Flow Fraction
+    COIL:HEATING:GAS,        !- Reheat Coil Object Type
+    Thing 5,                 !- Reheat Coil Name
+    3,                       !- Maximum Hot Water or Steam Flow Rate {m3/s}
+    706.7132,                !- Minimum Hot Water or Steam Flow Rate {m3/s}
+    Site:GroundTemperature:Undisturbed:Xing;  !- Air Outlet Node Name
+
+  EnergyManagementSystem:Actuator,
+    EnergyManagementSystem:Ac 0,  !- Name
+    OUTDOOR AIR DRYBLUB TEMPERATURE,  !- Actuated Component Unique Name
+    Thing 4,                 !- Actuated Component Type
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE;  !- Actuated Component Control Type
+
+! comment EnergyManagementSystem:Actuator
+
+  EnergyManagementSystem:Actuator,
+    EnergyManagementSystem:Ac 1,  !- Name
+    Name 1,                  !- Actuated Component Unique Name
+    ,                        !- Actuated Component Type
+    Thing 1;                 !- Actuated Component Control Type
+
+  ExternalInterface:FunctionalMockupUnitImport:To:Variable,
+    ExternalInterface:Functio 0,  !- Name
+    FaultModel:TemperatureSensorOffset:OutdoorAir,  !- FMU File Name
+    ,                        !- FMU Instance Name
+    ,                        !- FMU Variable Name
+    1;                       !- Initial Value
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:TO:VARIABLE,
+    Thing 1,                 !- Name
+    Name 1,                  !- FMU File Name
+    Thing 4,                 !- FMU Instance Name
+    Electric Storage Charge State,  !- FMU Variable Name
+    ;                        !- Initial Value
+
+! comment ExternalInterface:FunctionalMockupUnitImport:To:Variable
+
+  ExternalInterface:FunctionalMockupUnitImport:To:Variable,
+    Thing 0,                 !- Name
+    Thing 2,                 !- FMU File Name
+    Name 2,                  !- FMU Instance Name
+    Name 3,                  !- FMU Variable Name
+    1.0;                     !- Initial Value
+
+  Chiller:ConstantCOP,
+    Chiller:ConstantCOP 0,   !- Name
+    531.1762,                !- Nominal Capacity {W}
+    12.,                     !- Nominal COP {W/W}
+    1.5E-3,                  !- Design Chilled Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Water Flow Rate {m3/s}
+    copy ",                  !- Chilled Water Inlet Node Name
+    Name 6,                  !- Chilled Water Outlet Node Name
+    CoolingTower:VariableSpeed:Merkel,  !- Condenser Inlet Node Name
+    Thing 3,                 !- Condenser Outlet Node Name
+    WATERCOOLED,             !- Condenser Type
+    NotModulated,            !- Chiller Flow Mode
+    1;                       !- Sizing Factor
+
+  Chiller:ConstantCOP,
+    Chiller:ConstantCOP 1,   !- Name
+    1.0,                     !- Nominal Capacity {W}
+    ,                        !- Nominal COP {W/W}
+    0.398,                   !- Design Chilled Water Flow Rate {m3/s}
+    1.0,                     !- Design Condenser Water Flow Rate {m3/s}
+    Thing 5,                 !- Chilled Water Inlet Node Name
+    .rviold",                !- Chilled Water Outlet Node Name
+    AIRTERMINAL:SINGLEDUCT:CONSTANTVOLUME:FOURPIPEINDUCTION,  !- Condenser Inlet Node Name
+    old variable name,       !- Condenser Outlet Node Name
+    EvaporativelyCooled,     !- Condenser Type
+    ,                        !- Chiller Flow Mode
+    1.300,                   !- Sizing Factor
+    7,                       !- Basin Heater Capacity {W/K}
+    11,                      !- Basin Heater Setpoint Temperature {C}
+    RoomAir:Node:AirflowNetwork:InternalGains;  !- Basin Heater Operating Schedule Name
+
+! comment UnitarySystemPerformance:Multispeed
+
+  UnitarySystemPerformance:Multispeed,
+    Thing 5,                 !- Name
+    0.75,                    !- Number of Speeds for Heating
+    792.5719,                !- Number of Speeds for Cooling
+    No,                      !- Single Mode Operation
+    ,                        !- Heating Speed 1 Supply Air Flow Ratio
+    autosize;                !- Cooling Speed 1 Supply Air Flow Ratio
+
+  WindowMaterial:Screen:EquivalentLayer,
+    Thing 3,                 !- Name
+    0,                       !- Screen Beam-Beam Solar Transmittance {dimensionless}
+    1.0,                     !- Screen Beam-Diffuse Solar Transmittance {dimensionless}
+    1.0,                     !- Screen Beam-Diffuse Solar Reflectance {dimensionless}
+    1.0,                     !- Screen Beam-Beam Visible Transmittance {dimensionless}
+    9,                       !- Screen Beam-Diffuse Visible Transmittance {dimensionless}
+    0.158,                   !- Screen Beam-Diffuse Visible Reflectance {dimensionless}
+    1.0,                     !- Screen Infrared Transmittance {dimensionless}
+    505.7503,                !- Screen Infrared Emissivity {dimensionless}
+    1.0,                     !- Screen Wire Spacing {m}
+    5;                       !- Screen Wire Diameter {m}
+
+  WindowMaterial:Screen:EquivalentLayer,
+    Thing 5,                 !- Name
+    1.0,                     !- Screen Beam-Beam Solar Transmittance {dimensionless}
+    2,                       !- Screen Beam-Diffuse Solar Transmittance {dimensionless}
+    0.354,                   !- Screen Beam-Diffuse Solar Reflectance {dimensionless}
+    2,                       !- Screen Beam-Beam Visible Transmittance {dimensionless}
+    1.0e+05,                 !- Screen Beam-Diffuse Visible Transmittance {dimensionless}
+    2,                       !- Screen Beam-Diffuse Visible Reflectance {dimensionless}
+    ;                        !- Screen Infrared Transmittance {dimensionless}
+
+  Output:Meter:Cumulative,Thing 0,RunPeriod;
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 0,MONTHLY;
+
+  Output:Meter:Cumulative:MeterFileOnly,Thing 2;
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+
+  Output:Meter:Cumulative:MeterFileOnly,Thing 0,timestep;
+
+! comment RoomAirModelType
+
+  RoomAirModelType,
+    RoomAirModelType 0,      !- Name
+    Thing 3,                 !- Zone Name
+    ,                        !- Room-Air Modeling Type
+    Direct;                  !- Air Temperature Coupling Strategy
+
+! comment RoomAirModelType
+
+  RoomAirModelType,
+    Thing 2,                 !- Name
+    ZoneHVAC:LowTemperatureRadiant:Electric,  !- Zone Name
+    AirflowNetwork,          !- Room-Air Modeling Type
+    Indirect;                !- Air Temperature Coupling Strategy
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- Name
+    " has the following caution ",  !- Output:Variable or Output:Meter Index Key Name
+    Thing 5;                 !- Output:Variable or Output:Meter Name
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 1,  !- Name
+    Zone Coupled Surface Temperature,  !- Output:Variable or Output:Meter Index Key Name
+    Thing 1;                 !- Output:Variable or Output:Meter Name
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    EnergyManagementSystem:Se 2,  !- Name
+    Thing 4,                 !- Output:Variable or Output:Meter Index Key Name
+    Electric Storage Charge State;  !- Output:Variable or Output:Meter Name
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Output:Variable (old)="Floor Interface Temperature",
+ conversion to Output:Variable (new)="GroundDomain Basement Floor Interface Temperature",
+ has the following caution "GroundDomain Basement Floor Interface Temperature".;
+
+  Output:Variable,abc,GroundDomain Basement Floor Interface Temperature,RunPeriod;
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Output:Variable (old)="Wall Interface Heat Flux",
+ conversion to Output:Variable (new)="GroundDomain Basement Wall Interface Heat Flux",
+ has the following caution "GroundDomain Basement Wall Interface Heat Flux".;
+
+  Output:Variable,abc,GroundDomain Basement Wall Interface Heat Flux,RunPeriod;
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Output:Variable (old)="Zone Coupled Surface Temperature",
+ conversion to Output:Variable (new)="GroundDomain Slab Zone Coupled Surface Temperature",
+ has the following caution "GroundDomain Slab Zone Coupled Surface Temperature".;
+
+  Output:Variable,*,GroundDomain Slab Zone Coupled Surface Temperature,hourly;
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Output:Variable (old)="Zone Coupled Surface Heat Flux",
+ conversion to Output:Variable (new)="GroundDomain Slab Zone Coupled Surface Heat Flux",
+ has the following caution "GroundDomain Slab Zone Coupled Surface Heat Flux".;
+
+  Output:Variable,*,GroundDomain Slab Zone Coupled Surface Heat Flux,hourly;
+
+  Output:Variable,abc,Availability Manager Optimum Start Time Before Occupancy,timestep;
+
+  Output:Variable,abc,Electric Storage Charge State,timestep;
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Output:Variable (old)="Floor Interface Heat Flux",
+ conversion to Output:Variable (new)="GroundDomain Basement Floor Interface Heat Flux",
+ has the following caution "GroundDomain Basement Floor Interface Heat Flux".;
+
+  Output:Variable,Thing 1,GroundDomain Basement Floor Interface Heat Flux,hourly;
+
+  Output:Variable,*,Electric Storage Charge State,timestep;
+
+  Output:Variable,abc,old variable name,hourly;
+
+ Output:PreprocessorMessage,Conversion 8.4 => 8.5,Warning,
+Output:Variable (old)="Wall Interface Temperature",
+ conversion to Output:Variable (new)="GroundDomain Basement Wall Interface Temperature",
+ has the following caution "GroundDomain Basement Wall Interface Temperature".;
+
+  Output:Variable,Thing 1,GroundDomain Basement Wall Interface Temperature,RunPeriod;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

@@ -1,0 +1,839 @@
+! fuzz 24-1-0 1
+
+  Version,24.1;
+
+  WindowMaterial:Glazing:EquivalentLayer,
+    WindowMaterial:Glazing:Eq 0,  !- Name
+    Spectral,                !- Optical Data Type
+    Thing 1,                 !- Window Glass Spectral Data Set Name
+    3,                       !- Front Side Beam-Beam Solar Transmittance {dimensionless}
+    0.183,                   !- Back Side Beam-Beam Solar Transmittance {dimensionless}
+    ,                        !- Front Side Beam-Beam Solar Reflectance {dimensionless}
+    1.0,                     !- Back Side Beam-Beam Solar Reflectance {dimensionless}
+    995.5767,                !- Front Side Beam-Beam Visible Solar Transmittance {dimensionless}
+    ,                        !- Back Side Beam-Beam Visible Solar Transmittance {dimensionless}
+    1.0,                     !- Front Side Beam-Beam Visible Solar Reflectance {dimensionless}
+    1.0;                     !- Back Side Beam-Beam Visible Solar Reflectance {dimensionless}
+
+  WindowMaterial:Glazing:EquivalentLayer,
+    WindowMaterial:Glazing:Eq 1,  !- Name
+    Spectral,                !- Optical Data Type
+    Branch,                  !- Window Glass Spectral Data Set Name
+    1.0,                     !- Front Side Beam-Beam Solar Transmittance {dimensionless}
+    5,                       !- Back Side Beam-Beam Solar Transmittance {dimensionless}
+    1.0,                     !- Front Side Beam-Beam Solar Reflectance {dimensionless}
+    1.122,                   !- Back Side Beam-Beam Solar Reflectance {dimensionless}
+    ,                        !- Front Side Beam-Beam Visible Solar Transmittance {dimensionless}
+    1.0,                     !- Back Side Beam-Beam Visible Solar Transmittance {dimensionless}
+    3,                       !- Front Side Beam-Beam Visible Solar Reflectance {dimensionless}
+    0;                       !- Back Side Beam-Beam Visible Solar Reflectance {dimensionless}
+
+! comment CondenserLoop
+
+  CondenserLoop,
+    Thing 4,                 !- Name
+    USERDEFINEDFLUIDTYPE,    !- Fluid Type
+    Thing 3,                 !- User Defined Fluid Type
+    10.0,                    !- Condenser Equipment Operation Scheme Name
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,  !- Condenser Loop Temperature Setpoint Node Name
+    1.312,                   !- Maximum Loop Temperature {C}
+    1.0,                     !- Minimum Loop Temperature {C}
+    1.0,                     !- Maximum Loop Flow Rate {m3/s}
+    .5,                      !- Minimum Loop Flow Rate {m3/s}
+    ,                        !- Condenser Loop Volume {m3}
+    Name 10,                 !- Condenser Side Inlet Node Name
+    AvailabilityManager:Scheduled,  !- Condenser Side Outlet Node Name
+    Thing 5,                 !- Condenser Side Branch List Name
+    Thing 2,                 !- Condenser Side Connector List Name
+    Name 14,                 !- Demand Side Inlet Node Name
+    RoomAir:Node:AirflowNetwork,  !- Demand Side Outlet Node Name
+    ".,                      !- Condenser Demand Side Branch List Name
+    Name 17;                 !- Condenser Demand Side Connector List Name
+
+  ElectricLoadCenter:Distribution,
+    Thing 2,                 !- Name
+    AirLoopHVAC:UnitarySystem,  !- Generator List Name
+    Name 2,                  !- Generator Operation Scheme Type
+    1.0e+05;                 !- Generator Demand Limit Scheme Purchased Electric Demand Limit {W}
+
+! comment EvaporativeFluidCooler:SingleSpeed
+
+  EvaporativeFluidCooler:SingleSpeed,
+    Thing 1,                 !- Name
+    Name 1,                  !- Water Inlet Node Name
+    Name 2,                  !- Water Outlet Node Name
+    772.5468,                !- Design Air Flow Rate {m3/s}
+    1.0,                     !- Design Air Flow Rate Fan Power {W}
+    100000,                  !- Design Spray Water Flow Rate {m3/s}
+    USERSPECIFIEDDESIGNCAPACITY,  !- Performance Input Method
+    Thing 0,                 !- Outdoor Air Inlet Node Name
+    11,                      !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    0.569,                   !- Standard Design Capacity {W}
+    1.0,                     !- Design Air Flow Rate U-factor Times Area Value {W/K}
+    ,                        !- Design Water Flow Rate {m3/s}
+    879.0981,                !- User Specified Design Capacity {W}
+    ,                        !- Design Entering Water Temperature {C}
+    0.75,                    !- Design Entering Air Temperature {C}
+    12.,                     !- Design Entering Air Wet-bulb Temperature {C}
+    FanCycling,              !- Capacity Control
+    1.0,                     !- Sizing Factor
+    ,                        !- Evaporation Loss Mode
+    1.0;                     !- Evaporation Loss Factor {percent/K}
+
+  SURFACEPROPERTY:CONVECTIONCOEFFICIENTS,
+    Thing 4,                 !- Surface Name
+    outside,                 !- Convection Coefficient 1 Location
+    ISO15099Windows,         !- Convection Coefficient 1 Type
+    1.306,                   !- Convection Coefficient 1 {W/m2-K}
+    Name 4,                  !- Convection Coefficient 1 Schedule Name
+    HEATEXCHANGER:AIRTOAIR:SENSIBLEANDLATENT,  !- Convection Coefficient 1 User Curve Name
+    ;                        !- Convection Coefficient 2 Location
+
+  OUTPUT:METER:METERFILEONLY,Output:Meter:MeterFileOnl 0;
+
+  DemandManagerAssignmentList,
+    Thing 3,                 !- Name
+    Name 1,                  !- Meter Name
+    //TRIM(ArgIDFExtension)//,  !- Demand Limit Schedule Name
+    3,                       !- Demand Limit Safety Fraction
+    AirflowNetwork:MultiZone:Component:ZoneExhaustFan,  !- Billing Period Schedule Name
+    ,                        !- Peak Period Schedule Name
+    0.75,                    !- Demand Window Length {minutes}
+    All,                     !- Demand Manager Priority
+    DEMANDMANAGER:EXTERIORLIGHTS,  !- DemandManager 1 Object Type
+    Table:IndependentVariable,  !- DemandManager 1 Name
+    DemandManager:ExteriorLights,  !- DemandManager 2 Object Type
+    WindowProperty:AirflowControl,  !- DemandManager 2 Name
+    DemandManager:Lights,    !- DemandManager 3 Object Type
+    Thing 1,                 !- DemandManager 3 Name
+    ,                        !- DemandManager 4 Object Type
+    RunPeriod,               !- DemandManager 4 Name
+    DEMANDMANAGER:LIGHTS,    !- DemandManager 5 Object Type
+    Name 17,                 !- DemandManager 5 Name
+    DemandManager:Ventilation,  !- DemandManager 6 Object Type
+    DELETE,                  !- DemandManager 6 Name
+    DemandManager:ExteriorLights,  !- DemandManager 7 Object Type
+    Table:Lookup,            !- DemandManager 7 Name
+    Name 22,                 !- DemandManager 8 Object Type
+    Thing 5,                 !- DemandManager 8 Name
+    DemandManager:ExteriorLights,  !- DemandManager 9 Object Type
+    Thing 2,                 !- DemandManager 9 Name
+    Name 26,                 !- DemandManager 10 Object Type
+    SolarCollector:FlatPlate:PhotovoltaicThermal;  !- DemandManager 10 Name
+
+! comment DemandManagerAssignmentList
+
+  DemandManagerAssignmentList,
+    DemandManagerAssignmentLi 2,  !- Name
+    Thing 1,                 !- Meter Name
+    Thing 2,                 !- Demand Limit Schedule Name
+    1.191,                   !- Demand Limit Safety Fraction
+    ,                        !- Billing Period Schedule Name
+    Name 5,                  !- Peak Period Schedule Name
+    ,                        !- Demand Window Length {minutes}
+    sequential,              !- Demand Manager Priority
+    DemandManager:Thermostats,  !- DemandManager 1 Object Type
+    Thing 1,                 !- DemandManager 1 Name
+    DemandManager:Thermostats,  !- DemandManager 2 Object Type
+    ZONEHVAC:PACKAGEDTERMINALAIRCONDITIONER,  !- DemandManager 2 Name
+    Name 12;                 !- DemandManager 3 Object Type
+
+! comment EnergyManagementSystem:InternalVariable
+
+  EnergyManagementSystem:InternalVariable,
+    Thing 2,                 !- Name
+    Site:HeightVariation,    !- Internal Data Index Key Name
+    Curve:Biquadratic;       !- Internal Data Type
+
+  EnergyManagementSystem:InternalVariable,
+    EnergyManagementSystem:In 2,  !- Name
+    Thing 4,                 !- Internal Data Index Key Name
+    Thing 0;                 !- Internal Data Type
+
+  People,
+    People 0,                !- Name
+    Name 1,                  !- Zone or ZoneList or Space or SpaceList Name
+    Thing 2,                 !- Number of People Schedule Name
+    People,                  !- Number of People Calculation Method
+    .5,                      !- Number of People
+    0.75,                    !- People per Floor Area {person/m2}
+    661.0481,                !- Floor Area per Person {m2/person}
+    2,                       !- Fraction Radiant
+    1,                       !- Sensible Heat Fraction
+    Name 9;                  !- Activity Level Schedule Name
+
+  People,
+    People 1,                !- Name
+    ZoneControl:Thermostat:TemperatureAndHumidity,  !- Zone or ZoneList or Space or SpaceList Name
+    Thing 4,                 !- Number of People Schedule Name
+    People,                  !- Number of People Calculation Method
+    -9.8862,                 !- Number of People
+    0.0,                     !- People per Floor Area {person/m2}
+    0.672,                   !- Floor Area per Person {m2/person}
+    1.0,                     !- Fraction Radiant
+    ,                        !- Sensible Heat Fraction
+    Name 9,                  !- Activity Level Schedule Name
+    0.384,                   !- Carbon Dioxide Generation Rate {m3/s-W}
+    NO,                      !- Enable ASHRAE 55 Comfort Warnings
+    AngleFactor,             !- Mean Radiant Temperature Calculation Type
+    ".,                      !- Surface Name/Angle Factor List Name
+    Name 14,                 !- Work Efficiency Schedule Name
+    ,                        !- Clothing Insulation Calculation Method
+    Thing 2,                 !- Clothing Insulation Calculation Method Schedule Name
+    Name 17,                 !- Clothing Insulation Schedule Name
+    ElectricLoadCenter:Storage:LiIonNMCBattery,  !- Air Velocity Schedule Name
+    ankledraftash55,         !- Thermal Comfort Model 1 Type
+    AdaptiveCEN15251,        !- Thermal Comfort Model 2 Type
+    AdaptiveASH55,           !- Thermal Comfort Model 3 Type
+    CoolingEffectASH55,      !- Thermal Comfort Model 4 Type
+    KSU,                     !- Thermal Comfort Model 5 Type
+    FANGER,                  !- Thermal Comfort Model 6 Type
+    ,                        !- Thermal Comfort Model 7 Type
+    Name 26,                 !- Ankle Level Air Velocity Schedule Name
+    0,                       !- Cold Stress Temperature Threshold {C}
+    30;                      !- Heat Stress Temperature Threshold {C}
+
+  PEOPLE,
+    Thing 1,                 !- Name
+    Name 1,                  !- Zone or ZoneList or Space or SpaceList Name
+    Thing 2,                 !- Number of People Schedule Name
+    People,                  !- Number of People Calculation Method
+    1.0,                     !- Number of People
+    12,                      !- People per Floor Area {person/m2}
+    4,                       !- Floor Area per Person {m2/person}
+    1.0,                     !- Fraction Radiant
+    173.1704,                !- Sensible Heat Fraction
+    Thing 4;                 !- Activity Level Schedule Name
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 0,  !- Output:Variable Index Key Name
+    METER:CUSTOMDECREMENT,   !- Output:Variable Name
+    Thing 5,                 !- FMU File Name
+    ,                        !- FMU Instance Name
+    COMFORTVIEWFACTORANGLES; !- FMU Variable Name
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 1,  !- Output:Variable Index Key Name
+    Name 1,                  !- Output:Variable Name
+    SequentialLoad,          !- FMU File Name
+    AirflowNetwork:OccupantVentilationControl,  !- FMU Instance Name
+    ... will be listed as comments on the new output file.;  !- FMU Variable Name
+
+  SURFACECONVECTIONALGORITHM:INSIDE:ADAPTIVEMODELSELECTIONS,
+    Thing 2,                 !- Name
+    FohannoPolidoriVerticalWall,  !- Simple Buoyancy Vertical Wall Equation Source
+    Name 2,                  !- Simple Buoyancy Vertical Wall User Curve Name
+    UserCurve,               !- Simple Buoyancy Stable Horizontal Equation Source
+    Thing 1,                 !- Simple Buoyancy Stable Horizontal Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Simple Buoyancy Unstable Horizontal Equation Source
+    Thing 0,                 !- Simple Buoyancy Unstable Horizontal Equation User Curve Name
+    AlamdariHammondStableHorizontal,  !- Simple Buoyancy Stable Tilted Equation Source
+    Name 8,                  !- Simple Buoyancy Stable Tilted Equation User Curve Name
+    UserCurve,               !- Simple Buoyancy Unstable Tilted Equation Source
+    Name 10,                 !- Simple Buoyancy Unstable Tilted Equation User Curve Name
+    ,                        !- Simple Buoyancy Windows Equation Source
+    EnclosureAveraged,       !- Simple Buoyancy Windows Equation User Curve Name
+    KhalifaEq3WallAwayFromHeat,  !- Floor Heat Ceiling Cool Vertical Wall Equation Source
+    Refrigeration:TranscriticalSystem,  !- Floor Heat Ceiling Cool Vertical Wall Equation User Curve Name
+    AlamdariHammondStableHorizontal,  !- Floor Heat Ceiling Cool Stable Horizontal Equation Source
+    Name 16,                 !- Floor Heat Ceiling Cool Stable Horizontal Equation User Curve Name
+    KHALIFAEQ4CEILINGAWAYFROMHEAT,  !- Floor Heat Ceiling Cool Unstable Horizontal Equation Source
+    ,                        !- Floor Heat Ceiling Cool Unstable Horizontal Equation User Curve Name
+    AlamdariHammondUnstableHorizontal,  !- Floor Heat Ceiling Cool Heated Floor Equation Source
+    ,                        !- Floor Heat Ceiling Cool Heated Floor Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Floor Heat Ceiling Cool Chilled Ceiling Equation Source
+    SizingPeriod:WeatherFileConditionType,  !- Floor Heat Ceiling Cool Chilled Ceiling Equation User Curve Name
+    waltonstablehorizontalortilt,  !- Floor Heat Ceiling Cool Stable Tilted Equation Source
+    rvi,                     !- Floor Heat Ceiling Cool Stable Tilted Equation User Curve Name
+    ,                        !- Floor Heat Ceiling Cool Unstable Tilted Equation Source
+    WindowMaterial:Shade,    !- Floor Heat Ceiling Cool Unstable Tilted Equation User Curve Name
+    ,                        !- Floor Heat Ceiling Cool Window Equation Source
+    ,                        !- Floor Heat Ceiling Cool Window Equation User Curve Name
+    ,                        !- Wall Panel Heating Vertical Wall Equation Source
+    ,                        !- Wall Panel Heating Vertical Wall Equation User Curve Name
+    ,                        !- Wall Panel Heating Heated Wall Equation Source
+    ,                        !- Wall Panel Heating Heated Wall Equation User Curve Name
+    ,                        !- Wall Panel Heating Stable Horizontal Equation Source
+    ,                        !- Wall Panel Heating Stable Horizontal Equation User Curve Name
+    ,                        !- Wall Panel Heating Unstable Horizontal Equation Source
+    ,                        !- Wall Panel Heating Unstable Horizontal Equation User Curve Name
+    ,                        !- Wall Panel Heating Stable Tilted Equation Source
+    ,                        !- Wall Panel Heating Stable Tilted Equation User Curve Name
+    ,                        !- Wall Panel Heating Unstable Tilted Equation Source
+    ,                        !- Wall Panel Heating Unstable Tilted Equation User Curve Name
+    ,                        !- Wall Panel Heating Window Equation Source
+    ,                        !- Wall Panel Heating Window Equation User Curve Name
+    ,                        !- Convective Zone Heater Vertical Wall Equation Source
+    ,                        !- Convective Zone Heater Vertical Wall Equation User Curve Name
+    ,                        !- Convective Zone Heater Vertical Walls Near Heater Equation Source
+    ,                        !- Convective Zone Heater Vertical Walls Near Heater Equation User Curve Name
+    ,                        !- Convective Zone Heater Stable Horizontal Equation Source
+    ,                        !- Convective Zone Heater Stable Horizontal Equation User Curve Name
+    ,                        !- Convective Zone Heater Unstable Horizontal Equation Source
+    ,                        !- Convective Zone Heater Unstable Horizontal Equation User Curve Name
+    ,                        !- Convective Zone Heater Stable Tilted Equation Source
+    ,                        !- Convective Zone Heater Stable Tilted Equation User Curve Name
+    ,                        !- Convective Zone Heater Unstable Tilted Equation Source
+    ,                        !- Convective Zone Heater Unstable Tilted Equation User Curve Name
+    ,                        !- Convective Zone Heater Windows Equation Source
+    ,                        !- Convective Zone Heater Windows Equation User Curve Name
+    ,                        !- Central Air Diffuser Wall Equation Source
+    ,                        !- Central Air Diffuser Wall Equation User Curve Name
+    ,                        !- Central Air Diffuser Ceiling Equation Source
+    ,                        !- Central Air Diffuser Ceiling Equation User Curve Name
+    ,                        !- Central Air Diffuser Floor Equation Source
+    ,                        !- Central Air Diffuser Floor Equation User Curve Name
+    ,                        !- Central Air Diffuser Window Equation Source
+    ,                        !- Central Air Diffuser Window Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Vertical Wall Equation Source
+    ,                        !- Mechanical Zone Fan Circulation Vertical Wall Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Stable Horizontal Equation Source
+    ,                        !- Mechanical Zone Fan Circulation Stable Horizontal Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Unstable Horizontal Equation Source
+    ,                        !- Mechanical Zone Fan Circulation Unstable Horizontal Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Stable Tilted Equation Source
+    ,                        !- Mechanical Zone Fan Circulation Stable Tilted Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Unstable Tilted Equation Source
+    ,                        !- Mechanical Zone Fan Circulation Unstable Tilted Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Window Equation Source
+    ,                        !- Mechanical Zone Fan Circulation Window Equation User Curve Name
+    ,                        !- Mixed Regime Buoyancy Assisting Flow on Walls Equation Source
+    ,                        !- Mixed Regime Buoyancy Assisting Flow on Walls Equation User Curve Name
+    ,                        !- Mixed Regime Buoyancy Opposing Flow on Walls Equation Source
+    ,                        !- Mixed Regime Buoyancy Opposing Flow on Walls Equation User Curve Name
+    ,                        !- Mixed Regime Stable Floor Equation Source
+    ,                        !- Mixed Regime Stable Floor Equation User Curve Name
+    ,                        !- Mixed Regime Unstable Floor Equation Source
+    ,                        !- Mixed Regime Unstable Floor Equation User Curve Name
+    ,                        !- Mixed Regime Stable Ceiling Equation Source
+    ,                        !- Mixed Regime Stable Ceiling Equation User Curve Name
+    ,                        !- Mixed Regime Unstable Ceiling Equation Source
+    ,                        !- Mixed Regime Unstable Ceiling Equation User Curve Name
+    ,                        !- Mixed Regime Window Equation Source
+    ;                        !- Mixed Regime Window Equation User Curve Name
+
+! comment SurfaceConvectionAlgorithm:Inside:AdaptiveModelSelections
+
+  SURFACECONVECTIONALGORITHM:INSIDE:ADAPTIVEMODELSELECTIONS,
+    Thing 0,                 !- Name
+    ,                        !- Simple Buoyancy Vertical Wall Equation Source
+    Thing 3,                 !- Simple Buoyancy Vertical Wall User Curve Name
+    AlamdariHammondStableHorizontal,  !- Simple Buoyancy Stable Horizontal Equation Source
+    CoolingTowerPerformance:YorkCalc,  !- Simple Buoyancy Stable Horizontal Equation User Curve Name
+    AlamdariHammondUnstableHorizontal,  !- Simple Buoyancy Unstable Horizontal Equation Source
+    Name 6,                  !- Simple Buoyancy Unstable Horizontal Equation User Curve Name
+    UserCurve,               !- Simple Buoyancy Stable Tilted Equation Source
+    Thing 0,                 !- Simple Buoyancy Stable Tilted Equation User Curve Name
+    UserCurve,               !- Simple Buoyancy Unstable Tilted Equation Source
+    ,                        !- Simple Buoyancy Unstable Tilted Equation User Curve Name
+    KaradagChilledCeiling,   !- Simple Buoyancy Windows Equation Source
+    Thing 3,                 !- Simple Buoyancy Windows Equation User Curve Name
+    KhalifaEq3WallAwayFromHeat,  !- Floor Heat Ceiling Cool Vertical Wall Equation Source
+    ... will be listed as comments on the new output file.,  !- Floor Heat Ceiling Cool Vertical Wall Equation User Curve Name
+    WaltonStableHorizontalOrTilt,  !- Floor Heat Ceiling Cool Stable Horizontal Equation Source
+    Name 16,                 !- Floor Heat Ceiling Cool Stable Horizontal Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Floor Heat Ceiling Cool Unstable Horizontal Equation Source
+    Thing 1,                 !- Floor Heat Ceiling Cool Unstable Horizontal Equation User Curve Name
+    AwbiHattonHeatedFloor,   !- Floor Heat Ceiling Cool Heated Floor Equation Source
+    DemandManager:Ventilation,  !- Floor Heat Ceiling Cool Heated Floor Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Floor Heat Ceiling Cool Chilled Ceiling Equation Source
+    Thing 2,                 !- Floor Heat Ceiling Cool Chilled Ceiling Equation User Curve Name
+    ,                        !- Floor Heat Ceiling Cool Stable Tilted Equation Source
+    ZoneHVAC:EquipmentList,  !- Floor Heat Ceiling Cool Stable Tilted Equation User Curve Name
+    AlamdariHammondUnstableHorizontal,  !- Floor Heat Ceiling Cool Unstable Tilted Equation Source
+    Thing 0,                 !- Floor Heat Ceiling Cool Unstable Tilted Equation User Curve Name
+    AlamdariHammondVerticalWall,  !- Floor Heat Ceiling Cool Window Equation Source
+    SetpointManager:SingleZone:OneStageHeating,  !- Floor Heat Ceiling Cool Window Equation User Curve Name
+    KhalifaEq6NonHeatedWalls,!- Wall Panel Heating Vertical Wall Equation Source
+    ".,                      !- Wall Panel Heating Vertical Wall Equation User Curve Name
+    AwbiHattonHeatedWall,    !- Wall Panel Heating Heated Wall Equation Source
+    ,                        !- Wall Panel Heating Heated Wall Equation User Curve Name
+    AlamdariHammondStableHorizontal,  !- Wall Panel Heating Stable Horizontal Equation Source
+    ,                        !- Wall Panel Heating Stable Horizontal Equation User Curve Name
+    ASHRAEVerticalWall,      !- Wall Panel Heating Unstable Horizontal Equation Source
+    Thing 0,                 !- Wall Panel Heating Unstable Horizontal Equation User Curve Name
+    WALTONSTABLEHORIZONTALORTILT,  !- Wall Panel Heating Stable Tilted Equation Source
+    Name 38,                 !- Wall Panel Heating Stable Tilted Equation User Curve Name
+    AlamdariHammondUnstableHorizontal,  !- Wall Panel Heating Unstable Tilted Equation Source
+    ,                        !- Wall Panel Heating Unstable Tilted Equation User Curve Name
+    AlamdariHammondVerticalWall,  !- Wall Panel Heating Window Equation Source
+    Name 42,                 !- Wall Panel Heating Window Equation User Curve Name
+    FohannoPolidoriVerticalWall,  !- Convective Zone Heater Vertical Wall Equation Source
+    Name 44,                 !- Convective Zone Heater Vertical Wall Equation User Curve Name
+    KhalifaEq5WallNearHeat,  !- Convective Zone Heater Vertical Walls Near Heater Equation Source
+    Thing 4,                 !- Convective Zone Heater Vertical Walls Near Heater Equation User Curve Name
+    WaltonStableHorizontalOrTilt,  !- Convective Zone Heater Stable Horizontal Equation Source
+    Thing 4,                 !- Convective Zone Heater Stable Horizontal Equation User Curve Name
+    UserCurve,               !- Convective Zone Heater Unstable Horizontal Equation Source
+    Thing 4,                 !- Convective Zone Heater Unstable Horizontal Equation User Curve Name
+    AlamdariHammondStableHorizontal,  !- Convective Zone Heater Stable Tilted Equation Source
+    Processing IDF -- Processing idf objects complete.,  !- Convective Zone Heater Stable Tilted Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Convective Zone Heater Unstable Tilted Equation Source
+    SurfaceProperty:HeatBalanceSourceTerm,  !- Convective Zone Heater Unstable Tilted Equation User Curve Name
+    USERCURVE,               !- Convective Zone Heater Windows Equation Source
+    Thing 0,                 !- Convective Zone Heater Windows Equation User Curve Name
+    iso15099windows,         !- Central Air Diffuser Wall Equation Source
+    Thing 3,                 !- Central Air Diffuser Wall Equation User Curve Name
+    FisherPedersenCeilingDiffuserCeiling,  !- Central Air Diffuser Ceiling Equation Source
+    Curve:ExponentialDecay,  !- Central Air Diffuser Ceiling Equation User Curve Name
+    FisherPedersenCeilingDiffuserFloor,  !- Central Air Diffuser Floor Equation Source
+    ,                        !- Central Air Diffuser Floor Equation User Curve Name
+    AlamdariHammondVerticalWall,  !- Central Air Diffuser Window Equation Source
+    Name 64,                 !- Central Air Diffuser Window Equation User Curve Name
+    fohannopolidoriverticalwall,  !- Mechanical Zone Fan Circulation Vertical Wall Equation Source
+    Thing 2,                 !- Mechanical Zone Fan Circulation Vertical Wall Equation User Curve Name
+    waltonstablehorizontalortilt,  !- Mechanical Zone Fan Circulation Stable Horizontal Equation Source
+    Thing 1,                 !- Mechanical Zone Fan Circulation Stable Horizontal Equation User Curve Name
+    KhalifaEq4CeilingAwayFromHeat,  !- Mechanical Zone Fan Circulation Unstable Horizontal Equation Source
+    Thing 5,                 !- Mechanical Zone Fan Circulation Unstable Horizontal Equation User Curve Name
+    WaltonStableHorizontalOrTilt,  !- Mechanical Zone Fan Circulation Stable Tilted Equation Source
+    ZoneHVAC:PackagedTerminalAirConditioner,  !- Mechanical Zone Fan Circulation Stable Tilted Equation User Curve Name
+    UserCurve,               !- Mechanical Zone Fan Circulation Unstable Tilted Equation Source
+    Thing 3,                 !- Mechanical Zone Fan Circulation Unstable Tilted Equation User Curve Name
+    ISO15099WINDOWS,         !- Mechanical Zone Fan Circulation Window Equation Source
+    No,                      !- Mechanical Zone Fan Circulation Window Equation User Curve Name
+    ,                        !- Mixed Regime Buoyancy Assisting Flow on Walls Equation Source
+    Thing 2,                 !- Mixed Regime Buoyancy Assisting Flow on Walls Equation User Curve Name
+    AlamdariHammondVerticalWall,  !- Mixed Regime Buoyancy Opposing Flow on Walls Equation Source
+    Name 80,                 !- Mixed Regime Buoyancy Opposing Flow on Walls Equation User Curve Name
+    AlamdariHammondStableHorizontal,  !- Mixed Regime Stable Floor Equation Source
+    Thing 0,                 !- Mixed Regime Stable Floor Equation User Curve Name
+    BeausoleilMorrisonMixedUnstableFloor,  !- Mixed Regime Unstable Floor Equation Source
+    METER:CUSTOM,            !- Mixed Regime Unstable Floor Equation User Curve Name
+    BeausoleilMorrisonMixedStableCeiling,  !- Mixed Regime Stable Ceiling Equation Source
+    Thing 1,                 !- Mixed Regime Stable Ceiling Equation User Curve Name
+    alamdarihammondunstablehorizontal,  !- Mixed Regime Unstable Ceiling Equation Source
+    Thing 1,                 !- Mixed Regime Unstable Ceiling Equation User Curve Name
+    usercurve,               !- Mixed Regime Window Equation Source
+    ;                        !- Mixed Regime Window Equation User Curve Name
+
+  SurfaceConvectionAlgorithm:Inside:AdaptiveModelSelections,
+    Thing 3,                 !- Name
+    AlamdariHammondVerticalWall,  !- Simple Buoyancy Vertical Wall Equation Source
+    Thing 1,                 !- Simple Buoyancy Vertical Wall User Curve Name
+    AlamdariHammondStableHorizontal,  !- Simple Buoyancy Stable Horizontal Equation Source
+    AirflowNetwork:Distribution:Component:HeatExchanger,  !- Simple Buoyancy Stable Horizontal Equation User Curve Name
+    UserCurve,               !- Simple Buoyancy Unstable Horizontal Equation Source
+    HVACTemplate:System:Unitary,  !- Simple Buoyancy Unstable Horizontal Equation User Curve Name
+    UserCurve,               !- Simple Buoyancy Stable Tilted Equation Source
+    ,                        !- Simple Buoyancy Stable Tilted Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Simple Buoyancy Unstable Tilted Equation Source
+    Name 10,                 !- Simple Buoyancy Unstable Tilted Equation User Curve Name
+    KaradagChilledCeiling,   !- Simple Buoyancy Windows Equation Source
+    Thing 1,                 !- Simple Buoyancy Windows Equation User Curve Name
+    ,                        !- Floor Heat Ceiling Cool Vertical Wall Equation Source
+    Thing 1,                 !- Floor Heat Ceiling Cool Vertical Wall Equation User Curve Name
+    AlamdariHammondStableHorizontal,  !- Floor Heat Ceiling Cool Stable Horizontal Equation Source
+    Thing 0,                 !- Floor Heat Ceiling Cool Stable Horizontal Equation User Curve Name
+    KHALIFAEQ4CEILINGAWAYFROMHEAT,  !- Floor Heat Ceiling Cool Unstable Horizontal Equation Source
+    Thing 5,                 !- Floor Heat Ceiling Cool Unstable Horizontal Equation User Curve Name
+    ,                        !- Floor Heat Ceiling Cool Heated Floor Equation Source
+    ,                        !- Floor Heat Ceiling Cool Heated Floor Equation User Curve Name
+    KaradagChilledCeiling,   !- Floor Heat Ceiling Cool Chilled Ceiling Equation Source
+    Warning,                 !- Floor Heat Ceiling Cool Chilled Ceiling Equation User Curve Name
+    WaltonStableHorizontalOrTilt,  !- Floor Heat Ceiling Cool Stable Tilted Equation Source
+    Thing 1,                 !- Floor Heat Ceiling Cool Stable Tilted Equation User Curve Name
+    ISO15099Windows,         !- Floor Heat Ceiling Cool Unstable Tilted Equation Source
+    Coil:Heating:WaterToAirHeatPump:EquationFit,  !- Floor Heat Ceiling Cool Unstable Tilted Equation User Curve Name
+    UserCurve,               !- Floor Heat Ceiling Cool Window Equation Source
+    //TRIM(ArgIDFExtension)//,  !- Floor Heat Ceiling Cool Window Equation User Curve Name
+    AlamdariHammondVerticalWall,  !- Wall Panel Heating Vertical Wall Equation Source
+    DemandManager:Thermostats,  !- Wall Panel Heating Vertical Wall Equation User Curve Name
+    USERCURVE,               !- Wall Panel Heating Heated Wall Equation Source
+    HVACTemplate:Zone:Unitary,  !- Wall Panel Heating Heated Wall Equation User Curve Name
+    ,                        !- Wall Panel Heating Stable Horizontal Equation Source
+    Name 34,                 !- Wall Panel Heating Stable Horizontal Equation User Curve Name
+    KhalifaEq7Ceiling,       !- Wall Panel Heating Unstable Horizontal Equation Source
+    AirflowNetwork:Distribution:Component:LeakageRatio,  !- Wall Panel Heating Unstable Horizontal Equation User Curve Name
+    WaltonStableHorizontalOrTilt,  !- Wall Panel Heating Stable Tilted Equation Source
+    OUTPUT:METER:METERFILEONLY,  !- Wall Panel Heating Stable Tilted Equation User Curve Name
+    ,                        !- Wall Panel Heating Unstable Tilted Equation Source
+    Thing 3,                 !- Wall Panel Heating Unstable Tilted Equation User Curve Name
+    ISO15099Windows,         !- Wall Panel Heating Window Equation Source
+    Thing 2,                 !- Wall Panel Heating Window Equation User Curve Name
+    ,                        !- Convective Zone Heater Vertical Wall Equation Source
+    Curve:Quadratic,         !- Convective Zone Heater Vertical Wall Equation User Curve Name
+    AwbiHattonHeatedWall,    !- Convective Zone Heater Vertical Walls Near Heater Equation Source
+    Name 46,                 !- Convective Zone Heater Vertical Walls Near Heater Equation User Curve Name
+    AlamdariHammondStableHorizontal,  !- Convective Zone Heater Stable Horizontal Equation Source
+    ZoneHVAC:UnitVentilator, !- Convective Zone Heater Stable Horizontal Equation User Curve Name
+    WALTONUNSTABLEHORIZONTALORTILT,  !- Convective Zone Heater Unstable Horizontal Equation Source
+    Name 50,                 !- Convective Zone Heater Unstable Horizontal Equation User Curve Name
+    UserCurve,               !- Convective Zone Heater Stable Tilted Equation Source
+    Name 52,                 !- Convective Zone Heater Stable Tilted Equation User Curve Name
+    UserCurve,               !- Convective Zone Heater Unstable Tilted Equation Source
+    Name 54,                 !- Convective Zone Heater Unstable Tilted Equation User Curve Name
+    UserCurve,               !- Convective Zone Heater Windows Equation Source
+    SolarCollectorPerformance:PhotovoltaicThermal:Simple,  !- Convective Zone Heater Windows Equation User Curve Name
+    ,                        !- Central Air Diffuser Wall Equation Source
+    OBJECTNAMEHERE,          !- Central Air Diffuser Wall Equation User Curve Name
+    ,                        !- Central Air Diffuser Ceiling Equation Source
+    Thing 4,                 !- Central Air Diffuser Ceiling Equation User Curve Name
+    BeausoleilMorrisonMixedStableFloor,  !- Central Air Diffuser Floor Equation Source
+    Thing 5,                 !- Central Air Diffuser Floor Equation User Curve Name
+    GoldsteinNovoselacCeilingDiffuserWindow,  !- Central Air Diffuser Window Equation Source
+    Thing 3,                 !- Central Air Diffuser Window Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Vertical Wall Equation Source
+    Thing 3,                 !- Mechanical Zone Fan Circulation Vertical Wall Equation User Curve Name
+    ,                        !- Mechanical Zone Fan Circulation Stable Horizontal Equation Source
+    ,                        !- Mechanical Zone Fan Circulation Stable Horizontal Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Mechanical Zone Fan Circulation Unstable Horizontal Equation Source
+    Thing 1,                 !- Mechanical Zone Fan Circulation Unstable Horizontal Equation User Curve Name
+    WaltonStableHorizontalOrTilt,  !- Mechanical Zone Fan Circulation Stable Tilted Equation Source
+    Thing 0,                 !- Mechanical Zone Fan Circulation Stable Tilted Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Mechanical Zone Fan Circulation Unstable Tilted Equation Source
+    Chiller:Electric,        !- Mechanical Zone Fan Circulation Unstable Tilted Equation User Curve Name
+    AlamdariHammondVerticalWall,  !- Mechanical Zone Fan Circulation Window Equation Source
+    Thing 0,                 !- Mechanical Zone Fan Circulation Window Equation User Curve Name
+    fohannopolidoriverticalwall,  !- Mixed Regime Buoyancy Assisting Flow on Walls Equation Source
+    Name 78,                 !- Mixed Regime Buoyancy Assisting Flow on Walls Equation User Curve Name
+    BeausoleilMorrisonMixedOpposingWall,  !- Mixed Regime Buoyancy Opposing Flow on Walls Equation Source
+    FaultModel:TemperatureSensorOffset:ChillerSupplyWater,  !- Mixed Regime Buoyancy Opposing Flow on Walls Equation User Curve Name
+    WaltonStableHorizontalOrTilt,  !- Mixed Regime Stable Floor Equation Source
+    Name 82,                 !- Mixed Regime Stable Floor Equation User Curve Name
+    WaltonUnstableHorizontalOrTilt,  !- Mixed Regime Unstable Floor Equation Source
+    Table:IndependentVariableList,  !- Mixed Regime Unstable Floor Equation User Curve Name
+    usercurve,               !- Mixed Regime Stable Ceiling Equation Source
+    ,                        !- Mixed Regime Stable Ceiling Equation User Curve Name
+    ,                        !- Mixed Regime Unstable Ceiling Equation Source
+    Thing 1,                 !- Mixed Regime Unstable Ceiling Equation User Curve Name
+    iso15099windows,         !- Mixed Regime Window Equation Source
+    Curve:RectangularHyperbola2;  !- Mixed Regime Window Equation User Curve Name
+
+  MaterialProperty:HeatAndMoistureTransfer:Diffusion,
+    Thing 3,                 !- Material Name
+    10,                      !- Number of Data Pairs
+    1.0,                     !- Relative Humidity Fraction 1 {dimensionless}
+    1.0,                     !- Water Vapor Diffusion Resistance Factor 1 {dimensionless}
+    255.0703,                !- Relative Humidity Fraction 2 {dimensionless}
+    1.0,                     !- Water Vapor Diffusion Resistance Factor 2 {dimensionless}
+    1.066,                   !- Relative Humidity Fraction 3 {dimensionless}
+    1.5E-3;                  !- Water Vapor Diffusion Resistance Factor 3 {dimensionless}
+
+  Output:Table:TimeBins,
+    Thing 0,                 !- Key Value
+    ,                        !- Variable Name
+    autosize,                !- Interval Start
+    autosize,                !- Interval Size
+    ,                        !- Interval Count
+    Thing 4,                 !- Schedule Name
+    Name 6;                  !- Variable Type
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Thing 1,                 !- Key Value
+    .rvi,                    !- Variable Name
+    3,                       !- Interval Start
+    .5,                      !- Interval Size
+    0.75,                    !- Interval Count
+    Thing 0;                 !- Schedule Name
+
+  OUTPUT:TABLE:TIMEBINS,
+    Thing 1,                 !- Key Value
+    ,                        !- Variable Name
+    1.0,                     !- Interval Start
+    1.0,                     !- Interval Size
+    1.5E-3;                  !- Interval Count
+
+! comment ZoneHVAC:PackagedTerminalAirConditioner
+
+  ZoneHVAC:PackagedTerminalAirConditioner,
+    Thing 4,                 !- Name
+    Thing 3,                 !- Availability Schedule Name
+    Thing 3,                 !- Air Inlet Node Name
+    Name 3,                  !- Air Outlet Node Name
+    Name 4,                  !- Outdoor Air Mixer Object Type
+    Name 5,                  !- Outdoor Air Mixer Name
+    -33.6498,                !- Cooling Supply Air Flow Rate {m3/s}
+    1.0,                     !- Heating Supply Air Flow Rate {m3/s}
+    1.5E-3,                  !- No Load Supply Air Flow Rate {m3/s}
+    No,                      !- No Load Supply Air Flow Rate Control Set To Low Speed
+    916.7858,                !- Cooling Outdoor Air Flow Rate {m3/s}
+    0.459,                   !- Heating Outdoor Air Flow Rate {m3/s}
+    1.0,                     !- No Load Outdoor Air Flow Rate {m3/s}
+    ,                        !- Supply Air Fan Object Type
+    Thing 1,                 !- Supply Air Fan Name
+    Coil:Heating:Water,      !- Heating Coil Object Type
+    Name 15,                 !- Heating Coil Name
+    CoilSystem:Cooling:DX:HeatExchangerAssisted,  !- Cooling Coil Object Type
+    ;                        !- Cooling Coil Name
+
+  OUTPUT:METER:CUMULATIVE,Thing 1;
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 1;
+
+! comment Output:Meter:Cumulative
+
+  Output:Meter:Cumulative,Thing 5;
+
+! comment FluidProperties:Temperatures
+
+  FluidProperties:Temperatures,
+    FluidProperties:Temperatu 0,  !- Name
+    268.1354;
+
+  FluidProperties:Temperatures,
+    FluidProperties:Temperatu 1,  !- Name
+
+  FluidProperties:Temperatures,
+    FluidProperties:Temperatu 2,  !- Name
+    ,,1.0,,,0.381,0.050,
+    1.313,1.000,1.0,3,1.0,12.,,
+    ,12,1.0,0,,500.5946,1.0,
+    100000,1.846,11,0,1.0e+05,3,1.0,
+    153.8519,0.101,9,3,12.,,,
+    ,1.0,1.216,0.040,390.0991,228.2361,905.0158,
+    3,1.0,100000,,347.8492,1.626,0.854,
+    ,0.598,0.0,3,10,1.774,,
+    0.75,36.7986,100000;
+
+  AirLoopHVAC:ReturnPlenum,
+    AirLoopHVAC:ReturnPlenum 0,  !- Name
+    Thing 1,                 !- Zone Name
+    Thing 3,                 !- Zone Node Name
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,  !- Outlet Node Name
+    Name 4,                  !- Induced Air Outlet Node or NodeList Name
+    Name 5,                  !- Inlet 1 Node Name
+    Dimensionless,           !- Inlet 2 Node Name
+    AirflowNetwork:Distribution:DuctViewFactors,  !- Inlet 3 Node Name
+    ,                        !- Inlet 4 Node Name
+    Name 9,                  !- Inlet 5 Node Name
+    Name 10,                 !- Inlet 6 Node Name
+    ,                        !- Inlet 7 Node Name
+    ExternalInterface:FunctionalMockupUnitImport,  !- Inlet 8 Node Name
+    Name 13,                 !- Inlet 9 Node Name
+    PlantEquipmentOperation:UserDefined,  !- Inlet 10 Node Name
+    ELECTRICLOADCENTER:DISTRIBUTION,  !- Inlet 11 Node Name
+    Thing 0,                 !- Inlet 12 Node Name
+    Thing 5,                 !- Inlet 13 Node Name
+    Thing 1;                 !- Inlet 14 Node Name
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- Name
+    Thing 1,                 !- Output:Variable or Output:Meter Index Key Name
+    DELETE;                  !- Output:Variable or Output:Meter Name
+
+  EnergyManagementSystem:Sensor,
+    Thing 0,                 !- Name
+    .mviold,                 !- Output:Variable or Output:Meter Index Key Name
+    .mvi;                    !- Output:Variable or Output:Meter Name
+
+! comment AirLoopHVAC:UnitarySystem
+
+  AirLoopHVAC:UnitarySystem,
+    Thing 1,                 !- Name
+    Load,                    !- Control Type
+    Name 2,                  !- Controlling Zone or Thermostat Location
+    CoolReheat,              !- Dehumidification Control Type
+    Thing 1,                 !- Availability Schedule Name
+    Thing 5,                 !- Air Inlet Node Name
+    Name 6,                  !- Air Outlet Node Name
+    ,                        !- Supply Fan Object Type
+    DEMANDMANAGERASSIGNMENTLIST,  !- Supply Fan Name
+    Name 9,                  !- Fan Placement
+    ,                        !- Supply Air Fan Operating Mode Schedule Name
+    Coil:Heating:DX:VariableSpeed,  !- Heating Coil Object Type
+    Thing 3,                 !- Heating Coil Name
+    1.847,                   !- DX Heating Coil Sizing Ratio
+    COIL:COOLING:WATERTOAIRHEATPUMP:EQUATIONFIT,  !- Cooling Coil Object Type
+    Name 15,                 !- Cooling Coil Name
+    ,                        !- Use DOAS DX Cooling Coil
+    1.0,                     !- Minimum Supply Air Temperature {C}
+    LatentOrSensibleLoadControl,  !- Latent Load Control
+    COIL:USERDEFINED,        !- Supplemental Heating Coil Object Type
+    ;                        !- Supplemental Heating Coil Name
+
+  Wall:Detailed,
+    Thing 1,                 !- Name
+    Name 1,                  !- Construction Name
+    UTILITYCOST:TARIFF,      !- Zone Name
+    Thing 5,                 !- Space Name
+    ,                        !- Outside Boundary Condition
+    Thing 0,                 !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    NoWind,                  !- Wind Exposure
+    1.964,                   !- View Factor to Ground
+    11,                      !- Number of Vertices
+    1.489,824.4794,3,  !- X,Y,Z ==> Vertex 1 {m}
+    8,3,0.0,  !- X,Y,Z ==> Vertex 2 {m}
+    407.9591,,12.,  !- X,Y,Z ==> Vertex 3 {m}
+    ,,,  !- X,Y,Z ==> Vertex 4 {m}
+    ,,,  !- X,Y,Z ==> Vertex 5 {m}
+    ,,,  !- X,Y,Z ==> Vertex 6 {m}
+    ,,,  !- X,Y,Z ==> Vertex 7 {m}
+    ,,,  !- X,Y,Z ==> Vertex 8 {m}
+    ,,,  !- X,Y,Z ==> Vertex 9 {m}
+    ,,,  !- X,Y,Z ==> Vertex 10 {m}
+    ,,;  !- X,Y,Z ==> Vertex 11
+
+  Wall:Detailed,
+    Thing 1,                 !- Name
+    Thing 1,                 !- Construction Name
+    AIRLOOPHVAC:UNITARYSYSTEM,  !- Zone Name
+    Thing 3,                 !- Space Name
+    GroundBasementPreprocessorAverageFloor,  !- Outside Boundary Condition
+    Thing 2,                 !- Outside Boundary Condition Object
+    NOSUN,                   !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    1.0,                     !- View Factor to Ground
+    10,                      !- Number of Vertices
+    8,0.214,,  !- X,Y,Z ==> Vertex 1 {m}
+    1.0,1.725,0.75,  !- X,Y,Z ==> Vertex 2 {m}
+    395.7233,3,,  !- X,Y,Z ==> Vertex 3 {m}
+    0.75,1.0,,  !- X,Y,Z ==> Vertex 4 {m}
+    ,,,  !- X,Y,Z ==> Vertex 5 {m}
+    ,,,  !- X,Y,Z ==> Vertex 6 {m}
+    ,,,  !- X,Y,Z ==> Vertex 7 {m}
+    ,,,  !- X,Y,Z ==> Vertex 8 {m}
+    ,,,  !- X,Y,Z ==> Vertex 9 {m}
+    ,,;  !- X,Y,Z ==> Vertex 10 {m}
+
+! comment Wall:Detailed
+
+  Wall:Detailed,
+    Thing 3,                 !- Name
+    Thing 2,                 !- Construction Name
+    SwimmingPool:Indoor,     !- Zone Name
+    ,                        !- Space Name
+    GroundBasementPreprocessorAverageFloor,  !- Outside Boundary Condition
+    Name 5,                  !- Outside Boundary Condition Object
+    sunexposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0,                       !- View Factor to Ground
+    12,                      !- Number of Vertices
+    1.0,10,36.0680,  !- X,Y,Z ==> Vertex 1 {m}
+    0.176,1.941,,  !- X,Y,Z ==> Vertex 2 {m}
+    2,1.0,498.3053,  !- X,Y,Z ==> Vertex 3 {m}
+    .5,1.5E-3,-11.7409,  !- X,Y,Z ==> Vertex 4 {m}
+    1.0,9,100000,  !- X,Y,Z ==> Vertex 5 {m}
+    1.0,0.093,100000,  !- X,Y,Z ==> Vertex 6 {m}
+    5,,autosize,  !- X,Y,Z ==> Vertex 7 {m}
+    12,2,,  !- X,Y,Z ==> Vertex 8 {m}
+    690.0019,440.2318,0,  !- X,Y,Z ==> Vertex 9 {m}
+    321.1002,3,1.410,  !- X,Y,Z ==> Vertex 10 {m}
+    ,,,  !- X,Y,Z ==> Vertex 11
+    ,,;  !- X,Y,Z ==> Vertex 12
+
+  SurfaceProperty:HeatBalanceSourceTerm,
+    SurfaceProperty:HeatBalan 0,  !- Surface Name
+    Meter:CustomDecrement,   !- Inside Face Heat Source Term Schedule Name
+    ;                        !- Outside Face Heat Source Term Schedule Name
+
+  SurfaceProperty:HeatBalanceSourceTerm,
+    SurfaceProperty:HeatBalan 1,  !- Surface Name
+    Thing 4,                 !- Inside Face Heat Source Term Schedule Name
+    Name 2;                  !- Outside Face Heat Source Term Schedule Name
+
+  Output:Table:Monthly,
+    Thing 4,                 !- Name
+    ;                        !- Digits After Decimal
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 1,  !- Name
+    2,                       !- Digits After Decimal
+    HEATEXCHANGER:AIRTOAIR:SENSIBLEANDLATENT,  !- Variable or Meter 1 Name
+    Name 3,                  !- Aggregation Type for Variable or Meter 1
+    Output:Surfaces:Drawing, !- Variable or Meter 2 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 2
+    Name 6,                  !- Variable or Meter 3 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 3
+    Thing 0,                 !- Variable or Meter 4 Name
+    Minimum,                 !- Aggregation Type for Variable or Meter 4
+    Thing 3,                 !- Variable or Meter 5 Name
+    HoursNonZero,            !- Aggregation Type for Variable or Meter 5
+    Name 12,                 !- Variable or Meter 6 Name
+    SUMORAVERAGE,            !- Aggregation Type for Variable or Meter 6
+    Output:Constructions,    !- Variable or Meter 7 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 7
+    Yes,                     !- Variable or Meter 8 Name
+    minimumduringhoursshown, !- Aggregation Type for Variable or Meter 8
+    Thing 0,                 !- Variable or Meter 9 Name
+    SumOrAverage,            !- Aggregation Type for Variable or Meter 9
+    Thing 4,                 !- Variable or Meter 10 Name
+    VALUEWHENMAXIMUMORMINIMUM,  !- Aggregation Type for Variable or Meter 10
+    ,                        !- Variable or Meter 11 Name
+    HoursNonPositive,        !- Aggregation Type for Variable or Meter 11
+    Table:IndependentVariableList,  !- Variable or Meter 12 Name
+    ,                        !- Aggregation Type for Variable or Meter 12
+    Thing 3,                 !- Variable or Meter 13 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 13
+    ZONEHVAC:WATERTOAIRHEATPUMP,  !- Variable or Meter 14 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 14
+    OUTPUT:METER:CUMULATIVE, !- Variable or Meter 15 Name
+    Name 31,                 !- Aggregation Type for Variable or Meter 15
+    Thing 5,                 !- Variable or Meter 16 Name
+    MAXIMUMDURINGHOURSSHOWN, !- Aggregation Type for Variable or Meter 16
+    HVACTemplate:Zone:FanCoil,  !- Variable or Meter 17 Name
+    HoursPositive,           !- Aggregation Type for Variable or Meter 17
+    Thing 4,                 !- Variable or Meter 18 Name
+    Minimum,                 !- Aggregation Type for Variable or Meter 18
+    Name 38,                 !- Variable or Meter 19 Name
+    MINIMUMDURINGHOURSSHOWN, !- Aggregation Type for Variable or Meter 19
+    Thing 1,                 !- Variable or Meter 20 Name
+    HoursNonZero,            !- Aggregation Type for Variable or Meter 20
+    Name 42,                 !- Variable or Meter 21 Name
+    sumoraverage,            !- Aggregation Type for Variable or Meter 21
+    Thing 5,                 !- Variable or Meter 22 Name
+    ,                        !- Aggregation Type for Variable or Meter 22
+    Thing 2,                 !- Variable or Meter 23 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 23
+    rvi,                     !- Variable or Meter 24 Name
+    MinimumDuringHoursShown, !- Aggregation Type for Variable or Meter 24
+    Name 50,                 !- Variable or Meter 25 Name
+    MaximumDuringHoursShown; !- Aggregation Type for Variable or Meter 25
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

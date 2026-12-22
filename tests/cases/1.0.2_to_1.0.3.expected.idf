@@ -1,0 +1,152 @@
+! fuzz 1-0-3 1
+
+  Version,
+    1.0.3;                   !- Version Identifier
+
+  ZONE CONTROL:THERMOSTATIC,
+    Thing 2,                 !- Thermostat Name
+    .rviold",                !- Zone Name
+    REPORT CUMULATIVE METER, !- Control Type SCHEDULE Name
+    Name 3,                  !- Control Type #1
+    Thing 2,                 !- Control Type Name #1
+    ,                        !- Control Type #2
+    OnIfHighOutsideAirTemp,  !- Control Type Name #2
+    SINGLE HEATING COOLING SETPOINT,  !- Control Type #3
+    .rvi",                   !- Control Type Name #3
+    Single Heating Cooling Setpoint,  !- Control Type #4
+    COIL:Electric:Heating;   !- Control Type Name #4
+
+  ExteriorLights,
+    Thing 3,                 !- DescriptiveName
+    MovableInsulation,       !- SCHEDULE Name
+    1.0;                     !- Design Level {W}
+
+  EXTERIORLIGHTS,
+    ExteriorLights 2,        !- DescriptiveName
+    SINGLE DUCT:SERIES PIU:REHEAT,  !- SCHEDULE Name
+    1;                       !- Design Level {W}
+
+  RunPeriod,
+    100000,                  !- Begin Month
+    0.75,                    !- Begin Day Of Month
+    .5,                      !- End Month
+    1.0e+05,                 !- End Day Of Month
+    ,                        !- Day Of Week For Start Day
+    ,                        !- Use WeatherFile Holidays/Special Days
+    No,                      !- Use WeatherFile DaylightSavingPeriod
+    No;                      !- Apply Weekend Holiday Rule
+
+  MATERIAL:WINDOWGASMIXTURE,
+    MATERIAL:WINDOWGASMIXTURE 0,  !- Name
+    12,                      !- Thickness {m}
+    1.0,                     !- Number of gases in mixture
+    Xenon,                   !- Gas Type - Gas #1
+    1.0,                     !- Fraction - Gas #1
+    Krypton,                 !- Gas Type - Gas #2
+    594.4164,                !- Fraction - Gas #2
+    ,                        !- Gas Type - Gas #3
+    915.8404,                !- Fraction - Gas #3
+    Krypton,                 !- Gas Type - Gas #4
+    100000;                  !- Fraction - Gas #4
+
+  MATERIAL:WINDOWGASMIXTURE,
+    MATERIAL:WINDOWGASMIXTURE 1,  !- Name
+    ,                        !- Thickness {m}
+    ,                        !- Number of gases in mixture
+    Name 3,                  !- Gas Type - Gas #1
+    1,                       !- Fraction - Gas #1
+    Xenon,                   !- Gas Type - Gas #2
+    ;                        !- Fraction - Gas #2
+
+  MATERIAL:WINDOWGASMIXTURE,
+    MATERIAL:WINDOWGASMIXTURE 2,  !- Name
+    12,                      !- Thickness {m}
+    1.0e+05,                 !- Number of gases in mixture
+    Name 3,                  !- Gas Type - Gas #1
+    1.0,                     !- Fraction - Gas #1
+    Argon,                   !- Gas Type - Gas #2
+    -1,                      !- Fraction - Gas #2
+    Argon,                   !- Gas Type - Gas #3
+    ,                        !- Fraction - Gas #3
+    Argon,                   !- Gas Type - Gas #4
+    3;                       !- Fraction - Gas #4
+
+  REPORT METER,
+    Report Meter 0;          !- Meter_Name
+
+  Report Meter,
+    Thing 4;                 !- Meter_Name
+
+  REPORT METER,
+    Report Meter 2;          !- Meter_Name
+
+  Daylighting:Detailed,
+    DAYLIGHTING 0,           !- Zone Name
+    ,                        !- Total Daylighting Reference Points
+    1.0,                     !- X-coordinate of first reference point {m}
+    461.5283,                !- Y-coordinate of first reference point {m}
+    1.0,                     !- Z-coordinate of first reference point {m}
+    1.0,                     !- X-coordinate of second reference point {m}
+    0.0,                     !- Y-coordinate of second reference point {m}
+    1.0,                     !- Z-coordinate of second reference point {m}
+    1.0,                     !- Fraction of zone controlled by first reference point
+    811.3311,                !- Fraction of zone controlled by second reference point
+    500,                     !- Illuminance setpoint at first reference point {lux}
+    500,                     !- Illuminance setpoint at second reference point {lux}
+    ,                        !- Lighting control type
+    1,                       !- Azimuth angle of view direction clockwise from zone y-axis (for glare calculation) {deg}
+    0.112,                   !- Maximum allowable discomfort glare index
+    ,                        !- Minimum input power fraction for continuous dimming control
+    1.0,                     !- Minimum light output fraction for continuous dimming control
+    1.0,                     !- Number of steps (excluding off) for stepped control
+    ;                        !- Probability lighting will be reset when needed in manual stepped control
+
+! comment Surface:Shading:Detached:Fixed
+
+  Surface:Shading:Detached:Fixed,
+    Surface:Shading:Detached: 2,  !- User Supplied Surface Name
+    Name 1,                  !- TransSchedShadowSurf
+    4,                       !- Number of Surface Vertice Groups -- Number of (X,Y,Z) groups in this surface
+    662.2546,1.0e+05,1.0,  !- X,Y,Z ==> Vertex 1 {m}
+    1.0,3,110.9768,  !- X,Y,Z ==> Vertex 2 {m}
+    2,,,  !- X,Y,Z ==> Vertex 3 {m}
+    ,,;  !- X,Y,Z ==> Vertex 4 {m}
+
+  Report Variable,*,'old variable name',hourly;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

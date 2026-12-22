@@ -1,0 +1,417 @@
+! fuzz 26-2-0 1
+  Version,26.1;
+  ThermostatSetpoint:ThermalComfort:Fanger:DualSetpoint,
+    Thing 2,
+    Refrigeration Zone Air Chiller Sensible Heat Ratio,
+    .rvinew;
+
+! comment ThermostatSetpoint:ThermalComfort:Fanger:DualSetpoint
+  ThermostatSetpoint:ThermalComfort:Fanger:DualSetpoint,
+    Thing 5,
+    Thing 4,
+    DemandManager:ExteriorLights;
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 0,
+    1.5E-3,
+    -79.5177,
+    1.0,
+    7,
+    1.0,
+    1.0,
+    ,  !- c
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    Output:VariableDictionary,
+    Refrigeration Zone Air Chiller Sensible Heat Ratio,
+    Name 11,
+    DemandManager:Lights,
+    0.1,  !- c
+    ,
+    253.3682,
+    0.034,
+    1.0,
+    1.0,
+    365.5749,
+    9,
+    Thing 5,
+    Thing 0,
+    SurfaceProperty:ConvectionCoefficients:MultipleSurface,
+    Thing 5,
+    ,  !- c
+    Name 26,
+    Thing 3,
+    EnteringCondenser,
+    AirCooled,
+    9,
+    0.75,  !- c
+    fueloilno1,
+    ;
+
+  CHILLERHEATER:ABSORPTION:DIRECTFIRED,
+    Thing 1,  !- c
+    ,
+    2,
+    0,  !- c
+    0.896,  !- c
+    63.1598,
+    ,
+    Thing 3,
+    ... will be listed as comments on the new output file.,
+    ,
+    Refrigeration Zone Air Chiller Defrost Electricity Rate,  !- c
+    Name 11,  !- c
+    Name 12,  !- c
+    386.5681,
+    1.0,
+    1.0,
+    1.903,  !- c
+    7,
+    1.0,
+    1.0e+05,
+    -1,  !- c
+    Thing 2,
+    Thing 3,
+    old variable name,  !- c
+    Thing 4,
+    Thing 4,  !- c
+    Thing 4,
+    ,
+    EnteringCondenser,
+    ,
+    1.167,
+    ,
+    NaturalGas,  !- c
+    -1;
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 2,  !- c
+    .5,
+    741.9171,
+    717.1554,
+    ,
+    1.0e+05,  !- c
+    1,  !- c
+    DELETE,
+    Name 8,  !- c
+    Thing 1,
+    Thing 5,
+    Name 11,
+    Report Variable Dictionary,
+    1.0,
+    441.5261;
+
+! comment ChillerHeaterPerformance:Electric:EIR
+  ChillerHeaterPerformance:Electric:EIR,
+    ChillerHeaterPerformance: 0,
+    0.988,
+    12.,
+    0.860,
+    818.5519,  !- c
+    509.9722,
+    0.622,
+    ,  !- c
+    6.67,
+    49,
+    1.0,
+    12.22,
+    ConstantFlow,
+    1.0,  !- c
+    ;
+
+  ChillerHeaterPerformance:Electric:EIR,
+    ChillerHeaterPerformance: 1,
+    1.755,
+    ,
+    7,
+    29.44,
+    0.75,
+    0.991,
+    1.38,  !- c
+    ,
+    49,
+    406.9821,
+    ,
+    VARIABLEFLOW,
+    ,
+    1.0,
+    1.335,
+    1.779,
+    WaterCooled,
+    ENTERINGCONDENSER,
+    Refrigeration Zone Air Chiller Defrost Electricity Rate,
+    ,
+    Name 21,
+    1.418,
+    LeavingCondenser,
+    LifeCycleCost:UseAdjustment,
+    Name 25,
+    Warning,
+    2,
+    1.0;
+
+  GroundHeatTransfer:Basement:SimParameters,
+    ;
+
+  GroundHeatTransfer:Basement:SimParameters,
+    7,
+    703.6470;  !- c
+
+! comment Schedule:Constant
+  SCHEDULE:CONSTANT,
+    Schedule:Constant 0,
+    Thing 1,
+    1.153;
+
+  Meter:Custom,
+    Meter:Custom 0;
+
+  Meter:Custom,
+    Thing 3,
+    Generic,
+    ,
+    Name 3,  !- c
+    ,  !- c
+    ,  !- c
+    Thing 5,
+    ELECTRICLOADCENTER:DISTRIBUTION,
+    Thing 4;
+
+  Meter:Custom,
+    Meter:Custom 2,
+    otherfuel2,  !- c
+    ,
+    Refrigeration Zone Air Chiller Frost Accumulation Mass,  !- c
+    ,
+    Thing 1,
+    Chiller:Absorption,
+    mvi,
+    Thing 1,
+    Thing 1,
+    Thing 2;  !- c
+
+  ElectricLoadCenter:Distribution,
+    Thing 0,
+    ,
+    FollowThermal,
+    1.163,
+    Thing 5,
+    Thing 0,
+    AlternatingCurrent,  !- c
+    Name 7;
+
+! comment ZoneVentilation:WindandStackOpenArea
+  ZoneVentilation:WindandStackOpenArea,
+    ZoneVentilation:WindandSt 0,  !- c
+    UTILITYCOST:TARIFF,
+    6,
+    Thing 5,
+    113.1398,
+    12.,
+    324.7271,  !- c
+    10,  !- c
+    4.9449,
+    Name 9,
+    1.0,
+    Name 11,  !- c
+    -100,
+    ,
+    2,
+    Thing 0,  !- c
+    8,  !- c
+    Thing 4,
+    40;
+
+  SETPOINTMANAGER:MULTIZONE:HEATING:AVERAGE,
+    SetpointManager:MultiZone 0,  !- c
+    Name 1,
+    1.058,  !- c
+    ,
+    Refrigeration Zone Air Chiller Defrost Electricity Rate;
+
+! comment SetpointManager:MultiZone:Heating:Average
+  SetpointManager:MultiZone:Heating:Average,
+    Thing 5,
+    " is not in the "new" IDD.,
+    0.416,
+    1.0,  !- c
+    Name 4;
+
+  SetpointManager:MultiZone:Heating:Average,
+    Thing 0,  !- c
+    Thing 4,
+    ,
+    50.,  !- c
+    Thing 3;  !- c
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- c
+    Refrigeration Zone Air Chiller Sensible Heat Ratio,  !- c
+    ;  !- c
+
+  EnergyManagementSystem:Sensor,
+    Thing 4,
+    Thing 0,
+    Thing 0;
+
+! comment EnergyManagementSystem:Sensor
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    EnergyManagementSystem:Se 2,
+    Thing 1;  !- c
+
+  HeatBalanceAlgorithm,
+    ,
+    0.295,
+    11,
+    0.787;
+
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0;
+
+! comment Output:Meter:MeterFileOnly
+  Output:Meter:MeterFileOnly,
+    Thing 5;
+
+! comment Output:Meter:MeterFileOnly
+  Output:Meter:MeterFileOnly,
+    Output:Meter:MeterFileOnl 1;
+
+  WINDOWMATERIAL:GLAZING:REFRACTIONEXTINCTIONMETHOD,
+    WindowMaterial:Glazing:Re 0,
+    -48.8875,
+    1.0,
+    5,  !- c
+    -1,
+    1.0,
+    0.0,  !- c
+    -1;
+
+  WindowMaterial:Glazing:RefractionExtinctionMethod,
+    WindowMaterial:Glazing:Re 1;
+
+! comment WindowMaterial:Glazing:RefractionExtinctionMethod
+  WindowMaterial:Glazing:RefractionExtinctionMethod,
+    WindowMaterial:Glazing:Re 2,
+    11,
+    494.9026,
+    771.8049,
+    100000,
+    1.5E-3,
+    0.75,  !- c
+    0.84;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 0;
+
+  OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Output:Meter:Cumulative:M 1;
+
+  SurfaceProperty:ConvectionCoefficients,
+    Thing 0;  !- c
+
+  CURVE:CUBICLINEAR,
+    Thing 5;
+
+  Curve:CubicLinear,
+    Curve:CubicLinear 1,  !- c
+    12.,
+    0.75,  !- c
+    213.1759,
+    358.5343,
+    2,
+    ,
+    1.905,
+    -13.3233,
+    0.285,
+    .5,
+    1.0,  !- c
+    532.7853,
+    ,  !- c
+    Dimensionless,
+    dimensionless;  !- c
+
+  COIL:COOLING:DX:CURVEFIT:OPERATINGMODE,
+    Coil:Cooling:DX:CurveFit: 0,
+    0.915,
+    1.0;  !- c
+
+! comment Coil:Cooling:DX
+  Coil:Cooling:DX,
+    Coil:Cooling:DX 0,  !- c
+    Thing 3,
+    old variable name;
+
+  ThermostatSetpoint:SingleHeatingOrCooling,
+    Thing 2;
+
+  DemandManagerAssignmentList,
+    DemandManagerAssignmentLi 0,  !- c
+    Thing 5,
+    Thing 5,
+    1.0,  !- c
+    Thing 2,
+    Name 5,
+    1.997,
+    all,
+    DemandManager:ExteriorLights;
+
+  GroundHeatExchanger:ResponseFactors,
+    GroundHeatExchanger:Respo 0,  !- c
+    old variable name,
+    autosize,
+    795.6071,
+    0.450,
+    649.3124,
+    1,
+    ,
+    8,
+    1.0,
+    ,
+    1,
+    5,  !- c
+    1.0,
+    0.0,
+    100000;
+
+  GROUNDHEATEXCHANGER:RESPONSEFACTORS,
+    Thing 4,
+    Thing 2,
+    1.237,
+    ,
+    ,
+    ,
+    1.0,
+    0.0,  !- c
+    833.1343;
+
+  Output:Variable,abc,Refrigeration Zone Air Chiller Frost Accumulation Mass,RunPeriod;
+  Output:Variable,,Refrigeration Zone Air Chiller Sensible Heat Ratio,RunPeriod;
+  Output:Variable,abc,Refrigeration Zone Air Chiller Defrost Electricity Energy,timestep;
+  Output:Variable,*,Refrigeration Zone Air Chiller Defrost Electricity Rate [W],hourly;
+  Output:Variable,*,old variable name,RunPeriod;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

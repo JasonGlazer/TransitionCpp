@@ -1,0 +1,292 @@
+! fuzz 1-2-3 1
+  Version,1.2;
+  Report Meter,
+    Report Meter 0,
+    runperiod;
+
+  PLANT LOAD PROFILE,
+    Thing 3,  !- c
+    Cat18 Electric Eq-Convective Heat Gain,  !- c
+    Thing 5,
+    Name 3,
+    12.,
+    Thing 2;
+
+  PLANT LOAD PROFILE,
+    Thing 4,
+    .mvinew,
+    Reallocate,
+    Thing 3,  !- c
+    -1,
+    Thing 0;  !- c
+
+  DUAL DUCT:VAV,
+    DUAL DUCT:VAV 0,
+    Thing 2,
+    CASE:REFRIGERATED,
+    Cat09 Electric Eq-Radiant Heat Gain,
+    Cat01 Electric Eq-Consumption,
+    374.3338,
+    8;
+
+! comment CROSS MIXING
+  CROSS MIXING,
+    Thing 1,  !- c
+    .mvinew,
+    450.8018,  !- c
+    Report:Table:Predefined,
+    ;
+
+  CROSS MIXING,
+    CROSS MIXING 1,
+    Name 1,
+    1.0e+05,  !- c
+    ZoneAirTemp,  !- c
+    1.0;  !- c
+
+  CROSS MIXING,
+    CROSS MIXING 2,  !- c
+    Thing 1,
+    1,
+    Name 3,
+    1.0;
+
+! comment ZONE EQUIPMENT LIST
+  ZONE EQUIPMENT LIST,
+    Thing 2,
+    ,
+    Name 2,
+    0,
+    765.7896,
+    low temp radiant system:constant flow,
+    Name 6,
+    11,
+    0,
+    AIR CONDITIONER:WINDOW:CYCLING,  !- c
+    Name 10,
+    3,
+    1.0,
+    HIGH TEMP RADIANT SYSTEM,
+    Name 14,
+    1,
+    ,  !- c
+    BASEBOARD HEATER:WATER:CONVECTIVE,
+    ,
+    983.4703,
+    ;
+
+  STEAM EQUIPMENT,
+    Thing 5,
+    Cat09 Electric Eq-Latent Heat Gain,
+    1.0,  !- c
+    0.087,  !- c
+    1.0;
+
+! comment STEAM EQUIPMENT
+  STEAM EQUIPMENT,
+    STEAM EQUIPMENT 1;  !- c
+
+! comment Report MeterFileOnly
+  Report MeterFileOnly,
+    Thing 0,
+    runperiod;
+
+! comment WindowShadingControl
+  WindowShadingControl,
+    WindowShadingControl 0,
+    InteriorBlind,
+    .mvi,  !- c
+    ,
+    Name 4,
+    3,
+    NO,
+    no,  !- c
+    Thing 4,  !- c
+    ,
+    Name 10,
+    1.0;
+
+  WindowShadingControl,
+    Thing 5,
+    INTERIORSHADE,  !- c
+    Thing 3,
+    GlareOrZoneCooling,
+    ExteriorEq Misc-FuelOil#1 Consumption,
+    7,
+    No,
+    YES,
+    Cat02 Electric Eq-Latent Heat Gain,
+    FixedSlatAngle,
+    1.2.3,  !- c
+    363.5244;
+
+  SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT,
+    SYSTEM AVAILABILITY MANAG 0,
+    HEATPUMP:WATERTOWATER:PARAMETERESTIMATION:HEATING,
+    Thing 3,
+    2,
+    ;
+
+  Report Variable,
+    Thing 4,  !- c
+    SYSTEM AVAILABILITY MANAGER:SCHEDULED,
+    HOURLY,
+    Thing 4;
+
+  EvapCooler:Direct:CelDekPad,
+    Thing 0,
+    CONDENSER OPERATION SCHEMES,
+    ,
+    2,
+    1.102,
+    BASEBOARD HEAT,
+    Name 6,
+    Cat14 Electric Eq-Latent Heat Gain;
+
+  EvapCooler:Direct:CelDekPad,
+    Thing 2,  !- c
+    DaylightIlluminance,  !- c
+    ,
+    ,
+    1.0,
+    ,  !- c
+    REPORT:TABLE:MONTHLY;
+
+  LIGHTS,
+    Thing 4,
+    MATERIALPROPERTY:MOISTURE:EMPD,
+    12.;
+
+! comment LIGHTS
+  LIGHTS,
+    LIGHTS 1,
+    Name 1,
+    0.338,
+    ,
+    0,
+    -7.6788,
+    0,
+    GeneralLights,
+    No,
+    ,
+    77.7343;  !- c
+
+  VENTILATION,
+    Thing 4,
+    rvi,
+    .5;
+
+! comment CONNECTION COMPONENT:PLANTLOOP
+  CONNECTION COMPONENT:PLANTLOOP,
+    CONNECTION COMPONENT:PLAN 0,
+    ,
+    Infiltration-Mass,
+    BaseBoard-Radiant Heat Gain,
+    ,
+    0.026,
+    ,
+    1.0,
+    VariableFlow;  !- c
+
+  ELECTRIC EQUIPMENT,
+    ELECTRIC EQUIPMENT 0,
+    Thing 3,
+    12.,
+    ,
+    0,
+    0,  !- c
+    0.310;  !- c
+
+! comment ELECTRIC EQUIPMENT
+  ELECTRIC EQUIPMENT,
+    ELECTRIC EQUIPMENT 1,
+    OUTDOOR DRYBULB RANGE BASED OPERATION,
+    ,
+    1.0,
+    0,  !- c
+    1.0,
+    8;
+
+  BASEBOARD HEAT,
+    BASEBOARD HEAT 0,
+    WithReflections,
+    .5;
+
+  MIXING,
+    MIXING 0,
+    VENTILATION,  !- c
+    ,
+    ExteriorEq Misc-Gas Consumption,  !- c
+    219.0667;
+
+  BUILDING,
+    Thing 2,
+    12,
+    OCEAN,
+    1.0,
+    102.1793,
+    ,
+    1;  !- c
+
+  HOT WATER EQUIPMENT,
+    Thing 3,  !- c
+    HEATING LOAD RANGE BASED OPERATION,  !- c
+    1.0,
+    0.640;
+
+! comment GAS EQUIPMENT
+  GAS EQUIPMENT,
+    GAS EQUIPMENT 0,
+    Thing 3,
+    1.833,
+    7,
+    1.059,
+    158.6933;  !- c
+
+! comment INFILTRATION
+  INFILTRATION,
+    INFILTRATION 0,
+    PLANT LOOP,
+    747.4027,
+    1,
+    1.314,
+    0,  !- c
+    0;
+
+  INFILTRATION,
+    Thing 3;  !- c
+
+  Report Variable,,Water Heater Heat Recovery Loss Rate,hourly;
+  Report Variable,Thing 1,Water Heater Heat Recovery Used Energy [W],hourly;
+  Report Variable,Thing 1,VENTILATION CONTRIBUTION TO COOLING LOAD [W],RunPeriod;
+  Report Variable,Thing 1,Cat00 Electric Eq-Radiant Heat Gain,timestep;
+  Report Variable,*,Cat04 Electric Eq-Consumption [W],timestep;
+  Report Variable,Thing 1,Cat08 Electric Eq-Consumption,timestep;
+  Report Variable,Thing 1,Cat20 Electric Eq-Lost Heat Gain [W],RunPeriod;
+  Report Variable,*,Infiltration-Sensible Heat Gain,RunPeriod;
+  Report Variable,,Hot Water Eq-Consumption,hourly;
+  Report Variable,*,Zone-Total Internal Visible Heat Gain,timestep;
+  Report Variable,*,Cat14 Electric Eq-Convective Heat Gain,hourly;
+  Report Variable,abc,ExteriorEq Misc-Gasoline Consumption,timestep;
+  Report Variable,Thing 1,Cat21 Electric Eq-Radiant Heat Gain,RunPeriod;
+  Report Variable,*,Cat05 Electric Eq-Lost Heat Gain,timestep;
+  Report Variable,,Cat20 Electric Eq-Latent Heat Gain,RunPeriod;
+  Report Variable,*,Mixing-Mass [W],hourly;
+  Report Variable,abc,Cat23 Electric Eq-Total Heat Gain,timestep;
+  Report Variable,*,Snow On Ground,RunPeriod;
+  Report Variable,Thing 1,Cat25 Electric Eq-Lost Heat Gain,hourly;
+  Report Variable,,Infiltration-Volume [W],timestep;
+  Report Variable,abc,Cat12 Electric Eq-Lost Heat Gain [W],timestep;
+  Report Variable,Thing 1,Ventilation-Sensible Heat Loss [W],RunPeriod;
+  Report Variable,abc,Cat00 Electric Eq-Consumption,RunPeriod;
+  Report Variable,abc,Electric Eq-Convective Heat Gain,hourly;
+  Report Variable,Thing 1,Cat00 Electric Eq-Total Heat Gain,timestep;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

@@ -1,0 +1,633 @@
+! fuzz 7-1-0 1
+
+  Version,7.1;
+
+  HVACTemplate:Zone:PTAC,
+    Thing 4,                 !- Zone Name
+    SetpointManager:MixedAir,!- Template Thermostat Name
+    -12.4987,                !- Cooling Supply Air Flow Rate {m3/s}
+    1.078,                   !- Heating Supply Air Flow Rate {m3/s}
+    1.0,                     !- No Load Supply Air Flow Rate {m3/s}
+    883.8480,                !- Zone Heating Sizing Factor
+    1.0,                     !- Zone Cooling Sizing Factor
+    Flow/Person,             !- Outdoor Air Method
+    1.0,                     !- Outdoor Air Flow Rate per Person {m3/s}
+    0.880,                   !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    5,                       !- Outdoor Air Flow Rate per Zone {m3/s}
+    Thing 2,                 !- System Availability Schedule Name
+    Thing 2,                 !- Supply Fan Operating Mode Schedule Name
+    drawthrough,             !- Supply Fan Placement
+    1.0,                     !- Supply Fan Total Efficiency
+    376.2095,                !- Supply Fan Delta Pressure {Pa}
+    1.0,                     !- Supply Fan Motor Efficiency
+    SingleSpeedDX,           !- Cooling Coil Type
+    Name 18,                 !- Cooling Coil Availability Schedule Name
+    8,                       !- Cooling Coil Rated Capacity {W}
+    1.985,                   !- Cooling Coil Rated Sensible Heat Ratio
+    0.460,                   !- Cooling Coil Rated COP {W/W}
+    Gas,                     !- Heating Coil Type
+    Thing 1,                 !- Heating Coil Availability Schedule Name
+    1.0,                     !- Heating Coil Capacity {W}
+    11,                      !- Gas Heating Coil Efficiency
+    -1,                      !- Gas Heating Coil Parasitic Electric Load {W}
+    ZoneVentilation:DesignFlowRate;  !- Dedicated Outdoor Air System Name
+
+  AirLoopHVAC:ReturnPlenum,
+    Thing 2,                 !- Name
+    Name 1,                  !- Zone Name
+    ,                        !- Zone Node Name
+    ,                        !- Outlet Node Name
+    ,                        !- Induced Air Outlet Node or NodeList Name
+    ,                        !- Inlet 1 Node Name
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Inlet 2 Node Name
+    VERSION,                 !- Inlet 3 Node Name
+    ,                        !- Inlet 4 Node Name
+    SetpointManager:SingleZone:Humidity:Minimum,  !- Inlet 5 Node Name
+    ,                        !- Inlet 6 Node Name
+    Thing 2,                 !- Inlet 7 Node Name
+    DXSystem Compressor Speed Ratio,  !- Inlet 8 Node Name
+    Thing 3,                 !- Inlet 9 Node Name
+    Surface Int Convection Heat Gain to Air,  !- Inlet 10 Node Name
+    Name 14,                 !- Inlet 11 Node Name
+    Schedule,                !- Inlet 12 Node Name
+    ,                        !- Inlet 13 Node Name
+    Name 17,                 !- Inlet 14 Node Name
+    Thing 0,                 !- Inlet 15 Node Name
+    Thing 3,                 !- Inlet 16 Node Name
+    Name 20,                 !- Inlet 17 Node Name
+    Thing 1,                 !- Inlet 18 Node Name
+    Reallocate,              !- Inlet 19 Node Name
+    Name 23,                 !- Inlet 20 Node Name
+    Name 24,                 !- Inlet 21 Node Name
+    Material:AirGap,         !- Inlet 22 Node Name
+    Thing 3,                 !- Inlet 23 Node Name
+    ,                        !- Inlet 24 Node Name
+    METER:CUSTOM,            !- Inlet 25 Node Name
+    Schedule:Year,           !- Inlet 26 Node Name
+    SetpointManager:SingleZone:Heating,  !- Inlet 27 Node Name
+    Thing 5,                 !- Inlet 28 Node Name
+    Name 32,                 !- Inlet 29 Node Name
+    Thing 5,                 !- Inlet 30 Node Name
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Inlet 31 Node Name
+    7.1,                     !- Inlet 32 Node Name
+    Surface Int Convection Heat Rate,  !- Inlet 33 Node Name
+    Thing 3,                 !- Inlet 34 Node Name
+    CondFD Inside Heat Flux to Surface,  !- Inlet 35 Node Name
+    ,                        !- Inlet 36 Node Name
+    Schedule,                !- Inlet 37 Node Name
+    ,                        !- Inlet 38 Node Name
+    ,                        !- Inlet 39 Node Name
+    ,                        !- Inlet 40 Node Name
+    Thing 0,                 !- Inlet 41 Node Name
+    ,                        !- Inlet 42 Node Name
+    Name 46,                 !- Inlet 43 Node Name
+    old variable name,       !- Inlet 44 Node Name
+    HVACTemplate:System:PackagedVAV,  !- Inlet 45 Node Name
+    Name 49,                 !- Inlet 46 Node Name
+    ,                        !- Inlet 47 Node Name
+    Opaque Surface Inside Face Conduction,  !- Inlet 48 Node Name
+    0.003,                   !- Inlet 49 Node Name
+    Thing 2,                 !- Inlet 50 Node Name
+    ThermostatSetpoint:ThermalComfort:Fanger:SingleCooling,  !- Inlet 51 Node Name
+    OUTPUT:METER:CUMULATIVE, !- Inlet 52 Node Name
+    Name 56,                 !- Inlet 53 Node Name
+    ,                        !- Inlet 54 Node Name
+    ,                        !- Inlet 55 Node Name
+    Thing 1;                 !- Inlet 56 Node Name
+
+! comment AirLoopHVAC:ReturnPlenum
+
+  AirLoopHVAC:ReturnPlenum,
+    Thing 5,                 !- Name
+    ExternalInterface,       !- Zone Name
+    Thing 2,                 !- Zone Node Name
+    Thing 5,                 !- Outlet Node Name
+    ,                        !- Induced Air Outlet Node or NodeList Name
+    Name 4,                  !- Inlet 1 Node Name
+    OUTPUT:METER,            !- Inlet 2 Node Name
+    ;                        !- Inlet 3 Node Name
+
+! comment AirLoopHVAC:ReturnPlenum
+
+  AirLoopHVAC:ReturnPlenum,
+    AirLoopHVAC:ReturnPlenum 2,  !- Name
+    COIL:HEATING:DX:SINGLESPEED,  !- Zone Name
+    Thing 1,                 !- Zone Node Name
+    .mvi",                   !- Outlet Node Name
+    ,                        !- Induced Air Outlet Node or NodeList Name
+    ,                        !- Inlet 1 Node Name
+    HVACTemplate:Plant:Tower,!- Inlet 2 Node Name
+    mvi,                     !- Inlet 3 Node Name
+    ZoneAirContaminantBalance,  !- Inlet 4 Node Name
+    Name 8,                  !- Inlet 5 Node Name
+    CondFD Inside Heat Flux to Surface,  !- Inlet 6 Node Name
+    Thing 4,                 !- Inlet 7 Node Name
+    Meter:Custom,            !- Inlet 8 Node Name
+    Name 12;                 !- Inlet 9 Node Name
+
+  ZONEHVAC:BASEBOARD:CONVECTIVE:WATER,
+    ZoneHVAC:Baseboard:Convec 1,  !- Name
+    Thing 1,                 !- Availability Schedule Name
+    Thing 0,                 !- Inlet Node Name
+    Surface Ext Convection Coeff,  !- Outlet Node Name
+    3,                       !- U-Factor Times Area Value {W/K}
+    5,                       !- Maximum Water Flow Rate {m3/s}
+    1.0;                     !- Convergence Tolerance
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 0,  !- Name
+    301.1017,                !- Nominal Cooling Capacity {W}
+    0.8,                     !- Heating to Cooling Capacity Ratio
+    1.0,                     !- Fuel Input to Cooling Output Ratio
+    -1,                      !- Fuel Input to Heating Output Ratio
+    0.899,                   !- Electric Input to Cooling Output Ratio
+    8,                       !- Electric Input to Heating Output Ratio
+    Thing 2,                 !- Chilled Water Inlet Node Name
+    Name 8,                  !- Chilled Water Outlet Node Name
+    PlantEquipmentOperation:OutdoorWetBulbDifference,  !- Condenser Inlet Node Name
+    ,                        !- Condenser Outlet Node Name
+    Thing 3,                 !- Hot Water Inlet Node Name
+    Surface Ext Thermal Radiation Heat Rate per Area,  !- Hot Water Outlet Node Name
+    904.6088,                !- Minimum Part Load Ratio
+    0,                       !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    790.5936,                !- Design Entering Condenser Water Temperature {C}
+    ,                        !- Design Leaving Chilled Water Temperature {C}
+    -54.4245,                !- Design Chilled Water Flow Rate {m3/s}
+    0.75,                    !- Design Condenser Water Flow Rate {m3/s}
+    1.0,                     !- Design Hot Water Flow Rate {m3/s}
+    AIRLOOPHVAC:OUTDOORAIRSYSTEM:EQUIPMENTLIST,  !- Cooling Capacity Function of Temperature Curve Name
+    ,                        !- Fuel Input to Cooling Output Ratio Function of Temperature Curve Name
+    Thing 0,                 !- Fuel Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    Surface Ext Outdoor Dry Bulb,  !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Thing 0,                 !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    GroundHeatTransfer:Basement:AutoGrid,  !- Heating Capacity Function of Cooling Capacity Curve Name
+    Surface Int Convection Heat Gain to Air,  !- Fuel Input to Heat Output Ratio During Heating Only Operation Curve Name
+    EnteringCondenser,       !- Temperature Curve Input Variable
+    WaterCooled,             !- Condenser Type
+    1.0,                     !- Chilled Water Temperature Lower Limit {C}
+    94.9527,                 !- Fuel Higher Heating Value {kJ/kg}
+    VariableFlow,            !- Chiller Flow Mode
+    Diesel,                  !- Fuel Type
+    3;                       !- Sizing Factor
+
+! comment ChillerHeater:Absorption:DirectFired
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 1,  !- Name
+    0.75,                    !- Nominal Cooling Capacity {W}
+    786.9345,                !- Heating to Cooling Capacity Ratio
+    0.97,                    !- Fuel Input to Cooling Output Ratio
+    1.5E-3,                  !- Fuel Input to Heating Output Ratio
+    1,                       !- Electric Input to Cooling Output Ratio
+    12.,                     !- Electric Input to Heating Output Ratio
+    Thing 0,                 !- Chilled Water Inlet Node Name
+    Name 8,                  !- Chilled Water Outlet Node Name
+    Thing 4,                 !- Condenser Inlet Node Name
+    ,                        !- Condenser Outlet Node Name
+    Thing 1,                 !- Hot Water Inlet Node Name
+    ,                        !- Hot Water Outlet Node Name
+    ,                        !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    ,                        !- Design Entering Condenser Water Temperature {C}
+    ,                        !- Design Leaving Chilled Water Temperature {C}
+    ,                        !- Design Chilled Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Water Flow Rate {m3/s}
+    ,                        !- Design Hot Water Flow Rate {m3/s}
+    ,                        !- Cooling Capacity Function of Temperature Curve Name
+    ,                        !- Fuel Input to Cooling Output Ratio Function of Temperature Curve Name
+    ,                        !- Fuel Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    ,                        !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    ,                        !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    ,                        !- Heating Capacity Function of Cooling Capacity Curve Name
+    ,                        !- Fuel Input to Heat Output Ratio During Heating Only Operation Curve Name
+    ,                        !- Temperature Curve Input Variable
+    ,                        !- Condenser Type
+    ,                        !- Chilled Water Temperature Lower Limit {C}
+    ,                        !- Fuel Higher Heating Value {kJ/kg}
+    ,                        !- Chiller Flow Mode
+    ,                        !- Fuel Type
+    ;                        !- Sizing Factor
+
+  CoilSystem:Cooling:DX,
+    AirLoopHVAC:UnitaryCoolOn 0,  !- Name
+    Thing 0,                 !- Availability Schedule Name
+    Thing 5,                 !- DX Cooling Coil System Inlet Node Name
+    Thing 0,                 !- DX Cooling Coil System Outlet Node Name
+    Thing 2,                 !- DX Cooling Coil System Sensor Node Name
+    Coil:Cooling:DX:SingleSpeed,  !- Cooling Coil Object Type
+    Name 6,                  !- Cooling Coil Name
+    None,                    !- Dehumidification Control Type
+    No,                      !- Run on Sensible Load
+    No;                      !- Run on Latent Load
+
+  CoilSystem:Cooling:DX,
+    AirLoopHVAC:UnitaryCoolOn 1,  !- Name
+    Name 1,                  !- Availability Schedule Name
+    Surface Ext Rad to Ground Coeff,  !- DX Cooling Coil System Inlet Node Name
+    Generator:FuelCell:AuxiliaryHeater,  !- DX Cooling Coil System Outlet Node Name
+    Name 4,                  !- DX Cooling Coil System Sensor Node Name
+    Coil:Cooling:DX:TwoSpeed,!- Cooling Coil Object Type
+    Thing 1;                 !- Cooling Coil Name
+
+  PlantEquipmentOperation:OutdoorWetBulbDifference,
+    PlantEquipmentOperation:O 0,  !- Name
+    Name 1,                  !- Reference Temperature Node Name
+    0.898,                   !- Wet-Bulb Temperature Difference Range 1 Lower Limit {deltaC}
+    1.0e+05,                 !- Wet-Bulb Temperature Difference Range 1 Upper Limit {deltaC}
+    Name 4;                  !- Range 1 Equipment List Name
+
+  AVAILABILITYMANAGER:SCHEDULED,
+    Thing 4,                 !- Name
+    Name 1;                  !- Schedule Name
+
+  WindowMaterial:Shade,
+    WindowMaterial:Shade 0,  !- Name
+    0.342,                   !- Solar Transmittance {dimensionless}
+    7,                       !- Solar Reflectance {dimensionless}
+    314.6082,                !- Visible Transmittance {dimensionless}
+    143.0254,                !- Visible Reflectance {dimensionless}
+    7,                       !- Infrared Hemispherical Emissivity {dimensionless}
+    3,                       !- Infrared Transmittance {dimensionless}
+    5,                       !- Thickness {m}
+    -1,                      !- Conductivity {W/m-K}
+    1.632,                   !- Shade to Glass Distance {m}
+    78.1479,                 !- Top Opening Multiplier
+    ,                        !- Bottom Opening Multiplier
+    4,                       !- Left-Side Opening Multiplier
+    ,                        !- Right-Side Opening Multiplier
+    8;                       !- Airflow Permeability {dimensionless}
+
+  EnergyManagementSystem:Sensor,
+    Thing 3,                 !- Name
+    Thing 4,                 !- Output:Variable or Output:Meter Index Key Name
+    SurfaceProperty:ConvectionCoefficients;  !- Output:Variable or Output:Meter Name
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Thing 5,                 !- Key Value
+    ,                        !- Variable Name
+    0.746,                   !- Interval Start
+    ,                        !- Interval Size
+    -44.4620,                !- Interval Count
+    Thing 1,                 !- Schedule Name
+    ENERGY;                  !- Variable Type
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    Thing 0,                 !- Zone Terminal Unit Name
+    Surface Ext Convection Heat Rate per Area,  !- Terminal Unit Availability schedule
+    Thing 4,                 !- Terminal Unit Air Inlet Node Name
+    FluidProperties:Temperatures,  !- Terminal Unit Air Outlet Node Name
+    1,                       !- Supply Air Flow Rate During Cooling Operation {m3/s}
+    951.4026,                !- Supply Air Flow Rate When No Cooling is Needed {m3/s}
+    ,                        !- Supply Air Flow Rate During Heating Operation {m3/s}
+    ,                        !- Supply Air Flow Rate When No Heating is Needed {m3/s}
+    1.0,                     !- Outdoor Air Flow Rate During Cooling Operation {m3/s}
+    11,                      !- Outdoor Air Flow Rate During Heating Operation {m3/s}
+    1.0,                     !- Outdoor Air Flow Rate When No Cooling or Heating is Needed {m3/s}
+    Name 11,                 !- Supply Air Fan Operating Mode Schedule Name
+    DrawThrough,             !- Supply Air Fan placement
+    Fan:ConstantVolume,      !- Supply Air Fan Object Type
+    Thing 3,                 !- Supply Air Fan Object Name
+    Name 15,                 !- Outside Air Mixer Object Type
+    Thing 1,                 !- Outside Air Mixer Object Name
+    Name 17,                 !- Cooling Coil Object Type
+    VERSION;                 !- Cooling Coil Object Name
+
+  Output:Surfaces:Drawing,dxf,Triangulate3DFace;
+
+! comment AirLoopHVAC:ControllerList
+
+  AirLoopHVAC:ControllerList,
+    AirLoopHVAC:ControllerLis 1,  !- Name
+    ,                        !- Controller 1 Object Type
+    EnergyManagementSystem:OutputVariable,  !- Controller 1 Name
+    Name 3,                  !- Controller 2 Object Type
+    Name 4,                  !- Controller 2 Name
+    Controller:OutdoorAir,   !- Controller 3 Object Type
+    ;                        !- Controller 3 Name
+
+! comment AirLoopHVAC:ControllerList
+
+  AirLoopHVAC:ControllerList,
+    Thing 2,                 !- Name
+    controller:outdoorair,   !- Controller 1 Object Type
+    Name 2,                  !- Controller 1 Name
+    controller:outdoorair,   !- Controller 2 Object Type
+    Thing 3,                 !- Controller 2 Name
+    Controller:OutdoorAir,   !- Controller 3 Object Type
+    Thing 5,                 !- Controller 3 Name
+    Name 7,                  !- Controller 4 Object Type
+    Thing 3,                 !- Controller 4 Name
+    Controller:WaterCoil,    !- Controller 5 Object Type
+    Surface Int Convection Heat Rate per Area,  !- Controller 5 Name
+    controller:outdoorair,   !- Controller 6 Object Type
+    ZoneHVAC:EnergyRecoveryVentilator,  !- Controller 6 Name
+    Controller:OutdoorAir,   !- Controller 7 Object Type
+    BRANCH;                  !- Controller 7 Name
+
+! comment ZoneCrossMixing
+
+  ZoneCrossMixing,
+    ZoneCrossMixing 0,       !- Name
+    Name 1,                  !- Zone Name
+    Name 2,                  !- Schedule Name
+    airchanges/hour,         !- Design Flow Rate Calculation Method
+    1.656,                   !- Design Flow Rate {m3/s}
+    .5,                      !- Flow Rate per Zone Floor Area {m3/s-m2}
+    0.0,                     !- Flow Rate per Person {m3/s-person}
+    100000,                  !- Air Changes per Hour {1/hr}
+    Name 8,                  !- Source Zone Name
+    0,                       !- Delta Temperature {deltaC}
+    Name 10;                 !- Delta Temperature Schedule Name
+
+  SetpointManager:MultiZone:MaximumHumidity:Average,
+    Thing 1,                 !- Name
+    ,                        !- HVAC Air Loop Name
+    0.988,                   !- Minimum Setpoint Humidity Ratio {kgWater/kgDryAir}
+    6,                       !- Maximum Setpoint Humidity Ratio {kgWater/kgDryAir}
+    ;                        !- Setpoint Node or NodeList Name
+
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0, !- Name
+    ,                        !- Fuel Type
+    Name 2,                  !- Source Meter Name
+    ,                        !- Key Name 1
+    ,                        !- Report Variable or Meter Name 1
+    Name 5,                  !- Key Name 2
+    ZhangHuang,              !- Report Variable or Meter Name 2
+    Thing 3,                 !- Key Name 3
+    Name 8;                  !- Report Variable or Meter Name 3
+
+  METER:CUSTOMDECREMENT,
+    Thing 2,                 !- Name
+    Electricity,             !- Fuel Type
+    Thing 4,                 !- Source Meter Name
+    Thing 0,                 !- Key Name 1
+    Thing 5,                 !- Report Variable or Meter Name 1
+    ,                        !- Key Name 2
+    Thing 1,                 !- Report Variable or Meter Name 2
+    Thing 0,                 !- Key Name 3
+    ,                        !- Report Variable or Meter Name 3
+    ,                        !- Key Name 4
+    Name 10;                 !- Report Variable or Meter Name 4
+
+  Meter:CustomDecrement,
+    Thing 3,                 !- Name
+    Name 1,                  !- Fuel Type
+    HumidityRatio,           !- Source Meter Name
+    Thing 0,                 !- Key Name 1
+    Name 4,                  !- Report Variable or Meter Name 1
+    Surface Outside Face Thermal Radiation to Air Heat Transfer Coefficient,  !- Key Name 2
+    Thing 0,                 !- Report Variable or Meter Name 2
+    DistrictHeating,         !- Key Name 3
+    Name 8,                  !- Report Variable or Meter Name 3
+    Thing 3,                 !- Key Name 4
+    Name 10,                 !- Report Variable or Meter Name 4
+    OUTPUT:METER:CUMULATIVE, !- Key Name 5
+    Name 12,                 !- Report Variable or Meter Name 5
+    Surface Outside Face Thermal Radiation to Ground Heat Transfer Coefficient;  !- Key Name 6
+
+! comment Output:Meter:Cumulative
+
+  OUTPUT:METER:CUMULATIVE,Thing 1;
+
+  RoomAirSettings:ThreeNodeDisplacementVentilation,
+    RoomAirSettings:ThreeNode 0,  !- Zone Name
+    CONTROLLER:MECHANICALVENTILATION,  !- Gain Distribution Schedule Name
+    1.0,                     !- Number of Plumes per Occupant
+    1.0,                     !- Thermostat Height {m}
+    1.1,                     !- Comfort Height {m}
+    1.0;                     !- Temperature Difference Threshold for Reporting {deltaC}
+
+  Sizing:Zone,
+    Sizing:Zone 0,           !- Zone or ZoneList Name
+    6,                       !- Zone Cooling Design Supply Air Temperature {C}
+    1,                       !- Zone Heating Design Supply Air Temperature {C}
+    ,                        !- Zone Cooling Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    1,                       !- Zone Heating Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Design Specification Outdoor Air Object Name
+    1.416,                   !- Zone Heating Sizing Factor
+    4,                       !- Zone Cooling Sizing Factor
+    ,                        !- Cooling Design Air Flow Method
+    0,                       !- Cooling Design Air Flow Rate {m3/s}
+    ,                        !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+    0,                       !- Cooling Minimum Air Flow {m3/s}
+    1.0,                     !- Cooling Minimum Air Flow Fraction
+    ,                        !- Heating Design Air Flow Method
+    ,                        !- Heating Design Air Flow Rate {m3/s}
+    ,                        !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
+    ,                        !- Heating Maximum Air Flow {m3/s}
+    ;                        !- Heating Maximum Air Flow Fraction
+
+  ShadingProperty:Reflectance,
+    ShadingProperty:Reflectan 0,  !- Shading Surface Name
+    1.0,                     !- Diffuse Solar Reflectance of Unglazed Part of Shading Surface
+    0.2,                     !- Diffuse Visible Reflectance of Unglazed Part of Shading Surface
+    1.530,                   !- Fraction of Shading Surface That Is Glazed
+    Thing 5;                 !- Glazing Construction Name
+
+  AirLoopHVAC:OutdoorAirSystem:EquipmentList,
+    AirLoopHVAC:OutdoorAirSys 0,  !- Name
+    ,                        !- Component 1 Object Type
+    ,                        !- Component 1 Name
+    Thing 5,                 !- Component 2 Object Type
+    Thing 1,                 !- Component 2 Name
+    Name 5,                  !- Component 3 Object Type
+    <DELETE>,                !- Component 3 Name
+    Thing 1;                 !- Component 4 Object Type
+
+! comment Coil:Heating:DX:SingleSpeed
+
+  Coil:Heating:DX:SingleSpeed,
+    Coil:Heating:DX:SingleSpe 0,  !- Name
+    ,                        !- Availability Schedule Name
+    0.0,                     !- Rated Total Heating Capacity {W}
+    0.75,                    !- Rated COP {W/W}
+    1.800,                   !- Rated Air Flow Rate {m3/s}
+    ,                        !- Rated Evaporator Fan Power Per Volume Flow Rate {W/(m3/s)}
+    Name 5,                  !- Air Inlet Node Name
+    Thing 5,                 !- Air Outlet Node Name
+    Name 7,                  !- Total Heating Capacity Function of Temperature Curve Name
+    Thing 5,                 !- Total Heating Capacity Function of Flow Fraction Curve Name
+    OUTPUT:METER:CUMULATIVE, !- Energy Input Ratio Function of Temperature Curve Name
+    Name 10,                 !- Energy Input Ratio Function of Flow Fraction Curve Name
+    Name 11,                 !- Part Load Fraction Correlation Curve Name
+    Thing 2,                 !- Defrost Energy Input Ratio Function of Temperature Curve Name
+    -8.0,                    !- Minimum Outdoor Dry-Bulb Temperature for Compressor Operation {C}
+    ,                        !- Outdoor Dry-Bulb Temperature to Turn On Compressor {C}
+    ,                        !- Maximum Outdoor Dry-Bulb Temperature for Defrost Operation {C}
+    0.0,                     !- Crankcase Heater Capacity {W}
+    1.971,                   !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+    RESISTIVE,               !- Defrost Strategy
+    Timed,                   !- Defrost Control
+    1.0,                     !- Defrost Time Period Fraction
+    1.0;                     !- Resistive Defrost Heater Capacity {W}
+
+  Output:Variable,*,Surface Outside Face Outdoor Air Dry Bulb Temperature,RunPeriod;
+
+  Output:Variable,abc,Surface Inside Face Conduction Heat Loss Rate,RunPeriod;
+
+  Output:Variable,*,Surface Outside Face Thermal Radiation to Sky Heat Transfer Coefficient,timestep;
+
+  Output:Variable,*,Surface Inside Face Adjacent Air Temperature,hourly;
+
+  Output:Variable,abc,old variable name,timestep;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="CondFD Inside Surface Heat Flux",
+ conversion to Output:Variable (new)=,
+"Surface Inside Face Conduction Heat Transfer Rate per Area",
+ has the following caution "new variable must use DisplayAdvancedReportVariables".;
+
+  Output:Variable,*,Surface Inside Face Conduction Heat Transfer Rate per Area,RunPeriod;
+
+  Output:Variable,abc,Coil System Cycling Part Load Ratio,hourly;
+
+  Output:Variable,Thing 1,Surface Inside Face Convection Heat Transfer Coefficient,hourly;
+
+  Output:Variable,abc,Surface Inside Face Temperature,RunPeriod;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="CondFD Outside Heat Flux to Surface",
+ conversion to Output:Variable (new)=,
+"Surface Outside Face Conduction Heat Transfer Rate per Area",
+ has the following caution "new variable must use DisplayAdvancedReportVariables".;
+
+  Output:Variable,abc,Surface Outside Face Conduction Heat Transfer Rate per Area,hourly;
+
+  Output:Variable,*,Surface Outside Face Thermal Radiation to Ground Heat Transfer Coefficient,timestep;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="Surface Ext Convection Heat Rate",
+ conversion to Output:Variable (new)="Surface Outside Face Convection Heat Gain Rate",
+ has the following caution "changed sign convention".;
+
+  Output:Variable,*,Surface Outside Face Convection Heat Gain Rate,RunPeriod;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="CondFD Inside Heat Flux to Surface",
+ conversion to Output:Variable (new)=,
+"Surface Inside Face Conduction Heat Transfer Rate per Area",
+ has the following caution "new variable must use DisplayAdvancedReportVariables".;
+
+  Output:Variable,*,Surface Inside Face Conduction Heat Transfer Rate per Area,RunPeriod;
+
+  Output:Variable,*,Surface Outside Face Temperature,hourly;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="Surface Int Convection Heat Rate",
+ conversion to Output:Variable (new)="Surface Inside Face Convection Heat Gain Rate",
+ has the following caution "changed sign convention".;
+
+  Output:Variable,*,Surface Inside Face Convection Heat Gain Rate,RunPeriod;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="Surface Ext Thermal Radiation Heat Rate per Area",
+ conversion to Output:Variable (new)=,
+"Surface Outside Face Net Thermal Radiation Heat Gain Rate per Area",
+ has the following caution "changed sign convention".;
+
+  Output:Variable,Thing 1,Surface Outside Face Net Thermal Radiation Heat Gain Rate per Area,timestep;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="Surface Ext Convection Heat Loss to Outdoors",
+ conversion to Output:Variable (new)="Surface Outside Face Convection Heat Gain Energy",
+ has the following caution "changed sign convention".;
+
+  Output:Variable,Thing 1,Surface Outside Face Convection Heat Gain Energy,RunPeriod;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="Surface Ext Convection Heat Rate per Area",
+ conversion to Output:Variable (new)="Surface Outside Face Convection Heat Gain Rate per Area",
+ has the following caution "changed sign convention".;
+
+  Output:Variable,*,Surface Outside Face Convection Heat Gain Rate per Area,RunPeriod;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="Surface Int Convection Heat Gain to Air",
+ conversion to Output:Variable (new)="Surface Inside Face Convection Heat Gain Energy",
+ has the following caution "changed sign convention".;
+
+  Output:Variable,Thing 1,Surface Inside Face Convection Heat Gain Energy,hourly;
+
+  Output:Variable,Thing 1,Surface Outside Face Thermal Radiation to Air Heat Transfer Coefficient,hourly;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="Surface Ext Thermal Radiation Heat Rate",
+ conversion to Output:Variable (new)=,
+"Surface Outside Face Net Thermal Radiation Heat Gain Rate",
+ has the following caution "changed sign convention".;
+
+  Output:Variable,abc,Surface Outside Face Net Thermal Radiation Heat Gain Rate,timestep;
+
+ Output:PreprocessorMessage,Conversion 7.0 => 7.1,Warning,
+Output:Variable (old)="CondFD Outside Surface Heat Flux",
+ conversion to Output:Variable (new)=,
+"Surface Outside Face Conduction Heat Transfer Rate per Area",
+ has the following caution "new variable must use DisplayAdvancedReportVariables".;
+
+  Output:Variable,Thing 1,Surface Outside Face Conduction Heat Transfer Rate per Area,timestep;
+
+  Output:Variable,*,Surface Inside Face Conduction Heat Transfer Rate,RunPeriod;
+
+  Output:Variable,*,Surface Inside Face Conduction Heat Gain Rate,timestep;
+
+  Output:Variable,abc,Coil System Compressor Speed Ratio,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

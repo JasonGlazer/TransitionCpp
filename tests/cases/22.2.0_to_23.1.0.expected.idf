@@ -1,0 +1,705 @@
+! fuzz 23-1-0 1
+
+  Version,23.1;
+
+  RoomAirSettings:UnderFloorAirDistributionExterior,
+    RoomAirSettings:UnderFloo 0,  !- Zone Name
+    0.75,                    !- Number of Diffusers per Zone
+    0,                       !- Power per Plume {W}
+    3,                       !- Design Effective Area of Diffuser {m2}
+    1.0,                     !- Diffuser Slot Angle from Vertical {deg}
+    1.2,                     !- Thermostat Height {m}
+    886.8460,                !- Comfort Height {m}
+    ,                        !- Temperature Difference Threshold for Reporting {deltaC}
+    VariableArea,            !- Floor Diffuser Type
+    4,                       !- Transition Height {m}
+    420.2064,                !- Coefficient A in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    autosize,                !- Coefficient B in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ,                        !- Coefficient C in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ,                        !- Coefficient D in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ;                        !- Coefficient E in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+
+  RoomAirSettings:UnderFloorAirDistributionExterior,
+    RoomAirSettings:UnderFloo 1,  !- Zone Name
+    1.0,                     !- Number of Diffusers per Zone
+    ,                        !- Power per Plume {W}
+    1.0,                     !- Design Effective Area of Diffuser {m2}
+    0,                       !- Diffuser Slot Angle from Vertical {deg}
+    ,                        !- Thermostat Height {m}
+    1.0,                     !- Comfort Height {m}
+    ,                        !- Temperature Difference Threshold for Reporting {deltaC}
+    Swirl,                   !- Floor Diffuser Type
+    1.848,                   !- Transition Height {m}
+    0.625,                   !- Coefficient A in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    1.0e+05,                 !- Coefficient B in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    1,                       !- Coefficient C in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ,                        !- Coefficient D in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ;                        !- Coefficient E in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+
+  RoomAirSettings:UnderFloorAirDistributionExterior,
+    RoomAirSettings:UnderFloo 2,  !- Zone Name
+    autosize,                !- Number of Diffusers per Zone
+    11,                      !- Power per Plume {W}
+    322.8123,                !- Design Effective Area of Diffuser {m2}
+    ,                        !- Diffuser Slot Angle from Vertical {deg}
+    ,                        !- Thermostat Height {m}
+    ,                        !- Comfort Height {m}
+    ,                        !- Temperature Difference Threshold for Reporting {deltaC}
+    ,                        !- Floor Diffuser Type
+    ,                        !- Transition Height {m}
+    ,                        !- Coefficient A in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ,                        !- Coefficient B in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ,                        !- Coefficient C in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ,                        !- Coefficient D in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+    ;                        !- Coefficient E in formula Kc = A*Gamma**B + C + D*Gamma + E*Gamma**2
+
+  EnergyManagementSystem:Sensor,
+    Thing 0,                 !- Name
+    DemandManagerAssignmentList,  !- Output:Variable or Output:Meter Index Key Name
+    METER:CUSTOMDECREMENT;   !- Output:Variable or Output:Meter Name
+
+  GROUNDHEATEXCHANGER:SLINKY,
+    Thing 5,                 !- Name
+    ,                        !- Inlet Node Name
+    Name 2,                  !- Outlet Node Name
+    ,                        !- Design Flow Rate {m3/s}
+    11,                      !- Soil Thermal Conductivity {W/m-K}
+    9,                       !- Soil Density {kg/m3}
+    9,                       !- Soil Specific Heat {J/kg-K}
+    10,                      !- Pipe Thermal Conductivity {W/m-K}
+    1,                       !- Pipe Density {kg/m3}
+    531.2013,                !- Pipe Specific Heat {J/kg-K}
+    1.026,                   !- Pipe Outer Diameter {m}
+    1.559,                   !- Pipe Thickness {m}
+    Vertical,                !- Heat Exchanger Configuration
+    917.5171,                !- Coil Diameter {m}
+    1,                       !- Coil Pitch {m}
+    1,                       !- Trench Depth {m}
+    0,                       !- Trench Length {m}
+    1,                       !- Number of Trenches
+    994.8239,                !- Horizontal Spacing Between Pipes {m}
+    Name 19,                 !- Undisturbed Ground Temperature Model Type
+    Thing 1,                 !- Undisturbed Ground Temperature Model Name
+    1.0e+05;                 !- Maximum Length of Simulation {years}
+
+  GroundHeatExchanger:Slinky,
+    GroundHeatExchanger:Slink 1,  !- Name
+    ,                        !- Inlet Node Name
+    Thing 2,                 !- Outlet Node Name
+    4,                       !- Design Flow Rate {m3/s}
+    -76.9812,                !- Soil Thermal Conductivity {W/m-K}
+    1.481,                   !- Soil Density {kg/m3}
+    0.930,                   !- Soil Specific Heat {J/kg-K}
+    575.2435,                !- Pipe Thermal Conductivity {W/m-K}
+    100000,                  !- Pipe Density {kg/m3}
+    1,                       !- Pipe Specific Heat {J/kg-K}
+    2,                       !- Pipe Outer Diameter {m}
+    12.,                     !- Pipe Thickness {m}
+    Horizontal,              !- Heat Exchanger Configuration
+    217.3019,                !- Coil Diameter {m}
+    1.0,                     !- Coil Pitch {m}
+    186.5382,                !- Trench Depth {m}
+    755.3090,                !- Trench Length {m}
+    3,                       !- Number of Trenches
+    1.0,                     !- Horizontal Spacing Between Pipes {m}
+    Site:GroundTemperature:Undisturbed:KusudaAchenbach,  !- Undisturbed Ground Temperature Model Type
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE;  !- Undisturbed Ground Temperature Model Name
+
+  GroundHeatTransfer:Basement:AutoGrid,
+    1.0,                     !- CLEARANCE: Distance from outside of wall to edge, {m}
+    264.6882,                !- SLABX: X dimension of the building slab {m}
+    100.6486,                !- SLABY: Y dimension of the building slab {m}
+    0.267,                   !- ConcAGHeight: Height of the foundation wall above grade {m}
+    ,                        !- SlabDepth: Thickness of the floor slab {m}
+    1.400;                   !- BaseDepth: Depth of the basement wall below grade {m}
+
+  GroundHeatTransfer:Basement:AutoGrid,
+    266.0813,                !- CLEARANCE: Distance from outside of wall to edge, {m}
+    .5,                      !- SLABX: X dimension of the building slab {m}
+    ,                        !- SLABY: Y dimension of the building slab {m}
+    5;                       !- ConcAGHeight: Height of the foundation wall above grade {m}
+
+  SetpointManager:MultiZone:MinimumHumidity:Average,
+    SetpointManager:MultiZone 0,  !- Name
+    Thing 0,                 !- HVAC Air Loop Name
+    ,                        !- Minimum Setpoint Humidity Ratio {kgWater/kgDryAir}
+    819.8287,                !- Maximum Setpoint Humidity Ratio {kgWater/kgDryAir}
+    ;                        !- Setpoint Node or NodeList Name
+
+  SURFACEPROPERTY:HEATBALANCESOURCETERM,
+    SurfaceProperty:HeatBalan 0,  !- Surface Name
+    ,                        !- Inside Face Heat Source Term Schedule Name
+    Thing 0;                 !- Outside Face Heat Source Term Schedule Name
+
+  HeatBalanceSettings:ConductionFiniteDifference,
+    CrankNicholsonSecondOrder,  !- Difference Scheme
+    1.0;                     !- Space Discretization Constant
+
+  OutputControl:Table:Style,
+    HTML,                    !- Column Separator
+    None;                    !- Unit Conversion
+
+! comment OutputControl:Table:Style
+
+  OutputControl:Table:Style,
+    XML;                     !- Column Separator
+
+  OutputControl:Table:Style,
+    XML,                     !- Column Separator
+    JtoMJ;                   !- Unit Conversion
+
+  HVACTEMPLATE:SYSTEM:VRF,
+    HVACTemplate:System:VRF 0,  !- Name
+    SetpointManager:FollowOutdoorAirTemperature,  !- System Availability Schedule Name
+    11,                      !- Gross Rated Total Cooling Capacity {W}
+    7,                       !- Gross Rated Cooling COP {W/W}
+    5,                       !- Minimum Outdoor Temperature in Cooling Mode {C}
+    0.704,                   !- Maximum Outdoor Temperature in Cooling Mode {C}
+    0.394,                   !- Gross Rated Heating Capacity {W}
+    1.412,                   !- Rated Heating Capacity Sizing Ratio {W/W}
+    3.4,                     !- Gross Rated Heating COP {W/W}
+    -20.0,                   !- Minimum Outdoor Temperature in Heating Mode {C}
+    16.0,                    !- Maximum Outdoor Temperature in Heating Mode {C}
+    1.0,                     !- Minimum Heat Pump Part-Load Ratio {dimensionless}
+    UTILITYCOST:TARIFF,      !- Zone Name for Master Thermostat Location
+    MasterThermostatPriority,!- Master Thermostat Priority Control Type
+    Forkeq,                  !- Thermostat Priority Schedule Name
+    No,                      !- Heat Pump Waste Heat Recovery
+    132.5500,                !- Equivalent Piping Length used for Piping Correction Factor in Cooling Mode {m}
+    0.436,                   !- Vertical Height used for Piping Correction Factor {m}
+    357.1139,                !- Equivalent Piping Length used for Piping Correction Factor in Heating Mode {m}
+    1.403,                   !- Crankcase Heater Power per Compressor {W}
+    ,                        !- Number of Compressors {dimensionless}
+    ,                        !- Ratio of Compressor Size to Total Compressor Capacity {W/W}
+    5.0,                     !- Maximum Outdoor Dry-bulb Temperature for Crankcase Heater {C}
+    Resistive,               !- Defrost Strategy
+    Timed,                   !- Defrost Control
+    0.431,                   !- Defrost Time Period Fraction {dimensionless}
+    684.0349,                !- Resistive Defrost Heater Capacity {W}
+    10,                      !- Maximum Outdoor Dry-bulb Temperature for Defrost Operation {C}
+    WaterCooled,             !- Condenser Type
+    0.356,                   !- Water Condenser Volume Flow Rate {m3/s}
+    9,                       !- Evaporative Condenser Effectiveness {dimensionless}
+    3,                       !- Evaporative Condenser Air Flow Rate {m3/s}
+    0.0,                     !- Evaporative Condenser Pump Rated Power Consumption {W}
+    7,                       !- Basin Heater Capacity {W/K}
+    ,                        !- Basin Heater Setpoint Temperature {C}
+    ,                        !- Basin Heater Operating Schedule Name
+    fueloilno1,              !- Fuel Type
+    1,                       !- Minimum Outdoor Temperature in Heat Recovery Mode {C}
+    45;                      !- Maximum Outdoor Temperature in Heat Recovery Mode {C}
+
+! comment Output:Variable
+
+  Output:Variable,Thing 2,Name 1;
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 0,  !- Output:Variable Index Key Name
+    Thing 3,                 !- Output:Variable Name
+    ZoneContaminantSourceAndSink:Generic:CutoffModel,  !- FMU File Name
+    ,                        !- FMU Instance Name
+    Thing 0;                 !- FMU Variable Name
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    ExternalInterface:Functio 1,  !- Output:Variable Index Key Name
+    Thing 0,                 !- Output:Variable Name
+    Name 2,                  !- FMU File Name
+    Name 3,                  !- FMU Instance Name
+    Thing 5;                 !- FMU Variable Name
+
+  OUTPUT:METER:CUMULATIVE,Output:Meter:Cumulative 0;
+
+  MaterialProperty:HeatAndMoistureTransfer:Suction,
+    Thing 2,                 !- Material Name
+    ,                        !- Number of Suction points
+    543.4236,                !- Moisture Content 1 {kg/m3}
+    1.870,                   !- Liquid Transport Coefficient 1 {m2/s}
+    1.0e+05,                 !- Moisture Content 2 {kg/m3}
+    ,                        !- Liquid Transport Coefficient 2 {m2/s}
+    1.954,                   !- Moisture Content 3 {kg/m3}
+    1.0,                     !- Liquid Transport Coefficient 3 {m2/s}
+    974.1699,                !- Moisture Content 4 {kg/m3}
+    ,                        !- Liquid Transport Coefficient 4 {m2/s}
+    3,                       !- Moisture Content 5 {kg/m3}
+    794.8175,                !- Liquid Transport Coefficient 5 {m2/s}
+    1.381;                   !- Moisture Content 6 {kg/m3}
+
+  MaterialProperty:HeatAndMoistureTransfer:Suction,
+    Thing 2,                 !- Material Name
+    ,                        !- Number of Suction points
+    -1,                      !- Moisture Content 1 {kg/m3}
+    ,                        !- Liquid Transport Coefficient 1 {m2/s}
+    ,                        !- Moisture Content 2 {kg/m3}
+    1.0e+05,                 !- Liquid Transport Coefficient 2 {m2/s}
+    .5,                      !- Moisture Content 3 {kg/m3}
+    5,                       !- Liquid Transport Coefficient 3 {m2/s}
+    2,                       !- Moisture Content 4 {kg/m3}
+    ,                        !- Liquid Transport Coefficient 4 {m2/s}
+    1.499,                   !- Moisture Content 5 {kg/m3}
+    1.0,                     !- Liquid Transport Coefficient 5 {m2/s}
+    ,                        !- Moisture Content 6 {kg/m3}
+    8,                       !- Liquid Transport Coefficient 6 {m2/s}
+    1.471,                   !- Moisture Content 7 {kg/m3}
+    291.6306,                !- Liquid Transport Coefficient 7 {m2/s}
+    ,                        !- Moisture Content 8 {kg/m3}
+    519.8925,                !- Liquid Transport Coefficient 8 {m2/s}
+    5,                       !- Moisture Content 9 {kg/m3}
+    1.955,                   !- Liquid Transport Coefficient 9 {m2/s}
+    1.719,                   !- Moisture Content 10 {kg/m3}
+    386.4375,                !- Liquid Transport Coefficient 10 {m2/s}
+    1,                       !- Moisture Content 11 {kg/m3}
+    6,                       !- Liquid Transport Coefficient 11 {m2/s}
+    12,                      !- Moisture Content 12 {kg/m3}
+    1.0,                     !- Liquid Transport Coefficient 12 {m2/s}
+    12.;                     !- Moisture Content 13 {kg/m3}
+
+  CoilSystem:Cooling:DX:HeatExchangerAssisted,
+    Thing 4,                 !- Name
+    HeatExchanger:AirToAir:FlatPlate,  !- Heat Exchanger Object Type
+    Thing 1,                 !- Heat Exchanger Name
+    Coil:Cooling:DX:VariableSpeed,  !- Cooling Coil Object Type
+    Warning;                 !- Cooling Coil Name
+
+! comment CoilSystem:Cooling:DX:HeatExchangerAssisted
+
+  CoilSystem:Cooling:DX:HeatExchangerAssisted,
+    CoilSystem:Cooling:DX:Hea 1,  !- Name
+    Name 1,                  !- Heat Exchanger Object Type
+    Thing 4,                 !- Heat Exchanger Name
+    Coil:Cooling:DX,         !- Cooling Coil Object Type
+    Coil:Heating:DX:SingleSpeed;  !- Cooling Coil Name
+
+  HVACTemplate:System:UnitaryHeatPump:AirToAir,
+    Thing 4,                 !- Name
+    Thing 5,                 !- System Availability Schedule Name
+    ,                        !- Control Zone or Thermostat Location Name
+    autosize,                !- Cooling Supply Air Flow Rate {m3/s}
+    754.1903,                !- Heating Supply Air Flow Rate {m3/s}
+    autosize,                !- No Load Supply Air Flow Rate {m3/s}
+    ,                        !- Supply Fan Operating Mode Schedule Name
+    BLOWTHROUGH,             !- Supply Fan Placement
+    1,                       !- Supply Fan Total Efficiency
+    ,                        !- Supply Fan Delta Pressure {Pa}
+    0.9,                     !- Supply Fan Motor Efficiency
+    1.897,                   !- Supply Fan Motor in Air Stream Fraction
+    SingleSpeedDX,           !- Cooling Coil Type
+    Sizing:Parameters,       !- Cooling Coil Availability Schedule Name
+    12.8,                    !- Cooling Design Supply Air Temperature {C}
+    ,                        !- Cooling Coil Gross Rated Total Capacity {W}
+    3,                       !- Cooling Coil Gross Rated Sensible Heat Ratio
+    ,                        !- Cooling Coil Gross Rated COP {W/W}
+    ,                        !- Heat Pump Heating Coil Type
+    ,                        !- Heat Pump Heating Coil Availability Schedule Name
+    ,                        !- Heating Design Supply Air Temperature {C}
+    ,                        !- Heat Pump Heating Coil Gross Rated Capacity {W}
+    ,                        !- Heat Pump Heating Coil Rated COP {W/W}
+    ,                        !- Heat Pump Heating Minimum Outdoor Dry-Bulb Temperature {C}
+    ,                        !- Heat Pump Defrost Maximum Outdoor Dry-Bulb Temperature {C}
+    ,                        !- Heat Pump Defrost Strategy
+    ,                        !- Heat Pump Defrost Control
+    ,                        !- Heat Pump Defrost Time Period Fraction
+    ,                        !- Supplemental Heating Coil Type
+    ,                        !- Supplemental Heating Coil Availability Schedule Name
+    ,                        !- Supplemental Heating Coil Capacity {W}
+    ,                        !- Supplemental Heating Coil Maximum Outdoor Dry-Bulb Temperature {C}
+    ,                        !- Supplemental Gas Heating Coil Efficiency
+    ,                        !- Supplemental Gas Heating Coil Parasitic Electric Load {W}
+    ,                        !- Maximum Outdoor Air Flow Rate {m3/s}
+    ,                        !- Minimum Outdoor Air Flow Rate {m3/s}
+    ,                        !- Minimum Outdoor Air Schedule Name
+    ,                        !- Economizer Type
+    ,                        !- Economizer Lockout
+    ,                        !- Economizer Maximum Limit Dry-Bulb Temperature {C}
+    ,                        !- Economizer Maximum Limit Enthalpy {J/kg}
+    ,                        !- Economizer Maximum Limit Dewpoint Temperature {C}
+    ,                        !- Economizer Minimum Limit Dry-Bulb Temperature {C}
+    ,                        !- Supply Plenum Name
+    ,                        !- Return Plenum Name
+    ,                        !- Night Cycle Control
+    ,                        !- Night Cycle Control Zone Name
+    ,                        !- Heat Recovery Type
+    ,                        !- Sensible Heat Recovery Effectiveness
+    ,                        !- Latent Heat Recovery Effectiveness
+    ,                        !- Humidifier Type
+    ,                        !- Humidifier Availability Schedule Name
+    ,                        !- Humidifier Rated Capacity {m3/s}
+    ,                        !- Humidifier Rated Electric Power {W}
+    ,                        !- Humidifier Control Zone Name
+    ,                        !- Humidifier Setpoint {percent}
+    ,                        !- Return Fan
+    ,                        !- Return Fan Total Efficiency
+    ,                        !- Return Fan Delta Pressure {Pa}
+    ,                        !- Return Fan Motor Efficiency
+    ;                        !- Return Fan Motor in Air Stream Fraction
+
+  HVACTEMPLATE:SYSTEM:UNITARYHEATPUMP:AIRTOAIR,
+    HVACTemplate:System:Unita 1,  !- Name
+    .rvi,                    !- System Availability Schedule Name
+    //TRIM(ArgIDFExtension)//,  !- Control Zone or Thermostat Location Name
+    0.199,                   !- Cooling Supply Air Flow Rate {m3/s}
+    1.0,                     !- Heating Supply Air Flow Rate {m3/s}
+    1.0e+05,                 !- No Load Supply Air Flow Rate {m3/s}
+    GlazedDoor,              !- Supply Fan Operating Mode Schedule Name
+    DrawThrough,             !- Supply Fan Placement
+    1.387,                   !- Supply Fan Total Efficiency
+    0.061,                   !- Supply Fan Delta Pressure {Pa}
+    0.9,                     !- Supply Fan Motor Efficiency
+    1.926,                   !- Supply Fan Motor in Air Stream Fraction
+    SingleSpeedDX,           !- Cooling Coil Type
+    Thing 0,                 !- Cooling Coil Availability Schedule Name
+    110.7687,                !- Cooling Design Supply Air Temperature {C}
+    1.0,                     !- Cooling Coil Gross Rated Total Capacity {W}
+    1.5E-3,                  !- Cooling Coil Gross Rated Sensible Heat Ratio
+    0,                       !- Cooling Coil Gross Rated COP {W/W}
+    singlespeeddxheatpump,   !- Heat Pump Heating Coil Type
+    ,                        !- Heat Pump Heating Coil Availability Schedule Name
+    50.0,                    !- Heating Design Supply Air Temperature {C}
+    3,                       !- Heat Pump Heating Coil Gross Rated Capacity {W}
+    1.0,                     !- Heat Pump Heating Coil Rated COP {W/W}
+    1.0,                     !- Heat Pump Heating Minimum Outdoor Dry-Bulb Temperature {C}
+    0,                       !- Heat Pump Defrost Maximum Outdoor Dry-Bulb Temperature {C}
+    ,                        !- Heat Pump Defrost Strategy
+    OnDemand,                !- Heat Pump Defrost Control
+    1.0,                     !- Heat Pump Defrost Time Period Fraction
+    gas,                     !- Supplemental Heating Coil Type
+    ,                        !- Supplemental Heating Coil Availability Schedule Name
+    ,                        !- Supplemental Heating Coil Capacity {W}
+    21.0,                    !- Supplemental Heating Coil Maximum Outdoor Dry-Bulb Temperature {C}
+    0,                       !- Supplemental Gas Heating Coil Efficiency
+    ,                        !- Supplemental Gas Heating Coil Parasitic Electric Load {W}
+    -57.8484,                !- Maximum Outdoor Air Flow Rate {m3/s}
+    7,                       !- Minimum Outdoor Air Flow Rate {m3/s}
+    DEMANDMANAGERASSIGNMENTLIST,  !- Minimum Outdoor Air Schedule Name
+    ElectronicEnthalpy,      !- Economizer Type
+    LOCKOUTWITHHEATING,      !- Economizer Lockout
+    1,                       !- Economizer Maximum Limit Dry-Bulb Temperature {C}
+    650.0026,                !- Economizer Maximum Limit Enthalpy {J/kg}
+    0,                       !- Economizer Maximum Limit Dewpoint Temperature {C}
+    0.399,                   !- Economizer Minimum Limit Dry-Bulb Temperature {C}
+    Thing 1,                 !- Supply Plenum Name
+    Thing 0,                 !- Return Plenum Name
+    stayoff,                 !- Night Cycle Control
+    Thing 3,                 !- Night Cycle Control Zone Name
+    Sensible,                !- Heat Recovery Type
+    0.70,                    !- Sensible Heat Recovery Effectiveness
+    ,                        !- Latent Heat Recovery Effectiveness
+    ElectricSteam,           !- Humidifier Type
+    ,                        !- Humidifier Availability Schedule Name
+    0.331,                   !- Humidifier Rated Capacity {m3/s}
+    100000,                  !- Humidifier Rated Electric Power {W}
+    Thing 1,                 !- Humidifier Control Zone Name
+    30.0,                    !- Humidifier Setpoint {percent}
+    No,                      !- Return Fan
+    ,                        !- Return Fan Total Efficiency
+    500,                     !- Return Fan Delta Pressure {Pa}
+    215.3732,                !- Return Fan Motor Efficiency
+    7;                       !- Return Fan Motor in Air Stream Fraction
+
+! comment Site:GroundTemperature:BuildingSurface
+
+  Site:GroundTemperature:BuildingSurface,0.202,,,,,,,,,,,;
+
+  Site:GroundTemperature:BuildingSurface,538.3963,18,11,-22.1066,1.0,1,18,0.011,18,0.444,,18;
+
+  Site:GroundTemperature:BuildingSurface,498.3897,1.0,173.2923,1.948,,,,,,,,;
+
+! comment Curve:Functional:PressureDrop
+
+  Curve:Functional:PressureDrop,
+    Curve:Functional:Pressure 0,  !- Name
+    10,                      !- Diameter {m}
+    3,                       !- Minor Loss Coefficient {dimensionless}
+    ,                        !- Length {m}
+    1.368;                   !- Roughness {m}
+
+  ZONEHVAC:TERMINALUNIT:VARIABLEREFRIGERANTFLOW,
+    Thing 3,                 !- Zone Terminal Unit Name
+    VERSION,                 !- Terminal Unit Availability Schedule
+    ZoneProperty:UserViewFactors:BySurfaceName,  !- Terminal Unit Air Inlet Node Name
+    Schedule:Week:Compact,   !- Terminal Unit Air Outlet Node Name
+    0.281,                   !- Cooling Supply Air Flow Rate {m3/s}
+    1.376,                   !- No Cooling Supply Air Flow Rate {m3/s}
+    0,                       !- Heating Supply Air Flow Rate {m3/s}
+    5,                       !- No Heating Supply Air Flow Rate {m3/s}
+    1.5E-3,                  !- Cooling Outdoor Air Flow Rate {m3/s}
+    6,                       !- Heating Outdoor Air Flow Rate {m3/s}
+    ,                        !- No Load Outdoor Air Flow Rate {m3/s}
+    Schedule:Compact,        !- Supply Air Fan Operating Mode Schedule Name
+    ,                        !- Supply Air Fan Placement
+    Fan:OnOff,               !- Supply Air Fan Object Type
+    Thing 1,                 !- Supply Air Fan Object Name
+    OutdoorAir:Mixer,        !- Outside Air Mixer Object Type
+    Thing 1,                 !- Outside Air Mixer Object Name
+    Coil:Cooling:DX:VariableRefrigerantFlow:FluidTemperatureControl,  !- Cooling Coil Object Type
+    ,                        !- Cooling Coil Object Name
+    Coil:Heating:DX:VariableRefrigerantFlow,  !- Heating Coil Object Type
+    Thing 2,                 !- Heating Coil Object Name
+    0,                       !- Zone Terminal Unit On Parasitic Electric Energy Use {W}
+    1.0,                     !- Zone Terminal Unit Off Parasitic Electric Energy Use {W}
+    0.75,                    !- Rated Heating Capacity Sizing Ratio {W/W}
+    Name 24,                 !- Availability Manager List Name
+    Thing 2,                 !- Design Specification ZoneHVAC Sizing Object Name
+    Coil:Heating:Water,      !- Supplemental Heating Coil Object Type
+    DEMANDMANAGERASSIGNMENTLIST,  !- Supplemental Heating Coil Name
+    ;                        !- Maximum Supply Air Temperature from Supplemental Heater {C}
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    ZoneHVAC:TerminalUnit:Var 1,  !- Zone Terminal Unit Name
+    Thing 3,                 !- Terminal Unit Availability Schedule
+    ZoneAirContaminantBalance,  !- Terminal Unit Air Inlet Node Name
+    .rvinew,                 !- Terminal Unit Air Outlet Node Name
+    781.7821,                !- Cooling Supply Air Flow Rate {m3/s}
+    -1,                      !- No Cooling Supply Air Flow Rate {m3/s}
+    -8.2299,                 !- Heating Supply Air Flow Rate {m3/s}
+    1.5E-3,                  !- No Heating Supply Air Flow Rate {m3/s}
+    4,                       !- Cooling Outdoor Air Flow Rate {m3/s}
+    -22.3030,                !- Heating Outdoor Air Flow Rate {m3/s}
+    1.0,                     !- No Load Outdoor Air Flow Rate {m3/s}
+    ZoneAirHeatBalanceAlgorithm,  !- Supply Air Fan Operating Mode Schedule Name
+    BlowThrough,             !- Supply Air Fan Placement
+    Fan:ConstantVolume,      !- Supply Air Fan Object Type
+    Thing 3,                 !- Supply Air Fan Object Name
+    OutdoorAir:Mixer,        !- Outside Air Mixer Object Type
+    ,                        !- Outside Air Mixer Object Name
+    Name 17,                 !- Cooling Coil Object Type
+    Thing 1,                 !- Cooling Coil Object Name
+    coil:heating:dx:variablerefrigerantflow,  !- Heating Coil Object Type
+    Thing 4,                 !- Heating Coil Object Name
+    -1,                      !- Zone Terminal Unit On Parasitic Electric Energy Use {W}
+    1.392,                   !- Zone Terminal Unit Off Parasitic Electric Energy Use {W}
+    1.0,                     !- Rated Heating Capacity Sizing Ratio {W/W}
+    Name 24,                 !- Availability Manager List Name
+    HeatBalanceAlgorithm,    !- Design Specification ZoneHVAC Sizing Object Name
+    ,                        !- Supplemental Heating Coil Object Type
+    Name 27,                 !- Supplemental Heating Coil Name
+    100000,                  !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    435.0836,                !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+    Name 30;                 !- Controlling Zone or Thermostat Location
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    ZoneHVAC:TerminalUnit:Var 2,  !- Zone Terminal Unit Name
+    SetpointManager:Warmest, !- Terminal Unit Availability Schedule
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Terminal Unit Air Inlet Node Name
+    DemandManagerAssignmentList,  !- Terminal Unit Air Outlet Node Name
+    1.0,                     !- Cooling Supply Air Flow Rate {m3/s}
+    .5,                      !- No Cooling Supply Air Flow Rate {m3/s}
+    1.0,                     !- Heating Supply Air Flow Rate {m3/s}
+    12,                      !- No Heating Supply Air Flow Rate {m3/s}
+    .5,                      !- Cooling Outdoor Air Flow Rate {m3/s}
+    1.0,                     !- Heating Outdoor Air Flow Rate {m3/s}
+    670.6374,                !- No Load Outdoor Air Flow Rate {m3/s}
+    DaylightingDevice:Shelf, !- Supply Air Fan Operating Mode Schedule Name
+    DrawThrough,             !- Supply Air Fan Placement
+    Fan:OnOff,               !- Supply Air Fan Object Type
+    ,                        !- Supply Air Fan Object Name
+    ,                        !- Outside Air Mixer Object Type
+    OUTPUT:TABLE:TIMEBINS,   !- Outside Air Mixer Object Name
+    Coil:Cooling:DX:VariableRefrigerantFlow,  !- Cooling Coil Object Type
+    Thing 0,                 !- Cooling Coil Object Name
+    Coil:Heating:DX:VariableRefrigerantFlow:FluidTemperatureControl,  !- Heating Coil Object Type
+    Output:VariableDictionary,  !- Heating Coil Object Name
+    ,                        !- Zone Terminal Unit On Parasitic Electric Energy Use {W}
+    ,                        !- Zone Terminal Unit Off Parasitic Electric Energy Use {W}
+    ,                        !- Rated Heating Capacity Sizing Ratio {W/W}
+    ,                        !- Availability Manager List Name
+    ,                        !- Design Specification ZoneHVAC Sizing Object Name
+    ,                        !- Supplemental Heating Coil Object Type
+    ,                        !- Supplemental Heating Coil Name
+    ;                        !- Maximum Supply Air Temperature from Supplemental Heater {C}
+
+  ZoneHVAC:IdealLoadsAirSystem,
+    Thing 3,                 !- Name
+    Thing 5,                 !- Availability Schedule Name
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Zone Supply Air Node Name
+    Thing 0,                 !- Zone Exhaust Air Node Name
+    Coil:Cooling:WaterToAirHeatPump:EquationFit,  !- System Inlet Air Node Name
+    50,                      !- Maximum Heating Supply Air Temperature {C}
+    4,                       !- Minimum Cooling Supply Air Temperature {C}
+    0.0156,                  !- Maximum Heating Supply Air Humidity Ratio {kgWater/kgDryAir}
+    534.2604,                !- Minimum Cooling Supply Air Humidity Ratio {kgWater/kgDryAir}
+    NoLimit,                 !- Heating Limit
+    1.800,                   !- Maximum Heating Air Flow Rate {m3/s}
+    ,                        !- Maximum Sensible Heating Capacity {W}
+    ,                        !- Cooling Limit
+    11,                      !- Maximum Cooling Air Flow Rate {m3/s}
+    974.2960,                !- Maximum Total Cooling Capacity {W}
+    Name 15,                 !- Heating Availability Schedule Name
+    ,                        !- Cooling Availability Schedule Name
+    none,                    !- Dehumidification Control Type
+    1.0,                     !- Cooling Sensible Heat Ratio {dimensionless}
+    Humidistat,              !- Humidification Control Type
+    ,                        !- Design Specification Outdoor Air Object Name
+    Thing 2,                 !- Outdoor Air Inlet Node Name
+    OccupancySchedule,       !- Demand Controlled Ventilation Type
+    ,                        !- Outdoor Air Economizer Type
+    ,                        !- Heat Recovery Type
+    1.0,                     !- Sensible Heat Recovery Effectiveness {dimensionless}
+    1.5E-3;                  !- Latent Heat Recovery Effectiveness {dimensionless}
+
+  ZoneHVAC:IdealLoadsAirSystem,
+    Thing 2,                 !- Name
+    Thing 0,                 !- Availability Schedule Name
+    Name 2,                  !- Zone Supply Air Node Name
+    Thing 0,                 !- Zone Exhaust Air Node Name
+    Name 4,                  !- System Inlet Air Node Name
+    693.8329,                !- Maximum Heating Supply Air Temperature {C}
+    13,                      !- Minimum Cooling Supply Air Temperature {C}
+    757.0686,                !- Maximum Heating Supply Air Humidity Ratio {kgWater/kgDryAir}
+    .5,                      !- Minimum Cooling Supply Air Humidity Ratio {kgWater/kgDryAir}
+    LimitCapacity,           !- Heating Limit
+    1.0,                     !- Maximum Heating Air Flow Rate {m3/s}
+    ,                        !- Maximum Sensible Heating Capacity {W}
+    NoLimit,                 !- Cooling Limit
+    1.5E-3,                  !- Maximum Cooling Air Flow Rate {m3/s}
+    1.0,                     !- Maximum Total Cooling Capacity {W}
+    ,                        !- Heating Availability Schedule Name
+    Curve:DoubleExponentialDecay,  !- Cooling Availability Schedule Name
+    ,                        !- Dehumidification Control Type
+    3,                       !- Cooling Sensible Heat Ratio {dimensionless}
+    ConstantSupplyHumidityRatio,  !- Humidification Control Type
+    ,                        !- Design Specification Outdoor Air Object Name
+    Thing 3,                 !- Outdoor Air Inlet Node Name
+    None,                    !- Demand Controlled Ventilation Type
+    ,                        !- Outdoor Air Economizer Type
+    SENSIBLE,                !- Heat Recovery Type
+    0.70,                    !- Sensible Heat Recovery Effectiveness {dimensionless}
+    919.5719,                !- Latent Heat Recovery Effectiveness {dimensionless}
+    ;                        !- Design Specification ZoneHVAC Sizing Object Name
+
+! comment ZoneHVAC:CoolingPanel:RadiantConvective:Water
+
+  ZoneHVAC:CoolingPanel:RadiantConvective:Water,
+    ZoneHVAC:CoolingPanel:Rad 0,  !- Name
+    AirTerminal:SingleDuct:ConstantVolume:Reheat,  !- Availability Schedule Name
+    Thing 4,                 !- Water Inlet Node Name
+    Name 3,                  !- Water Outlet Node Name
+    0.062,                   !- Rated Inlet Water Temperature {C}
+    1.0,                     !- Rated Inlet Space Temperature {C}
+    312.2657,                !- Rated Water Mass Flow Rate {kg/s}
+    CoolingDesignCapacity,   !- Cooling Design Capacity Method
+    ,                        !- Cooling Design Capacity {W}
+    ,                        !- Cooling Design Capacity Per Floor Area {W/m2}
+    1.5E-3,                  !- Fraction of Autosized Cooling Design Capacity
+    1.0,                     !- Maximum Chilled Water Flow Rate {m3/s}
+    OutdoorDryBulbTemperature,  !- Control Type
+    0.5,                     !- Cooling Control Throttling Range {deltaC}
+    Thing 3,                 !- Cooling Control Temperature Schedule Name
+    SIMPLEOFF,               !- Condensation Control Type
+    ,                        !- Condensation Control Dewpoint Offset {C}
+    ,                        !- Fraction Radiant
+    -1,                      !- Fraction of Radiant Energy Incident on People
+    Thing 3,                 !- Surface 1 Name
+    2,                       !- Fraction of Radiant Energy to Surface 1
+    Table:IndependentVariableList,  !- Surface 2 Name
+    659.7738,                !- Fraction of Radiant Energy to Surface 2
+    Name 23,                 !- Surface 3 Name
+    ;                        !- Fraction of Radiant Energy to Surface 3
+
+  ExternalInterface:Schedule,
+    Thing 0,                 !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    1.0;                     !- Initial Value
+
+  ExternalInterface:Schedule,
+    ExternalInterface:Schedul 1,  !- Name
+    Curve:RectangularHyperbola1,  !- Schedule Type Limits Name
+    0.261;                   !- Initial Value
+
+  ExternalInterface:Schedule,
+    Thing 5,                 !- Name
+    Thing 5,                 !- Schedule Type Limits Name
+    1;                       !- Initial Value
+
+  ElectricLoadCenter:Distribution,
+    Thing 1,                 !- Name
+    AirLoopHVAC:SupplyPlenum,!- Generator List Name
+    TrackElectrical,         !- Generator Operation Scheme Type
+    0.326,                   !- Generator Demand Limit Scheme Purchased Electric Demand Limit {W}
+    Thing 0,                 !- Generator Track Schedule Name Scheme Schedule Name
+    ,                        !- Generator Track Meter Scheme Meter Name
+    DirectCurrentWithInverterACStorage,  !- Electrical Buss Type
+    File is already at latest version.  No new diff file made.,  !- Inverter Name
+    Thing 3,                 !- Electrical Storage Object Name
+    Thing 5,                 !- Transformer Object Name
+    TRACKMETERDEMANDSTOREEXCESSONSITE,  !- Storage Operation Scheme
+    Thing 4,                 !- Storage Control Track Meter Name
+    LifeCycleCost:NonrecurringCost,  !- Storage Converter Object Name
+    0,                       !- Maximum Storage State of Charge Fraction
+    ,                        !- Minimum Storage State of Charge Fraction
+    -1,                      !- Design Storage Control Charge Power {W}
+    Thing 3,                 !- Storage Charge Power Fraction Schedule Name
+    1.0,                     !- Design Storage Control Discharge Power {W}
+    ,                        !- Storage Discharge Power Fraction Schedule Name
+    0.478,                   !- Storage Control Utility Demand Target {W}
+    Thing 1;                 !- Storage Control Utility Demand Target Fraction Schedule Name
+
+  ElectricLoadCenter:Distribution,
+    ElectricLoadCenter:Distri 1,  !- Name
+    HVACTemplate:Thermostat, !- Generator List Name
+    Name 2,                  !- Generator Operation Scheme Type
+    ,                        !- Generator Demand Limit Scheme Purchased Electric Demand Limit {W}
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,  !- Generator Track Schedule Name Scheme Schedule Name
+    OUTPUT:METER:CUMULATIVE, !- Generator Track Meter Scheme Meter Name
+    ,                        !- Electrical Buss Type
+    Name 7,                  !- Inverter Name
+    Thing 3,                 !- Electrical Storage Object Name
+    Name 9;                  !- Transformer Object Name
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

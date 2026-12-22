@@ -1,0 +1,630 @@
+! fuzz 8-5-0 1
+  Version,8.4;
+! comment Refrigeration:Condenser:WaterCooled
+  REFRIGERATION:CONDENSER:WATERCOOLED,
+    Refrigeration:Condenser:W 0,
+    51.0245,
+    1.331,
+    730.4115,  !- c
+    2,
+    Thing 5,  !- c
+    Name 6,
+    VariableFlow,
+    VERSION,
+    0,
+    0.242,  !- c
+    ,
+    87.3851,  !- c
+    ... will be listed as comments on the new output file.,
+    -44.5311,
+    1.049,
+    1.0;  !- c
+
+  Refrigeration:Condenser:WaterCooled,
+    Thing 3,
+    2,
+    1.0,
+    1.0,  !- c
+    1.314,
+    Output:Table:TimeBins,
+    Thing 2,
+    VariableFlow,
+    Electric Storage Charge State,
+    ,
+    12,
+    1.0,  !- c
+    532.5976,
+    .rviold",
+    2,  !- c
+    -1,
+    4;
+
+  Construction:CfactorUndergroundWall,
+    Thing 0,
+    0;
+
+  Output:Surfaces:Drawing,
+    DXF,
+    thickpolyline;
+
+! comment Shading:Building
+  SHADING:BUILDING,
+    Thing 0,
+    ,
+    1.123,
+    1.0,
+    10,  !- c
+    ,
+    1.506;
+
+! comment Site:SpectrumData
+  SITE:SPECTRUMDATA,
+    Thing 0,  !- c
+    Visible,
+    0.671,  !- c
+    936.5920,
+    ,
+    1.146,  !- c
+    1.0,
+    32.4891,  !- c
+    9,
+    8,
+    1.0e+05,
+    0.441,
+    6,
+    -72.7153,
+    2,
+    .5,
+    ,
+    1.423,
+    0.0,
+    ,
+    ,
+    52.9200,
+    ,
+    4,
+    1.348,
+    1.399,
+    ,
+    0.727,
+    ,
+    1.5E-3,
+    505.1121,
+    3,
+    11,
+    816.4093,
+    1.0,
+    1.131,
+    ,
+    ,
+    1.0,
+    ,
+    12.,
+    .5,
+    2,
+    1.531,
+    0.0,
+    929.0116,
+    10,
+    0.484,
+    0,
+    1.0,
+    719.3675,
+    12.,
+    0.975,
+    1.0,
+    ,
+    ,
+    1.0,
+    1.0e+05,
+    100000,
+    1.760;
+
+! comment Meter:CustomDecrement
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0,  !- c
+    Gasoline,
+    ,
+    old variable name,
+    Thing 3,
+    Thing 3,
+    Thing 1,  !- c
+    Thing 3,
+    ,
+    Zone Coupled Surface Heat Flux,  !- c
+    Name 10,  !- c
+    Thing 2,
+    Name 12,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,
+    Thing 0,
+    ,
+    Name 16,
+    Name 17,
+    old variable name,
+    ,
+    Thing 4,  !- c
+    OUTPUT:METER,
+    ,
+    .rvi,
+    Thing 1,
+    ;  !- c
+
+! comment Meter:CustomDecrement
+  METER:CUSTOMDECREMENT,
+    Meter:CustomDecrement 1,
+    Water,
+    Thing 2;
+
+! comment AirTerminal:SingleDuct:SeriesPIU:Reheat
+  AirTerminal:SingleDuct:SeriesPIU:Reheat,
+    Thing 3;
+
+  DaylightingDevice:Tubular,
+    DaylightingDevice:Tubular 0,
+    Electric Storage Charge State,
+    Floor Interface Heat Flux,
+    Chiller:Absorption:Indirect,
+    ,  !- c
+    1.0,
+    0.28,
+    Name 7,  !- c
+    3,
+    Name 9,
+    3,
+    Wall Interface Temperature,
+    1.0,
+    Name 13,
+    0;  !- c
+
+! comment DaylightingDevice:Tubular
+  DAYLIGHTINGDEVICE:TUBULAR,
+    Thing 3,
+    Name 1,
+    Thing 1,
+    ;
+
+  DaylightingDevice:Tubular,
+    Thing 1,  !- c
+    OUTPUT:METER:METERFILEONLY,
+    Name 2,
+    RoomAirSettings:UnderFloorAirDistributionInterior,
+    1.0,  !- c
+    386.8387,
+    0.28,
+    mvi,
+    0,  !- c
+    Electric Storage Charge State,
+    6,
+    Name 11,
+    134.7768;
+
+  AirTerminal:SingleDuct:ConstantVolume:Reheat,
+    Thing 4,
+    File is already at latest version.  No new diff file made.,
+    ,  !- c
+    ,
+    11;
+
+! comment AirTerminal:SingleDuct:ConstantVolume:Reheat
+  AIRTERMINAL:SINGLEDUCT:CONSTANTVOLUME:REHEAT,
+    AirTerminal:SingleDuct:Co 1,  !- c
+    ,  !- c
+    Thing 5,
+    Thing 0,
+    0.0,  !- c
+    Thing 0,  !- c
+    COIL:HEATING:GAS,  !- c
+    Name 7,
+    1.975,
+    ,
+    9,  !- c
+    3;  !- c
+
+  Output:Table:Monthly,
+    Thing 3,
+    ,
+    Thing 4;  !- c
+
+  OUTPUT:TABLE:MONTHLY,
+    Output:Table:Monthly 1,  !- c
+    1.0,
+    Thing 0,
+    sumoraverageduringhoursshown,
+    Thing 3,
+    Name 5;
+
+! comment Output:Table:Monthly
+  Output:Table:Monthly,
+    Output:Table:Monthly 2,
+    1.5E-3,
+    Thing 1,
+    sumoraverage,
+    Thing 0,
+    HoursNegative,
+    Floor Interface Temperature,  !- c
+    ValueWhenMaximumOrMinimum,  !- c
+    Thing 1,
+    HoursPositive;
+
+! comment WindowMaterial:Gap
+  WindowMaterial:Gap,
+    Thing 2,
+    1.0;
+
+  TABLE:TWOINDEPENDENTVARIABLES,
+    Thing 2,
+    BiQuadratic,
+    LagrangeInterpolationLinearExtrapolation,
+    ,  !- c
+    0.147,
+    0.620,  !- c
+    1.834,
+    100000,  !- c
+    1.488,
+    Distance,
+    Temperature,  !- c
+    Dimensionless,
+    ,
+    1.0e+05,
+    160.3862,
+    100000,
+    1.0,
+    1.0,
+    12.,  !- c
+    autosize,
+    0.75,
+    0.209;
+
+  Table:TwoIndependentVariables,
+    Thing 5,
+    BiQuadratic,  !- c
+    EvaluateCurveToLimits,
+    1.0,
+    1.0e+05,
+    ,
+    0.006,
+    -26.8713,
+    1.0e+05,
+    Dimensionless,
+    DIMENSIONLESS,
+    Dimensionless,
+    813.0527,
+    463.2496,
+    ,
+    1,
+    ,  !- c
+    188.9128,
+    ,  !- c
+    607.4728,
+    1.5E-3,
+    12.,
+    1.0e+05,
+    1.0e+05,
+    10,
+    ,
+    -1,
+    ,
+    71.2603,  !- c
+    814.6385,
+    ,  !- c
+    943.2124;
+
+! comment Table:TwoIndependentVariables
+  TABLE:TWOINDEPENDENTVARIABLES,
+    Thing 1,
+    QuadraticLinear,  !- c
+    LagrangeInterpolationLinearExtrapolation,
+    10,
+    0;
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 0,  !- c
+    Thing 4,
+    Thing 2,
+    Thing 3,
+    Thing 1;
+
+  AirTerminal:SingleDuct:ParallelPIU:Reheat,
+    AirTerminal:SingleDuct:Pa 0,
+    Name 1,
+    1.0,  !- c
+    1.0,
+    0.990,
+    12.,
+    ,
+    AIRTERMINAL:SINGLEDUCT:SERIESPIU:REHEAT,
+    Thing 4,
+    ,
+    Thing 2,
+    Electric Storage Charge State,
+    Coil:Heating:Water,
+    Thing 2,
+    0.127,
+    1,
+    Name 16,
+    9;  !- c
+
+! comment Schedule:Week:Compact
+  Schedule:Week:Compact,
+    Thing 3,
+    Name 1,  !- c
+    Thing 5;
+
+  ZoneHVAC:UnitHeater,
+    ZoneHVAC:UnitHeater 0,
+    Name 1,
+    Name 2,  !- c
+    Zone Coupled Surface Heat Flux,
+    Name 4,
+    ZoneHVAC:WindowAirConditioner,  !- c
+    0.435,
+    Coil:Heating:Water,  !- c
+    ,
+    ,
+    Name 10;  !- c
+
+! comment Output:Meter
+  Output:Meter,
+    Thing 2,
+    ;
+
+  Output:Meter,
+    Output:Meter 1,
+    Hourly;
+
+  Output:Meter,
+    Output:Meter 2;
+
+  OutputControl:IlluminanceMap:Style,
+    Comma;
+
+  Output:Meter:MeterFileOnly,
+    Thing 3,
+    Annual;
+
+  EnvironmentalImpactFactors,
+    0.244,
+    272.1357,
+    ,
+    165.0876,  !- c
+    2,
+    0.2727;
+
+  EnvironmentalImpactFactors,
+    7,
+    1.974,  !- c
+    0.25,
+    1.0,
+    1.0,
+    1.0;
+
+  EnvironmentalImpactFactors,
+    47.8162;
+
+! comment AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat
+  AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat,
+    AirTerminal:SingleDuct:VA 0,
+    Name 1,
+    Name 2,  !- c
+    Name 3,  !- c
+    ,
+    182.7374,
+    rvi,
+    COIL:HEATING:GAS,  !- c
+    Thing 5,
+    3,
+    706.7132,
+    Site:GroundTemperature:Undisturbed:Xing;
+
+  EnergyManagementSystem:Actuator,
+    EnergyManagementSystem:Ac 0,
+    OUTDOOR AIR DRYBLUB TEMPERATURE,  !- c
+    Thing 4,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE;
+
+! comment EnergyManagementSystem:Actuator
+  EnergyManagementSystem:Actuator,
+    EnergyManagementSystem:Ac 1,
+    Name 1,  !- c
+    ,
+    Thing 1;
+
+  Curve:Quadratic,
+    Thing 0,
+    1.0,
+    ,
+    5;
+
+  ExternalInterface:FunctionalMockupUnitImport:To:Variable,
+    ExternalInterface:Functio 0,
+    FaultModel:TemperatureSensorOffset:OutdoorAir,
+    ,
+    ,
+    1;
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:TO:VARIABLE,
+    Thing 1,
+    Name 1,  !- c
+    Thing 4,
+    Electric Storage Charge State,
+    ;
+
+! comment ExternalInterface:FunctionalMockupUnitImport:To:Variable
+  ExternalInterface:FunctionalMockupUnitImport:To:Variable,
+    Thing 0,
+    Thing 2,
+    Name 2,  !- c
+    Name 3,
+    1.0;
+
+! comment ZoneControl:Thermostat:StagedDualSetpoint
+  ZoneControl:Thermostat:StagedDualSetpoint,
+    ZoneControl:Thermostat:St 0,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- c
+    3,
+    ,
+    0,  !- c
+    .5,  !- c
+    424.8322,
+    6,
+    8,
+    12.,  !- c
+    Boiler:Steam,
+    1.1;
+
+  Chiller:ConstantCOP,
+    Chiller:ConstantCOP 0,  !- c
+    531.1762,
+    12.,
+    1.5E-3,
+    ,
+    copy ",  !- c
+    Name 6,
+    CoolingTower:VariableSpeed:Merkel,
+    Thing 3,
+    WATERCOOLED,
+    NotModulated,
+    1;  !- c
+
+  Chiller:ConstantCOP,
+    Chiller:ConstantCOP 1,
+    1.0,  !- c
+    ,
+    0.398,  !- c
+    1.0,
+    Thing 5,
+    .rviold",
+    AIRTERMINAL:SINGLEDUCT:CONSTANTVOLUME:FOURPIPEINDUCTION,
+    old variable name,
+    EvaporativelyCooled,
+    ,
+    1.300,
+    7,
+    11,
+    RoomAir:Node:AirflowNetwork:InternalGains;  !- c
+
+! comment Chiller:ConstantCOP
+  Chiller:ConstantCOP,
+    Chiller:ConstantCOP 2;
+
+! comment UnitarySystemPerformance:Multispeed
+  UnitarySystemPerformance:Multispeed,
+    Thing 5,
+    0.75,
+    792.5719,
+    ,  !- c
+    autosize;
+
+  WindowMaterial:Screen:EquivalentLayer,
+    Thing 3,
+    0,
+    1.0,
+    1.0,
+    1.0,
+    9,
+    0.158,  !- c
+    1.0,
+    505.7503,  !- c
+    1.0,  !- c
+    5;  !- c
+
+! comment WindowMaterial:Screen:EquivalentLayer
+  WINDOWMATERIAL:SCREEN:EQUIVALENTLAYER,
+    Thing 0,
+    0.0,
+    1.0e+05,
+    3,
+    3;
+
+  WindowMaterial:Screen:EquivalentLayer,
+    Thing 5,
+    1.0,
+    2,
+    0.354,
+    2,  !- c
+    1.0e+05,
+    2;
+
+  Output:Meter:Cumulative,
+    Thing 0,
+    RunPeriod;  !- c
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 0,
+    MONTHLY;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 2;
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 0,
+    timestep;
+
+! comment RoomAirModelType
+  RoomAirModelType,
+    RoomAirModelType 0,
+    Thing 3,
+    ,
+    Direct;  !- c
+
+! comment RoomAirModelType
+  RoomAirModelType,
+    Thing 2,
+    ZoneHVAC:LowTemperatureRadiant:Electric,
+    AirflowNetwork,
+    Indirect;
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,
+    " has the following caution ",
+    Thing 5;
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 1,
+    Zone Coupled Surface Temperature,
+    Thing 1;
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    EnergyManagementSystem:Se 2,
+    Thing 4,
+    Electric Storage Charge State;  !- c
+
+  Output:Variable,abc,Floor Interface Temperature,RunPeriod;
+  Output:Variable,abc,Wall Interface Heat Flux,RunPeriod;
+  Output:Variable,,Zone Coupled Surface Temperature [W],hourly;
+  Output:Variable,,Zone Coupled Surface Heat Flux [W],hourly;
+  Output:Variable,abc,Availability Manager Optimum Start Hours Before Occupancy,timestep;
+  Output:Variable,abc,Electric Storage Charge State [W],timestep;
+  Output:Variable,Thing 1,Floor Interface Heat Flux [W],hourly;
+  Output:Variable,,Electric Storage Charge State,timestep;
+  Output:Variable,abc,old variable name [W],hourly;
+  Output:Variable,Thing 1,Wall Interface Temperature,RunPeriod;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

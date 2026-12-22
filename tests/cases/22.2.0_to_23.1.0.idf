@@ -1,0 +1,648 @@
+! fuzz 23-1-0 1
+  Version,22.2;
+  CURVE:RECTANGULARHYPERBOLA2,
+    Thing 4;
+
+  RoomAirSettings:UnderFloorAirDistributionExterior,
+    RoomAirSettings:UnderFloo 0,
+    0.75,
+    0,
+    3,
+    1.0,
+    1.2,  !- c
+    886.8460,  !- c
+    ,
+    VariableArea,
+    4,
+    420.2064,
+    autosize;
+
+  RoomAirSettings:UnderFloorAirDistributionExterior,
+    RoomAirSettings:UnderFloo 1,
+    1.0,
+    ,
+    1.0,
+    0,
+    ,
+    1.0,
+    ,
+    Swirl,
+    1.848,
+    0.625,
+    1.0e+05,
+    1;  !- c
+
+  RoomAirSettings:UnderFloorAirDistributionExterior,
+    RoomAirSettings:UnderFloo 2,
+    autosize,
+    11,
+    322.8123;  !- c
+
+  EnergyManagementSystem:Sensor,
+    Thing 0,
+    DemandManagerAssignmentList,
+    METER:CUSTOMDECREMENT;
+
+  GROUNDHEATEXCHANGER:SLINKY,
+    Thing 5,  !- c
+    ,
+    Name 2,
+    ,
+    11,
+    9,
+    9,
+    10,
+    1,
+    531.2013,
+    1.026,
+    1.559,
+    Vertical,
+    917.5171,  !- c
+    1,
+    1,
+    0,  !- c
+    1,
+    994.8239,
+    Name 19,  !- c
+    Thing 1,
+    1.0e+05;  !- c
+
+  GroundHeatExchanger:Slinky,
+    GroundHeatExchanger:Slink 1,
+    ,  !- c
+    Thing 2,
+    4,
+    -76.9812,
+    1.481,
+    0.930,
+    575.2435,  !- c
+    100000,
+    1,
+    2,
+    12.,  !- c
+    Horizontal,  !- c
+    217.3019,
+    1.0,
+    186.5382,
+    755.3090,
+    3,
+    1.0,
+    Site:GroundTemperature:Undisturbed:KusudaAchenbach,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE;  !- c
+
+  GroundHeatExchanger:Slinky,
+    GroundHeatExchanger:Slink 2;
+
+  GroundHeatTransfer:Basement:AutoGrid,
+    1.0,
+    264.6882,
+    100.6486,
+    0.267,
+    ,
+    1.400;
+
+  GroundHeatTransfer:Basement:AutoGrid,
+    266.0813,
+    .5,
+    ,
+    5;
+
+  SetpointManager:MultiZone:MinimumHumidity:Average,
+    SetpointManager:MultiZone 0,
+    Thing 0,
+    ,
+    819.8287,
+    ;
+
+  SURFACEPROPERTY:HEATBALANCESOURCETERM,
+    SurfaceProperty:HeatBalan 0,  !- c
+    ,
+    Thing 0;
+
+  HeatBalanceSettings:ConductionFiniteDifference,
+    CrankNicholsonSecondOrder,
+    1.0;  !- c
+
+  OutputControl:Table:Style,
+    HTML,
+    None;
+
+! comment OutputControl:Table:Style
+  OutputControl:Table:Style,
+    XML;
+
+  OutputControl:Table:Style,
+    XML,
+    JtoMJ;
+
+  HVACTEMPLATE:SYSTEM:VRF,
+    HVACTemplate:System:VRF 0,
+    SetpointManager:FollowOutdoorAirTemperature,
+    11,
+    7,
+    5,
+    0.704,
+    0.394,
+    1.412,  !- c
+    3.4,
+    -20.0,
+    16.0,
+    1.0,
+    UTILITYCOST:TARIFF,
+    MasterThermostatPriority,
+    Forkeq,
+    No,
+    132.5500,  !- c
+    0.436,  !- c
+    357.1139,
+    1.403,
+    ,  !- c
+    ,
+    5.0,
+    Resistive,
+    Timed,
+    0.431,
+    684.0349,
+    10,
+    WaterCooled,
+    0.356,  !- c
+    9,
+    3,
+    0.0,
+    7,
+    ,
+    ,
+    fueloilno1,
+    1,
+    45;
+
+! comment MaterialProperty:PhaseChangeHysteresis
+  MaterialProperty:PhaseChangeHysteresis,
+    Thing 2,
+    2;  !- c
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 2,
+    Name 1;
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 0,
+    Thing 3,
+    ZoneContaminantSourceAndSink:Generic:CutoffModel,
+    ,  !- c
+    Thing 0;
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    ExternalInterface:Functio 1,
+    Thing 0,  !- c
+    Name 2,  !- c
+    Name 3,
+    Thing 5;
+
+  OUTPUT:METER:CUMULATIVE,
+    Output:Meter:Cumulative 0;
+
+  MATERIALPROPERTY:HEATANDMOISTURETRANSFER:SUCTION,
+    Thing 4;  !- c
+
+  MaterialProperty:HeatAndMoistureTransfer:Suction,
+    Thing 2,
+    ,
+    543.4236,
+    1.870,  !- c
+    1.0e+05,
+    ,  !- c
+    1.954,
+    1.0,
+    974.1699,
+    ,
+    3,
+    794.8175,
+    1.381;
+
+  MaterialProperty:HeatAndMoistureTransfer:Suction,
+    Thing 2,
+    ,
+    -1,
+    ,
+    ,
+    1.0e+05,
+    .5,
+    5,
+    2,
+    ,
+    1.499,
+    1.0,  !- c
+    ,
+    8,
+    1.471,
+    291.6306,
+    ,
+    519.8925,
+    5,
+    1.955,
+    1.719,
+    386.4375,
+    1,
+    6,
+    12,
+    1.0,
+    12.;
+
+  Pipe:Underground,
+    Pipe:Underground 0;
+
+  PIPE:UNDERGROUND,
+    Pipe:Underground 1,
+    Curve:Functional:PressureDrop,  !- c
+    ;  !- c
+
+! comment Pipe:Underground
+  Pipe:Underground,
+    Pipe:Underground 2;
+
+  CoilSystem:Cooling:DX:HeatExchangerAssisted,
+    Thing 4,
+    HeatExchanger:AirToAir:FlatPlate,
+    Thing 1,
+    Coil:Cooling:DX:VariableSpeed,  !- c
+    Warning;  !- c
+
+! comment CoilSystem:Cooling:DX:HeatExchangerAssisted
+  CoilSystem:Cooling:DX:HeatExchangerAssisted,
+    CoilSystem:Cooling:DX:Hea 1,
+    Name 1,
+    Thing 4,  !- c
+    Coil:Cooling:DX,  !- c
+    Coil:Heating:DX:SingleSpeed;  !- c
+
+  HVACTemplate:System:UnitaryHeatPump:AirToAir,
+    Thing 4,  !- c
+    Thing 5,
+    ,
+    autosize,
+    754.1903,
+    autosize,
+    ,  !- c
+    BLOWTHROUGH,
+    1,
+    ,
+    0.9,
+    1.897,
+    SingleSpeedDX,
+    Sizing:Parameters,
+    12.8,  !- c
+    ,
+    3;
+
+  HVACTEMPLATE:SYSTEM:UNITARYHEATPUMP:AIRTOAIR,
+    HVACTemplate:System:Unita 1,
+    .rvi,
+    //TRIM(ArgIDFExtension)//,  !- c
+    0.199,  !- c
+    1.0,
+    1.0e+05,  !- c
+    GlazedDoor,  !- c
+    DrawThrough,
+    1.387,
+    0.061,  !- c
+    0.9,
+    1.926,
+    SingleSpeedDX,
+    Thing 0,
+    110.7687,
+    1.0,
+    1.5E-3,
+    0,
+    singlespeeddxheatpump,
+    ,
+    50.0,
+    3,
+    1.0,  !- c
+    1.0,
+    0,
+    ,
+    OnDemand,
+    1.0,
+    gas,  !- c
+    ,
+    ,
+    21.0,  !- c
+    0,
+    ,
+    -57.8484,
+    7,
+    DEMANDMANAGERASSIGNMENTLIST,
+    ElectronicEnthalpy,
+    LOCKOUTWITHHEATING,  !- c
+    1,
+    650.0026,
+    0,
+    0.399,
+    Thing 1,
+    Thing 0,
+    stayoff,
+    Thing 3,
+    Sensible,
+    0.70,
+    ,
+    ElectricSteam,
+    ,
+    0.331,
+    100000,
+    Thing 1,
+    30.0,  !- c
+    No,
+    ,
+    500,  !- c
+    215.3732,
+    7;
+
+! comment Site:GroundTemperature:BuildingSurface
+  Site:GroundTemperature:BuildingSurface,
+    0.202;
+
+  Site:GroundTemperature:BuildingSurface,
+    538.3963,
+    18,
+    11,  !- c
+    -22.1066,  !- c
+    1.0,
+    1,  !- c
+    18,  !- c
+    0.011,
+    18,
+    0.444,
+    ,  !- c
+    18;
+
+  Site:GroundTemperature:BuildingSurface,
+    498.3897,
+    1.0,
+    173.2923,
+    1.948;  !- c
+
+! comment Curve:Functional:PressureDrop
+  Curve:Functional:PressureDrop,
+    Curve:Functional:Pressure 0,
+    10,
+    3,
+    ,
+    1.368;  !- c
+
+  ZONEHVAC:TERMINALUNIT:VARIABLEREFRIGERANTFLOW,
+    Thing 3,
+    VERSION,
+    ZoneProperty:UserViewFactors:BySurfaceName,
+    Schedule:Week:Compact,
+    0.281,
+    1.376,
+    0,
+    5,
+    1.5E-3,
+    6,
+    ,  !- c
+    Schedule:Compact,
+    ,
+    Fan:OnOff,
+    Thing 1,  !- c
+    OutdoorAir:Mixer,
+    Thing 1,
+    Coil:Cooling:DX:VariableRefrigerantFlow:FluidTemperatureControl,
+    ,
+    Coil:Heating:DX:VariableRefrigerantFlow,
+    Thing 2,
+    0,
+    1.0,
+    0.75,
+    Name 24,  !- c
+    Thing 2,
+    Coil:Heating:Water,  !- c
+    DEMANDMANAGERASSIGNMENTLIST;
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    ZoneHVAC:TerminalUnit:Var 1,
+    Thing 3,
+    ZoneAirContaminantBalance,
+    .rvinew,  !- c
+    781.7821,
+    -1,
+    -8.2299,
+    1.5E-3,
+    4,
+    -22.3030,
+    1.0,
+    ZoneAirHeatBalanceAlgorithm,
+    BlowThrough,
+    Fan:ConstantVolume,
+    Thing 3,
+    OutdoorAir:Mixer,
+    ,
+    Name 17,
+    Thing 1,
+    coil:heating:dx:variablerefrigerantflow,
+    Thing 4,
+    -1,
+    1.392,  !- c
+    1.0,
+    Name 24,  !- c
+    HeatBalanceAlgorithm,
+    ,
+    Name 27,
+    100000,
+    435.0836,
+    Name 30;
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    ZoneHVAC:TerminalUnit:Var 2,
+    SetpointManager:Warmest,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    DemandManagerAssignmentList,
+    1.0,
+    .5,
+    1.0,
+    12,
+    .5,  !- c
+    1.0,  !- c
+    670.6374,
+    DaylightingDevice:Shelf,
+    DrawThrough,
+    Fan:OnOff,
+    ,
+    ,
+    OUTPUT:TABLE:TIMEBINS,
+    Coil:Cooling:DX:VariableRefrigerantFlow,
+    Thing 0,  !- c
+    Coil:Heating:DX:VariableRefrigerantFlow:FluidTemperatureControl,
+    Output:VariableDictionary;
+
+  ZoneHVAC:IdealLoadsAirSystem,
+    Thing 3,
+    Thing 5,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Thing 0,
+    Coil:Cooling:WaterToAirHeatPump:EquationFit,
+    50,  !- c
+    4,
+    0.0156,
+    534.2604,
+    NoLimit,
+    1.800,
+    ,
+    ,  !- c
+    11,  !- c
+    974.2960,  !- c
+    Name 15,
+    ,
+    none,
+    1.0,
+    Humidistat,
+    ,
+    Thing 2,
+    OccupancySchedule,
+    ,
+    ,
+    1.0,  !- c
+    1.5E-3;
+
+  ZoneHVAC:IdealLoadsAirSystem,
+    Thing 2,
+    Thing 0,  !- c
+    Name 2,
+    Thing 0,
+    Name 4,
+    693.8329,  !- c
+    13,
+    757.0686,
+    .5,
+    LimitCapacity,
+    1.0,
+    ,
+    NoLimit,
+    1.5E-3,
+    1.0,
+    ,
+    Curve:DoubleExponentialDecay,
+    ,
+    3,
+    ConstantSupplyHumidityRatio,
+    ,
+    Thing 3,  !- c
+    None,
+    ,
+    SENSIBLE,
+    0.70,
+    919.5719,
+    ;
+
+! comment ZoneHVAC:CoolingPanel:RadiantConvective:Water
+  ZoneHVAC:CoolingPanel:RadiantConvective:Water,
+    ZoneHVAC:CoolingPanel:Rad 0,
+    AirTerminal:SingleDuct:ConstantVolume:Reheat,
+    Thing 4,
+    Name 3,
+    0.062,
+    1.0,
+    312.2657,  !- c
+    CoolingDesignCapacity,  !- c
+    ,
+    ,
+    1.5E-3,
+    1.0,
+    OutdoorDryBulbTemperature,
+    0.5,
+    Thing 3,
+    SIMPLEOFF,
+    ,
+    ,  !- c
+    -1,
+    Thing 3,
+    2,
+    Table:IndependentVariableList,
+    659.7738,
+    Name 23,
+    ;
+
+  ExternalInterface:Schedule,
+    Thing 0,
+    Name 1,
+    1.0;
+
+  ExternalInterface:Schedule,
+    ExternalInterface:Schedul 1,
+    Curve:RectangularHyperbola1,
+    0.261;
+
+  ExternalInterface:Schedule,
+    Thing 5,
+    Thing 5,
+    1;
+
+  ElectricLoadCenter:Distribution,
+    Thing 1,
+    AirLoopHVAC:SupplyPlenum,
+    TrackElectrical,
+    0.326,
+    Thing 0,
+    ,
+    DirectCurrentWithInverterACStorage,  !- c
+    File is already at latest version.  No new diff file made.,
+    Thing 3,
+    Thing 5,  !- c
+    TRACKMETERDEMANDSTOREEXCESSONSITE,
+    Thing 4,
+    LifeCycleCost:NonrecurringCost,
+    0,  !- c
+    ,  !- c
+    -1,
+    Thing 3,
+    1.0,  !- c
+    ,
+    0.478,
+    Thing 1;  !- c
+
+  ElectricLoadCenter:Distribution,
+    ElectricLoadCenter:Distri 1,
+    HVACTemplate:Thermostat,
+    Name 2,
+    ,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    OUTPUT:METER:CUMULATIVE,
+    ,
+    Name 7,
+    Thing 3,
+    Name 9;
+
+  DEMANDMANAGERASSIGNMENTLIST,
+    DemandManagerAssignmentLi 0;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

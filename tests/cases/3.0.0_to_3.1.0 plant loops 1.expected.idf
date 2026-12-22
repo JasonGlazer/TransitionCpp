@@ -1,0 +1,558 @@
+! connection component, name=Conn, primary side=PRIIN, secondary side=SECIN
+! primary side branch=PRI CONN BRANCH
+! secondary side branch=SEC CONN BRANCH
+! primary side branch list=PRI DEM BL
+! secondary side branch list=SEC SUP BL
+! secondary plant loop (from supply side=Secondary
+! secondary set point manager=Sec Set List
+! primary plant loop (from demand side=Primary
+! primary plant loop, demand branch list=Pri Dem BL
+! primary plant loop, branch=Pri Dem In
+! primary plant loop, branch component=PIPE:ADIABATIC:PDpump
+! primary plant loop, branch=Pri Conn Branch
+! primary plant loop, branch component=PLANTLOOPCONNECTION:CONTROLLED:Conn
+! secondary plant loop, supply branch list=Sec Sup BL
+! secondary plant loop, branch=Sec Sup In
+! secondary plant loop, branch component=PIPE:ADIABATIC:SSpump
+! secondary plant loop, branch component=PIPE:ADIABATIC:SSpipe
+! secondary plant loop, branch=Sec Sup Out
+! secondary plant loop, branch component=PIPE:ADIABATIC:SSout
+! secondary plant loop, branch=Sec Sup Out
+! secondary plant loop, branch component=PIPE:ADIABATIC:SSout
+! secondary plant loop, supply connector list=Sec Sup CL
+! secondary plant loop, supply connector list item=CONNECTOR:SPLITTER:Sec Sup Sp
+! secondary plant loop, supply connector list item=CONNECTOR:MIXER:Sec Sup Mx
+! primary plant loop, demand connector list=Pri Dem CL
+! primary plant loop, demand connector list item=CONNECTOR:SPLITTER:Pri Dem Sp
+! primary plant loop, demand connector list item=CONNECTOR:MIXER:Pri Dem Mx
+! secondary plant loop, op scheme=Sec Op
+! replacing setpoint node on primary loop with reference SETPOINTMANAGER:OUTDOORAIRRESET:SPM 3 1
+! replacing setpoint node on primary loop with reference SETPOINTMANAGER:MIXEDAIR:SPM 6 1
+! replacing setpoint node on primary loop with reference SETPOINTMANAGER:WARMEST:SPM 5 0
+! replacing setpoint node on primary loop with reference SETPOINTMANAGER:COLDEST:SPM 5 1
+! replacing setpoint node on primary loop with reference SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MAXIMUM:SPM 4 1
+! replacing setpoint node on primary loop with reference SETPOINTMANAGER:OUTDOORAIRPRETREAT:SPM 7 0
+! found node to be deleted on System Availability Manager, AVAILABILITYMANAGER:DIFFERENTIALTHERMOSTAT:AM DIFFERENTIAL THERMOSTAT
+Output:PreprocessorMessage,Conversion 3.0 => 3.1, Severe,
+AVAILABILITYMANAGER:DIFFERENTIALTHERMOSTAT,
+AM DIFFERENTIAL THERMOSTAT,
+contains a reference to a primary/secondary plant loop node that will be removed,
+due to transition of Connection Component:Plant Loop:Controlled,
+CONN.,
+This will not transition automatically.  Please contact EnergyPlus Support.;
+! found node to be deleted on System Availability Manager, AVAILABILITYMANAGER:HIGHTEMPERATURETURNOFF:AM HIGH TEMPERATURE TURN OFF
+Output:PreprocessorMessage,Conversion 3.0 => 3.1, Severe,
+AVAILABILITYMANAGER:HIGHTEMPERATURETURNOFF,
+AM HIGH TEMPERATURE TURN OFF,
+contains a reference to a primary/secondary plant loop node that will be removed,
+due to transition of Connection Component:Plant Loop:Controlled,
+CONN.,
+This will not transition automatically.  Please contact EnergyPlus Support.;
+! found node to be deleted on System Availability Manager, AVAILABILITYMANAGER:HIGHTEMPERATURETURNON:AM HIGH TEMPERATURE TURN ON
+Output:PreprocessorMessage,Conversion 3.0 => 3.1, Severe,
+AVAILABILITYMANAGER:HIGHTEMPERATURETURNON,
+AM HIGH TEMPERATURE TURN ON,
+contains a reference to a primary/secondary plant loop node that will be removed,
+due to transition of Connection Component:Plant Loop:Controlled,
+CONN.,
+This will not transition automatically.  Please contact EnergyPlus Support.;
+! found node to be deleted on System Availability Manager, AVAILABILITYMANAGER:LOWTEMPERATURETURNOFF:AM LOW TEMPERATURE TURN OFF
+Output:PreprocessorMessage,Conversion 3.0 => 3.1, Severe,
+AVAILABILITYMANAGER:LOWTEMPERATURETURNOFF,
+AM LOW TEMPERATURE TURN OFF,
+contains a reference to a primary/secondary plant loop node that will be removed,
+due to transition of Connection Component:Plant Loop:Controlled,
+CONN.,
+This will not transition automatically.  Please contact EnergyPlus Support.;
+! found node to be deleted on System Availability Manager, AVAILABILITYMANAGER:LOWTEMPERATURETURNON:AM LOW TEMPERATURE TURN ON
+Output:PreprocessorMessage,Conversion 3.0 => 3.1, Severe,
+AVAILABILITYMANAGER:LOWTEMPERATURETURNON,
+AM LOW TEMPERATURE TURN ON,
+contains a reference to a primary/secondary plant loop node that will be removed,
+due to transition of Connection Component:Plant Loop:Controlled,
+CONN.,
+This will not transition automatically.  Please contact EnergyPlus Support.;
+! Deleting: PLANTLOOPCONNECTION:CONTROLLED:Conn
+! Deleting: BRANCH:Pri Conn Branch
+! Deleting: BRANCH:Sec Conn Branch
+! Deleting: BRANCH:Pri Dem In
+! Deleting: BRANCH:Sec Sup In
+! Deleting: BRANCH:Sec Sup Out
+! Deleting: PIPE:ADIABATIC:SSpipe
+! Deleting: PIPE:ADIABATIC:SSout
+! Deleting: PIPE:ADIABATIC:PDpump
+! Deleting: PIPE:ADIABATIC:SSpump
+! Deleting: BRANCHLIST:Pri Dem BL
+! Deleting: BRANCHLIST:Sec Sup BL
+! Deleting: CONNECTORLIST:Sec Sup CL
+! Deleting: CONNECTOR:SPLITTER:Sec Sup Sp
+! Deleting: CONNECTOR:MIXER:Sec Sup Mx
+! Deleting: CONNECTORLIST:Pri Dem CL
+! Deleting: CONNECTOR:SPLITTER:Pri Dem Sp
+! Deleting: CONNECTOR:MIXER:Pri Dem Mx
+! Deleting: PLANTLOOP:Secondary
+! Deleting: PLANTEQUIPMENTOPERATIONSCHEMES:Sec Op
+! Deleting: PLANTEQUIPMENTOPERATION:HEATINGLOAD:Sec Ctl
+! Deleting: PLANTEQUIPMENTLIST:Sec EL
+  Version,3.1;
+
+  BRANCH,
+    Pri Sup In,              !- Name
+    0,                       !- Maximum Flow Rate {m3/s}
+    PUMP:CONSTANTSPEED,      !- Component 1 Object Type
+    PSpump,                  !- Component 1 Name
+    PS0,                     !- Component 1 Inlet Node Name
+    PS1,                     !- Component 1 Outlet Node Name
+    Active;                  !- Component 1 Branch Control Type
+
+  BRANCH,
+    Pri Sup Boil,            !- Name
+    0,                       !- Maximum Flow Rate {m3/s}
+    BOILER:HOTWATER,         !- Component 1 Object Type
+    PBoil,                   !- Component 1 Name
+    PS1,                     !- Component 1 Inlet Node Name
+    PS2,                     !- Component 1 Outlet Node Name
+    Active;                  !- Component 1 Branch Control Type
+
+  BRANCH,
+    Sec Dem In,              !- Name
+    0,                       !- Maximum Flow Rate {m3/s}
+    PIPE:ADIABATIC,          !- Component 1 Object Type
+    SDin,                    !- Component 1 Name
+    SD0,                     !- Component 1 Inlet Node Name
+    SD1,                     !- Component 1 Outlet Node Name
+    Active;                  !- Component 1 Branch Control Type
+
+  BRANCH,
+    Sec Dem Out,             !- Name
+    0,                       !- Maximum Flow Rate {m3/s}
+    PIPE:ADIABATIC,          !- Component 1 Object Type
+    SDout,                   !- Component 1 Name
+    SD2,                     !- Component 1 Inlet Node Name
+    SD3,                     !- Component 1 Outlet Node Name
+    Active;                  !- Component 1 Branch Control Type
+
+  PUMP:CONSTANTSPEED,
+    PSpump,                  !- Name
+    PS0,                     !- Inlet Node Name
+    PS1,                     !- Outlet Node Name
+    1.0,                     !- Rated Flow Rate {m3/s}
+    179352,                  !- Rated Pump Head {Pa}
+    1.0,                     !- Rated Power Consumption {W}
+    0.9,                     !- Motor Efficiency
+    0.0,                     !- Fraction of Motor Inefficiencies to Fluid Stream
+    Continuous,              !- Pump Control Type
+    yy;                      !- Pump Flow Rate Schedule Name
+
+  PIPE:ADIABATIC,
+    SDin,                    !- Name
+    SD0,                     !- Inlet Node Name
+    SD1;                     !- Outlet Node Name
+
+  PIPE:ADIABATIC,
+    SDout,                   !- Name
+    SD2,                     !- Inlet Node Name
+    SD3;                     !- Outlet Node Name
+
+  BRANCHLIST,
+    Pri Sup BL,              !- Name
+    Pri Sup In,              !- Branch 1 Name
+    Pri Sup Boil;            !- Branch 2 Name
+
+  BRANCHLIST,
+    Sec Dem BL,              !- Name
+    Sec Dem In,              !- Branch 1 Name
+    Sec Dem Out;             !- Branch 2 Name
+
+  CONNECTORLIST,
+    Sec Dem CL,              !- Name
+    CONNECTOR:SPLITTER,      !- Connector 1 Object Type
+    Sec Dem Sp,              !- Connector 1 Name
+    CONNECTOR:MIXER,         !- Connector 2 Object Type
+    Sec Dem Mx;              !- Connector 2 Name
+
+  CONNECTOR:SPLITTER,
+    Sec Dem Sp,              !- Name
+    a,                       !- Inlet Branch Name
+    b;                       !- Outlet Branch 1 Name
+
+  CONNECTOR:MIXER,
+    Sec Dem Mx,              !- Name
+    a,                       !- Outlet Branch Name
+    b;                       !- Inlet Branch 1 Name
+
+  PLANTLOOP,
+    Primary,                 !- Name
+    Water,                   !- Fluid Type
+    Pri Op,                  !- Plant Equipment Operation Scheme Name
+    PriSet,                  !- Loop Temperature Setpoint Node Name
+    1.0,                     !- Maximum Loop Temperature {C}
+    1.0,                     !- Minimum Loop Temperature {C}
+    1.0,                     !- Maximum Loop Flow Rate {m3/s}
+    0.0,                     !- Minimum Loop Flow Rate {m3/s}
+    Autocalculate,           !- Plant Loop Volume {m3}
+    PS0,                     !- Plant Side Inlet Node Name
+    PS2,                     !- Plant Side Outlet Node Name
+    Pri Sup BL,              !- Plant Side Branch List Name
+    ,                        !- Plant Side Connector List Name
+    SD0,                     !- Demand Side Inlet Node Name
+    SD3,                     !- Demand Side Outlet Node Name
+    Sec Dem BL,              !- Demand Side Branch List Name
+    Sec Dem CL,              !- Demand Side Connector List Name
+    Sequential,              !- Load Distribution Scheme
+    yy,                      !- Availability Manager List Name
+    SingleSetpoint,          !- Plant Loop Demand Calculation Scheme
+    TwoWayCommonPipe;        !- Common Pipe Simulation
+
+  PLANTEQUIPMENTOPERATIONSCHEMES,
+    Pri Op,                  !- Name
+    PLANTEQUIPMENTOPERATION:HEATINGLOAD,  !- Control Scheme 1 Object Type
+    Pri Ctl,                 !- Control Scheme 1 Name
+    Always,                  !- Control Scheme 1 Schedule Name
+    PlantEquipmentOperation:CoolingLoad,  !- Control Scheme 2 Object Type
+    yy,                      !- Control Scheme 2 Name
+    yy,                      !- Control Scheme 2 Schedule Name
+    PlantEquipmentOperation:CoolingLoad,  !- Control Scheme 3 Object Type
+    yy,                      !- Control Scheme 3 Name
+    yy,                      !- Control Scheme 3 Schedule Name
+    PlantEquipmentOperation:CoolingLoad,  !- Control Scheme 4 Object Type
+    yy,                      !- Control Scheme 4 Name
+    yy,                      !- Control Scheme 4 Schedule Name
+    PlantEquipmentOperation:CoolingLoad,  !- Control Scheme 5 Object Type
+    yy,                      !- Control Scheme 5 Name
+    yy,                      !- Control Scheme 5 Schedule Name
+    PlantEquipmentOperation:CoolingLoad,  !- Control Scheme 6 Object Type
+    yy,                      !- Control Scheme 6 Name
+    yy,                      !- Control Scheme 6 Schedule Name
+    PlantEquipmentOperation:CoolingLoad,  !- Control Scheme 7 Object Type
+    yy,                      !- Control Scheme 7 Name
+    yy,                      !- Control Scheme 7 Schedule Name
+    PlantEquipmentOperation:CoolingLoad,  !- Control Scheme 8 Object Type
+    yy,                      !- Control Scheme 8 Name
+    yy;                      !- Control Scheme 8 Schedule Name
+
+  PLANTEQUIPMENTOPERATION:HEATINGLOAD,
+    Pri Ctl,                 !- Name
+    1.0,                     !- Load Range 1 Lower Limit {W}
+    1.0,                     !- Load Range 1 Upper Limit {W}
+    Pri EL;                  !- Priority Control 1 Equipment List Name
+
+  PLANTEQUIPMENTLIST,
+    Pri EL,                  !- Name
+    BOILER:HOTWATER,         !- Equipment 1 Object Type
+    PBoil,                   !- Equipment 1 Name
+    yy,                      !- Equipment 2 Object Type
+    yy,                      !- Equipment 2 Name
+    yy,                      !- Equipment 3 Object Type
+    yy,                      !- Equipment 3 Name
+    yy,                      !- Equipment 4 Object Type
+    yy,                      !- Equipment 4 Name
+    yy,                      !- Equipment 5 Object Type
+    yy,                      !- Equipment 5 Name
+    yy,                      !- Equipment 6 Object Type
+    yy,                      !- Equipment 6 Name
+    yy,                      !- Equipment 7 Object Type
+    yy,                      !- Equipment 7 Name
+    yy,                      !- Equipment 8 Object Type
+    yy,                      !- Equipment 8 Name
+    yy,                      !- Equipment 9 Object Type
+    yy,                      !- Equipment 9 Name
+    yy,                      !- Equipment 10 Object Type
+    yy;                      !- Equipment 10 Name
+
+  NODELIST,
+    Sec Set List,            !- Name
+    SecSet,                  !- Node 1 Name
+    yy,                      !- Node 2 Name
+    yy,                      !- Node 3 Name
+    yy,                      !- Node 4 Name
+    yy,                      !- Node 5 Name
+    yy,                      !- Node 6 Name
+    yy,                      !- Node 7 Name
+    yy,                      !- Node 8 Name
+    yy,                      !- Node 9 Name
+    yy,                      !- Node 10 Name
+    yy,                      !- Node 11 Name
+    yy,                      !- Node 12 Name
+    yy,                      !- Node 13 Name
+    yy,                      !- Node 14 Name
+    yy,                      !- Node 15 Name
+    yy,                      !- Node 16 Name
+    yy,                      !- Node 17 Name
+    yy,                      !- Node 18 Name
+    yy,                      !- Node 19 Name
+    yy,                      !- Node 20 Name
+    yy,                      !- Node 21 Name
+    yy,                      !- Node 22 Name
+    yy,                      !- Node 23 Name
+    yy,                      !- Node 24 Name
+    yy;                      !- Node 25 Name
+
+  SETPOINTMANAGER:SCHEDULED,
+    SPM 4 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Schedule Name
+    other;                   !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SCHEDULED,
+    SPM 4 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Schedule Name
+    other;                   !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,
+    SPM 5 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- High Setpoint Schedule Name
+    zz,                      !- Low Setpoint Schedule Name
+    SecSet;                  !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,
+    SPM 5 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- High Setpoint Schedule Name
+    zz,                      !- Low Setpoint Schedule Name
+    other;                   !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:OUTDOORAIRRESET,
+    SPM 3 0,                 !- Name
+    zz,                      !- Control Variable
+    1.0,                     !- Setpoint at Outdoor Low Temperature {C}
+    1.0,                     !- Outdoor Low Temperature {C}
+    1.0,                     !- Setpoint at Outdoor High Temperature {C}
+    1.0,                     !- Outdoor High Temperature {C}
+    PriSet,                  !- Setpoint Node or NodeList Name
+    zz,                      !- Schedule Name
+    1.0,                     !- Setpoint at Outdoor Low Temperature 2 {C}
+    1.0,                     !- Outdoor Low Temperature 2 {C}
+    1.0,                     !- Setpoint at Outdoor High Temperature 2 {C}
+    1.0;                     !- Outdoor High Temperature 2 {C}
+
+  SETPOINTMANAGER:OUTDOORAIRRESET,
+    SPM 3 1,                 !- Name
+    zz,                      !- Control Variable
+    1.0,                     !- Setpoint at Outdoor Low Temperature {C}
+    1.0,                     !- Outdoor Low Temperature {C}
+    1.0,                     !- Setpoint at Outdoor High Temperature {C}
+    1.0,                     !- Outdoor High Temperature {C}
+    SD0,                     !- Setpoint Node or NodeList Name
+    zz,                      !- Schedule Name
+    1.0,                     !- Setpoint at Outdoor Low Temperature 2 {C}
+    1.0,                     !- Outdoor Low Temperature 2 {C}
+    1.0,                     !- Setpoint at Outdoor High Temperature 2 {C}
+    1.0;                     !- Outdoor High Temperature 2 {C}
+
+  SETPOINTMANAGER:SINGLEZONE:REHEAT,
+    SPM 6 0,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Supply Air Temperature {C}
+    99,                      !- Maximum Supply Air Temperature {C}
+    zz,                      !- Control Zone Name
+    zz,                      !- Zone Node Name
+    zz,                      !- Zone Inlet Node Name
+    SecSet;                  !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SINGLEZONE:REHEAT,
+    SPM 6 1,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Supply Air Temperature {C}
+    99,                      !- Maximum Supply Air Temperature {C}
+    zz,                      !- Control Zone Name
+    zz,                      !- Zone Node Name
+    zz,                      !- Zone Inlet Node Name
+    PriSet;                  !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SINGLEZONE:HEATING,
+    SPM 6 0,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Supply Air Temperature {C}
+    99,                      !- Maximum Supply Air Temperature {C}
+    zz,                      !- Control Zone Name
+    zz,                      !- Zone Node Name
+    zz,                      !- Zone Inlet Node Name
+    SecSet;                  !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SINGLEZONE:HEATING,
+    SPM 6 1,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Supply Air Temperature {C}
+    99,                      !- Maximum Supply Air Temperature {C}
+    zz,                      !- Control Zone Name
+    zz,                      !- Zone Node Name
+    zz,                      !- Zone Inlet Node Name
+    SecSet;                  !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SINGLEZONE:COOLING,
+    SPM 6 0,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Supply Air Temperature {C}
+    99,                      !- Maximum Supply Air Temperature {C}
+    zz,                      !- Control Zone Name
+    zz,                      !- Zone Node Name
+    zz,                      !- Zone Inlet Node Name
+    SecSet;                  !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SINGLEZONE:COOLING,
+    SPM 6 1,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Supply Air Temperature {C}
+    99,                      !- Maximum Supply Air Temperature {C}
+    zz,                      !- Control Zone Name
+    zz,                      !- Zone Node Name
+    zz,                      !- Zone Inlet Node Name
+    SecSet;                  !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:MIXEDAIR,
+    SPM 6 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Reference Setpoint Node Name
+    zz,                      !- Fan Inlet Node Name
+    zz,                      !- Fan Outlet Node Name
+    other;                   !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:MIXEDAIR,
+    SPM 6 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Reference Setpoint Node Name
+    zz,                      !- Fan Inlet Node Name
+    zz,                      !- Fan Outlet Node Name
+    SD0;                     !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MINIMUM,
+    SPM 5 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Schedule Name
+    zz,                      !- Setpoint Node or NodeList Name
+    other;                   !- Control Zone Air Node Name
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MINIMUM,
+    SPM 5 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Schedule Name
+    zz,                      !- Setpoint Node or NodeList Name
+    SecSet;                  !- Control Zone Air Node Name
+
+  SETPOINTMANAGER:WARMEST,
+    SPM 5 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- HVAC Air Loop Name
+    12.,                     !- Minimum Setpoint Temperature {C}
+    18.,                     !- Maximum Setpoint Temperature {C}
+    zz,                      !- Strategy
+    SD0;                     !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:WARMEST,
+    SPM 5 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- HVAC Air Loop Name
+    12.,                     !- Minimum Setpoint Temperature {C}
+    18.,                     !- Maximum Setpoint Temperature {C}
+    zz,                      !- Strategy
+    other;                   !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:COLDEST,
+    SPM 5 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- HVAC Air Loop Name
+    20.,                     !- Minimum Setpoint Temperature {C}
+    50.,                     !- Maximum Setpoint Temperature {C}
+    zz,                      !- Strategy
+    other;                   !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:COLDEST,
+    SPM 5 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- HVAC Air Loop Name
+    20.,                     !- Minimum Setpoint Temperature {C}
+    50.,                     !- Maximum Setpoint Temperature {C}
+    zz,                      !- Strategy
+    SD0;                     !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MAXIMUM,
+    SPM 4 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Schedule Name
+    PriSet,                  !- Setpoint Node or NodeList Name
+    zz;                      !- Control Zone Air Node Name
+
+  SETPOINTMANAGER:SINGLEZONE:HUMIDITY:MAXIMUM,
+    SPM 4 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- Schedule Name
+    SD0,                     !- Setpoint Node or NodeList Name
+    zz;                      !- Control Zone Air Node Name
+
+  SETPOINTMANAGER:OUTDOORAIRPRETREAT,
+    SPM 7 0,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Setpoint Temperature {C}
+    99,                      !- Maximum Setpoint Temperature {C}
+    0.00001,                 !- Minimum Setpoint Humidity Ratio {kg/kg}
+    1.0,                     !- Maximum Setpoint Humidity Ratio {kg/kg}
+    zz,                      !- Reference Setpoint Node Name
+    zz,                      !- Mixed Air Stream Node Name
+    zz,                      !- Outdoor Air Stream Node Name
+    zz,                      !- Return Air Stream Node Name
+    SD0;                     !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:OUTDOORAIRPRETREAT,
+    SPM 7 1,                 !- Name
+    zz,                      !- Control Variable
+    -99,                     !- Minimum Setpoint Temperature {C}
+    99,                      !- Maximum Setpoint Temperature {C}
+    0.00001,                 !- Minimum Setpoint Humidity Ratio {kg/kg}
+    1.0,                     !- Maximum Setpoint Humidity Ratio {kg/kg}
+    zz,                      !- Reference Setpoint Node Name
+    zz,                      !- Mixed Air Stream Node Name
+    zz,                      !- Outdoor Air Stream Node Name
+    zz,                      !- Return Air Stream Node Name
+    other;                   !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:WARMESTTEMPERATUREFLOW,
+    SPM 5 0,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- HVAC Air Loop Name
+    12.,                     !- Minimum Setpoint Temperature {C}
+    18.,                     !- Maximum Setpoint Temperature {C}
+    zz,                      !- Strategy
+    PriSet,                  !- Setpoint Node or NodeList Name
+    1.;                      !- Minimum Turndown {dimensionless}
+
+  SETPOINTMANAGER:WARMESTTEMPERATUREFLOW,
+    SPM 5 1,                 !- Name
+    zz,                      !- Control Variable
+    zz,                      !- HVAC Air Loop Name
+    12.,                     !- Minimum Setpoint Temperature {C}
+    18.,                     !- Maximum Setpoint Temperature {C}
+    zz,                      !- Strategy
+    SecSet,                  !- Setpoint Node or NodeList Name
+    1.;                      !- Minimum Turndown {dimensionless}
+
+  AVAILABILITYMANAGER:DIFFERENTIALTHERMOSTAT,
+    AM DIFFERENTIAL THERMOSTAT,  !- Name
+    PD9,                     !- Hot Node Name
+    QQ,                      !- Cold Node Name
+    1.0,                     !- Temperature Difference On Limit {deltaC}
+    1.0;                     !- Temperature Difference Off Limit {deltaC}
+
+  AVAILABILITYMANAGER:HIGHTEMPERATURETURNOFF,
+    AM HIGH TEMPERATURE TURN OFF,  !- Name
+    SS0,                     !- Sensor Node Name
+    1.0;                     !- Temperature {C}
+
+  AVAILABILITYMANAGER:HIGHTEMPERATURETURNON,
+    AM HIGH TEMPERATURE TURN ON,  !- Name
+    SS4,                     !- Sensor Node Name
+    1.0;                     !- Temperature {C}
+
+  AVAILABILITYMANAGER:LOWTEMPERATURETURNOFF,
+    AM LOW TEMPERATURE TURN OFF,  !- Name
+    PD0,                     !- Sensor Node Name
+    1.0,                     !- Temperature {C}
+    SS0;                     !- Applicability Schedule Name
+
+  AVAILABILITYMANAGER:LOWTEMPERATURETURNON,
+    AM LOW TEMPERATURE TURN ON,  !- Name
+    PD0,                     !- Sensor Node Name
+    1.0;                     !- Temperature {C}
+

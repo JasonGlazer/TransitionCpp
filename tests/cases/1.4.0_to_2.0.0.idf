@@ -1,0 +1,682 @@
+! fuzz 2-0-0 1
+  Version,1.4;
+! comment SOLAR COLLECTOR PARAMETERS:FLAT PLATE
+  SOLAR COLLECTOR PARAMETERS:FLAT PLATE,
+    SOLAR COLLECTOR PARAMETER 0;
+
+  SOLAR COLLECTOR PARAMETERS:FLAT PLATE,
+    SOLAR COLLECTOR PARAMETER 1,
+    1.0e+05,
+    WATER,
+    100000,
+    OUTLET,
+    1,
+    4,
+    0.719;
+
+  COMPACT HVAC:ZONE:UNITARY,
+    Thing 2,
+    None,
+    Name 2,
+    autosize,
+    flow/person,
+    1.0,
+    Name 6,  !- c
+    ;  !- c
+
+  COMPACT HVAC:PLANT:TOWER,
+    COMPACT HVAC:PLANT:TOWER 0,
+    ,
+    autosize,
+    456.0930;
+
+  COMPACT HVAC:PLANT:TOWER,
+    Thing 1,
+    Two Speed,
+    .5,
+    973.3937,
+    1.0e+05,
+    498.9111,
+    100000,
+    Thing 5;  !- c
+
+  COMPACT HVAC:PLANT:TOWER,
+    Thing 0,  !- c
+    Two Speed,
+    12.,
+    -13.1398,
+    1.0e+05,  !- c
+    ,
+    519.8856,
+    ;
+
+! comment CHILLER:COMBUSTION TURBINE
+  CHILLER:COMBUSTION TURBINE,
+    Thing 3,  !- c
+    WATER COOLED,
+    0.359,
+    ,
+    Thing 4,
+    .mviold,
+    Economics:Component Cost:Adjustments,
+    .rvinew" ",  !- c
+    1.5E-3,
+    927.6030,
+    ,
+    0.935,  !- c
+    978.7424,
+    947.0442,
+    1.5E-3,
+    1.0,
+    1.0,
+    0.799,
+    330.6303,
+    ,
+    1.0,
+    0,
+    7,
+    ,  !- c
+    1.0;
+
+  COMPRESSOR RACK:REFRIGERATED CASE,
+    Thing 2,
+    zone,
+    1.326,  !- c
+    Name 3,
+    250.0,
+    Name 5,
+    ,
+    DELETE,
+    Thing 2,  !- c
+    Thing 5,
+    Name 10,  !- c
+    Thing 0;
+
+  CoilPerformance:DX:CoolingBypassFactorEmpirical,
+    CoilPerformance:DX:Coolin 0,  !- c
+    1.0,
+    1.0,
+    610.9938,
+    8,
+    1.378,
+    Name 6,
+    ,
+    UNITARYSYSTEM:HEATPUMP:WATERTOAIR,
+    blow through,  !- c
+    Name 10,  !- c
+    ContFanCycComp,
+    869.6077,
+    0,
+    12.,  !- c
+    452.7320,
+    EVAP COOLED,  !- c
+    ,
+    9,
+    0.0;
+
+  COILPERFORMANCE:DX:COOLINGBYPASSFACTOREMPIRICAL,
+    CoilPerformance:DX:Coolin 1,  !- c
+    ,
+    3,
+    1.625,  !- c
+    1,  !- c
+    292.7386,
+    Name 6,
+    ,
+    Thing 2,  !- c
+    COMPRESSOR RACK:REFRIGERATED CASE,
+    Name 10,
+    Name 11,
+    1.0,
+    ,  !- c
+    9,
+    0.0,  !- c
+    EVAP COOLED,  !- c
+    100000,
+    362.8577,
+    0.287;  !- c
+
+  CoilPerformance:DX:CoolingBypassFactorEmpirical,
+    CoilPerformance:DX:Coolin 2,
+    1.0,
+    0,
+    ,
+    1.5E-3,
+    1.0,
+    copy ",
+    rvi;
+
+  REPORT VARIABLE,
+    Thing 4,
+    Name 1,
+    timestep,
+    ;
+
+  CHILLER:SPARK:ECHILLER,
+    Thing 4,
+    AIR COOLED,  !- c
+    FURNACE:BLOWTHRU:HEATCOOL,
+    ,
+    Domestic Hot Water Consumption Rate,
+    Thing 3,
+    REFRIGERANT 114,  !- c
+    ,
+    1.5E-3,
+    0,
+    .5,  !- c
+    1.0,
+    0.791,
+    0.75,
+    214.1063;
+
+! comment DOMESTIC HOT WATER
+  DOMESTIC HOT WATER,
+    DOMESTIC HOT WATER 0;
+
+! comment BUILDING
+  BUILDING,
+    Thing 2,
+    0.0,  !- c
+    Ocean,  !- c
+    1.0,
+    .4,
+    FULLINTERIORANDEXTERIORWITHREFLECTIONS,
+    0.123;
+
+  FURNACE:BLOWTHRU:HEATCOOL,
+    FURNACE:BLOWTHRU:HEATCOOL 0,
+    System Node Humidity Ratio Max,
+    Thing 2,
+    DUAL DUCT:VAV,
+    CycFanCycCoil,
+    12.,
+    1.0,
+    1.794,
+    ,
+    -1,
+    FAN:SIMPLE:ONOFF,
+    Name 11,
+    Thing 5,
+    COIL:ELECTRIC:HEATING,
+    Thing 4,
+    Thing 0,
+    -34.4540,
+    COIL:DX:CoolingHeatExchangerAssisted,
+    System Node Humidity Ratio Max,
+    ,
+    1.0,
+    no,
+    COIL:GAS:HEATING,
+    Thing 3,  !- c
+    Name 24;  !- c
+
+! comment UNITARYSYSTEM:BLOWTHRU:HEATONLY
+  UNITARYSYSTEM:BLOWTHRU:HEATONLY,
+    UNITARYSYSTEM:BLOWTHRU:HE 0,
+    BOILER:SPARK:SBOILER,
+    Thing 4,
+    Thing 3,
+    CycFanCycCoil,
+    -1,
+    1.0,  !- c
+    ,
+    Name 8,
+    582.5963,
+    Name 10,
+    Name 11,
+    Thing 4,
+    COIL:ELECTRIC:HEATING,  !- c
+    Name 14,  !- c
+    7;
+
+! comment WindowShadingControl
+  WindowShadingControl,
+    WindowShadingControl 0,
+    Name 1,
+    Thing 3,
+    OutsideAirTemp,  !- c
+    Thing 4,
+    3,  !- c
+    Yes,  !- c
+    Yes,
+    Name 8,  !- c
+    FixedSlatAngle,  !- c
+    REPORT CUMULATIVE METER,
+    1.0;
+
+  WindowShadingControl,
+    WindowShadingControl 1,
+    BETWEENGLASSBLIND,
+    Name 2,  !- c
+    meetdaylightilluminancesetpoint,
+    REPORT VARIABLE,
+    1.0,
+    Yes,
+    ,
+    Thing 4,
+    ,
+    Name 10;
+
+! comment CHILLER:DIRECT FIRED ABSORPTION
+  CHILLER:DIRECT FIRED ABSORPTION,
+    CHILLER:DIRECT FIRED ABSO 0,
+    1.0,
+    0.993,
+    1.0,
+    1.0,
+    392.7016,  !- c
+    556.0238,
+    Thing 0;
+
+! comment COIL:DX:CoolingHeatExchangerAssisted
+  COIL:DX:COOLINGHEATEXCHANGERASSISTED,
+    COIL:DX:CoolingHeatExchan 0,
+    Economics:Qualify,
+    ,  !- c
+    ,  !- c
+    System Node Humidity Ratio Min,
+    coil:dx:coolingbypassfactorempirical,
+    Thing 2,  !- c
+    Thing 4,
+    UNITARYSYSTEM:HEATONLY;  !- c
+
+  COIL:DX:CoolingHeatExchangerAssisted,
+    Thing 1,
+    CURVE:BICUBIC,
+    Name 2,
+    Heat Exchanger:Air to Air:Flat Plate,
+    Thing 4,
+    COIL:DX:CoolingBypassFactorEmpirical,
+    Thing 0,
+    ,
+    Thing 3;  !- c
+
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    Thing 2;
+
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    SET POINT MANAGER:SINGLE  1,
+    TEMP,  !- c
+    0,
+    1.278,
+    ,
+    Name 5,
+    Thing 4,
+    Name 7;
+
+  PLANT LOAD PROFILE,
+    Thing 1,
+    Name 1,
+    CONTFANCYCCOIL,
+    ,
+    0.75,
+    Furnace:HeatOnly;
+
+  PLANT LOAD PROFILE,
+    Thing 3,  !- c
+    Domestic Hot Water Mass Flow Rate,
+    Thing 2,
+    REPORT:TABLE:MONTHLY,
+    906.4555,
+    OUTSIDE AIR NODE;
+
+! comment PLANT LOAD PROFILE
+  PLANT LOAD PROFILE,
+    PLANT LOAD PROFILE 2;
+
+  UNITARYSYSTEM:BLOWTHRU:HEATCOOL,
+    UNITARYSYSTEM:BLOWTHRU:HE 0,
+    Name 1,
+    Thing 3,  !- c
+    Name 3,
+    ContFanCycCoil,
+    3,
+    80,
+    0,
+    CoolReheat,
+    4,  !- c
+    FAN:SIMPLE:ONOFF,
+    WindowShadingControl,
+    Thing 1,
+    COIL:GAS:HEATING,
+    UNITARYSYSTEM:HEATCOOL,
+    OUTSIDE AIR NODE,
+    0.302,
+    COIL:DX:CoolingHeatExchangerAssisted,
+    ,
+    ,
+    1.0,
+    Yes,
+    COIL:GAS:HEATING,
+    Name 23,  !- c
+    Thing 0;  !- c
+
+  UNITARYSYSTEM:BLOWTHRU:HEATCOOL,
+    UNITARYSYSTEM:BLOWTHRU:HE 1,
+    REPORT:TABLE:TIMEBINS,
+    ,
+    ExteriorShade,
+    contfancyccoil,
+    autosize,  !- c
+    ,
+    ,
+    System Node Humidity Ratio Max,
+    0.261,  !- c
+    Name 10,  !- c
+    Name 11,
+    Thing 3,
+    COIL:GAS:HEATING,
+    System Node Humidity Ratio Min,
+    Thing 3,  !- c
+    0.001,  !- c
+    ,
+    Name 18,  !- c
+    Name 19,
+    31.0173,
+    No;
+
+  BOILER:SPARK:SBOILER,
+    BOILER:SPARK:SBOILER 0,
+    fueloil#2,
+    1,
+    7,  !- c
+    8,
+    0.713,
+    8,
+    0.551,  !- c
+    ,
+    -1,
+    -1,
+    11,
+    " is not in the "new" IDD.,
+    Thing 5,
+    ,  !- c
+    ConstantFlow,
+    838.0662;
+
+  CHILLER:CONST COP,
+    Thing 4,
+    3,
+    0.367,
+    ,
+    1.760,  !- c
+    Name 5,
+    SCHEDULETYPE,
+    UNIT VENTILATOR,  !- c
+    Thing 4,  !- c
+    WATER COOLED,
+    constantflow;
+
+  FURNACE:BLOWTHRU:HEATONLY,
+    FURNACE:BLOWTHRU:HEATONLY 0,
+    SCHEDULE:COMPACT,
+    Invalid,
+    ,
+    Name 4,
+    1.0e+05,
+    ,
+    0.488,
+    REPORT METER,
+    1.0,
+    ,
+    Thing 3,
+    Thing 5,
+    ,
+    Domestic Hot Water Consumption,
+    6;
+
+  Report Meter,
+    Thing 2,
+    hourly;
+
+! comment COIL:DX:CoolingBypassFactorEmpirical
+  COIL:DX:CoolingBypassFactorEmpirical,
+    COIL:DX:CoolingBypassFact 0,
+    ,
+    -6.9489,
+    1.134,
+    10,
+    3,
+    old variable name,
+    Name 7,
+    CYCFANCYCCOIL,
+    CHILLER:DIRECT FIRED ABSORPTION,  !- c
+    Thing 4,
+    Name 11,
+    ,
+    CycFanCycComp,
+    1.0,
+    0.0,  !- c
+    861.4809,  !- c
+    9;
+
+! comment COIL:DX:MultiSpeed:CoolingEmpirical
+  COIL:DX:MULTISPEED:COOLINGEMPIRICAL,
+    Thing 2,
+    Thing 5,
+    5,
+    1.0,
+    ,
+    1.427,  !- c
+    Thing 5,
+    ,
+    ,
+    Domestic Hot Water Heating Energy,  !- c
+    Economics:Charge:Simple,
+    Name 11,
+    ,
+    CYCFANCYCCOMP,
+    ,
+    1.0,
+    1.817,
+    358.9157,
+    Thing 5,  !- c
+    Thing 3,
+    evap cooled,
+    -1,
+    1.0,
+    1.0,
+    0.078,
+    0,
+    1.0e+05,
+    Name 27,
+    Name 28;
+
+  COIL:DX:MultiSpeed:CoolingEmpirical,
+    COIL:DX:MultiSpeed:Coolin 1,
+    old variable name,
+    1,
+    4,
+    ,
+    1.0,
+    ExteriorShade,
+    Thing 4,  !- c
+    OnIfHighOutsideAirTemp,
+    DaylightIlluminance,
+    Domestic Hot Water Mass Flow Rate,
+    Thing 2,  !- c
+    Thing 5,
+    ContFanCycComp,
+    990.0323,  !- c
+    ,
+    1.0,
+    0.428,
+    System Node Humidity Ratio Max,
+    Name 19,
+    AIR COOLED,
+    5,
+    1.998,
+    8,
+    1.604,
+    1.512;
+
+! comment COIL:DX:MultiSpeed:CoolingEmpirical
+  COIL:DX:MultiSpeed:CoolingEmpirical,
+    Thing 4,
+    Name 1,
+    1.600,
+    ,  !- c
+    189.6495,
+    685.3078,
+    ,  !- c
+    Thing 4,
+    Thing 4,  !- c
+    Name 9,
+    Name 10,
+    System Node Humidity Ratio Max,  !- c
+    Thing 0,
+    Name 13,
+    -1,
+    207.7105,
+    3,
+    2,  !- c
+    GENERATOR:FC:AIR SUPPLY,
+    SET POINT MANAGER:SCHEDULED,
+    AIR COOLED,  !- c
+    247.8550,
+    1.772,  !- c
+    2,  !- c
+    0.9,
+    -34.9046,
+    1.0,
+    ,
+    Water Use Connections;
+
+  HEAT EXCHANGER:AIR TO AIR:GENERIC,
+    HEAT EXCHANGER:AIR TO AIR 0,
+    Thing 0,  !- c
+    -1,
+    3,
+    6,
+    0.0,
+    ,  !- c
+    0.0,  !- c
+    1.0,  !- c
+    3,
+    ,
+    Thing 0,
+    OnIfHighZoneCooling,
+    Thing 4,
+    ,  !- c
+    157.1561,
+    Yes,
+    Rotary,  !- c
+    Exhaust only,
+    ,  !- c
+    0.075,
+    100000;
+
+  HEAT EXCHANGER:AIR TO AIR:GENERIC,
+    Thing 1,
+    WATER COOLED,
+    0,
+    6,
+    ,
+    ,
+    3,  !- c
+    3,
+    1.391,
+    1.0,  !- c
+    12,  !- c
+    Thing 3,
+    Name 12,
+    GENERATOR:FC:EXHAUST GAS TO WATER HEAT EXCHANGER,
+    DesignDay,
+    ,
+    no,
+    Plate,
+    Exhaust only,
+    1.760,
+    1.409,
+    653.9709;
+
+  ZONE EXHAUST FAN,
+    ZONE EXHAUST FAN 0,
+    Thing 2;
+
+  ZONE EXHAUST FAN,
+    ZONE EXHAUST FAN 1,
+    Domestic Hot Water Consumption,
+    1.0,
+    1.0,
+    1.5E-3,
+    Name 5,
+    Thing 3,
+    OutsideAirTemp;  !- c
+
+  ZONE EXHAUST FAN,
+    Thing 4,
+    Name 1,
+    7;
+
+  Report:Table:Monthly,
+    Report:Table:Monthly 0,
+    2,
+    System Node Humidity Ratio Min,
+    ,  !- c
+    old variable name,
+    MinimumDuringHoursShown,
+    Name 6,
+    ,
+    Name 8,
+    SumOrAverageDuringHoursShown,  !- c
+    Name 10,
+    MINIMUMDURINGHOURSSHOWN,
+    Thing 1,
+    HoursPositive,
+    Name 14,
+    HoursNonPositive,
+    ,
+    ,
+    Thing 3,  !- c
+    SUMORAVERAGE,
+    Thing 4,
+    ValueWhenMaxMin,
+    ,
+    Name 23,
+    Thing 2,
+    Name 25,
+    Thing 1,
+    HoursNonZero,
+    CONTROLLER:SIMPLE,
+    SumOrAverage,
+    Name 30,  !- c
+    Name 31,
+    Name 32,
+    SumOrAverage,
+    GENERATOR:FC:WATER SUPPLY,  !- c
+    MinimumDuringHoursShown,
+    Name 36,
+    HoursNonNegative,
+    Thing 5,
+    HoursNonPositive,
+    ,
+    SUMORAVERAGEDURINGHOURSSHOWN,  !- c
+    Thing 5,
+    ,
+    ,
+    SUMORAVERAGE,
+    ,
+    HoursZero,
+    Thing 2,
+    HoursNonPositive,  !- c
+    Name 50,
+    MaximumDuringHoursShown;
+
+  Report Variable,Thing 1,Domestic Hot Water Consumption Rate,RunPeriod;
+  Report Variable,*,Domestic Hot Water Heating Energy,RunPeriod;
+  Report Variable,,System Node Humidity Ratio Min [W],hourly;
+  Report Variable,,Domestic Hot Water Mass Flow Rate,RunPeriod;
+  Report Variable,*,Domestic Hot Water Heating Rate,RunPeriod;
+  Report Variable,Thing 1,System Node Humidity Ratio Max,RunPeriod;
+  Report Variable,*,Domestic Hot Water Consumption,hourly;
+  Report Variable,abc,old variable name,timestep;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

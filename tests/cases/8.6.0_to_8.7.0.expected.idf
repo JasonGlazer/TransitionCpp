@@ -1,0 +1,578 @@
+! fuzz 8-7-0 1
+
+  Version,8.7;
+
+  Output:Meter:Cumulative,Thing 0;
+
+  EnergyManagementSystem:Sensor,
+    Thing 4,                 !- Name
+    old variable name,       !- Output:Variable or Output:Meter Index Key Name
+    rvi;                     !- Output:Variable or Output:Meter Name
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    EnergyManagementSystem:Se 1,  !- Name
+    Name 1,                  !- Output:Variable or Output:Meter Index Key Name
+    Name 2;                  !- Output:Variable or Output:Meter Name
+
+  Wall:Adiabatic,
+    Wall:Adiabatic 0,        !- Name
+    old variable name,       !- Construction Name
+    AIRFLOWNETWORK:SIMULATIONCONTROL,  !- Zone Name
+    ,                        !- Azimuth Angle {deg}
+    0.0,                     !- Tilt Angle {deg}
+    1.0,                     !- Starting X Coordinate {m}
+    0.130,                   !- Starting Y Coordinate {m}
+    1,                       !- Starting Z Coordinate {m}
+    1.0e+05,                 !- Length {m}
+    100000;                  !- Height {m}
+
+! comment Output:Table:TimeBins
+
+  OUTPUT:TABLE:TIMEBINS,
+    Output:Table:TimeBins 0, !- Key Value
+    Thing 0,                 !- Variable Name
+    635.6905,                !- Interval Start
+    420.9115,                !- Interval Size
+    100000;                  !- Interval Count
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1, !- Key Value
+    Thing 5,                 !- Variable Name
+    1.5E-3,                  !- Interval Start
+    1.0e+05,                 !- Interval Size
+    ,                        !- Interval Count
+    Thing 5,                 !- Schedule Name
+    Power;                   !- Variable Type
+
+  Output:Table:TimeBins,
+    Thing 0,                 !- Key Value
+    OUTPUT:METER:CUMULATIVE, !- Variable Name
+    1.859,                   !- Interval Start
+    1.861,                   !- Interval Size
+    3;                       !- Interval Count
+
+  ExternalInterface:FunctionalMockupUnitExport:To:Schedule,
+    Thing 4,                 !- Schedule Name
+    Name 1,                  !- Schedule Type Limits Names
+    Thing 4,                 !- FMU Variable Name
+    ;                        !- Initial Value
+
+! comment ExternalInterface:FunctionalMockupUnitExport:To:Schedule
+
+  ExternalInterface:FunctionalMockupUnitExport:To:Schedule,
+    ExternalInterface:Functio 1,  !- Schedule Name
+    Coil:Heating:Water,      !- Schedule Type Limits Names
+    Thing 0,                 !- FMU Variable Name
+    100000;                  !- Initial Value
+
+  ExternalInterface:FunctionalMockupUnitExport:To:Schedule,
+    ExternalInterface:Functio 2,  !- Schedule Name
+    Thing 4,                 !- Schedule Type Limits Names
+    ,                        !- FMU Variable Name
+    332.9722;                !- Initial Value
+
+  HeatPump:WaterToWater:EquationFit:Heating,
+    HeatPump:WaterToWater:Equ 0,  !- Name
+    ,                        !- Source Side Inlet Node Name
+    Thing 0,                 !- Source Side Outlet Node Name
+    Thing 5,                 !- Load Side Inlet Node Name
+    AIRFLOWNETWORK:DISTRIBUTION:COMPONENT:DUCT,  !- Load Side Outlet Node Name
+    1.5E-3,                  !- Reference Load Side Flow Rate {m3/s}
+    11,                      !- Reference Source Side Flow Rate {m3/s}
+    1.0,                     !- Reference Heating Capacity {W}
+    0.75,                    !- Reference Heating Power Consumption {W}
+    0.0,                     !- Heating Capacity Coefficient 1
+    1.0,                     !- Heating Capacity Coefficient 2
+    ,                        !- Heating Capacity Coefficient 3
+    -1,                      !- Heating Capacity Coefficient 4
+    3,                       !- Heating Capacity Coefficient 5
+    0.407,                   !- Heating Compressor Power Coefficient 1
+    1.0e+05,                 !- Heating Compressor Power Coefficient 2
+    ,                        !- Heating Compressor Power Coefficient 3
+    149.8847,                !- Heating Compressor Power Coefficient 4
+    100000;                  !- Heating Compressor Power Coefficient 5
+
+  SolarCollectorPerformance:FlatPlate,
+    SolarCollectorPerformance 0,  !- Name
+    ,                        !- Gross Area {m2}
+    Water,                   !- Test Fluid
+    274.2553,                !- Test Flow Rate {m3/s}
+    inlet,                   !- Test Correlation Type
+    0,                       !- Coefficient 1 of Efficiency Equation {dimensionless}
+    4,                       !- Coefficient 2 of Efficiency Equation {W/m2-K}
+    786.7008,                !- Coefficient 3 of Efficiency Equation {W/m2-K2}
+    0,                       !- Coefficient 2 of Incident Angle Modifier
+    1.0;                     !- Coefficient 3 of Incident Angle Modifier
+
+! comment SolarCollectorPerformance:FlatPlate
+
+  SolarCollectorPerformance:FlatPlate,
+    Thing 3,                 !- Name
+    10,                      !- Gross Area {m2}
+    Water,                   !- Test Fluid
+    11,                      !- Test Flow Rate {m3/s}
+    Average,                 !- Test Correlation Type
+    .5,                      !- Coefficient 1 of Efficiency Equation {dimensionless}
+    1.0e+05;                 !- Coefficient 2 of Efficiency Equation {W/m2-K}
+
+  ZoneCapacitanceMultiplier:ResearchSpecial,
+    Multiplier,              !- Name
+    ,                        !- Zone or ZoneList Name
+    100000,                  !- Temperature Capacity Multiplier
+    1.0,                     !- Humidity Capacity Multiplier
+    5,                       !- Carbon Dioxide Capacity Multiplier
+    .5;                      !- Generic Contaminant Capacity Multiplier
+
+  ZoneCapacitanceMultiplier:ResearchSpecial,
+    Multiplier,              !- Name
+    ,                        !- Zone or ZoneList Name
+    1.404,                   !- Temperature Capacity Multiplier
+    1.0e+05,                 !- Humidity Capacity Multiplier
+    1.359,                   !- Carbon Dioxide Capacity Multiplier
+    1;                       !- Generic Contaminant Capacity Multiplier
+
+  ZoneCapacitanceMultiplier:ResearchSpecial,
+    Multiplier,              !- Name
+    ,                        !- Zone or ZoneList Name
+    1.0,                     !- Temperature Capacity Multiplier
+    6,                       !- Humidity Capacity Multiplier
+    0.445,                   !- Carbon Dioxide Capacity Multiplier
+    0;                       !- Generic Contaminant Capacity Multiplier
+
+  HVACTEMPLATE:ZONE:UNITARY,
+    HVACTemplate:Zone:Unitary 0,  !- Zone Name
+    Name 1,                  !- Template Unitary System Name
+    GroundHeatExchanger:HorizontalTrench,  !- Template Thermostat Name
+    2,                       !- Supply Air Maximum Flow Rate {m3/s}
+    0.312,                   !- Zone Heating Sizing Factor
+    autosize,                !- Zone Cooling Sizing Factor
+    ,                        !- Outdoor Air Method
+    0.197,                   !- Outdoor Air Flow Rate per Person {m3/s}
+    0.0,                     !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    1.5E-3,                  !- Outdoor Air Flow Rate per Zone {m3/s}
+    Thing 0,                 !- Supply Plenum Name
+    Thing 2,                 !- Return Plenum Name
+    HotWater,                !- Baseboard Heating Type
+    ,                        !- Baseboard Heating Availability Schedule Name
+    0,                       !- Baseboard Heating Capacity {W}
+    supplyairtemperature,    !- Zone Cooling Design Supply Air Temperature Input Method
+    ,                        !- Zone Cooling Design Supply Air Temperature {C}
+    11.11,                   !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    SystemSupplyAirTemperature,  !- Zone Heating Design Supply Air Temperature Input Method
+    0.0,                     !- Zone Heating Design Supply Air Temperature {C}
+    287.7237,                !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    old variable name;       !- Design Specification Outdoor Air Object Name
+
+  Output:Table:Monthly,
+    Thing 0,                 !- Name
+    ,                        !- Digits After Decimal
+    ,                        !- Variable or Meter 1 Name
+    Name 3,                  !- Aggregation Type for Variable or Meter 1
+    old variable name,       !- Variable or Meter 2 Name
+    hoursnonpositive,        !- Aggregation Type for Variable or Meter 2
+    Name 6,                  !- Variable or Meter 3 Name
+    MaximumDuringHoursShown, !- Aggregation Type for Variable or Meter 3
+    Thing 2,                 !- Variable or Meter 4 Name
+    Name 9,                  !- Aggregation Type for Variable or Meter 4
+    ,                        !- Variable or Meter 5 Name
+    ,                        !- Aggregation Type for Variable or Meter 5
+    WaterHeater:HeatPump:WrappedCondenser,  !- Variable or Meter 6 Name
+    SumOrAverage,            !- Aggregation Type for Variable or Meter 6
+    //TRIM(ArgIDFExtension)//,  !- Variable or Meter 7 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 7
+    Warning,                 !- Variable or Meter 8 Name
+    HoursPositive,           !- Aggregation Type for Variable or Meter 8
+    Thing 1,                 !- Variable or Meter 9 Name
+    HoursNonNegative,        !- Aggregation Type for Variable or Meter 9
+    Output:VariableDictionary,  !- Variable or Meter 10 Name
+    Name 21,                 !- Aggregation Type for Variable or Meter 10
+    Thing 0,                 !- Variable or Meter 11 Name
+    MinimumDuringHoursShown, !- Aggregation Type for Variable or Meter 11
+    Thing 0,                 !- Variable or Meter 12 Name
+    MinimumDuringHoursShown, !- Aggregation Type for Variable or Meter 12
+    Name 26,                 !- Variable or Meter 13 Name
+    SumOrAverageDuringHoursShown,  !- Aggregation Type for Variable or Meter 13
+    OUTPUT:VARIABLE,         !- Variable or Meter 14 Name
+    MAXIMUM,                 !- Aggregation Type for Variable or Meter 14
+    GroundHeatTransfer:Basement:EquivSlab,  !- Variable or Meter 15 Name
+    HoursNonZero,            !- Aggregation Type for Variable or Meter 15
+    EnvironmentalImpactFactors,  !- Variable or Meter 16 Name
+    MaximumDuringHoursShown, !- Aggregation Type for Variable or Meter 16
+    Name 34,                 !- Variable or Meter 17 Name
+    HOURSNONPOSITIVE,        !- Aggregation Type for Variable or Meter 17
+    Name 36,                 !- Variable or Meter 18 Name
+    ValueWhenMaximumOrMinimum,  !- Aggregation Type for Variable or Meter 18
+    old variable name,       !- Variable or Meter 19 Name
+    minimumduringhoursshown, !- Aggregation Type for Variable or Meter 19
+    Thing 5,                 !- Variable or Meter 20 Name
+    MAXIMUM,                 !- Aggregation Type for Variable or Meter 20
+    ,                        !- Variable or Meter 21 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 21
+    ,                        !- Variable or Meter 22 Name
+    Name 45,                 !- Aggregation Type for Variable or Meter 22
+    Thing 1,                 !- Variable or Meter 23 Name
+    hoursnonnegative,        !- Aggregation Type for Variable or Meter 23
+    Thing 4,                 !- Variable or Meter 24 Name
+    hourszero,               !- Aggregation Type for Variable or Meter 24
+    old variable name,       !- Variable or Meter 25 Name
+    ValueWhenMaximumOrMinimum;  !- Aggregation Type for Variable or Meter 25
+
+  Table:MultiVariableLookup,
+    Thing 3,                 !- Name
+    LagrangeInterpolationLinearExtrapolation,  !- Interpolation Method
+    12,                      !- Number of Interpolation Points
+    Name 3,                  !- Curve Type
+    SingleLineIndependentVariableWithMatrix,  !- Table Data Format
+    Name 5,                  !- External File Name
+    Descending,              !- X1 Sort Order
+    Ascending,               !- X2 Sort Order
+    3,                       !- Normalization Reference
+    0.478,                   !- Minimum Value of X1
+    1.244,                   !- Maximum Value of X1
+    1.059,                   !- Minimum Value of X2
+    1.0,                     !- Maximum Value of X2
+    1,                       !- Minimum Value of X3
+    1.0e+05,                 !- Maximum Value of X3
+    1.0,                     !- Minimum Value of X4
+    307.5215,                !- Maximum Value of X4
+    651.7189,                !- Minimum Value of X5
+    249.6709,                !- Maximum Value of X5
+    ,                        !- Minimum Table Output
+    0.75,                    !- Maximum Table Output
+    MassFlow,                !- Input Unit Type for X1
+    Dimensionless,           !- Input Unit Type for X2
+    VolumetricFlow,          !- Input Unit Type for X3
+    Dimensionless,           !- Input Unit Type for X4
+    Dimensionless,           !- Input Unit Type for X5
+    Capacity,                !- Output Unit Type
+    ,                        !- Number of Independent Variables
+    3,                       !- Number of Values for Independent Variable X1
+    534.5942,                !- Field 1 Determined by the Number of Independent Variables
+    0.939,                   !- Field 2 Determined by the Number of Independent Variables
+    949.8832,                !- Field 3 Determined by the Number of Independent Variables
+    1.0e+05,                 !- <none>
+    .5,                      !- <none>
+    3,                       !- <none>
+    autosize,                !- <none>
+    3,                       !- <none>
+    autosize,                !- <none>
+    0,                       !- <none>
+    ,                        !- <none>
+    1.0,                     !- <none>
+    1,                       !- <none>
+    12.,                     !- <none>
+    0.176,                   !- <none>
+    ,                        !- <none>
+    1.0,                     !- <none>
+    0.876,                   !- <none>
+    8,                       !- <none>
+    1,                       !- <none>
+    .5,                      !- <none>
+    6,                       !- <none>
+    ,                        !- <none>
+    ,                        !- <none>
+    1.0,                     !- <none>
+    ,                        !- <none>
+    autosize,                !- <none>
+    3,                       !- <none>
+    407.4267,                !- <none>
+    247.7900,                !- <none>
+    1.0;                     !- <none>
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 0,  !- Output:Variable Index Key Name
+    AIRFLOWNETWORK:SIMULATIONCONTROL,  !- Output:Variable Name
+    Thing 1,                 !- FMU File Name
+    Name 3,                  !- FMU Instance Name
+    GroundHeatTransfer:Basement:ZFACE;  !- FMU Variable Name
+
+! comment WindowMaterial:Glazing:RefractionExtinctionMethod
+
+  WindowMaterial:Glazing:RefractionExtinctionMethod,
+    WindowMaterial:Glazing:Re 0,  !- Name
+    ,                        !- Thickness {m}
+    1.0,                     !- Solar Index of Refraction
+    220.5996,                !- Solar Extinction Coefficient {1/m}
+    323.3634,                !- Visible Index of Refraction
+    ,                        !- Visible Extinction Coefficient {1/m}
+    1.0,                     !- Infrared Transmittance at Normal Incidence
+    0.981,                   !- Infrared Hemispherical Emissivity
+    0.9,                     !- Conductivity {W/m-K}
+    ,                        !- Dirt Correction Factor for Solar and Visible Transmittance
+    No;                      !- Solar Diffusing
+
+  CoolingTower:VariableSpeed:Merkel,
+    CoolingTower:VariableSpee 0,  !- Name
+    Name 1,                  !- Water Inlet Node Name
+    Thing 3,                 !- Water Outlet Node Name
+    NominalCapacity,         !- Performance Input Method
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    0,                       !- Nominal Capacity {W}
+    882.7789,                !- Free Convection Nominal Capacity {W}
+    ,                        !- Free Convection Nominal Capacity Sizing Factor
+    1.0,                     !- Design Water Flow Rate {m3/s}
+    5.382E-8,                !- Design Water Flow Rate per Unit of Nominal Capacity {m3/s-W}
+    1.125,                   !- Design Air Flow Rate {m3/s}
+    3,                       !- Design Air Flow Rate Per Unit of Nominal Capacity {m3/s-W}
+    ,                        !- Minimum Air Flow Rate Ratio
+    12,                      !- Design Fan Power {W}
+    ,                        !- Design Fan Power Per Unit of Nominal Capacity {dimensionless}
+    Thing 5,                 !- Fan Power Modifier Function of Air Flow Rate Ratio Curve Name
+    0.75,                    !- Free Convection Regime Air Flow Rate {m3/s}
+    0.1,                     !- Free Convection Regime Air Flow Rate Sizing Factor
+    5,                       !- Design Air Flow Rate U-Factor Times Area Value {W/K}
+    1,                       !- Free Convection Regime U-Factor Times Area Value {W/K}
+    0.695,                   !- Free Convection U-Factor Times Area Value Sizing Factor
+    old variable name,       !- U-Factor Times Area Modifier Function of Air Flow Ratio Curve Name
+    ,                        !- U-Factor Times Area Modifier Function of Wetbulb Temperature Difference Curve Name
+    ,                        !- U-Factor Times Area Modifier Function of Water Flow Ratio Curve Name
+    ,                        !- Design Inlet Air Dry-Bulb Temperature {C}
+    ,                        !- Design Inlet Air Wet-Bulb Temperature {C}
+    ,                        !- Design Approach Temperature {deltaC}
+    ,                        !- Design Range Temperature {deltaC}
+    1.0,                     !- Basin Heater Capacity {W/K}
+    2.0,                     !- Basin Heater Setpoint Temperature {C}
+    ZoneCapacitanceMultiplier:ResearchSpecial,  !- Basin Heater Operating Schedule Name
+    ,                        !- Evaporation Loss Mode
+    0.2,                     !- Evaporation Loss Factor {percent/K}
+    0.008,                   !- Drift Loss Percent {percent}
+    scheduledrate;           !- Blowdown Calculation Mode
+
+  CoolingTower:VariableSpeed:Merkel,
+    Thing 3,                 !- Name
+    Output:DebuggingData,    !- Water Inlet Node Name
+    Name 2,                  !- Water Outlet Node Name
+    NominalCapacity,         !- Performance Input Method
+    10,                      !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    1.5E-3,                  !- Nominal Capacity {W}
+    2,                       !- Free Convection Nominal Capacity {W}
+    -39.3911,                !- Free Convection Nominal Capacity Sizing Factor
+    739.1235,                !- Design Water Flow Rate {m3/s}
+    1.697,                   !- Design Water Flow Rate per Unit of Nominal Capacity {m3/s-W}
+    ,                        !- Design Air Flow Rate {m3/s}
+    2.76316E-5,              !- Design Air Flow Rate Per Unit of Nominal Capacity {m3/s-W}
+    0.2,                     !- Minimum Air Flow Rate Ratio
+    4,                       !- Design Fan Power {W}
+    0.75,                    !- Design Fan Power Per Unit of Nominal Capacity {dimensionless}
+    old variable name,       !- Fan Power Modifier Function of Air Flow Rate Ratio Curve Name
+    1.0,                     !- Free Convection Regime Air Flow Rate {m3/s}
+    1.427,                   !- Free Convection Regime Air Flow Rate Sizing Factor
+    704.8351,                !- Design Air Flow Rate U-Factor Times Area Value {W/K}
+    0.0,                     !- Free Convection Regime U-Factor Times Area Value {W/K}
+    383.1913,                !- Free Convection U-Factor Times Area Value Sizing Factor
+    ,                        !- U-Factor Times Area Modifier Function of Air Flow Ratio Curve Name
+    ,                        !- U-Factor Times Area Modifier Function of Wetbulb Temperature Difference Curve Name
+    Output:VariableDictionary,  !- U-Factor Times Area Modifier Function of Water Flow Ratio Curve Name
+    ,                        !- Design Inlet Air Dry-Bulb Temperature {C}
+    ,                        !- Design Inlet Air Wet-Bulb Temperature {C}
+    ,                        !- Design Approach Temperature {deltaC}
+    ,                        !- Design Range Temperature {deltaC}
+    447.9774,                !- Basin Heater Capacity {W/K}
+    2.0;                     !- Basin Heater Setpoint Temperature {C}
+
+  Output:Meter,Output:Meter 0;
+
+  Output:Meter,Output:Meter 1,ANNUAL;
+
+! comment Output:Meter
+
+  Output:Meter,Thing 1;
+
+  AirLoopHVAC:UnitaryHeatPump:AirToAir,
+    Thing 1,                 !- Name
+    Name 1,                  !- Availability Schedule Name
+    Thing 4,                 !- Air Inlet Node Name
+    Thing 4,                 !- Air Outlet Node Name
+    0.027,                   !- Cooling Supply Air Flow Rate {m3/s}
+    0.099,                   !- Heating Supply Air Flow Rate {m3/s}
+    5,                       !- No Load Supply Air Flow Rate {m3/s}
+    Name 7,                  !- Controlling Zone or Thermostat Location
+    Name 8,                  !- Supply Air Fan Object Type
+    ThermostatSetpoint:ThermalComfort:Fanger:SingleHeatingOrCooling,  !- Supply Air Fan Name
+    Coil:Heating:DX:VariableSpeed,  !- Heating Coil Object Type
+    Thing 2,                 !- Heating Coil Name
+    coil:cooling:dx:variablespeed,  !- Cooling Coil Object Type
+    Thing 1,                 !- Cooling Coil Name
+    Name 14,                 !- Supplemental Heating Coil Object Type
+    Thing 3,                 !- Supplemental Heating Coil Name
+    1.0,                     !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    ,                        !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+    ,                        !- Fan Placement
+    old variable name,       !- Supply Air Fan Operating Mode Schedule Name
+    ;                        !- Dehumidification Control Type
+
+  AirLoopHVAC:UnitaryHeatPump:AirToAir,
+    AirLoopHVAC:UnitaryHeatPu 1,  !- Name
+    ... will be listed as comments on the new output file.,  !- Availability Schedule Name
+    Thing 1,                 !- Air Inlet Node Name
+    Thing 1,                 !- Air Outlet Node Name
+    ,                        !- Cooling Supply Air Flow Rate {m3/s}
+    1.206,                   !- Heating Supply Air Flow Rate {m3/s}
+    1,                       !- No Load Supply Air Flow Rate {m3/s}
+    Name 7,                  !- Controlling Zone or Thermostat Location
+    ,                        !- Supply Air Fan Object Type
+    Report Variable Dictionary,  !- Supply Air Fan Name
+    ,                        !- Heating Coil Object Type
+    old variable name,       !- Heating Coil Name
+    Name 12,                 !- Cooling Coil Object Type
+    Thing 2,                 !- Cooling Coil Name
+    ,                        !- Supplemental Heating Coil Object Type
+    Name 15,                 !- Supplemental Heating Coil Name
+    ,                        !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    2,                       !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+    DrawThrough;             !- Fan Placement
+
+! comment AirLoopHVAC:UnitaryHeatPump:AirToAir
+
+  AirLoopHVAC:UnitaryHeatPump:AirToAir,
+    Thing 3,                 !- Name
+    old variable name,       !- Availability Schedule Name
+    Generator:FuelSupply,    !- Air Inlet Node Name
+    ,                        !- Air Outlet Node Name
+    12.,                     !- Cooling Supply Air Flow Rate {m3/s}
+    0.903,                   !- Heating Supply Air Flow Rate {m3/s}
+    5,                       !- No Load Supply Air Flow Rate {m3/s}
+    old variable name,       !- Controlling Zone or Thermostat Location
+    Name 8,                  !- Supply Air Fan Object Type
+    Thing 4,                 !- Supply Air Fan Name
+    Coil:Heating:DX:VariableSpeed,  !- Heating Coil Object Type
+    Name 11,                 !- Heating Coil Name
+    coilsystem:integratedheatpump:airsource,  !- Cooling Coil Object Type
+    Thing 2,                 !- Cooling Coil Name
+    Coil:Heating:Steam,      !- Supplemental Heating Coil Object Type
+    old variable name,       !- Supplemental Heating Coil Name
+    11,                      !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    319.0147,                !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+    BlowThrough,             !- Fan Placement
+    COOLINGTOWER:VARIABLESPEED:MERKEL,  !- Supply Air Fan Operating Mode Schedule Name
+    coolreheat;              !- Dehumidification Control Type
+
+  Coil:Heating:Water,
+    Coil:Heating:Water 0,    !- Name
+    Thing 2,                 !- Availability Schedule Name
+    .5,                      !- U-Factor Times Area Value {W/K}
+    4,                       !- Maximum Water Flow Rate {m3/s}
+    mvi,                     !- Water Inlet Node Name
+    old variable name,       !- Water Outlet Node Name
+    Thing 5,                 !- Air Inlet Node Name
+    Thing 5,                 !- Air Outlet Node Name
+    UFactorTimesAreaAndDesignWaterFlowRate,  !- Performance Input Method
+    606.9062,                !- Rated Capacity {W}
+    1,                       !- Rated Inlet Water Temperature {C}
+    0,                       !- Rated Inlet Air Temperature {C}
+    10,                      !- Rated Outlet Water Temperature {C}
+    1.0,                     !- Rated Outlet Air Temperature {C}
+    497.1799;                !- Rated Ratio for Air and Water Convection
+
+  Coil:Heating:Water,
+    Coil:Heating:Water 1,    !- Name
+    old variable name,       !- Availability Schedule Name
+    1.0,                     !- U-Factor Times Area Value {W/K}
+    -1,                      !- Maximum Water Flow Rate {m3/s}
+    Thing 3,                 !- Water Inlet Node Name
+    Thing 2,                 !- Water Outlet Node Name
+    Name 6,                  !- Air Inlet Node Name
+    ,                        !- Air Outlet Node Name
+    nominalcapacity,         !- Performance Input Method
+    12,                      !- Rated Capacity {W}
+    1.0,                     !- Rated Inlet Water Temperature {C}
+    -1,                      !- Rated Inlet Air Temperature {C}
+    ,                        !- Rated Outlet Water Temperature {C}
+    7,                       !- Rated Outlet Air Temperature {C}
+    8;                       !- Rated Ratio for Air and Water Convection
+
+  Coil:Heating:Water,
+    Coil:Heating:Water 2,    !- Name
+    ".,                      !- Availability Schedule Name
+    1.0,                     !- U-Factor Times Area Value {W/K}
+    1.0,                     !- Maximum Water Flow Rate {m3/s}
+    ENERGYMANAGEMENTSYSTEM:SENSOR,  !- Water Inlet Node Name
+    Thing 3,                 !- Water Outlet Node Name
+    AirflowNetwork:MultiZone:Zone,  !- Air Inlet Node Name
+    FluidProperties:Superheated,  !- Air Outlet Node Name
+    ,                        !- Performance Input Method
+    ,                        !- Rated Capacity {W}
+    ,                        !- Rated Inlet Water Temperature {C}
+    ,                        !- Rated Inlet Air Temperature {C}
+    ,                        !- Rated Outlet Water Temperature {C}
+    ,                        !- Rated Outlet Air Temperature {C}
+    ;                        !- Rated Ratio for Air and Water Convection
+
+  CoolingTower:SingleSpeed,
+    CoolingTower:SingleSpeed 0,  !- Name
+    Name 1,                  !- Water Inlet Node Name
+    Name 2,                  !- Water Outlet Node Name
+    ,                        !- Design Water Flow Rate {m3/s}
+    63.9224,                 !- Design Air Flow Rate {m3/s}
+    3,                       !- Design Fan Power {W}
+    11,                      !- Design U-Factor Times Area Value {W/K}
+    0.890,                   !- Free Convection Air Flow Rate {m3/s}
+    0.876,                   !- Free Convection Air Flow Rate Sizing Factor
+    0.0,                     !- Free Convection U-Factor Times Area Value {W/K}
+    1.0,                     !- Free Convection U-Factor Times Area Value Sizing Factor
+    UFactorTimesAreaAndDesignWaterFlowRate,  !- Performance Input Method
+    1.25,                    !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    ,                        !- Nominal Capacity {W}
+    637.1334,                !- Free Convection Capacity {W}
+    1.919,                   !- Free Convection Nominal Capacity Sizing Factor
+    ,                        !- Design Inlet Air Dry-Bulb Temperature {C}
+    ,                        !- Design Inlet Air Wet-Bulb Temperature {C}
+    ,                        !- Design Approach Temperature {deltaC}
+    ;                        !- Design Range Temperature {deltaC}
+
+  Output:Variable,Thing 1,old variable name,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

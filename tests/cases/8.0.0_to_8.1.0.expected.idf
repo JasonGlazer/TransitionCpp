@@ -1,0 +1,1182 @@
+! fuzz 8-1-0 1
+
+  Version,8.1;
+
+  EvaporativeCooler:Direct:ResearchSpecial,
+    EvaporativeCooler:Direct: 0,  !- Name
+    old variable name,       !- Availability Schedule Name
+    0.245,                   !- Cooler Effectiveness
+    550.5706,                !- Recirculating Water Pump Power Consumption {W}
+    old variable name,       !- Air Inlet Node Name
+    old variable name;       !- Air Outlet Node Name
+
+! comment Output:Meter:Cumulative
+
+  OUTPUT:METER:CUMULATIVE,Output:Meter:Cumulative 0,Hourly;
+
+  Output:Meter:Cumulative,Thing 5;
+
+  HVACTemplate:System:VAV,
+    Thing 0,                 !- Name
+    Thing 1,                 !- System Availability Schedule Name
+    317.6897,                !- Supply Fan Maximum Flow Rate {m3/s}
+    0.527,                   !- Supply Fan Minimum Flow Rate {m3/s}
+    0.7,                     !- Supply Fan Total Efficiency
+    1.0,                     !- Supply Fan Delta Pressure {Pa}
+    0.9,                     !- Supply Fan Motor Efficiency
+    ,                        !- Supply Fan Motor in Air Stream Fraction
+    ,                        !- Cooling Coil Type
+    Thing 0,                 !- Cooling Coil Availability Schedule Name
+    Thing 2,                 !- Cooling Coil Setpoint Schedule Name
+    ,                        !- Cooling Coil Design Setpoint {C}
+    None,                    !- Heating Coil Type
+    Name 13,                 !- Heating Coil Availability Schedule Name
+    Thing 5,                 !- Heating Coil Setpoint Schedule Name
+    581.6186,                !- Heating Coil Design Setpoint {C}
+    5,                       !- Gas Heating Coil Efficiency
+    829.8459,                !- Gas Heating Coil Parasitic Electric Load {W}
+    None,                    !- Preheat Coil Type
+    Name 19,                 !- Preheat Coil Availability Schedule Name
+    Thing 0,                 !- Preheat Coil Setpoint Schedule Name
+    0.971,                   !- Preheat Coil Design Setpoint {C}
+    1.0,                     !- Gas Preheat Coil Efficiency
+    0.0,                     !- Gas Preheat Coil Parasitic Electric Load {W}
+    1.0,                     !- Maximum Outdoor Air Flow Rate {m3/s}
+    0,                       !- Minimum Outdoor Air Flow Rate {m3/s}
+    FixedMinimum,            !- Minimum Outdoor Air Control Type
+    Thing 3,                 !- Minimum Outdoor Air Schedule Name
+    FixedDewPointAndDryBulb, !- Economizer Type
+    NoLockout,               !- Economizer Lockout
+    12.,                     !- Economizer Upper Temperature Limit {C}
+    3,                       !- Economizer Lower Temperature Limit {C}
+    0,                       !- Economizer Upper Enthalpy Limit {J/kg}
+    ,                        !- Economizer Maximum Limit Dewpoint Temperature {C}
+    Name 34,                 !- Supply Plenum Name
+    old variable name,       !- Return Plenum Name
+    DrawThrough,             !- Supply Fan Placement
+    InletVaneDampers,        !- Supply Fan Part-Load Power Coefficients
+    StayOff,                 !- Night Cycle Control
+    Name 39,                 !- Night Cycle Control Zone Name
+    None,                    !- Heat Recovery Type
+    0.70,                    !- Sensible Heat Recovery Effectiveness
+    1.0,                     !- Latent Heat Recovery Effectiveness
+    None,                    !- Cooling Coil Setpoint Reset Type
+    ,                        !- Heating Coil Setpoint Reset Type
+    None,                    !- Dehumidification Control Type
+    MaterialProperty:HeatAndMoistureTransfer:Settings,  !- Dehumidification Control Zone Name
+    883.4728,                !- Dehumidification Setpoint {percent}
+    NONE,                    !- Humidifier Type
+    old variable name,       !- Humidifier Availability Schedule Name
+    1.0,                     !- Humidifier Rated Capacity {m3/s}
+    1.108,                   !- Humidifier Rated Electric Power {W}
+    ,                        !- Humidifier Control Zone Name
+    ,                        !- Humidifier Setpoint {percent}
+    NonCoincident,           !- Sizing Option
+    No,                      !- Return Fan
+    0.7,                     !- Return Fan Total Efficiency
+    500,                     !- Return Fan Delta Pressure {Pa}
+    0.9,                     !- Return Fan Motor Efficiency
+    1.0,                     !- Return Fan Motor in Air Stream Fraction
+    InletVaneDampers;        !- Return Fan Part-Load Power Coefficients
+
+! comment HVACTemplate:System:VAV
+
+  HVACTemplate:System:VAV,
+    HVACTemplate:System:VAV 1,  !- Name
+    Thing 3,                 !- System Availability Schedule Name
+    10,                      !- Supply Fan Maximum Flow Rate {m3/s}
+    801.8679,                !- Supply Fan Minimum Flow Rate {m3/s}
+    2,                       !- Supply Fan Total Efficiency
+    198.7650,                !- Supply Fan Delta Pressure {Pa}
+    1,                       !- Supply Fan Motor Efficiency
+    139.5062,                !- Supply Fan Motor in Air Stream Fraction
+    ,                        !- Cooling Coil Type
+    ,                        !- Cooling Coil Availability Schedule Name
+    ,                        !- Cooling Coil Setpoint Schedule Name
+    ,                        !- Cooling Coil Design Setpoint {C}
+    ,                        !- Heating Coil Type
+    ,                        !- Heating Coil Availability Schedule Name
+    ,                        !- Heating Coil Setpoint Schedule Name
+    ,                        !- Heating Coil Design Setpoint {C}
+    ,                        !- Gas Heating Coil Efficiency
+    ,                        !- Gas Heating Coil Parasitic Electric Load {W}
+    ,                        !- Preheat Coil Type
+    ,                        !- Preheat Coil Availability Schedule Name
+    ,                        !- Preheat Coil Setpoint Schedule Name
+    ,                        !- Preheat Coil Design Setpoint {C}
+    ,                        !- Gas Preheat Coil Efficiency
+    ,                        !- Gas Preheat Coil Parasitic Electric Load {W}
+    ,                        !- Maximum Outdoor Air Flow Rate {m3/s}
+    ,                        !- Minimum Outdoor Air Flow Rate {m3/s}
+    ,                        !- Minimum Outdoor Air Control Type
+    ,                        !- Minimum Outdoor Air Schedule Name
+    ,                        !- Economizer Type
+    ,                        !- Economizer Lockout
+    ,                        !- Economizer Upper Temperature Limit {C}
+    ,                        !- Economizer Lower Temperature Limit {C}
+    ,                        !- Economizer Upper Enthalpy Limit {J/kg}
+    ,                        !- Economizer Maximum Limit Dewpoint Temperature {C}
+    ,                        !- Supply Plenum Name
+    ,                        !- Return Plenum Name
+    ,                        !- Supply Fan Placement
+    ,                        !- Supply Fan Part-Load Power Coefficients
+    ,                        !- Night Cycle Control
+    ,                        !- Night Cycle Control Zone Name
+    ,                        !- Heat Recovery Type
+    ,                        !- Sensible Heat Recovery Effectiveness
+    ,                        !- Latent Heat Recovery Effectiveness
+    ,                        !- Cooling Coil Setpoint Reset Type
+    ,                        !- Heating Coil Setpoint Reset Type
+    ,                        !- Dehumidification Control Type
+    ,                        !- Dehumidification Control Zone Name
+    ,                        !- Dehumidification Setpoint {percent}
+    ,                        !- Humidifier Type
+    ,                        !- Humidifier Availability Schedule Name
+    ,                        !- Humidifier Rated Capacity {m3/s}
+    ,                        !- Humidifier Rated Electric Power {W}
+    ,                        !- Humidifier Control Zone Name
+    ,                        !- Humidifier Setpoint {percent}
+    ,                        !- Sizing Option
+    No,                      !- Return Fan
+    0.7,                     !- Return Fan Total Efficiency
+    500,                     !- Return Fan Delta Pressure {Pa}
+    0.9,                     !- Return Fan Motor Efficiency
+    1.0,                     !- Return Fan Motor in Air Stream Fraction
+    InletVaneDampers;        !- Return Fan Part-Load Power Coefficients
+
+! comment CoolingTower:TwoSpeed
+
+  CoolingTower:TwoSpeed,
+    Thing 4,                 !- Name
+    Thing 5,                 !- Water Inlet Node Name
+    Thing 5,                 !- Water Outlet Node Name
+    1.964,                   !- Design Water Flow Rate {m3/s}
+    ,                        !- High Fan Speed Air Flow Rate {m3/s}
+    ,                        !- High Fan Speed Fan Power {W}
+    76.8190,                 !- High Fan Speed U-Factor Times Area Value {W/K}
+    0.775,                   !- Low Fan Speed Air Flow Rate {m3/s}
+    ,                        !- Low Fan Speed Air Flow Rate Sizing Factor
+    0,                       !- Low Fan Speed Fan Power {W}
+    ,                        !- Low Fan Speed Fan Power Sizing Factor
+    ,                        !- Low Fan Speed U-Factor Times Area Value {W/K}
+    ,                        !- Low Fan Speed U-Factor Times Area Sizing Factor
+    ,                        !- Free Convection Regime Air Flow Rate {m3/s}
+    ,                        !- Free Convection Regime Air Flow Rate Sizing Factor
+    ,                        !- Free Convection Regime U-Factor Times Area Value {W/K}
+    ,                        !- Free Convection U-Factor Times Area Value Sizing Factor
+    ,                        !- Performance Input Method
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    0.547,                   !- High Speed Nominal Capacity {W}
+    1.5E-3,                  !- Low Speed Nominal Capacity {W}
+    ,                        !- Low Speed Nominal Capacity Sizing Factor
+    1.496,                   !- Free Convection Nominal Capacity {W}
+    ,                        !- Free Convection Nominal Capacity Sizing Factor
+    ,                        !- Basin Heater Capacity {W/K}
+    ,                        !- Basin Heater Setpoint Temperature {C}
+    Pipe:Adiabatic:Steam,    !- Basin Heater Operating Schedule Name
+    SaturatedExit,           !- Evaporation Loss Mode
+    1.0,                     !- Evaporation Loss Factor {percent/K}
+    1.0,                     !- Drift Loss Percent {percent}
+    ConcentrationRatio,      !- Blowdown Calculation Mode
+    ;                        !- Blowdown Concentration Ratio
+
+  CoolingTower:TwoSpeed,
+    CoolingTower:TwoSpeed 1, !- Name
+    Name 1,                  !- Water Inlet Node Name
+    PEOPLE,                  !- Water Outlet Node Name
+    1.0,                     !- Design Water Flow Rate {m3/s}
+    7,                       !- High Fan Speed Air Flow Rate {m3/s}
+    6,                       !- High Fan Speed Fan Power {W}
+    7,                       !- High Fan Speed U-Factor Times Area Value {W/K}
+    100000,                  !- Low Fan Speed Air Flow Rate {m3/s}
+    ,                        !- Low Fan Speed Air Flow Rate Sizing Factor
+    ,                        !- Low Fan Speed Fan Power {W}
+    ,                        !- Low Fan Speed Fan Power Sizing Factor
+    0.285,                   !- Low Fan Speed U-Factor Times Area Value {W/K}
+    ,                        !- Low Fan Speed U-Factor Times Area Sizing Factor
+    ,                        !- Free Convection Regime Air Flow Rate {m3/s}
+    ,                        !- Free Convection Regime Air Flow Rate Sizing Factor
+    1.0,                     !- Free Convection Regime U-Factor Times Area Value {W/K}
+    ,                        !- Free Convection U-Factor Times Area Value Sizing Factor
+    NominalCapacity,         !- Performance Input Method
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    0,                       !- High Speed Nominal Capacity {W}
+    0.383,                   !- Low Speed Nominal Capacity {W}
+    ,                        !- Low Speed Nominal Capacity Sizing Factor
+    ,                        !- Free Convection Nominal Capacity {W}
+    ,                        !- Free Convection Nominal Capacity Sizing Factor
+    0.354,                   !- Basin Heater Capacity {W/K}
+    2;                       !- Basin Heater Setpoint Temperature {C}
+
+  CoolingTower:TwoSpeed,
+    Thing 5,                 !- Name
+    Refrigeration:Condenser:Cascade,  !- Water Inlet Node Name
+    ,                        !- Water Outlet Node Name
+    1.399,                   !- Design Water Flow Rate {m3/s}
+    autosize,                !- High Fan Speed Air Flow Rate {m3/s}
+    1.887,                   !- High Fan Speed Fan Power {W}
+    214.4348,                !- High Fan Speed U-Factor Times Area Value {W/K}
+    1,                       !- Low Fan Speed Air Flow Rate {m3/s}
+    ,                        !- Low Fan Speed Air Flow Rate Sizing Factor
+    ,                        !- Low Fan Speed Fan Power {W}
+    ,                        !- Low Fan Speed Fan Power Sizing Factor
+    11,                      !- Low Fan Speed U-Factor Times Area Value {W/K}
+    ,                        !- Low Fan Speed U-Factor Times Area Sizing Factor
+    1.755,                   !- Free Convection Regime Air Flow Rate {m3/s}
+    ,                        !- Free Convection Regime Air Flow Rate Sizing Factor
+    980.7148,                !- Free Convection Regime U-Factor Times Area Value {W/K}
+    ,                        !- Free Convection U-Factor Times Area Value Sizing Factor
+    ,                        !- Performance Input Method
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    ;                        !- High Speed Nominal Capacity {W}
+
+! comment ZoneControl:Humidistat
+
+  ZoneControl:Humidistat,
+    Thing 3,                 !- Name
+    Thing 5,                 !- Zone Name
+    HEATPUMP:WATERTOWATER:EQUATIONFIT:COOLING,  !- Humidifying Relative Humidity Setpoint Schedule Name
+    Regular;                 !- Dehumidifying Relative Humidity Setpoint Schedule Name
+
+! comment ZoneControl:Humidistat
+
+  ZoneControl:Humidistat,
+    Thing 4,                 !- Name
+    MaterialProperty:VariableThermalConductivity,  !- Zone Name
+    OUTPUT:VARIABLE;         !- Humidifying Relative Humidity Setpoint Schedule Name
+
+  ZoneControl:Humidistat,
+    ZoneControl:Humidistat 2,!- Name
+    old variable name,       !- Zone Name
+    Name 2;                  !- Humidifying Relative Humidity Setpoint Schedule Name
+
+  RUNPERIOD:CUSTOMRANGE,
+    Thing 2,                 !- Name
+    ,                        !- Begin Month
+    0.856,                   !- Begin Day of Month
+    12,                      !- Begin Year
+    656.6118,                !- End Month
+    0,                       !- End Day of Month
+    0.313,                   !- End Year
+    SATURDAY,                !- Day of Week for Start Day
+    ,                        !- Use Weather File Holidays and Special Days
+    ,                        !- Use Weather File Daylight Saving Period
+    ,                        !- Apply Weekend Holiday Rule
+    No,                      !- Use Weather File Rain Indicators
+    Yes;                     !- Use Weather File Snow Indicators
+
+  ZoneControl:ContaminantController,
+    Thing 1,                 !- Name
+    Name 1,                  !- Controlled Zone Name
+    HVACTEMPLATE:ZONE:WATERTOAIRHEATPUMP,  !- Carbon Dioxide Control Availability Schedule Name
+    Thing 5;                 !- Carbon Dioxide Setpoint Schedule Name
+
+! comment ZoneControl:ContaminantController
+
+  ZoneControl:ContaminantController,
+    ZoneControl:ContaminantCo 1,  !- Name
+    Thing 1,                 !- Controlled Zone Name
+    Thing 0,                 !- Carbon Dioxide Control Availability Schedule Name
+    Name 3;                  !- Carbon Dioxide Setpoint Schedule Name
+
+! comment Coil:Cooling:WaterToAirHeatPump:ParameterEstimation
+
+  Coil:Cooling:WaterToAirHeatPump:ParameterEstimation,
+    Coil:Cooling:WaterToAirHe 0,  !- Name
+    reciprocating,           !- Compressor Type
+    Thing 5,                 !- Refrigerant Type
+    ,                        !- Design Source Side Flow Rate {m3/s}
+    ,                        !- Nominal Cooling Coil Capacity {W}
+    1.0,                     !- Nominal Time for Condensate Removal to Begin {s}
+    601.0550,                !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity {dimensionless}
+    302.1194,                !- High Pressure Cutoff {Pa}
+    0.75,                    !- Low Pressure Cutoff {Pa}
+    Thing 3,                 !- Water Inlet Node Name
+    Thing 4,                 !- Water Outlet Node Name
+    File is already at latest version.  No new diff file made.,  !- Air Inlet Node Name
+    GroundHeatTransfer:Slab:ManualGrid,  !- Air Outlet Node Name
+    0.209,                   !- Load Side Total Heat Transfer Coefficient {W/K}
+    12,                      !- Load Side Outside Surface Heat Transfer Coefficient {W/K}
+    516.4979,                !- Superheat Temperature at the Evaporator Outlet {C}
+    696.5000,                !- Compressor Power Losses {W}
+    1.0,                     !- Compressor Efficiency
+    ,                        !- Compressor Piston Displacement {m3/s}
+    1.0,                     !- Compressor Suction/Discharge Pressure Drop {Pa}
+    1,                       !- Compressor Clearance Factor {dimensionless}
+    1.5E-3,                  !- Refrigerant Volume Flow Rate {m3/s}
+    ,                        !- Volume Ratio {dimensionless}
+    ,                        !- Leak Rate Coefficient
+    0.0,                     !- Source Side Heat Transfer Coefficient {W/K}
+    ,                        !- Source Side Heat Transfer Resistance1 {dimensionless}
+    -48.4778;                !- Source Side Heat Transfer Resistance2 {W/K}
+
+! comment Output:Meter
+
+  Output:Meter,Thing 3;
+
+  Output:Meter,Thing 1;
+
+! comment Site:GroundReflectance:SnowModifier
+
+  Site:GroundReflectance:SnowModifier,
+    1.801;                   !- Ground Reflected Solar Modifier
+
+! comment Site:GroundReflectance:SnowModifier
+
+  SITE:GROUNDREFLECTANCE:SNOWMODIFIER,
+    ,                        !- Ground Reflected Solar Modifier
+    482.4954;                !- Daylighting Ground Reflected Solar Modifier
+
+! comment Site:GroundReflectance:SnowModifier
+
+  Site:GroundReflectance:SnowModifier,
+    1.0,                     !- Ground Reflected Solar Modifier
+    3;                       !- Daylighting Ground Reflected Solar Modifier
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    Thing 2,                 !- Output:Variable Index Key Name
+    autosize,                !- Output:Variable Name
+    Thing 4,                 !- FMU File Name
+    Thing 4,                 !- FMU Instance Name
+    Thing 4;                 !- FMU Variable Name
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 1,                 !- Output:Variable Index Key Name
+    Thing 2,                 !- Output:Variable Name
+    old variable name,       !- FMU File Name
+    Thing 1,                 !- FMU Instance Name
+    old variable name;       !- FMU Variable Name
+
+  EvaporativeFluidCooler:TwoSpeed,
+    Thing 0,                 !- Name
+    OUTPUT:TABLE:TIMEBINS,   !- Water Inlet Node Name
+    Name 2,                  !- Water Outlet Node Name
+    0,                       !- High Fan Speed Air Flow Rate {m3/s}
+    0.276,                   !- High Fan Speed Fan Power {W}
+    ,                        !- Low Fan Speed Air Flow Rate {m3/s}
+    ,                        !- Low Fan Speed Air Flow Rate Sizing Factor
+    9,                       !- Low Fan Speed Fan Power {W}
+    ,                        !- Low Fan Speed Fan Power Sizing Factor
+    12,                      !- Design Spray Water Flow Rate {m3/s}
+    USERSPECIFIEDDESIGNCAPACITY,  !- Performance Input Method
+    SurfaceProperty:HeatTransferAlgorithm:SurfaceList,  !- Outdoor Air Inlet Node Name
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    ,                        !- High Speed Standard Design Capacity {W}
+    ,                        !- Low Speed Standard Design Capacity {W}
+    ,                        !- Low Speed Standard Capacity Sizing Factor
+    0.368,                   !- High Fan Speed U-factor Times Area Value {W/K}
+    ,                        !- Low Fan Speed U-factor Times Area Value {W/K}
+    ,                        !- Low Fan Speed U-Factor Times Area Sizing Factor
+    1.0e+05,                 !- Design Water Flow Rate {m3/s}
+    114.2654,                !- High Speed User Specified Design Capacity {W}
+    ,                        !- Low Speed User Specified Design Capacity {W}
+    ,                        !- Low Speed User Specified Design Capacity Sizing Factor
+    1.658,                   !- Design Entering Water Temperature {C}
+    1.825,                   !- Design Entering Air Temperature {C}
+    10,                      !- Design Entering Air Wet-bulb Temperature {C}
+    1.0,                     !- High Speed Sizing Factor
+    lossfactor,              !- Evaporation Loss Mode
+    6,                       !- Evaporation Loss Factor {percent/K}
+    1.124,                   !- Drift Loss Percent {percent}
+    ConcentrationRatio,      !- Blowdown Calculation Mode
+    10,                      !- Blowdown Concentration Ratio
+    old variable name,       !- Blowdown Makeup Water Usage Schedule Name
+    Thing 2;                 !- Supply Water Storage Tank Name
+
+! comment EnergyManagementSystem:Sensor
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    EnergyManagementSystem:Se 0,  !- Name
+    old variable name,       !- Output:Variable or Output:Meter Index Key Name
+    Thing 3;                 !- Output:Variable or Output:Meter Name
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Thing 0,                 !- Name
+    HVACTemplate:System:Unitary,  !- Output:Variable or Output:Meter Index Key Name
+    old variable name;       !- Output:Variable or Output:Meter Name
+
+  Output:Table:Monthly,
+    Thing 2,                 !- Name
+    ;                        !- Digits After Decimal
+
+  Curve:Biquadratic,
+    Thing 3,                 !- Name
+    4,                       !- Coefficient1 Constant
+    7,                       !- Coefficient2 x
+    0.165,                   !- Coefficient3 x**2
+    autosize,                !- Coefficient4 y
+    -1,                      !- Coefficient5 y**2
+    1.0,                     !- Coefficient6 x*y
+    1.0,                     !- Minimum Value of x
+    1.0,                     !- Maximum Value of x
+    20.6259,                 !- Minimum Value of y
+    ,                        !- Maximum Value of y
+    1.0;                     !- Minimum Curve Output
+
+! comment Site:GroundTemperature:FCfactorMethod
+
+  Site:GroundTemperature:FCfactorMethod,100000,3,1.439,1.0,,164.2322,905.9815,,,,,;
+
+  Site:GroundTemperature:FCfactorMethod,1,0,9,865.0999,3,,994.8078,0.75,0.0,876.3744,12,1.0e+05;
+
+  Site:GroundTemperature:FCfactorMethod,,,7,13,1.0,1.0,13,1.0,783.0170,1.0,2,624.5465;
+
+  COOLINGTOWER:SINGLESPEED,
+    Thing 4,                 !- Name
+    Thing 0,                 !- Water Inlet Node Name
+    Thing 4,                 !- Water Outlet Node Name
+    874.3389,                !- Design Water Flow Rate {m3/s}
+    3,                       !- Design Air Flow Rate {m3/s}
+    657.2848,                !- Design Fan Power {W}
+    1.0,                     !- Design U-Factor Times Area Value {W/K}
+    ,                        !- Free Convection Air Flow Rate {m3/s}
+    ,                        !- Free Convection Air Flow Rate Sizing Factor
+    0.0,                     !- Free Convection U-Factor Times Area Value {W/K}
+    ,                        !- Free Convection U-Factor Times Area Value Sizing Factor
+    NominalCapacity,         !- Performance Input Method
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    0.828,                   !- Nominal Capacity {W}
+    -1,                      !- Free Convection Capacity {W}
+    ,                        !- Free Convection Nominal Capacity Sizing Factor
+    ,                        !- Basin Heater Capacity {W/K}
+    5,                       !- Basin Heater Setpoint Temperature {C}
+    Thing 5,                 !- Basin Heater Operating Schedule Name
+    Name 15,                 !- Evaporation Loss Mode
+    1.0,                     !- Evaporation Loss Factor {percent/K}
+    1.638,                   !- Drift Loss Percent {percent}
+    concentrationratio,      !- Blowdown Calculation Mode
+    0.719;                   !- Blowdown Concentration Ratio
+
+  COOLINGTOWER:SINGLESPEED,
+    CoolingTower:SingleSpeed 1,  !- Name
+    Thing 0,                 !- Water Inlet Node Name
+    Thing 5,                 !- Water Outlet Node Name
+    0.341,                   !- Design Water Flow Rate {m3/s}
+    4,                       !- Design Air Flow Rate {m3/s}
+    12.,                     !- Design Fan Power {W}
+    12,                      !- Design U-Factor Times Area Value {W/K}
+    1.0,                     !- Free Convection Air Flow Rate {m3/s}
+    ,                        !- Free Convection Air Flow Rate Sizing Factor
+    0.083,                   !- Free Convection U-Factor Times Area Value {W/K}
+    ,                        !- Free Convection U-Factor Times Area Value Sizing Factor
+    NominalCapacity,         !- Performance Input Method
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    0.315,                   !- Nominal Capacity {W}
+    2,                       !- Free Convection Capacity {W}
+    ,                        !- Free Convection Nominal Capacity Sizing Factor
+    1.0e+05,                 !- Basin Heater Capacity {W/K}
+    1.0,                     !- Basin Heater Setpoint Temperature {C}
+    Name 14,                 !- Basin Heater Operating Schedule Name
+    LossFactor,              !- Evaporation Loss Mode
+    155.0725,                !- Evaporation Loss Factor {percent/K}
+    0.008,                   !- Drift Loss Percent {percent}
+    ,                        !- Blowdown Calculation Mode
+    1.0,                     !- Blowdown Concentration Ratio
+    Name 20,                 !- Blowdown Makeup Water Usage Schedule Name
+    DaylightingDevice:LightWell,  !- Supply Water Storage Tank Name
+    old variable name,       !- Outdoor Air Inlet Node Name
+    FluidBypass,             !- Capacity Control
+    1.0,                     !- Number of Cells
+    MinimalCell,             !- Cell Control
+    0.33,                    !- Cell Minimum  Water Flow Rate Fraction
+    401.4015,                !- Cell Maximum Water Flow Rate Fraction
+    1.0;                     !- Sizing Factor
+
+  EvaporativeFluidCooler:SingleSpeed,
+    EvaporativeFluidCooler:Si 0,  !- Name
+    Thing 0,                 !- Water Inlet Node Name
+    Thing 5,                 !- Water Outlet Node Name
+    7,                       !- Design Air Flow Rate {m3/s}
+    1,                       !- Design Air Flow Rate Fan Power {W}
+    ,                        !- Design Spray Water Flow Rate {m3/s}
+    ,                        !- Performance Input Method
+    Thing 4,                 !- Outdoor Air Inlet Node Name
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    332.2626,                !- Standard Design Capacity {W}
+    ,                        !- Design Air Flow Rate U-factor Times Area Value {W/K}
+    ,                        !- Design Water Flow Rate {m3/s}
+    63.2776,                 !- User Specified Design Capacity {W}
+    0.632,                   !- Design Entering Water Temperature {C}
+    10,                      !- Design Entering Air Temperature {C}
+    1.0e+05,                 !- Design Entering Air Wet-bulb Temperature {C}
+    FANCYCLING,              !- Capacity Control
+    1.215,                   !- Sizing Factor
+    SaturatedExit,           !- Evaporation Loss Mode
+    516.0273,                !- Evaporation Loss Factor {percent/K}
+    1.075,                   !- Drift Loss Percent {percent}
+    ScheduledRate,           !- Blowdown Calculation Mode
+    ;                        !- Blowdown Concentration Ratio
+
+  EvaporativeFluidCooler:SingleSpeed,
+    EvaporativeFluidCooler:Si 1,  !- Name
+    Thing 2,                 !- Water Inlet Node Name
+    ExternalInterface:Schedule,  !- Water Outlet Node Name
+    756.2481,                !- Design Air Flow Rate {m3/s}
+    12.,                     !- Design Air Flow Rate Fan Power {W}
+    12,                      !- Design Spray Water Flow Rate {m3/s}
+    UFactorTimesAreaAndDesignWaterFlowRate,  !- Performance Input Method
+    ,                        !- Outdoor Air Inlet Node Name
+    ,                        !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    11,                      !- Standard Design Capacity {W}
+    2,                       !- Design Air Flow Rate U-factor Times Area Value {W/K}
+    ,                        !- Design Water Flow Rate {m3/s}
+    1.0,                     !- User Specified Design Capacity {W}
+    0,                       !- Design Entering Water Temperature {C}
+    1,                       !- Design Entering Air Temperature {C}
+    4,                       !- Design Entering Air Wet-bulb Temperature {C}
+    FluidBypass,             !- Capacity Control
+    7,                       !- Sizing Factor
+    SaturatedExit,           !- Evaporation Loss Mode
+    200.4113;                !- Evaporation Loss Factor {percent/K}
+
+! comment HeatPump:WaterToWater:ParameterEstimation:Cooling
+
+  HeatPump:WaterToWater:ParameterEstimation:Cooling,
+    Thing 4,                 !- Name
+    Thing 3,                 !- Source Side Inlet Node Name
+    old variable name,       !- Source Side Outlet Node Name
+    ShadingProperty:Reflectance,  !- Load Side Inlet Node Name
+    Thing 3,                 !- Load Side Outlet Node Name
+    -1,                      !- Nominal COP {W/W}
+    1.791,                   !- Nominal Capacity {W}
+    1.423,                   !- Minimum Part Load Ratio
+    832.8468,                !- Maximum Part Load Ratio
+    7,                       !- Optimum Part Load Ratio
+    6.5675,                  !- Load Side Flow Rate {m3/s}
+    155.6925,                !- Source Side Flow Rate {m3/s}
+    ,                        !- Load Side Heat Transfer Coefficient {W/K}
+    100000,                  !- Source Side Heat Transfer Coefficient {W/K}
+    1.0,                     !- Piston Displacement {m3/s}
+    1.0,                     !- Compressor Clearance Factor
+    0,                       !- Compressor Suction and Discharge Pressure Drop {Pa}
+    0.988,                   !- Superheating {C}
+    ,                        !- Constant Part of Electromechanical Power Losses {W}
+    ;                        !- Loss Factor
+
+! comment HeatPump:WaterToWater:ParameterEstimation:Cooling
+
+  HeatPump:WaterToWater:ParameterEstimation:Cooling,
+    HeatPump:WaterToWater:Par 1,  !- Name
+    ,                        !- Source Side Inlet Node Name
+    PEOPLE,                  !- Source Side Outlet Node Name
+    Thing 1,                 !- Load Side Inlet Node Name
+    old variable name,       !- Load Side Outlet Node Name
+    ,                        !- Nominal COP {W/W}
+    1.394,                   !- Nominal Capacity {W}
+    2,                       !- Minimum Part Load Ratio
+    0.75,                    !- Maximum Part Load Ratio
+    1.5E-3,                  !- Optimum Part Load Ratio
+    1.475,                   !- Load Side Flow Rate {m3/s}
+    ,                        !- Source Side Flow Rate {m3/s}
+    ,                        !- Load Side Heat Transfer Coefficient {W/K}
+    11,                      !- Source Side Heat Transfer Coefficient {W/K}
+    .5,                      !- Piston Displacement {m3/s}
+    0.75,                    !- Compressor Clearance Factor
+    1.0,                     !- Compressor Suction and Discharge Pressure Drop {Pa}
+    -94.7777,                !- Superheating {C}
+    10,                      !- Constant Part of Electromechanical Power Losses {W}
+    2,                       !- Loss Factor
+    ,                        !- High Pressure Cut Off {Pa}
+    ;                        !- Low Pressure Cut Off {Pa}
+
+  HeatPump:WaterToWater:ParameterEstimation:Cooling,
+    HeatPump:WaterToWater:Par 2,  !- Name
+    PlantEquipmentOperation:OutdoorDryBulbDifference,  !- Source Side Inlet Node Name
+    Thing 4,                 !- Source Side Outlet Node Name
+    Thing 3,                 !- Load Side Inlet Node Name
+    ,                        !- Load Side Outlet Node Name
+    1.0e+05,                 !- Nominal COP {W/W}
+    ,                        !- Nominal Capacity {W}
+    358.6244,                !- Minimum Part Load Ratio
+    8,                       !- Maximum Part Load Ratio
+    1.0,                     !- Optimum Part Load Ratio
+    1.986,                   !- Load Side Flow Rate {m3/s}
+    1.0,                     !- Source Side Flow Rate {m3/s}
+    0.409,                   !- Load Side Heat Transfer Coefficient {W/K}
+    1.0,                     !- Source Side Heat Transfer Coefficient {W/K}
+    0.0,                     !- Piston Displacement {m3/s}
+    655.1236,                !- Compressor Clearance Factor
+    0.922,                   !- Compressor Suction and Discharge Pressure Drop {Pa}
+    2,                       !- Superheating {C}
+    750.2112,                !- Constant Part of Electromechanical Power Losses {W}
+    ,                        !- Loss Factor
+    2,                       !- High Pressure Cut Off {Pa}
+    1.447;                   !- Low Pressure Cut Off {Pa}
+
+  OutputControl:Table:Style,
+    tabandhtml,              !- Column Separator
+    JtoGJ;                   !- Unit Conversion
+
+  OutputControl:Table:Style,
+    CommaAndHTML;            !- Column Separator
+
+  PUMP:VARIABLESPEED,
+    Thing 2,                 !- Name
+    Name 1,                  !- Inlet Node Name
+    Thing 1,                 !- Outlet Node Name
+    0.407,                   !- Rated Flow Rate {m3/s}
+    -10.8640,                !- Rated Pump Head {Pa}
+    460.3418,                !- Rated Power Consumption {W}
+    0.523,                   !- Motor Efficiency
+    ,                        !- Fraction of Motor Inefficiencies to Fluid Stream
+    ,                        !- Coefficient 1 of the Part Load Performance Curve
+    1.0,                     !- Coefficient 2 of the Part Load Performance Curve
+    1.603,                   !- Coefficient 3 of the Part Load Performance Curve
+    983.8820,                !- Coefficient 4 of the Part Load Performance Curve
+    960.6370,                !- Minimum Flow Rate {m3/s}
+    Continuous,              !- Pump Control Type
+    Name 14,                 !- Pump Flow Rate Schedule Name
+    ,                        !- Pump Curve Name
+    3,                       !- Impeller Diameter {m}
+    ,                        !- VFD Control Type
+    ClothingInsulationSchedule,  !- Pump rpm Schedule Name
+    Thing 3,                 !- Minimum Pressure Schedule
+    Thing 4,                 !- Maximum Pressure Schedule
+    Thing 0,                 !- Minimum RPM Schedule
+    8.1,                     !- Maximum RPM Schedule
+    Name 23,                 !- Zone Name
+    ;                        !- Skin Loss Radiative Fraction
+
+  HVACTemplate:Zone:WaterToAirHeatPump,
+    HVACTemplate:Zone:WaterTo 0,  !- Zone Name
+    ZoneHVAC:VentilatedSlab:SlabGroup,  !- Template Thermostat Name
+    0,                       !- Cooling Supply Air Flow Rate {m3/s}
+    ,                        !- Heating Supply Air Flow Rate {m3/s}
+    1.0,                     !- No Load Supply Air Flow Rate {m3/s}
+    387.7817,                !- Zone Heating Sizing Factor
+    0.75,                    !- Zone Cooling Sizing Factor
+    Flow/Person,             !- Outdoor Air Method
+    1.0,                     !- Outdoor Air Flow Rate per Person {m3/s}
+    ,                        !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    0.0,                     !- Outdoor Air Flow Rate per Zone {m3/s}
+    old variable name,       !- System Availability Schedule Name
+    ,                        !- Supply Fan Operating Mode Schedule Name
+    BLOWTHROUGH,             !- Supply Fan Placement
+    1.0,                     !- Supply Fan Total Efficiency
+    1.0,                     !- Supply Fan Delta Pressure {Pa}
+    1.0,                     !- Supply Fan Motor Efficiency
+    Coil:Cooling:WaterToAirHeatPump:EquationFit,  !- Cooling Coil Type
+    1.964,                   !- Cooling Coil Gross Rated Total Capacity {W}
+    ,                        !- Cooling Coil Gross Rated Sensible Heat Ratio
+    1.0,                     !- Cooling Coil Gross Rated COP {W/W}
+    Coil:Heating:WaterToAirHeatPump:EquationFit,  !- Heat Pump Heating Coil Type
+    281.2811,                !- Heat Pump Heating Coil Gross Rated Capacity {W}
+    10,                      !- Heat Pump Heating Coil Gross Rated COP {W/W}
+    Name 24,                 !- Supplemental Heating Coil Availability Schedule Name
+    ,                        !- Supplemental Heating Coil Capacity {W}
+    2.5,                     !- Maximum Cycling Rate {cycles/hr}
+    11,                      !- Heat Pump Time Constant {s}
+    901.3286,                !- Fraction of On-Cycle Power Use
+    1,                       !- Heat Pump Fan Delay Time {s}
+    HeatBalanceAlgorithm,    !- Dedicated Outdoor Air System Name
+    Electric,                !- Supplemental Heating Coil Type
+    TemperatureDifference,   !- Zone Cooling Design Supply Air Temperature Input Method
+    1.0,                     !- Zone Cooling Design Supply Air Temperature {C}
+    887.4547,                !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    SupplyAirTemperature,    !- Zone Heating Design Supply Air Temperature Input Method
+    1.676,                   !- Zone Heating Design Supply Air Temperature {C}
+    96.2524,                 !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    constant;                !- Heat Pump Coil Water Flow Mode
+
+  ScheduleTypeLimits,
+    Any Number;              !- Name
+
+! comment Wall:Detailed
+
+  Wall:Detailed,
+    Wall:Detailed 0,         !- Name
+    Continuous,              !- Construction Name
+    HEATPUMP:WATERTOWATER:EQUATIONFIT:HEATING,  !- Zone Name
+    GROUNDBASEMENTPREPROCESSORAVERAGEWALL,  !- Outside Boundary Condition
+    old variable name,       !- Outside Boundary Condition Object
+    NOSUN,                   !- Sun Exposure
+    nowind,                  !- Wind Exposure
+    11,                      !- View Factor to Ground
+    5,                       !- Number of Vertices
+    1.0,,1.0,  !- X,Y,Z ==> Vertex 1 {m}
+    5,1.0,1.0e+05,  !- X,Y,Z ==> Vertex 2 {m}
+    1.0,0.723,1.722,  !- X,Y,Z ==> Vertex 3 {m}
+    1.0,1.0,23.5281,  !- X,Y,Z ==> Vertex 4 {m}
+    ,,;  !- X,Y,Z ==> Vertex 5 {m}
+
+  HVACTemplate:Zone:PTAC,
+    HVACTemplate:Zone:PTAC 0,!- Zone Name
+    ,                        !- Template Thermostat Name
+    1.5E-3,                  !- Cooling Supply Air Flow Rate {m3/s}
+    2,                       !- Heating Supply Air Flow Rate {m3/s}
+    100000,                  !- No Load Supply Air Flow Rate {m3/s}
+    6,                       !- Zone Heating Sizing Factor
+    -85.6405,                !- Zone Cooling Sizing Factor
+    Sum,                     !- Outdoor Air Method
+    0.00944,                 !- Outdoor Air Flow Rate per Person {m3/s}
+    0.0,                     !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    0.0,                     !- Outdoor Air Flow Rate per Zone {m3/s}
+    Thing 4,                 !- System Availability Schedule Name
+    old variable name,       !- Supply Fan Operating Mode Schedule Name
+    ,                        !- Supply Fan Placement
+    1.701,                   !- Supply Fan Total Efficiency
+    ,                        !- Supply Fan Delta Pressure {Pa}
+    0.0,                     !- Supply Fan Motor Efficiency
+    SingleSpeedDX,           !- Cooling Coil Type
+    HVACTemplate:Zone:WaterToAirHeatPump,  !- Cooling Coil Availability Schedule Name
+    -1,                      !- Cooling Coil Gross Rated Total Capacity {W}
+    3,                       !- Cooling Coil Gross Rated Sensible Heat Ratio
+    926.2387,                !- Cooling Coil Gross Rated Cooling COP {W/W}
+    Electric,                !- Heating Coil Type
+    Name 23,                 !- Heating Coil Availability Schedule Name
+    1.0,                     !- Heating Coil Capacity {W}
+    ,                        !- Gas Heating Coil Efficiency
+    0.0,                     !- Gas Heating Coil Parasitic Electric Load {W}
+    Name 27,                 !- Dedicated Outdoor Air System Name
+    SupplyAirTemperature,    !- Zone Cooling Design Supply Air Temperature Input Method
+    2,                       !- Zone Cooling Design Supply Air Temperature {C}
+    11.11,                   !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    temperaturedifference,   !- Zone Heating Design Supply Air Temperature Input Method
+    12,                      !- Zone Heating Design Supply Air Temperature {C}
+    7;                       !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+
+  ScheduleTypeLimits,
+    Any Number;              !- Name
+
+! comment HVACTemplate:Zone:PTAC
+
+  HVACTemplate:Zone:PTAC,
+    HVACTemplate:Zone:PTAC 1,!- Zone Name
+    Name 1,                  !- Template Thermostat Name
+    657.9568,                !- Cooling Supply Air Flow Rate {m3/s}
+    ,                        !- Heating Supply Air Flow Rate {m3/s}
+    0.193,                   !- No Load Supply Air Flow Rate {m3/s}
+    4,                       !- Zone Heating Sizing Factor
+    226.9884,                !- Zone Cooling Sizing Factor
+    ,                        !- Outdoor Air Method
+    0.528,                   !- Outdoor Air Flow Rate per Person {m3/s}
+    1.0,                     !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    2,                       !- Outdoor Air Flow Rate per Zone {m3/s}
+    Thing 0,                 !- System Availability Schedule Name
+    HVACTemplate:Zone:PTACHVACTemplate:Zone:PTAC 1CyclingFanSchedule,  !- Supply Fan Operating Mode Schedule Name
+    BlowThrough,             !- Supply Fan Placement
+    0.7,                     !- Supply Fan Total Efficiency
+    3,                       !- Supply Fan Delta Pressure {Pa}
+    1.0,                     !- Supply Fan Motor Efficiency
+    SingleSpeedDX,           !- Cooling Coil Type
+    old variable name,       !- Cooling Coil Availability Schedule Name
+    12,                      !- Cooling Coil Gross Rated Total Capacity {W}
+    1,                       !- Cooling Coil Gross Rated Sensible Heat Ratio
+    1.0,                     !- Cooling Coil Gross Rated Cooling COP {W/W}
+    gas,                     !- Heating Coil Type
+    Name 23,                 !- Heating Coil Availability Schedule Name
+    4,                       !- Heating Coil Capacity {W}
+    2,                       !- Gas Heating Coil Efficiency
+    944.0209,                !- Gas Heating Coil Parasitic Electric Load {W}
+    ,                        !- Dedicated Outdoor Air System Name
+    temperaturedifference,   !- Zone Cooling Design Supply Air Temperature Input Method
+    14.0,                    !- Zone Cooling Design Supply Air Temperature {C}
+    1,                       !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    TEMPERATUREDIFFERENCE,   !- Zone Heating Design Supply Air Temperature Input Method
+    1.0,                     !- Zone Heating Design Supply Air Temperature {C}
+    ,                        !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    Thing 0,                 !- Design Specification Outdoor Air Object Name
+    Thing 2;                 !- Design Specification Zone Air Distribution Object Name
+
+  ScheduleTypeLimits,
+    Any Number;              !- Name
+
+  Schedule:Constant,
+    HVACTemplate:Zone:PTACHVACTemplate:Zone:PTAC 1CyclingFanSchedule,  !- Name
+    Any Number,              !- Schedule Type Limits Name
+    0;                       !- Hourly Value
+
+  HVACTemplate:Zone:PTAC,
+    HVACTemplate:Zone:PTAC 2,!- Zone Name
+    EVAPORATIVEFLUIDCOOLER:SINGLESPEED,  !- Template Thermostat Name
+    0.727,                   !- Cooling Supply Air Flow Rate {m3/s}
+    687.4176,                !- Heating Supply Air Flow Rate {m3/s}
+    1.0,                     !- No Load Supply Air Flow Rate {m3/s}
+    11,                      !- Zone Heating Sizing Factor
+    0.183,                   !- Zone Cooling Sizing Factor
+    ,                        !- Outdoor Air Method
+    0.00944,                 !- Outdoor Air Flow Rate per Person {m3/s}
+    ,                        !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    0.637,                   !- Outdoor Air Flow Rate per Zone {m3/s}
+    HVACTEMPLATE:SYSTEM:UNITARYHEATPUMP:AIRTOAIR,  !- System Availability Schedule Name
+    Thing 0,                 !- Supply Fan Operating Mode Schedule Name
+    drawthrough,             !- Supply Fan Placement
+    0.7,                     !- Supply Fan Total Efficiency
+    12.,                     !- Supply Fan Delta Pressure {Pa}
+    2,                       !- Supply Fan Motor Efficiency
+    SingleSpeedDX,           !- Cooling Coil Type
+    Name 18,                 !- Cooling Coil Availability Schedule Name
+    1,                       !- Cooling Coil Gross Rated Total Capacity {W}
+    610.6355,                !- Cooling Coil Gross Rated Sensible Heat Ratio
+    1.0,                     !- Cooling Coil Gross Rated Cooling COP {W/W}
+    GAS,                     !- Heating Coil Type
+    Name 23,                 !- Heating Coil Availability Schedule Name
+    7,                       !- Heating Coil Capacity {W}
+    1.0,                     !- Gas Heating Coil Efficiency
+    766.2012,                !- Gas Heating Coil Parasitic Electric Load {W}
+    EnergyManagementSystem:GlobalVariable,  !- Dedicated Outdoor Air System Name
+    SupplyAirTemperature,    !- Zone Cooling Design Supply Air Temperature Input Method
+    ,                        !- Zone Cooling Design Supply Air Temperature {C}
+    283.9591,                !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    SupplyAirTemperature,    !- Zone Heating Design Supply Air Temperature Input Method
+    1.166,                   !- Zone Heating Design Supply Air Temperature {C}
+    autosize;                !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+
+  ScheduleTypeLimits,
+    Any Number;              !- Name
+
+  AIRLOOPHVAC:UNITARYHEATPUMP:AIRTOAIR:MULTISPEED,
+    AirLoopHVAC:UnitaryHeatPu 0,  !- Name
+    Thing 2,                 !- Availability Schedule Name
+    ,                        !- Air Inlet Node Name
+    Name 3,                  !- Air Outlet Node Name
+    Schedule:Week:Compact,   !- Controlling Zone or Thermostat Location
+    FAN:CONSTANTVOLUME,      !- Supply Air Fan Object Type
+    Name 6,                  !- Supply Air Fan Name
+    Name 7,                  !- Supply Air Fan Placement
+    Refrigeration:Case,      !- Supply Air Fan Operating Mode Schedule Name
+    Coil:Heating:Steam,      !- Heating Coil Object Type
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Heating Coil Name
+    1.0,                     !- Minimum Outdoor Dry-Bulb Temperature for Compressor Operation {C}
+    Name 12,                 !- Cooling Coil Object Type
+    ,                        !- Cooling Coil Name
+    Name 14,                 !- Supplemental Heating Coil Object Type
+    ,                        !- Supplemental Heating Coil Name
+    1.0,                     !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    1.383,                   !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+    1.512,                   !- Auxiliary On-Cycle Electric Power {W}
+    2,                       !- Auxiliary Off-Cycle Electric Power {W}
+    10,                      !- Design Heat Recovery Water Flow Rate {m3/s}
+    ,                        !- Maximum Temperature for Heat Recovery {C}
+    autosize,                !- Heat Recovery Water Inlet Node Name
+    Name 23,                 !- Heat Recovery Water Outlet Node Name
+    0.781,                   !- Supply Air Flow Rate When No Cooling or Heating is Needed {m3/s}
+    1.0,                     !- Number of Speeds for Heating
+    .5,                      !- Number of Speeds for Cooling
+    ,                        !- Speed 1 Supply Air Flow Rate During Heating Operation {m3/s}
+    100000,                  !- Speed 2 Supply Air Flow Rate During Heating Operation {m3/s}
+    ,                        !- Speed 3 Supply Air Flow Rate During Heating Operation {m3/s}
+    ,                        !- Speed 4 Supply Air Flow Rate During Heating Operation {m3/s}
+    1.940,                   !- Speed 1 Supply Air Flow Rate During Cooling Operation {m3/s}
+    .5,                      !- Speed 2 Supply Air Flow Rate During Cooling Operation {m3/s}
+    326.3520;                !- Speed 3 Supply Air Flow Rate During Cooling Operation {m3/s}
+
+  SurfaceProperty:HeatTransferAlgorithm:SurfaceList,
+    Thing 5,                 !- Name
+    MOISTUREPENETRATIONDEPTHCONDUCTIONTRANSFERFUNCTION,  !- Algorithm
+    Thing 4,                 !- Surface Name 1
+    Thing 5;                 !- Surface Name 2
+
+  ZoneInfiltration:DesignFlowRate,
+    ZoneInfiltration:DesignFl 0,  !- Name
+    METER:CUSTOM,            !- Zone or ZoneList Name
+    Thing 2,                 !- Schedule Name
+    Flow/ExteriorWallArea,   !- Design Flow Rate Calculation Method
+    1.0,                     !- Design Flow Rate {m3/s}
+    0.904,                   !- Flow per Zone Floor Area {m3/s-m2}
+    -1,                      !- Flow per Exterior Surface Area {m3/s-m2}
+    1.429,                   !- Air Changes per Hour {1/hr}
+    1.0,                     !- Constant Term Coefficient
+    0,                       !- Temperature Term Coefficient
+    0.061,                   !- Velocity Term Coefficient
+    1.0;                     !- Velocity Squared Term Coefficient
+
+  HeatPump:WaterToWater:ParameterEstimation:Heating,
+    Thing 0,                 !- Name
+    old variable name,       !- Source Side Inlet Node Name
+    Name 2,                  !- Source Side Outlet Node Name
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,  !- Load Side Inlet Node Name
+    Thing 2,                 !- Load Side Outlet Node Name
+    0.199,                   !- Nominal COP {W/W}
+    10,                      !- Nominal Capacity {W}
+    1.5E-3,                  !- Minimum Part Load Ratio
+    452.9009,                !- Maximum Part Load Ratio
+    846.8251,                !- Optimum Part Load Ratio
+    1.0,                     !- Load Side Flow Rate {m3/s}
+    autosize,                !- Source Side Flow Rate {m3/s}
+    .5,                      !- Load Side Heat Transfer Coefficient {W/K}
+    -68.0693,                !- Source Side Heat Transfer Coefficient {W/K}
+    6,                       !- Piston Displacement {m3/s}
+    11.9600,                 !- Compressor Clearance Factor
+    ,                        !- Compressor Suction and Discharge Pressure Drop {Pa}
+    10,                      !- Superheating {C}
+    1.0e+05,                 !- Constant Part of Electromechanical Power Losses {W}
+    1.0,                     !- Loss Factor
+    500000000,               !- High Pressure Cut Off {Pa}
+    ;                        !- Low Pressure Cut Off {Pa}
+
+! comment HeatPump:WaterToWater:ParameterEstimation:Heating
+
+  HEATPUMP:WATERTOWATER:PARAMETERESTIMATION:HEATING,
+    Thing 4,                 !- Name
+    HVACTemplate:Plant:Chiller,  !- Source Side Inlet Node Name
+    HEATPUMP:WATERTOWATER:PARAMETERESTIMATION:COOLING,  !- Source Side Outlet Node Name
+    OUTPUT:VARIABLE,         !- Load Side Inlet Node Name
+    ZoneHVAC:AirDistributionUnit,  !- Load Side Outlet Node Name
+    709.4038,                !- Nominal COP {W/W}
+    100000,                  !- Nominal Capacity {W}
+    11,                      !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    1.0e+05,                 !- Load Side Flow Rate {m3/s}
+    -1,                      !- Source Side Flow Rate {m3/s}
+    -1,                      !- Load Side Heat Transfer Coefficient {W/K}
+    1.0,                     !- Source Side Heat Transfer Coefficient {W/K}
+    ,                        !- Piston Displacement {m3/s}
+    -1,                      !- Compressor Clearance Factor
+    1.0,                     !- Compressor Suction and Discharge Pressure Drop {Pa}
+    133.8411,                !- Superheating {C}
+    11,                      !- Constant Part of Electromechanical Power Losses {W}
+    10,                      !- Loss Factor
+    74.7342,                 !- High Pressure Cut Off {Pa}
+    0.505;                   !- Low Pressure Cut Off {Pa}
+
+  HeatPump:WaterToWater:ParameterEstimation:Heating,
+    HeatPump:WaterToWater:Par 2,  !- Name
+    Name 1,                  !- Source Side Inlet Node Name
+    ,                        !- Source Side Outlet Node Name
+    Thing 4,                 !- Load Side Inlet Node Name
+    Name 4,                  !- Load Side Outlet Node Name
+    ,                        !- Nominal COP {W/W}
+    ,                        !- Nominal Capacity {W}
+    ,                        !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    ,                        !- Load Side Flow Rate {m3/s}
+    ,                        !- Source Side Flow Rate {m3/s}
+    ,                        !- Load Side Heat Transfer Coefficient {W/K}
+    ,                        !- Source Side Heat Transfer Coefficient {W/K}
+    ,                        !- Piston Displacement {m3/s}
+    ,                        !- Compressor Clearance Factor
+    ,                        !- Compressor Suction and Discharge Pressure Drop {Pa}
+    ,                        !- Superheating {C}
+    ,                        !- Constant Part of Electromechanical Power Losses {W}
+    ;                        !- Loss Factor
+
+  HVACTEMPLATE:ZONE:PTHP,
+    HVACTemplate:Zone:PTHP 0,!- Zone Name
+    Construction:CfactorUndergroundWall,  !- Template Thermostat Name
+    0,                       !- Cooling Supply Air Flow Rate {m3/s}
+    0.433,                   !- Heating Supply Air Flow Rate {m3/s}
+    2,                       !- No Load Supply Air Flow Rate {m3/s}
+    ,                        !- Zone Heating Sizing Factor
+    ,                        !- Zone Cooling Sizing Factor
+    Flow/Person,             !- Outdoor Air Method
+    0.00944,                 !- Outdoor Air Flow Rate per Person {m3/s}
+    2,                       !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    868.8737,                !- Outdoor Air Flow Rate per Zone {m3/s}
+    Table:OneIndependentVariable,  !- System Availability Schedule Name
+    Thing 5,                 !- Supply Fan Operating Mode Schedule Name
+    ,                        !- Supply Fan Placement
+    595.6763,                !- Supply Fan Total Efficiency
+    1.452,                   !- Supply Fan Delta Pressure {Pa}
+    10,                      !- Supply Fan Motor Efficiency
+    SINGLESPEEDDX,           !- Cooling Coil Type
+    Thing 1,                 !- Cooling Coil Availability Schedule Name
+    1.0,                     !- Cooling Coil Gross Rated Total Capacity {W}
+    autosize,                !- Cooling Coil Gross Rated Sensible Heat Ratio
+    7,                       !- Cooling Coil Gross Rated COP {W/W}
+    singlespeeddxheatpump,   !- Heat Pump Heating Coil Type
+    old variable name,       !- Heat Pump Heating Coil Availability Schedule Name
+    ,                        !- Heat Pump Heating Coil Gross Rated Capacity {W}
+    0.254,                   !- Heat Pump Heating Coil Gross Rated COP {W/W}
+    1.378,                   !- Heat Pump Heating Minimum Outdoor Dry-Bulb Temperature {C}
+    1.0,                     !- Heat Pump Defrost Maximum Outdoor Dry-Bulb Temperature {C}
+    ReverseCycle,            !- Heat Pump Defrost Strategy
+    Timed,                   !- Heat Pump Defrost Control
+    0.058333,                !- Heat Pump Defrost Time Period Fraction
+    ,                        !- Supplemental Heating Coil Type
+    Thing 5,                 !- Supplemental Heating Coil Availability Schedule Name
+    100000,                  !- Supplemental Heating Coil Capacity {W}
+    562.2479,                !- Supplemental Heating Coil Maximum Outdoor Dry-Bulb Temperature {C}
+    1.0,                     !- Supplemental Gas Heating Coil Efficiency
+    .5,                      !- Supplemental Gas Heating Coil Parasitic Electric Load {W}
+    ,                        !- Dedicated Outdoor Air System Name
+    temperaturedifference,   !- Zone Cooling Design Supply Air Temperature Input Method
+    1.0,                     !- Zone Cooling Design Supply Air Temperature {C}
+    1.0,                     !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    ,                        !- Zone Heating Design Supply Air Temperature Input Method
+    605.8273,                !- Zone Heating Design Supply Air Temperature {C}
+    3;                       !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+
+  ScheduleTypeLimits,
+    Any Number;              !- Name
+
+! comment HVACTemplate:Zone:PTHP
+
+  HVACTemplate:Zone:PTHP,
+    HVACTemplate:Zone:PTHP 1,!- Zone Name
+    Thing 3,                 !- Template Thermostat Name
+    1.5E-3,                  !- Cooling Supply Air Flow Rate {m3/s}
+    100000,                  !- Heating Supply Air Flow Rate {m3/s}
+    1.304,                   !- No Load Supply Air Flow Rate {m3/s}
+    ,                        !- Zone Heating Sizing Factor
+    12.,                     !- Zone Cooling Sizing Factor
+    DetailedSpecification,   !- Outdoor Air Method
+    0.065,                   !- Outdoor Air Flow Rate per Person {m3/s}
+    ,                        !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    552.6898,                !- Outdoor Air Flow Rate per Zone {m3/s}
+    ,                        !- System Availability Schedule Name
+    HVACTemplate:Zone:PTHPHVACTemplate:Zone:PTHP 1CyclingFanSchedule,  !- Supply Fan Operating Mode Schedule Name
+    drawthrough,             !- Supply Fan Placement
+    1.0,                     !- Supply Fan Total Efficiency
+    576.9600,                !- Supply Fan Delta Pressure {Pa}
+    1.826,                   !- Supply Fan Motor Efficiency
+    SingleSpeedDX,           !- Cooling Coil Type
+    Refrigeration:AirChiller,!- Cooling Coil Availability Schedule Name
+    451.7460,                !- Cooling Coil Gross Rated Total Capacity {W}
+    596.0920,                !- Cooling Coil Gross Rated Sensible Heat Ratio
+    1.0,                     !- Cooling Coil Gross Rated COP {W/W}
+    SingleSpeedDXHeatPump,   !- Heat Pump Heating Coil Type
+    Thing 3,                 !- Heat Pump Heating Coil Availability Schedule Name
+    777.0157,                !- Heat Pump Heating Coil Gross Rated Capacity {W}
+    ,                        !- Heat Pump Heating Coil Gross Rated COP {W/W}
+    .5,                      !- Heat Pump Heating Minimum Outdoor Dry-Bulb Temperature {C}
+    1.035,                   !- Heat Pump Defrost Maximum Outdoor Dry-Bulb Temperature {C}
+    ReverseCycle,            !- Heat Pump Defrost Strategy
+    Timed,                   !- Heat Pump Defrost Control
+    ,                        !- Heat Pump Defrost Time Period Fraction
+    ,                        !- Supplemental Heating Coil Type
+    ,                        !- Supplemental Heating Coil Availability Schedule Name
+    ,                        !- Supplemental Heating Coil Capacity {W}
+    ,                        !- Supplemental Heating Coil Maximum Outdoor Dry-Bulb Temperature {C}
+    ,                        !- Supplemental Gas Heating Coil Efficiency
+    ,                        !- Supplemental Gas Heating Coil Parasitic Electric Load {W}
+    ,                        !- Dedicated Outdoor Air System Name
+    ,                        !- Zone Cooling Design Supply Air Temperature Input Method
+    ,                        !- Zone Cooling Design Supply Air Temperature {C}
+    ,                        !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    ,                        !- Zone Heating Design Supply Air Temperature Input Method
+    ,                        !- Zone Heating Design Supply Air Temperature {C}
+    ;                        !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+
+  ScheduleTypeLimits,
+    Any Number;              !- Name
+
+  Schedule:Constant,
+    HVACTemplate:Zone:PTHPHVACTemplate:Zone:PTHP 1CyclingFanSchedule,  !- Name
+    Any Number,              !- Schedule Type Limits Name
+    0;                       !- Hourly Value
+
+  HVACTemplate:Zone:PTHP,
+    Thing 0,                 !- Zone Name
+    ,                        !- Template Thermostat Name
+    12.,                     !- Cooling Supply Air Flow Rate {m3/s}
+    7,                       !- Heating Supply Air Flow Rate {m3/s}
+    -1,                      !- No Load Supply Air Flow Rate {m3/s}
+    1.0,                     !- Zone Heating Sizing Factor
+    0.409,                   !- Zone Cooling Sizing Factor
+    DetailedSpecification,   !- Outdoor Air Method
+    0.702,                   !- Outdoor Air Flow Rate per Person {m3/s}
+    1.0,                     !- Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2}
+    0.630,                   !- Outdoor Air Flow Rate per Zone {m3/s}
+    Building,                !- System Availability Schedule Name
+    HVACTemplate:Zone:PTHPThing 0CyclingFanSchedule,  !- Supply Fan Operating Mode Schedule Name
+    DrawThrough,             !- Supply Fan Placement
+    1.0,                     !- Supply Fan Total Efficiency
+    1.5E-3,                  !- Supply Fan Delta Pressure {Pa}
+    0.989,                   !- Supply Fan Motor Efficiency
+    SingleSpeedDX,           !- Cooling Coil Type
+    old variable name,       !- Cooling Coil Availability Schedule Name
+    1.824,                   !- Cooling Coil Gross Rated Total Capacity {W}
+    969.5686,                !- Cooling Coil Gross Rated Sensible Heat Ratio
+    0.302,                   !- Cooling Coil Gross Rated COP {W/W}
+    singlespeeddxheatpump,   !- Heat Pump Heating Coil Type
+    Thing 3,                 !- Heat Pump Heating Coil Availability Schedule Name
+    1.0,                     !- Heat Pump Heating Coil Gross Rated Capacity {W}
+    1.0,                     !- Heat Pump Heating Coil Gross Rated COP {W/W}
+    -8.0,                    !- Heat Pump Heating Minimum Outdoor Dry-Bulb Temperature {C}
+    1.0e+05,                 !- Heat Pump Defrost Maximum Outdoor Dry-Bulb Temperature {C}
+    Resistive,               !- Heat Pump Defrost Strategy
+    ,                        !- Heat Pump Defrost Control
+    ,                        !- Heat Pump Defrost Time Period Fraction
+    Electric,                !- Supplemental Heating Coil Type
+    old variable name,       !- Supplemental Heating Coil Availability Schedule Name
+    1.5E-3,                  !- Supplemental Heating Coil Capacity {W}
+    -1,                      !- Supplemental Heating Coil Maximum Outdoor Dry-Bulb Temperature {C}
+    autosize,                !- Supplemental Gas Heating Coil Efficiency
+    1.0,                     !- Supplemental Gas Heating Coil Parasitic Electric Load {W}
+    ,                        !- Dedicated Outdoor Air System Name
+    TEMPERATUREDIFFERENCE,   !- Zone Cooling Design Supply Air Temperature Input Method
+    ,                        !- Zone Cooling Design Supply Air Temperature {C}
+    1.5E-3,                  !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    SupplyAirTemperature,    !- Zone Heating Design Supply Air Temperature Input Method
+    785.6878,                !- Zone Heating Design Supply Air Temperature {C}
+    1.0,                     !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    ,                        !- Design Specification Outdoor Air Object Name
+    Pipe:Indoor;             !- Design Specification Zone Air Distribution Object Name
+
+  ScheduleTypeLimits,
+    Any Number;              !- Name
+
+  Schedule:Constant,
+    HVACTemplate:Zone:PTHPThing 0CyclingFanSchedule,  !- Name
+    Any Number,              !- Schedule Type Limits Name
+    0;                       !- Hourly Value
+
+! comment Output:Variable
+
+  Output:Variable,Output:Variable 0,Thing 0,Monthly,Thing 4;
+
+! comment Output:Variable
+
+  Output:Variable,Thing 2,VERSION,Annual;
+
+  Output:Variable,Thing 1,old variable name,RunPeriod;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

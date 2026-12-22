@@ -1,0 +1,757 @@
+! fuzz 2-1-0 1
+
+  Version,
+    2.1;                     !- Version Identifier
+
+! comment OUTSIDE AIR INLET NODE LIST
+
+  OUTSIDE AIR INLET NODE LIST,
+    Thing 1,                 !- 1st Node name or node list name
+    .rvi" ",                 !- 2nd Node name or node list name
+    Diff Sol Intensity from Int Windows on Inside of Surface,  !- 3rd Node name or node list name
+    CURVE:BICUBIC,           !- 4th Node name or node list name
+    InteriorNonInsulatingShade,  !- 5th Node name or node list name
+    HorizontalSolar,         !- 6th Node name or node list name
+    //TRIM(ArgIDFExtension)//,  !- 7th Node name or node list name
+    Thing 2,                 !- 8th Node name or node list name
+    ,                        !- 9th Node name or node list name
+    VERSION,                 !- 10th Node name or node list name
+    CURVE:TRIQUADRATIC,      !- 11th Node name or node list name
+    Thing 5,                 !- 12th Node name or node list name
+    Name 12,                 !- 13th Node name or node list name
+    Thing 5,                 !- 14th Node name or node list name
+    Thing 3,                 !- 15th Node name or node list name
+    Domestic Hot Water Heating Energy,  !- 16th Node name or node list name
+    Name 16,                 !- 17th Node name or node list name
+    ,                        !- 18th Node name or node list name
+    ,                        !- 19th Node name or node list name
+    Thing 5,                 !- 20th Node name or node list name
+    WATER HEATER:MIXED;      !- 21st Node name or node list name
+
+  OUTSIDE AIR INLET NODE LIST,
+    OUTSIDE AIR INLET NODE LI 1,  !- 1st Node name or node list name
+    Diff Sol Amount from Int Windows on Inside of Surface Energy,  !- 2nd Node name or node list name
+    HorizontalSolar,         !- 3rd Node name or node list name
+    Diff Sol Amount from Int Windows on Inside of Surface Energy,  !- 4th Node name or node list name
+    Thing 1,                 !- 5th Node name or node list name
+    Thing 4,                 !- 6th Node name or node list name
+    COMPRESSOR RACK:REFRIGERATED CASE,  !- 7th Node name or node list name
+    Name 7,                  !- 8th Node name or node list name
+    Thing 2,                 !- 9th Node name or node list name
+    Name 9,                  !- 10th Node name or node list name
+    .mvi,                    !- 11th Node name or node list name
+    ZoneAirTemp,             !- 12th Node name or node list name
+    Name 12,                 !- 13th Node name or node list name
+    Name 13;                 !- 14th Node name or node list name
+
+  OUTSIDE AIR INLET NODE LIST,
+    OUTSIDE AIR INLET NODE LI 2,  !- 1st Node name or node list name
+    ,                        !- 2nd Node name or node list name
+    Thing 4,                 !- 3rd Node name or node list name
+    ,                        !- 4th Node name or node list name
+    Thing 5,                 !- 5th Node name or node list name
+    Domestic Hot Water Mass Flow Rate,  !- 6th Node name or node list name
+    COIL:DX:CoolingBypassFactorEmpirical,  !- 7th Node name or node list name
+    REPORT CUMULATIVE METERFILEONLY,  !- 8th Node name or node list name
+    Thing 3,                 !- 9th Node name or node list name
+    Thing 4,                 !- 10th Node name or node list name
+    Name 10,                 !- 11th Node name or node list name
+    Thing 0,                 !- 12th Node name or node list name
+    Thing 3,                 !- 13th Node name or node list name
+    Thing 4,                 !- 14th Node name or node list name
+    Name 14,                 !- 15th Node name or node list name
+    Thing 4,                 !- 16th Node name or node list name
+    Diff Sol Amount from Int Windows on Inside of Surface,  !- 17th Node name or node list name
+    OnIfHighGlare,           !- 18th Node name or node list name
+    REPORT VARIABLE,         !- 19th Node name or node list name
+    Name 19,                 !- 20th Node name or node list name
+    Name 20,                 !- 21st Node name or node list name
+    Name 21,                 !- 22nd Node name or node list name
+    Thing 3,                 !- 23rd Node name or node list name
+    Diff Sol Amount from Ext Windows on Inside of Surface,  !- 24th Node name or node list name
+    Name 24;                 !- 25th Node name or node list name
+
+! comment COMPACT HVAC:ZONE:VAV
+
+  COMPACT HVAC:ZONE:VAV,
+    Thing 0,                 !- Zone Name
+    copy ",                  !- Air Handling System Name
+    Thing 3,                 !- Thermostat Name
+    ,                        !- Zone Supply Air Max Flow Rate {m3/s}
+    ,                        !- Zone Supply Air Sizing Factor
+    ,                        !- Zone Supply Air Min Flow Fraction
+    flow/person,             !- Zone Outside Air Method
+    1.0,                     !- Zone Outside Air Flow Rate per Person {m3/s}
+    0.0,                     !- Zone Outside Air Flow per Zone Area {m3/s-m2}
+    0.0,                     !- Zone Outside Air Flow per Zone {m3/s}
+    Hot Water,               !- Reheat Coil Type
+    WATER HEATER:MIXED,      !- Reheat Coil Availability Schedule
+    ,                        !- Zone Damper Heating Action
+    ,                        !- Zone Supply Plenum Name
+    ,                        !- Zone Return Plenum Name
+    None,                    !- Baseboard Heating Type
+    ,                        !- Baseboard Heating Availability Schedule
+    autosize;                !- Baseboard Heating Capacity {W}
+
+  COMPACT HVAC:ZONE:VAV,
+    COMPACT HVAC:ZONE:VAV 1, !- Zone Name
+    Thing 3,                 !- Air Handling System Name
+    Name 2,                  !- Thermostat Name
+    -1,                      !- Zone Supply Air Max Flow Rate {m3/s}
+    ,                        !- Zone Supply Air Sizing Factor
+    1,                       !- Zone Supply Air Min Flow Fraction
+    flow/area,               !- Zone Outside Air Method
+    0.0,                     !- Zone Outside Air Flow Rate per Person {m3/s}
+    5,                       !- Zone Outside Air Flow per Zone Area {m3/s-m2}
+    0.0,                     !- Zone Outside Air Flow per Zone {m3/s}
+    Hot Water,               !- Reheat Coil Type
+    Name 8,                  !- Reheat Coil Availability Schedule
+    Normal,                  !- Zone Damper Heating Action
+    ,                        !- Zone Supply Plenum Name
+    WATER HEATER:MIXED,      !- Zone Return Plenum Name
+    None,                    !- Baseboard Heating Type
+    ,                        !- Baseboard Heating Availability Schedule
+    autosize;                !- Baseboard Heating Capacity {W}
+
+  COMPACT HVAC:ZONE:VAV,
+    Thing 2,                 !- Zone Name
+    HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,  !- Air Handling System Name
+    Name 2,                  !- Thermostat Name
+    1.0,                     !- Zone Supply Air Max Flow Rate {m3/s}
+    ,                        !- Zone Supply Air Sizing Factor
+    0,                       !- Zone Supply Air Min Flow Fraction
+    flow/zone,               !- Zone Outside Air Method
+    0.0,                     !- Zone Outside Air Flow Rate per Person {m3/s}
+    0.0,                     !- Zone Outside Air Flow per Zone Area {m3/s-m2}
+    ,                        !- Zone Outside Air Flow per Zone {m3/s}
+    ,                        !- Reheat Coil Type
+    Thing 2,                 !- Reheat Coil Availability Schedule
+    ,                        !- Zone Damper Heating Action
+    ,                        !- Zone Supply Plenum Name
+    ,                        !- Zone Return Plenum Name
+    None,                    !- Baseboard Heating Type
+    ,                        !- Baseboard Heating Availability Schedule
+    autosize;                !- Baseboard Heating Capacity {W}
+
+  Report Meter,
+    Thing 3;                 !- Meter_Name
+
+  REPORT METER,
+    Thing 5,                 !- Meter_Name
+    timestep;                !- Reporting_Frequency
+
+  Report Meter,
+    Report Meter 2;          !- Meter_Name
+
+  Report:Table:Monthly,
+    Report:Table:Monthly 0,  !- Name
+    2,                       !- DigitsAfterDecimal
+    Water Use Equipment Heating Rate,  !- VariableOrMeterName01
+    ;                        !- AggregationType01
+
+! comment Report:Table:Monthly
+
+  Report:Table:Monthly,
+    Report:Table:Monthly 1,  !- Name
+    933.5513,                !- DigitsAfterDecimal
+    Name 2,                  !- VariableOrMeterName01
+    HoursNonZero,            !- AggregationType01
+    .rvi",                   !- VariableOrMeterName02
+    VALUEWHENMAXMIN,         !- AggregationType02
+    Name 6,                  !- VariableOrMeterName03
+    Name 7,                  !- AggregationType03
+    ,                        !- VariableOrMeterName04
+    ,                        !- AggregationType04
+    Thing 2,                 !- VariableOrMeterName05
+    SumOrAverageDuringHoursShown,  !- AggregationType05
+    Thing 5,                 !- VariableOrMeterName06
+    HoursPositive,           !- AggregationType06
+    Thing 5,                 !- VariableOrMeterName07
+    ValueWhenMaxMin,         !- AggregationType07
+    Water Use Equipment Heating Energy,  !- VariableOrMeterName08
+    Name 17,                 !- AggregationType08
+    Thing 3,                 !- VariableOrMeterName09
+    MinimumDuringHoursShown, !- AggregationType09
+    ... will be listed as comments on the new output file.,  !- VariableOrMeterName10
+    HoursNegative,           !- AggregationType10
+    ,                        !- VariableOrMeterName11
+    sumoraverage,            !- AggregationType11
+    Thing 0,                 !- VariableOrMeterName12
+    HoursNonPositive,        !- AggregationType12
+    Thing 2,                 !- VariableOrMeterName13
+    HOURSNEGATIVE,           !- AggregationType13
+    .mviold",                !- VariableOrMeterName14
+    ValueWhenMaxMin,         !- AggregationType14
+    Name 30,                 !- VariableOrMeterName15
+    Name 31,                 !- AggregationType15
+    Thing 4,                 !- VariableOrMeterName16
+    Name 33,                 !- AggregationType16
+    Name 34,                 !- VariableOrMeterName17
+    ,                        !- AggregationType17
+    Thing 3,                 !- VariableOrMeterName18
+    hoursnonnegative,        !- AggregationType18
+    old variable name,       !- VariableOrMeterName19
+    MINIMUM,                 !- AggregationType19
+    ,                        !- VariableOrMeterName20
+    HoursNonZero,            !- AggregationType20
+    ,                        !- VariableOrMeterName21
+    ,                        !- AggregationType21
+    ,                        !- VariableOrMeterName22
+    Name 45,                 !- AggregationType22
+    Name 46,                 !- VariableOrMeterName23
+    MinimumDuringHoursShown, !- AggregationType23
+    Name 48,                 !- VariableOrMeterName24
+    sumoraverage,            !- AggregationType24
+    Name 50,                 !- VariableOrMeterName25
+    valuewhenmaxmin;         !- AggregationType25
+
+  OUTDOOR WETBULB RANGE BASED OPERATION,
+    Thing 1,                 !- Name
+    4,                       !- WetBulb Temperature Range Lower Limit 1 {C}
+    .5,                      !- Wetbulb Temperature Range Upper Limit 1 {C}
+    Thing 2,                 !- Priority Control Equip List Name 1
+    3,                       !- Wetbulb Temperature Range Lower Limit 2 {C}
+    1.0,                     !- Wetbulb Temperature Range Upper Limit 2 {C}
+    THERMAL STORAGE:ICE:SIMPLE,  !- Priority Control Equip List Name 2
+    0,                       !- Wetbulb Temperature Range Lower Limit 3 {C}
+    2,                       !- Wetbulb Temperature Range Upper Limit 3 {C}
+    ,                        !- Priority Control Equip List Name 3
+    100000,                  !- Wetbulb Temperature Range Lower Limit 4 {C}
+    ,                        !- Wetbulb Temperature Range Upper Limit 4 {C}
+    Name 12,                 !- Priority Control Equip List Name 4
+    ,                        !- Wetbulb Temperature Range Lower Limit 5 {C}
+    2,                       !- Wetbulb Temperature Range Upper Limit 5 {C}
+    Thing 3,                 !- Priority Control Equip List Name 5
+    876.7040,                !- Wetbulb Temperature Range Lower Limit 6 {C}
+    1.033,                   !- Wetbulb Temperature Range Upper Limit 6 {C}
+    ,                        !- Priority Control Equip List Name 6
+    ,                        !- Wetbulb Temperature Range Lower Limit 7 {C}
+    0.6425,                  !- Wetbulb Temperature Range Upper Limit 7 {C}
+    Name 21,                 !- Priority Control Equip List Name 7
+    ,                        !- Wetbulb Temperature Range Lower Limit 8 {C}
+    0.772,                   !- Wetbulb Temperature Range Upper Limit 8 {C}
+    Diff Sol Amount from Ext Windows on Inside of Surface,  !- Priority Control Equip List Name 8
+    1.0,                     !- Wetbulb Temperature Range Lower Limit 9 {C}
+    5,                       !- Wetbulb Temperature Range Upper Limit 9 {C}
+    Thing 2,                 !- Priority Control Equip List Name 9
+    128.8830,                !- Wetbulb Temperature Range Lower Limit 10 {C}
+    723.8409,                !- Wetbulb Temperature Range Upper Limit 10 {C}
+    ;                        !- Priority Control Equip List Name 10
+
+  Report Variable,Report Variable 0,Name 1,daily,Thing 5;
+
+  Report Cumulative MeterFileOnly,
+    Report Cumulative MeterFi 0;  !- Meter_Name
+
+  REPORT CUMULATIVE METERFILEONLY,
+    Report Cumulative MeterFi 1,  !- Meter_Name
+    Name 1;                  !- Reporting_Frequency
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1,
+    HEAT EXCHANGER:DESICCANT: 0,  !- Name
+    1.751,                   !- Nominal air volume flow rate {m3/s}
+    772.5432,                !- Nominal air face velocity {m/s}
+    861.9625,                !- Nominal electric power {W}
+    1.5E-3,                  !- Coeff1 for temperature equation
+    1.663,                   !- Coeff2 for temperature equation
+    3,                       !- Coeff3 for temperature equation
+    0,                       !- Coeff4 for temperature equation
+    194.7566,                !- Coeff5 for temperature equation
+    1.351,                   !- Coeff6 for temperature equation
+    1.0,                     !- Coeff7 for temperature equation
+    ,                        !- Coeff8 for temperature equation
+    ,                        !- Minimum regeneration inlet air humidity ratio for temperature equation {kg/kg}
+    autosize,                !- Maximum regeneration inlet air humidity ratio for temperature equation {kg/kg}
+    1.0,                     !- Minimum regeneration inlet air temperature for temperature equation {C}
+    0,                       !- Maximum regeneration inlet air temperature for temperature equation {C}
+    905.7818,                !- Minimum process inlet air humidity ratio for temperature equation {kg/kg}
+    .5,                      !- Maximum process inlet air humidity ratio for temperature equation {kg/kg}
+    31.3952,                 !- Minimum process inlet air temperature for temperature equation {C}
+    779.8254,                !- Maximum process inlet air temperature for temperature equation {C}
+    3,                       !- Minimum regeneration air velocity for temperature equation {m/s}
+    1.804,                   !- Maximum regeneration air velocity for temperature equation {m/s}
+    1.0,                     !- Minimum regeneration outlet air temperature for temperature equation {C}
+    297.5078,                !- Maximum regeneration outlet air temperature for temperature equation {C}
+    100.0,                   !- Minimum regeneration inlet air relative humidity for temperature equation {percent}
+    0.0,                     !- Maximum regeneration inlet air relative humidity for temperature equation {percent}
+    100.0,                   !- Minimum process inlet air relative humidity for temperature equation {percent}
+    10000000.0,              !- Maximum process inlet air relative humidity for temperature equation {percent}
+    9,                       !- Coeff1 for humidity ratio equation
+    ,                        !- Coeff2 for humidity ratio equation
+    1.253,                   !- Coeff3 for humidity ratio equation
+    1.0,                     !- Coeff4 for humidity ratio equation
+    1.5E-3,                  !- Coeff5 for humidity ratio equation
+    1,                       !- Coeff6 for humidity ratio equation
+    1.838,                   !- Coeff7 for humidity ratio equation
+    0,                       !- Coeff8 for humidity ratio equation
+    10,                      !- Minimum regeneration inlet air humidity ratio for humidity ratio equation {kg/kg}
+    1.0e+05,                 !- Maximum regeneration inlet air humidity ratio for humidity ratio equation {kg/kg}
+    1.866,                   !- Minimum regeneration inlet air temperature for humidity ratio equation {C}
+    0.296,                   !- Maximum regeneration inlet air temperature for humidity ratio equation {C}
+    -2.7625,                 !- Minimum process inlet air humidity ratio for humidity ratio equation {kg/kg}
+    1.0,                     !- Maximum process inlet air humidity ratio for humidity ratio equation {kg/kg}
+    ,                        !- Minimum process inlet air temperature for humidity ratio equation {C}
+    .5,                      !- Maximum process inlet air temperature for humidity ratio equation {C}
+    0.340,                   !- Minimum regeneration air velocity for humidity ratio equation {m/s}
+    ,                        !- Maximum regeneration air velocity for humidity ratio equation {m/s}
+    6,                       !- Minimum regeneration outlet air humidity ratio for humidity ratio equation {kg/kg}
+    1.0,                     !- Maximum regeneration outlet air humidity ratio for humidity ratio equation {kg/kg}
+    900.0,                   !- Minimum regeneration inlet air relative humidity for humidity ratio equation {percent}
+    100.0,                   !- Maximum regeneration inlet air relative humidity for humidity ratio equation {percent}
+    63160.8,                 !- Minimum process inlet air relative humidity for humidity ratio equation {percent}
+    -8016.2;                 !- Maximum process inlet air relative humidity for humidity ratio equation {percent}
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1,
+    Thing 2,                 !- Name
+    0.199,                   !- Nominal air volume flow rate {m3/s}
+    0.75,                    !- Nominal air face velocity {m/s}
+    1.0,                     !- Nominal electric power {W}
+    3,                       !- Coeff1 for temperature equation
+    7,                       !- Coeff2 for temperature equation
+    ,                        !- Coeff3 for temperature equation
+    0.956,                   !- Coeff4 for temperature equation
+    1.5E-3,                  !- Coeff5 for temperature equation
+    ,                        !- Coeff6 for temperature equation
+    ,                        !- Coeff7 for temperature equation
+    ,                        !- Coeff8 for temperature equation
+    ,                        !- Minimum regeneration inlet air humidity ratio for temperature equation {kg/kg}
+    1.412,                   !- Maximum regeneration inlet air humidity ratio for temperature equation {kg/kg}
+    ,                        !- Minimum regeneration inlet air temperature for temperature equation {C}
+    0.297,                   !- Maximum regeneration inlet air temperature for temperature equation {C}
+    858.7097,                !- Minimum process inlet air humidity ratio for temperature equation {kg/kg}
+    1.0,                     !- Maximum process inlet air humidity ratio for temperature equation {kg/kg}
+    1.0,                     !- Minimum process inlet air temperature for temperature equation {C}
+    1.0,                     !- Maximum process inlet air temperature for temperature equation {C}
+    ,                        !- Minimum regeneration air velocity for temperature equation {m/s}
+    autosize,                !- Maximum regeneration air velocity for temperature equation {m/s}
+    11,                      !- Minimum regeneration outlet air temperature for temperature equation {C}
+    1.0e+05,                 !- Maximum regeneration outlet air temperature for temperature equation {C}
+    9570.7,                  !- Minimum regeneration inlet air relative humidity for temperature equation {percent}
+    -7928.2,                 !- Maximum regeneration inlet air relative humidity for temperature equation {percent}
+    75.0,                    !- Minimum process inlet air relative humidity for temperature equation {percent}
+    90367.3,                 !- Maximum process inlet air relative humidity for temperature equation {percent}
+    autosize,                !- Coeff1 for humidity ratio equation
+    1,                       !- Coeff2 for humidity ratio equation
+    ,                        !- Coeff3 for humidity ratio equation
+    412.7395,                !- Coeff4 for humidity ratio equation
+    autosize,                !- Coeff5 for humidity ratio equation
+    1.147,                   !- Coeff6 for humidity ratio equation
+    0.429,                   !- Coeff7 for humidity ratio equation
+    .5,                      !- Coeff8 for humidity ratio equation
+    1.0,                     !- Minimum regeneration inlet air humidity ratio for humidity ratio equation {kg/kg}
+    1.797,                   !- Maximum regeneration inlet air humidity ratio for humidity ratio equation {kg/kg}
+    0,                       !- Minimum regeneration inlet air temperature for humidity ratio equation {C}
+    1.0,                     !- Maximum regeneration inlet air temperature for humidity ratio equation {C}
+    3,                       !- Minimum process inlet air humidity ratio for humidity ratio equation {kg/kg}
+    0.305,                   !- Maximum process inlet air humidity ratio for humidity ratio equation {kg/kg}
+    0,                       !- Minimum process inlet air temperature for humidity ratio equation {C}
+    ,                        !- Maximum process inlet air temperature for humidity ratio equation {C}
+    .5,                      !- Minimum regeneration air velocity for humidity ratio equation {m/s}
+    831.5772,                !- Maximum regeneration air velocity for humidity ratio equation {m/s}
+    1.0,                     !- Minimum regeneration outlet air humidity ratio for humidity ratio equation {kg/kg}
+    12.,                     !- Maximum regeneration outlet air humidity ratio for humidity ratio equation {kg/kg}
+    100.0,                   !- Minimum regeneration inlet air relative humidity for humidity ratio equation {percent}
+    -100.0,                  !- Maximum regeneration inlet air relative humidity for humidity ratio equation {percent}
+    100.0,                   !- Minimum process inlet air relative humidity for humidity ratio equation {percent}
+    0.0;                     !- Maximum process inlet air relative humidity for humidity ratio equation {percent}
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1,
+    HEAT EXCHANGER:DESICCANT: 2,  !- Name
+    1.0,                     !- Nominal air volume flow rate {m3/s}
+    1.0,                     !- Nominal air face velocity {m/s}
+    0.174,                   !- Nominal electric power {W}
+    1.587,                   !- Coeff1 for temperature equation
+    100000,                  !- Coeff2 for temperature equation
+    1.0,                     !- Coeff3 for temperature equation
+    1.5E-3,                  !- Coeff4 for temperature equation
+    12,                      !- Coeff5 for temperature equation
+    100000,                  !- Coeff6 for temperature equation
+    246.0326,                !- Coeff7 for temperature equation
+    1.0,                     !- Coeff8 for temperature equation
+    ,                        !- Minimum regeneration inlet air humidity ratio for temperature equation {kg/kg}
+    163.7512,                !- Maximum regeneration inlet air humidity ratio for temperature equation {kg/kg}
+    0.75,                    !- Minimum regeneration inlet air temperature for temperature equation {C}
+    1.0,                     !- Maximum regeneration inlet air temperature for temperature equation {C}
+    100000,                  !- Minimum process inlet air humidity ratio for temperature equation {kg/kg}
+    6,                       !- Maximum process inlet air humidity ratio for temperature equation {kg/kg}
+    .5,                      !- Minimum process inlet air temperature for temperature equation {C}
+    0.0,                     !- Maximum process inlet air temperature for temperature equation {C}
+    12.,                     !- Minimum regeneration air velocity for temperature equation {m/s}
+    .5,                      !- Maximum regeneration air velocity for temperature equation {m/s}
+    autosize,                !- Minimum regeneration outlet air temperature for temperature equation {C}
+    0,                       !- Maximum regeneration outlet air temperature for temperature equation {C}
+    1100.0,                  !- Minimum regeneration inlet air relative humidity for temperature equation {percent}
+    12147.4,                 !- Maximum regeneration inlet air relative humidity for temperature equation {percent}
+    0.0,                     !- Minimum process inlet air relative humidity for temperature equation {percent}
+    10000000.0,              !- Maximum process inlet air relative humidity for temperature equation {percent}
+    1.0,                     !- Coeff1 for humidity ratio equation
+    0.0,                     !- Coeff2 for humidity ratio equation
+    0,                       !- Coeff3 for humidity ratio equation
+    1.253,                   !- Coeff4 for humidity ratio equation
+    654.4899,                !- Coeff5 for humidity ratio equation
+    1.0,                     !- Coeff6 for humidity ratio equation
+    1.0e+05,                 !- Coeff7 for humidity ratio equation
+    -69.3829,                !- Coeff8 for humidity ratio equation
+    1.5E-3,                  !- Minimum regeneration inlet air humidity ratio for humidity ratio equation {kg/kg}
+    .5,                      !- Maximum regeneration inlet air humidity ratio for humidity ratio equation {kg/kg}
+    ,                        !- Minimum regeneration inlet air temperature for humidity ratio equation {C}
+    ,                        !- Maximum regeneration inlet air temperature for humidity ratio equation {C}
+    2,                       !- Minimum process inlet air humidity ratio for humidity ratio equation {kg/kg}
+    1.798,                   !- Maximum process inlet air humidity ratio for humidity ratio equation {kg/kg}
+    1.0,                     !- Minimum process inlet air temperature for humidity ratio equation {C}
+    0.948,                   !- Maximum process inlet air temperature for humidity ratio equation {C}
+    ,                        !- Minimum regeneration air velocity for humidity ratio equation {m/s}
+    0.0,                     !- Maximum regeneration air velocity for humidity ratio equation {m/s}
+    0,                       !- Minimum regeneration outlet air humidity ratio for humidity ratio equation {kg/kg}
+    ,                        !- Maximum regeneration outlet air humidity ratio for humidity ratio equation {kg/kg}
+    108.4,                   !- Minimum regeneration inlet air relative humidity for humidity ratio equation {percent}
+    0.0,                     !- Maximum regeneration inlet air relative humidity for humidity ratio equation {percent}
+    1200.0,                  !- Minimum process inlet air relative humidity for humidity ratio equation {percent}
+    0.0;                     !- Maximum process inlet air relative humidity for humidity ratio equation {percent}
+
+  COMPACT HVAC:PLANT:HOT WATER LOOP,
+    Thing 2,                 !- Plant Loop Name
+    Name 1,                  !- Pump Schedule
+    CONTINUOUS,              !- Pump Control Type
+    Default,                 !- Hot Water Plant Operation Scheme Type
+    Name 4,                  !- Hot Water Plant Operation Scheme List Name
+    Thing 2,                 !- Hot Water Setpoint Schedule
+    82.0,                    !- Hot Water Design Setpoint {C}
+    Constant Flow,           !- Hot Water Pump Configuration
+    179352,                  !- Hot Water Pump Rated Head {Pa}
+    None,                    !- Hot Water Setpoint Reset Type
+    6,                       !- Hot Water Setpoint at Outdoor Dry Bulb Low {C}
+    878.0496,                !- Hot Water Reset Outdoor Dry Bulb Low {C}
+    12,                      !- Hot Water Setpoint at Outdoor Dry Bulb High {C}
+    1.615;                   !- Hot Water Reset Outdoor Dry Bulb High {C}
+
+! comment COMPACT HVAC:PLANT:HOT WATER LOOP
+
+  COMPACT HVAC:PLANT:HOT WATER LOOP,
+    Thing 2,                 !- Plant Loop Name
+    Thing 2,                 !- Pump Schedule
+    CONTINUOUS,              !- Pump Control Type
+    Default,                 !- Hot Water Plant Operation Scheme Type
+    Thing 3,                 !- Hot Water Plant Operation Scheme List Name
+    Name 5,                  !- Hot Water Setpoint Schedule
+    1,                       !- Hot Water Design Setpoint {C}
+    ,                        !- Hot Water Pump Configuration
+    179352,                  !- Hot Water Pump Rated Head {Pa}
+    none,                    !- Hot Water Setpoint Reset Type
+    0.954,                   !- Hot Water Setpoint at Outdoor Dry Bulb Low {C}
+    986.9780,                !- Hot Water Reset Outdoor Dry Bulb Low {C}
+    1.0,                     !- Hot Water Setpoint at Outdoor Dry Bulb High {C}
+    1.861;                   !- Hot Water Reset Outdoor Dry Bulb High {C}
+
+  COMPACT HVAC:PLANT:HOT WATER LOOP,
+    COMPACT HVAC:PLANT:HOT WA 2,  !- Plant Loop Name
+    Name 1,                  !- Pump Schedule
+    CONTINUOUS,              !- Pump Control Type
+    Default,                 !- Hot Water Plant Operation Scheme Type
+    Diff Sol Amount from Ext Windows on Inside of Surface,  !- Hot Water Plant Operation Scheme List Name
+    Name 5,                  !- Hot Water Setpoint Schedule
+    82.0,                    !- Hot Water Design Setpoint {C}
+    Variable Flow,           !- Hot Water Pump Configuration
+    ,                        !- Hot Water Pump Rated Head {Pa}
+    none,                    !- Hot Water Setpoint Reset Type
+    0,                       !- Hot Water Setpoint at Outdoor Dry Bulb Low {C}
+    -6.7,                    !- Hot Water Reset Outdoor Dry Bulb Low {C}
+    0.287,                   !- Hot Water Setpoint at Outdoor Dry Bulb High {C}
+    1.0;                     !- Hot Water Reset Outdoor Dry Bulb High {C}
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,
+    Thing 0,                 !- Desiccant heat exchanger name
+    Diff Sol Amount from Int Windows on Inside of Surface,  !- Availability schedule name
+    Diff Sol Intensity from Int Windows on Inside of Surface,  !- Regeneration air inlet node name
+    old variable name,       !- Regeneration air outlet node name
+    COMPACT HVAC:ZONE:UNITARY,  !- Process air inlet node name
+    Thing 2,                 !- Process air outlet node name
+    Heat Exchanger:Desiccant:BalancedFlow:Performance Data Type 1,  !- Heat exchanger performance type
+    Thing 4;                 !- Heat exchanger performance name
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,
+    HEAT EXCHANGER:DESICCANT: 2,  !- Desiccant heat exchanger name
+    Thing 3,                 !- Availability schedule name
+    Name 2,                  !- Regeneration air inlet node name
+    REPORT METERFILEONLY,    !- Regeneration air outlet node name
+    Thing 0,                 !- Process air inlet node name
+    VENTILATION,             !- Process air outlet node name
+    heat exchanger:desiccant:balancedflow:performance data type 1,  !- Heat exchanger performance type
+    old variable name;       !- Heat exchanger performance name
+
+  COMPACT HVAC:ZONE:FAN COIL,
+    Thing 5,                 !- Zone Name
+    ,                        !- Thermostat Name
+    5,                       !- Zone Supply Air Max Flow Rate {m3/s}
+    ,                        !- Zone Supply Air Sizing Factor
+    flow/person,             !- Zone Outside Air Method
+    1.248,                   !- Zone Outside Air Flow Rate per Person {m3/s}
+    0.0,                     !- Zone Outside Air Flow per Zone Area {m3/s-m2}
+    0.0,                     !- Zone Outside Air Flow per Zone {m3/s}
+    Glare,                   !- System Availability Schedule
+    1.5E-3,                  !- Supply Fan Total Efficiency
+    75,                      !- Supply Fan Delta Pressure {Pa}
+    0.9,                     !- Supply Fan Motor Efficiency
+    ,                        !- Supply Fan Motor in Air Stream Fraction
+    ,                        !- Cooling Coil Type
+    ,                        !- Cooling Coil Availability Schedule
+    ,                        !- Cooling Coil Design Setpoint {C}
+    ,                        !- Heating Coil Type
+    ,                        !- Heating Coil Availability Schedule
+    ;                        !- Heating Coil Design Setpoint {C}
+
+  COMPACT HVAC:ZONE:FAN COIL,
+    Thing 1,                 !- Zone Name
+    ExteriorShade,           !- Thermostat Name
+    159.4829,                !- Zone Supply Air Max Flow Rate {m3/s}
+    ,                        !- Zone Supply Air Sizing Factor
+    ,                        !- Zone Outside Air Method
+    0.0,                     !- Zone Outside Air Flow Rate per Person {m3/s}
+    0.0,                     !- Zone Outside Air Flow per Zone Area {m3/s-m2}
+    0.0,                     !- Zone Outside Air Flow per Zone {m3/s}
+    Economics:Qualify,       !- System Availability Schedule
+    ,                        !- Supply Fan Total Efficiency
+    ,                        !- Supply Fan Delta Pressure {Pa}
+    ,                        !- Supply Fan Motor Efficiency
+    ,                        !- Supply Fan Motor in Air Stream Fraction
+    ,                        !- Cooling Coil Type
+    ,                        !- Cooling Coil Availability Schedule
+    ,                        !- Cooling Coil Design Setpoint {C}
+    ,                        !- Heating Coil Type
+    ,                        !- Heating Coil Availability Schedule
+    ;                        !- Heating Coil Design Setpoint {C}
+
+  COMPACT HVAC:ZONE:UNITARY,
+    COMPACT HVAC:ZONE:UNITARY 0,  !- Zone Name
+    Thing 1,                 !- Air Handling System Name
+    Diff Sol Intensity from Int Windows on Inside of Surface,  !- Thermostat Name
+    11,                      !- Zone Supply Air Max Flow Rate {m3/s}
+    ,                        !- Zone Supply Air Sizing Factor
+    FLOW/PERSON,             !- Zone Outside Air Method
+    6,                       !- Zone Outside Air Flow Rate per Person {m3/s}
+    0.0,                     !- Zone Outside Air Flow per Zone Area {m3/s-m2}
+    0.0,                     !- Zone Outside Air Flow per Zone {m3/s}
+    Diff Sol Intensity from Int Windows on Inside of Surface,  !- Zone Supply Plenum Name
+    ,                        !- Zone Return Plenum Name
+    None,                    !- Baseboard Heating Type
+    ,                        !- Baseboard Heating Availability Schedule
+    autosize;                !- Baseboard Heating Capacity {W}
+
+! comment EvapCooler:Direct:CelDekPad
+
+  EVAPCOOLER:DIRECT:CELDEKPAD,
+    Thing 5,                 !- EvapCooler Name
+    ,                        !- Available Schedule
+    ,                        !- Direct Pad Area {m2}
+    10,                      !- Direct Pad Depth {m}
+    4;                       !- Recirc Water Pump Power Consumption {W}
+
+  EvapCooler:Direct:CelDekPad,
+    EvapCooler:Direct:CelDekP 1,  !- EvapCooler Name
+    HUMIDIFIER:STEAM:ELECTRICAL,  !- Available Schedule
+    0.955,                   !- Direct Pad Area {m2}
+    1.0,                     !- Direct Pad Depth {m}
+    0.009,                   !- Recirc Water Pump Power Consumption {W}
+    COMPRESSOR RACK:REFRIGERATED CASE,  !- Evap_Air_Inlet_Node
+    MeetDaylightIlluminanceSetpoint,  !- Evap_Air_Outlet_Node
+    SINGLE COOLING SETPOINT, !- Control Type
+    Name 8;                  !- Name of Water Supply Storage Tank
+
+  ECONOMICS:COMPONENT COST:LINE ITEM,
+    Thing 2,                 !- Name of Cost Estimate Line Item
+    Domestic Hot Water Consumption,  !- Type of Cost Estimate
+    ,                        !- Reference Object Type
+    Name 3;                  !- Reference Object Name
+
+  BRANCH,
+    Thing 5,                 !- Branch Name
+    0,                       !- Maximum Branch Flow Rate {m3/s}
+    ,                        !- Comp1 Type
+    .rvi,                    !- Comp1 Name
+    DEBUG OUTPUT,            !- Comp1 Inlet Node Name
+    Name 5,                  !- Comp1 Outlet Node Name
+    Name 6,                  !- Comp1 Branch Control Type
+    Diff Sol Amount from Int Windows on Inside of Surface,  !- Comp2 Type
+    Name 8,                  !- Comp2 Name
+    Thing 2,                 !- Comp2 Inlet Node Name
+    Name 10,                 !- Comp2 Outlet Node Name
+    ACTIVE,                  !- Comp2 Branch Control Type
+    Name 12,                 !- Comp3 Type
+    Name 13,                 !- Comp3 Name
+    Thing 3,                 !- Comp3 Inlet Node Name
+    ,                        !- Comp3 Outlet Node Name
+    Name 16,                 !- Comp3 Branch Control Type
+    Thing 5,                 !- Comp4 Type
+    Thing 2,                 !- Comp4 Name
+    ,                        !- Comp4 Inlet Node Name
+    11.0,                    !- Comp4 Outlet Node Name
+    PASSIVE,                 !- Comp4 Branch Control Type
+    <DELETE>,                !- Comp5 Type
+    Name 23,                 !- Comp5 Name
+    Thing 2,                 !- Comp5 Inlet Node Name
+    Thing 5,                 !- Comp5 Outlet Node Name
+    bypass,                  !- Comp5 Branch Control Type
+    ,                        !- Comp6 Type
+    AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY,  !- Comp6 Name
+    Name 29,                 !- Comp6 Inlet Node Name
+    COOLING LOAD RANGE BASED OPERATION,  !- Comp6 Outlet Node Name
+    BYPASS,                  !- Comp6 Branch Control Type
+    Thing 3,                 !- Comp7 Type
+    ,                        !- Comp7 Name
+    MATERIALPROPERTY:TEMPERATUREDEP:CondFD,  !- Comp7 Inlet Node Name
+    ,                        !- Comp7 Outlet Node Name
+    ,                        !- Comp7 Branch Control Type
+    Thing 5,                 !- Comp8 Type
+    Thing 0,                 !- Comp8 Name
+    Thing 2,                 !- Comp8 Inlet Node Name
+    Name 40,                 !- Comp8 Outlet Node Name
+    ACTIVE,                  !- Comp8 Branch Control Type
+    Domestic Hot Water Consumption,  !- Comp9 Type
+    ,                        !- Comp9 Name
+    Thing 5,                 !- Comp9 Inlet Node Name
+    Thing 4,                 !- Comp9 Outlet Node Name
+    PASSIVE,                 !- Comp9 Branch Control Type
+    Name 47,                 !- Comp10 Type
+    InteriorShade,           !- Comp10 Name
+    Thing 4,                 !- Comp10 Inlet Node Name
+    rvi,                     !- Comp10 Outlet Node Name
+    Name 51,                 !- Comp10 Branch Control Type
+    Thing 4,                 !- Comp11 Type
+    Thing 3,                 !- Comp11 Name
+    Thing 3,                 !- Comp11 Inlet Node Name
+    OutsideAirTemp,          !- Comp11 Outlet Node Name
+    PASSIVE;                 !- Comp11 Branch Control Type
+
+  BRANCH,
+    Thing 1,                 !- Branch Name
+    0.091,                   !- Maximum Branch Flow Rate {m3/s}
+    Thing 2,                 !- Comp1 Type
+    Thing 4,                 !- Comp1 Name
+    Report:Table:Style,      !- Comp1 Inlet Node Name
+    Name 5,                  !- Comp1 Outlet Node Name
+    BYPASS,                  !- Comp1 Branch Control Type
+    Thing 0,                 !- Comp2 Type
+    EvapCooler:InDirect:RDDSpecial,  !- Comp2 Name
+    Thing 5,                 !- Comp2 Inlet Node Name
+    InteriorInsulatingShade, !- Comp2 Outlet Node Name
+    Name 11,                 !- Comp2 Branch Control Type
+    Name 12,                 !- Comp3 Type
+    ;                        !- Comp3 Name
+
+! comment PLANT EQUIPMENT LIST
+
+  PLANT EQUIPMENT LIST,
+    Thing 3,                 !- Equip List Name
+    Thing 3,                 !- KEY--Plant Equip 1
+    Name 2,                  !- Equip Name 1
+    Diff Sol Intensity from Ext Windows on Inside of Surface,  !- KEY--Plant Equip 2
+    Domestic Hot Water Consumption,  !- Equip Name 2
+    ,                        !- KEY--Plant Equip 3
+    Name 6,                  !- Equip Name 3
+    Thing 0,                 !- KEY--Plant Equip 4
+    Name 8,                  !- Equip Name 4
+    Thing 2,                 !- KEY--Plant Equip 5
+    Name 10,                 !- Equip Name 5
+    ,                        !- KEY--Plant Equip 6
+    AIRFLOWNETWORK:DISTRIBUTION:COMPONENT DUCT;  !- Equip Name 6
+
+  WATER USE CONNECTIONS,
+    Thing 1,                 !- Name
+    StormWindow,             !- Inlet Node
+    Preprocessor Message,    !- Outlet Node
+    ,                        !- Supply Water Storage Tank
+    ,                        !- Reclamation Water Storage Tank
+    ,                        !- Hot Water Supply Temperature Schedule
+    Thing 4,                 !- Cold Water Supply Temperature Schedule
+    ,                        !- Drainwater Heat Exchanger Type
+    ,                        !- Drainwater Heat Exchanger Destination
+    ,                        !- Drainwater Heat Exchanger UA {W/K}
+    Thing 1;                 !- Water Use Equipment 1
+
+  WATER USE EQUIPMENT,
+    Thing 1,                 !- Name
+    Thing 5,                 !- End-Use Subcategory
+    11,                      !- Peak Volumetric Flow Rate {m3/s}
+    Name 4,                  !- Flow Rate Fraction Schedule
+    ,                        !- Target Temperature Schedule
+    ,                        !- Hot Water Supply Temperature Schedule
+    Thing 4;                 !- Cold Water Supply Temperature Schedule
+
+  UCSD CROSS VENTILATION MODEL CONTROLS,
+    UCSD CROSS VENTILATION MO 1,  !- Zone Name
+    Thing 5,                 !- Gain Distribution Schedule
+    RECIRCULATION;           !- Airflow region used for thermal comfort evaluation
+
+Preprocessor Message,Conversion 2.0 => 2.1,Warning,
+Report Variable (old)="Domestic Hot Water Mass Flow Rate",
+ conversion to Report Variable (new)="Water Use Equipment Total Mass Flow Rate",
+ has the following caution "Water Use Equipment Total Mass Flow Rate".;
+
+  Report Variable,Thing 1,Water Use Equipment Total Mass Flow Rate,RunPeriod;
+
+Preprocessor Message,Conversion 2.0 => 2.1,Warning,
+Report Variable (old)="Domestic Hot Water Consumption",
+ conversion to Report Variable (new)="Water Use Equipment Total Consumption",
+ has the following caution "Water Use Equipment Total Consumption".;
+
+  Report Variable,*,Water Use Equipment Total Consumption,timestep;
+
+Preprocessor Message,Conversion 2.0 => 2.1,Warning,
+Report Variable (old)="Domestic Hot Water Heating Energy",
+ conversion to Report Variable (new)="Water Use Equipment Heating Energy",
+ has the following caution "Water Use Equipment Heating Energy".;
+
+  Report Variable,*,Water Use Equipment Heating Energy,hourly;
+
+Preprocessor Message,Conversion 2.0 => 2.1,Warning,
+Report Variable (old)="Domestic Hot Water Consumption Rate",
+ conversion to Report Variable (new)="Water Use Equipment Total Consumption Rate",
+ has the following caution "Water Use Equipment Total Consumption Rate".;
+
+  Report Variable,abc,Water Use Equipment Total Consumption Rate,timestep;
+
+  Report Variable,*,old variable name,timestep;
+
+Preprocessor Message,Conversion 2.0 => 2.1,Warning,
+Report Variable (old)="Domestic Hot Water Heating Rate",
+ conversion to Report Variable (new)="Water Use Equipment Heating Rate",
+ has the following caution "Water Use Equipment Heating Rate".;
+
+  Report Variable,abc,Water Use Equipment Heating Rate,RunPeriod;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

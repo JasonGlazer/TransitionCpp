@@ -1,0 +1,1282 @@
+! fuzz 6-0-0 1
+  Version,5.0;
+  HVACTemplate:Zone:PTAC,
+    Thing 3,  !- c
+    Rack Sensible Heating Rate to Zone,
+    2,
+    ,
+    0.811,
+    1,
+    Flow/Person,  !- c
+    0.00944,
+    0.0,
+    1.862,
+    Name 10,
+    Thing 2,
+    DrawThrough,
+    0.516,  !- c
+    597.7567,
+    1.5E-3,
+    ,  !- c
+    Rack Sensible Heating Energy To HVAC Return Air,
+    0.955,
+    ,
+    ,
+    HOTWATER,
+    Name 22,
+    1.0,
+    -50.2479,
+    ;
+
+  HVACTemplate:Zone:PTAC,
+    Thing 4,
+    ,
+    0.0,
+    1.5E-3,  !- c
+    259.6674,  !- c
+    autosize,  !- c
+    Flow/Person,  !- c
+    0.0,
+    0.0,  !- c
+    0.0,
+    Outside,
+    Thing 2,
+    blowthrough,
+    ,  !- c
+    1.0,
+    0.9,  !- c
+    SingleSpeedDX,
+    Thing 3,
+    ,  !- c
+    1.0,
+    784.1237,  !- c
+    Electric,  !- c
+    Name 22,
+    ,
+    1.819,
+    1.0;
+
+  HVACTEMPLATE:ZONE:PTAC,
+    HVACTemplate:Zone:PTAC 2,  !- c
+    File is already at latest version.  No new diff file made.,
+    1.0,  !- c
+    1.0,
+    6,
+    0,
+    maximum,  !- c
+    0.00944,
+    ,  !- c
+    12.,
+    Thing 3,
+    Cycling,
+    DrawThrough,
+    0.378,
+    8,
+    0.9,
+    SINGLESPEEDDX,
+    Refrigeration System Total Heat Rejected Energy,  !- c
+    896.7062,
+    ,
+    11,  !- c
+    gas,
+    ExteriorShade,
+    12,
+    0.8,
+    0.0;
+
+  GroundHeatTransfer:Basement:ManualGrid,
+    6;
+
+  GroundHeatTransfer:Basement:ManualGrid,
+    0.179,
+    9,  !- c
+    1.0e+05,  !- c
+    1.0;
+
+  GasEquipment,
+    Thing 2,
+    ,
+    Name 2,
+    EquipmentLevel,
+    0.195,  !- c
+    1;
+
+  GASEQUIPMENT,
+    Thing 3;
+
+! comment GasEquipment
+  GasEquipment,
+    GasEquipment 2;  !- c
+
+  Zone,
+    Zone 0,
+    23.5729,  !- c
+    1.032,
+    0.934,
+    1,  !- c
+    1,
+    300.4240;
+
+  Zone,
+    Thing 5,
+    850.7117,
+    0.0,
+    0.550,
+    167.2059,
+    1,
+    1,
+    1,
+    1.0,  !- c
+    CeilingDiffuser,
+    Simple,
+    Yes;  !- c
+
+  Zone,
+    Thing 1,
+    ,
+    267.2958,  !- c
+    5,
+    221.9091,
+    -73.4346,  !- c
+    1,
+    10,  !- c
+    39.7779,
+    ceilingdiffuser,
+    MoWiTT;
+
+! comment Sizing:Zone
+  Sizing:Zone,
+    Sizing:Zone 0,
+    530.5416,
+    0.439,
+    3,
+    .5,
+    Flow/Zone,
+    794.3971,  !- c
+    0.75,
+    5,
+    0.527,
+    DesignDay,
+    0,
+    1.0,
+    ,
+    1.566,
+    DesignDay,
+    0,
+    1.0,
+    885.6925,  !- c
+    1.0;
+
+  SIZING:ZONE,
+    Thing 0,
+    1.0,
+    1.0,
+    ,
+    1.941,
+    Flow/Person,
+    0.00944,
+    0.7227,
+    24.1554,
+    570.2860,
+    ,
+    0,
+    ,
+    0,
+    9,
+    DesignDayWithLimit,  !- c
+    0,
+    .002032,
+    ,  !- c
+    1.0e+05;
+
+! comment AirLoopHVAC:UnitaryHeatPump:AirToAir
+  AirLoopHVAC:UnitaryHeatPump:AirToAir,
+    AirLoopHVAC:UnitaryHeatPu 0;
+
+! comment Output:Meter:MeterFileOnly
+  Output:Meter:MeterFileOnly,
+    Thing 1,
+    Hourly;  !- c
+
+  Output:Meter:MeterFileOnly,
+    Output:Meter:MeterFileOnl 1,
+    Hourly;
+
+! comment CoolingTower:VariableSpeed
+  COOLINGTOWER:VARIABLESPEED,
+    CoolingTower:VariableSpee 0,  !- c
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Refrigeration System Total Heat Recovered Rate,  !- c
+    cooltoolsuserdefined,
+    WindowMaterial:GasMixture,
+    1,  !- c
+    3.9,
+    ,
+    -1,
+    1.0e+05,
+    autosize,  !- c
+    Thing 2,  !- c
+    0.148,  !- c
+    autosize,
+    0.0,
+    1.0,
+    Refrigeration Secondary Loop Pipe Heat Gain,
+    Name 17,
+    431.2790,
+    0.244,  !- c
+    ScheduledRate,  !- c
+    0.936,
+    Refrigeration System Condenser Basin Heater Electric Energy,
+    ,
+    ,  !- c
+    1.0;  !- c
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,
+    1.0,  !- c
+    Thing 5,
+    MinimumDuringHoursShown,  !- c
+    ,
+    HoursPositive,
+    Thing 0,
+    MINIMUM,
+    Thing 4,
+    HoursPositive,
+    ,
+    ,  !- c
+    6.0,
+    HoursNonNegative,
+    Rack Sensible Heating Energy To Zone,  !- c
+    hoursnegative,
+    Name 16,
+    HoursZero,
+    Thing 4,
+    HoursNonZero,
+    Name 20,
+    HoursNonNegative,
+    Refrigeration Secondary Loop Pump Electric Energy,  !- c
+    HoursZero,
+    ,  !- c
+    Name 25,
+    HVACTEMPLATE:ZONE:WATERTOAIRHEATPUMP,
+    Name 27,
+    Name 28,
+    SumOrAverageDuringHoursShown,
+    Thing 3,
+    HoursNonNegative,
+    DaylightingDevice:Shelf,  !- c
+    HoursNegative,
+    ,
+    ,
+    Thing 3,
+    HoursNegative,
+    Thing 0,
+    hoursnonpositive,
+    <DELETE>,
+    Name 41,
+    Refrigeration System Condenser Fan Electric Energy,
+    ValueWhenMaximumOrMinimum,
+    Name 44,
+    Name 45,
+    old variable name,
+    MinimumDuringHoursShown,
+    InteriorShade,
+    ,  !- c
+    Thing 3,
+    HoursNonNegative;
+
+  Coil:Heating:Water,
+    Thing 3,
+    Name 1,  !- c
+    1,  !- c
+    1.0,
+    Reallocate,
+    Name 5,  !- c
+    Thing 0,
+    Thing 4,
+    UFactorTimesAreaAndDesignWaterFlowRate,  !- c
+    ,
+    ,
+    16.6,
+    ;
+
+! comment Coil:Heating:Water
+  Coil:Heating:Water,
+    Coil:Heating:Water 1,
+    Name 1,
+    1,  !- c
+    1.222,
+    ,
+    Name 5,
+    Name 6,
+    Name 7,
+    UFACTORTIMESAREAANDDESIGNWATERFLOWRATE,
+    1.0,  !- c
+    0.0,
+    16.6;
+
+  PLANTEQUIPMENTOPERATION:OUTDOORWETBULBDIFFERENCE,
+    PlantEquipmentOperation:O 0,  !- c
+    ConstantFanVariableFlow,
+    0.593,
+    0.185,
+    On,
+    Thing 5,
+    ,  !- c
+    1.0,
+    Off,
+    ,
+    0.253,
+    100000,
+    Off,
+    Thing 5,
+    1,  !- c
+    8,
+    Off,
+    Thing 2,
+    autosize,
+    ,  !- c
+    On,
+    Refrigeration Secondary Loop Receiver Heat Gain,  !- c
+    0.75,  !- c
+    5,
+    On,
+    Fan:OnOff,
+    1.0,
+    323.9519,
+    Off,
+    Refrigerated Case Evaporator Total Heat Transfer,
+    1.0,  !- c
+    1.977,
+    OFF,  !- c
+    ,
+    1.946,
+    1.0,
+    Off,  !- c
+    Controller:WaterCoil,
+    0.826,
+    0.076,
+    On,
+    Thing 5;
+
+  SIZINGPERIOD:DESIGNDAY,
+    Thing 2,
+    898.6643,
+    884.2257,
+    ,  !- c
+    2,
+    0.857,  !- c
+    1.0,
+    9,  !- c
+    0.578,
+    321.2027,
+    .5,
+    1.5E-3,
+    ,  !- c
+    ,
+    WetBulb;
+
+! comment WaterHeater:Stratified
+  WaterHeater:Stratified,
+    Thing 5;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 0,
+    ;
+
+  OUTPUT:METER:CUMULATIVE,
+    Thing 2;  !- c
+
+  Output:Surfaces:Drawing,
+    VRML,  !- c
+    ,
+    ZoneVentilation:DesignFlowRate;
+
+  Output:Surfaces:Drawing,
+    DXF:WIREFRAME,
+    ThickPolyline,
+    Refrigeration:Condenser:AirCooled;
+
+! comment HVACTemplate:Zone:Unitary
+  HVACTemplate:Zone:Unitary,
+    HVACTemplate:Zone:Unitary 0,  !- c
+    " has the following caution ",
+    Thing 1,
+    1.703,
+    1.0,
+    Maximum,
+    0.00944,
+    1.0,
+    ,  !- c
+    Name 9,
+    Name 10,
+    Electric,
+    Thing 4,
+    0.0;
+
+  Connector:Mixer,
+    Thing 3,  !- c
+    ,
+    Name 2,
+    ,
+    SURFACECONVECTIONALGORITHM:OUTSIDE,
+    ,
+    ,
+    Name 7,
+    Refrigeration Secondary Loop Pipe Heat Gain,
+    Name 9,  !- c
+    Thing 1,
+    GroundHeatTransfer:Slab:EquivalentSlab,
+    Refrigerated Case Evaporator Total Heat Transfer,
+    Thing 5,
+    ;
+
+! comment Connector:Mixer
+  CONNECTOR:MIXER,
+    Thing 4,
+    RunPeriodControl:SpecialDays,
+    Forkeq;
+
+  Connector:Mixer,
+    Connector:Mixer 2,
+    Name 1,
+    Name 2;  !- c
+
+  AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed,
+    Thing 0,
+    Name 1,
+    Name 2,
+    Thing 3,
+    Thing 3,
+    1.162,
+    Fan:OnOff,
+    Thing 2,
+    BlowThrough,
+    Thing 2,
+    Coil:Heating:DX:MultiSpeed,
+    ,  !- c
+    11,
+    Coil:Cooling:DX:MultiSpeed,
+    Thing 1,
+    Coil:Heating:Gas,
+    ,
+    1.5E-3,
+    21.0,
+    1.0e+05,
+    1.0,
+    652.0264,
+    0.516,
+    AIRLOOPHVAC:UNITARYHEATCOOL,
+    Thing 4,
+    ,
+    autosize,
+    1.680,
+    1.0,  !- c
+    1.5E-3,
+    -1,
+    3,
+    494.6002,
+    0.75,
+    1.0,  !- c
+    ;  !- c
+
+! comment AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed
+  AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed,
+    AirLoopHVAC:UnitaryHeatPu 1,
+    .mvinew" ",
+    Thing 5,
+    Refrigeration Secondary Loop Pipe Heat Gain,
+    Thing 3,
+    9,
+    FAN:CONSTANTVOLUME,
+    Thing 3,
+    blowthrough,  !- c
+    Thing 4,
+    coil:heating:dx:multispeed,
+    Heat Transfer Rate,
+    -8.0,  !- c
+    Coil:Cooling:DX:MultiSpeed,
+    OUTPUT:METER,
+    Coil:Heating:Gas,
+    ThermostatSetpoint:SingleCooling,  !- c
+    0,
+    21.0,
+    0.354,
+    997.0569,
+    7,
+    1.0,
+    HVACTEMPLATE:ZONE:FANCOIL,
+    Name 24,
+    1.0,
+    3,
+    688.1574,
+    0.0,
+    ,
+    ,
+    1.0;
+
+  Timestep,
+    12;  !- c
+
+! comment SurfaceConvectionAlgorithm:Outside
+  SurfaceConvectionAlgorithm:Outside,
+    BLAST;
+
+  ZoneHVAC:OutdoorAirUnit,
+    ZoneHVAC:OutdoorAirUnit 0,
+    Thing 0,
+    Thing 1,
+    1.141,  !- c
+    Thing 1,
+    AirTerminal:SingleDuct:ConstantVolume:CooledBeam,
+    DrawThrough,
+    Refrigeration System Condenser Basin Heater Electric Energy,  !- c
+    ,
+    Name 9,  !- c
+    NeutralControl,
+    Thing 4,
+    Refrigeration System Condenser Pump Electric Energy,
+    Name 13,
+    Thing 5,
+    Name 15,
+    Name 16,
+    AirLoopHVAC:ZoneMixer;
+
+  AirLoopHVAC:UnitaryHeatCool,
+    AirLoopHVAC:UnitaryHeatCo 0,
+    Rack Sensible Heating Rate To HVAC Return Air,
+    Lights,
+    AirflowNetwork:SimulationControl,
+    Thing 4,
+    1.530,
+    1,
+    380.7590,
+    0,  !- c
+    COIL:HEATING:DESUPERHEATER,
+    12.,
+    Fan:OnOff,
+    PEOPLE,
+    BlowThrough,  !- c
+    coil:heating:gas,  !- c
+    Thing 1,
+    CoilSystem:Cooling:DX:HeatExchangerAssisted,
+    AirflowNetwork:MultiZone:WindPressureCoefficientArray,
+    ;
+
+  AirLoopHVAC:UnitaryHeatCool,
+    Thing 4,  !- c
+    Refrigeration System Condenser Fan Electric Energy,
+    Name 2,
+    Name 3,
+    Name 4,
+    ,
+    .5,
+    569.8920,
+    1.0,  !- c
+    Thing 5,  !- c
+    5,
+    FAN:ONOFF,
+    Thing 1,  !- c
+    DrawThrough,
+    COIL:HEATING:GAS,
+    Thing 3,
+    Coil:Cooling:DX:SingleSpeed,
+    COIL:COOLING:DX:MULTISPEED,
+    None;
+
+! comment Meter:Custom
+  Meter:Custom,
+    Thing 0,
+    naturalgas,  !- c
+    Thing 2,
+    Rack Sensible Heating Energy To Zone,
+    Thing 0,
+    Name 5,
+    Schedule:Week:Compact,
+    Thing 4,
+    SolarOnWindow,
+    ,
+    RoofIrrigation,
+    MeetDaylightIlluminanceSetpoint;  !- c
+
+  ZoneHVAC:FourPipeFanCoil,
+    ZoneHVAC:FourPipeFanCoil 0,  !- c
+    Thing 1,  !- c
+    0.088,
+    12.,
+    Thing 4,
+    Rack Sensible Heating Energy To HVAC Return Air,  !- c
+    Thing 1,
+    6.0,  !- c
+    ,
+    Name 9,
+    DELETE,
+    ,
+    Thing 2,
+    10;
+
+  HVACTemplate:Zone:VAV,
+    Thing 4,  !- c
+    AIRLOOPHVAC:UNITARYHEATONLY,
+    Name 2,
+    1.502,  !- c
+    404.4962,
+    1.501,
+    Flow/Person,
+    0,
+    8,
+    ,
+    Electric,  !- c
+    Thing 1,
+    Normal,  !- c
+    Thing 4,
+    Name 14,
+    Electric,
+    <DELETE>,
+    1.0;  !- c
+
+  HVACTemplate:Zone:VAV,
+    HVACTemplate:Zone:VAV 1,
+    Name 1,
+    Name 2,
+    1.702,
+    0.75,
+    ,
+    ,
+    718.1966,
+    0.147,
+    12.,
+    HotWater,
+    Thing 1,
+    ,
+    ,
+    Name 14,
+    None,
+    Thing 1;
+
+! comment HVACTemplate:Zone:VAV
+  HVACTemplate:Zone:VAV,
+    Thing 0,
+    Name 1,
+    AirTerminal:SingleDuct:VAV:HeatAndCool:NoReheat,
+    2,
+    0.803,
+    12,
+    Flow/Person,
+    1.0,
+    1,
+    0.0,
+    Electric,  !- c
+    HVACTEMPLATE:ZONE:WATERTOAIRHEATPUMP,
+    REVERSE,
+    AvailabilityManager:NightVentilation,
+    PlantEquipmentOperation:Uncontrolled,
+    HotWater,
+    ,
+    ;
+
+  People,
+    People 0,
+    AIRLOOPHVAC:UNITARYHEATPUMP:AIRTOAIR,
+    ,  !- c
+    People,
+    1.0,
+    ,
+    336.3402,  !- c
+    ;
+
+  Output:Meter,
+    Output:Meter 0;  !- c
+
+  Refrigeration:Condenser:EvaporativeCooled,
+    Thing 2,  !- c
+    .5,
+    0.0,
+    TwoSpeed,  !- c
+    0.823,
+    ,  !- c
+    0.468,
+    100000,
+    ,
+    1.0,  !- c
+    1.0;
+
+  Refrigeration:Condenser:EvaporativeCooled,
+    Thing 4,
+    3,
+    0.653,
+    ,
+    1.0,
+    6.63,
+    1.0,
+    17.93,
+    23.9174,
+    ,
+    5.0,
+    ZoneHVAC:OutdoorAirUnit,
+    0,
+    1.431,
+    1.684,
+    464.9277,  !- c
+    Name 16,
+    AirflowNetwork:Distribution:Node,  !- c
+    General;
+
+  REFRIGERATION:CONDENSER:EVAPORATIVECOOLED,
+    Refrigeration:Condenser:E 2,
+    3,
+    29.2984,
+    Fixed,
+    1.0,
+    591.2548,  !- c
+    autosize,  !- c
+    0.0,
+    -0.322,
+    297.3522,
+    1.791;
+
+! comment SurfaceProperty:ConvectionCoefficients:MultipleSurface
+  SurfaceProperty:ConvectionCoefficients:MultipleSurface,
+    allinteriorwindows;
+
+  SurfaceProperty:ConvectionCoefficients:MultipleSurface,
+    AllInteriorCeilings,
+    ,
+    MoWitt,  !- c
+    0.75,
+    old variable name,
+    Inside,
+    ,
+    .1,
+    Thing 0;
+
+  Construction:UseHBAlgorithmCondFDDetailed,
+    Construction:UseHBAlgorit 0;  !- c
+
+! comment GroundHeatTransfer:Basement:Insulation
+  GroundHeatTransfer:Basement:Insulation,
+    3,  !- c
+    false;
+
+! comment GroundHeatTransfer:Basement:Insulation
+  GroundHeatTransfer:Basement:Insulation,
+    2;
+
+  GROUNDHEATTRANSFER:BASEMENT:INSULATION,
+    0.089,  !- c
+    ;
+
+! comment Site:GroundReflectance
+  Site:GroundReflectance,
+    8,
+    791.5106,
+    ,
+    ,
+    0.2,  !- c
+    2,
+    0.2,
+    1.632,  !- c
+    ,
+    763.6562,
+    ,
+    1.898;
+
+  Site:GroundReflectance,
+    2.4038,
+    0.2,
+    1.0,  !- c
+    -64.2996,
+    0.2,
+    0.2,
+    9,
+    1.0,
+    ,
+    1.0,
+    ,
+    1.0;  !- c
+
+  CoolingTower:SingleSpeed,
+    Thing 5,
+    Name 1,
+    AirLoopHVAC:SupplyPlenum,
+    0,
+    657.3131,
+    11,
+    .5,
+    159.0210,
+    1.0,
+    ,
+    209.6336,
+    ,
+    1.0,
+    3,  !- c
+    Thing 5,  !- c
+    SaturatedExit,
+    ,
+    ,
+    Name 18,
+    1.813,
+    ,  !- c
+    PhotovoltaicPerformance:Sandia,
+    Thing 4,
+    FluidBypass,  !- c
+    0.776;  !- c
+
+! comment CoolingTower:SingleSpeed
+  CoolingTower:SingleSpeed,
+    Thing 2,
+    Thing 3,
+    Thing 3,
+    .5,
+    843.8971,
+    12.,
+    1.0,
+    ,
+    ,
+    UFACTORTIMESAREAANDDESIGNWATERFLOWRATE,
+    283.6033,
+    1.0,
+    0.255,  !- c
+    0.321,
+    Refrigeration System Condenser Fan Electric Energy,  !- c
+    ,
+    0.2,
+    0.75,
+    ,
+    8,  !- c
+    Thing 3,  !- c
+    ,
+    Name 22,
+    FanCycling,
+    0.424;  !- c
+
+  CoolingTower:SingleSpeed,
+    Thing 4,
+    ZONEHVAC:FOURPIPEFANCOIL,  !- c
+    FluidProperties:Temperatures,
+    autosize,
+    7,
+    ,
+    0,
+    1.0,
+    0;
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 0;  !- c
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 4;
+
+! comment Output:Variable
+  Output:Variable,
+    Output:Variable 2,
+    Thing 5,  !- c
+    Environment,
+    Refrigeration System Condenser Basin Heater Electric Energy;
+
+  ThermostatSetpoint:ThermalComfort:Fanger:SingleHeating,
+    Thing 4,
+    Name 1;
+
+! comment ThermostatSetpoint:ThermalComfort:Fanger:SingleHeating
+  ThermostatSetpoint:ThermalComfort:Fanger:SingleHeating,
+    ThermostatSetpoint:Therma 1,  !- c
+    ;
+
+  ThermostatSetpoint:ThermalComfort:Fanger:SingleHeating,
+    Thing 1,  !- c
+    copy ";
+
+  HVACTEMPLATE:ZONE:VAV:FANPOWERED,
+    Thing 5,
+    Name 1,  !- c
+    Thing 5,
+    0.0,
+    1.0,
+    212.3972,  !- c
+    4,
+    Series,
+    ;
+
+  HVACTemplate:Zone:VAV:FanPowered,
+    HVACTemplate:Zone:VAV:Fan 1,
+    Refrigeration:Condenser,
+    ,
+    1.0,
+    0.102,
+    ,  !- c
+    1.0,  !- c
+    PARALLEL,
+    289.1844,
+    Flow/Person,
+    566.4000,
+    148.2320,
+    111.6940,
+    HotWater,
+    Rack Sensible Heating Rate to Zone,
+    1.0,
+    1.0,  !- c
+    0.9,
+    Thing 4,
+    COIL:HEATING:DESUPERHEATER,  !- c
+    HotWater,  !- c
+    Thing 3,
+    2;
+
+  Refrigeration:Condenser:AirCooled,
+    Thing 2,
+    ,
+    ,
+    Fixed,
+    ;
+
+! comment Refrigeration:Condenser:AirCooled
+  Refrigeration:Condenser:AirCooled,
+    Refrigeration:Condenser:A 1,
+    Coil:Cooling:DX:TwoStageWithHumidityControlMode,
+    0.0,
+    Fixed,
+    ,  !- c
+    Refrigeration System Condenser Pump Electric Energy,
+    Thing 1,
+    0.0,  !- c
+    460.9992,
+    1.0;  !- c
+
+  AirLoopHVAC:UnitaryHeatOnly,
+    AirLoopHVAC:UnitaryHeatOn 0;
+
+! comment AirLoopHVAC:UnitaryHeatOnly
+  AirLoopHVAC:UnitaryHeatOnly,
+    Thing 3,
+    Refrigeration System Total Heat Recovered Rate,
+    Name 2,  !- c
+    Thing 5,
+    Thing 3,
+    1.0,
+    0.322,
+    Thing 0,
+    94.3843,
+    Fan:OnOff,  !- c
+    Shading:Building,  !- c
+    BlowThrough,
+    coil:heating:electric,
+    ;
+
+  SURFACEPROPERTY:EXTERIORNATURALVENTEDCAVITY,
+    SurfaceProperty:ExteriorN 0,
+    Name 1,
+    1.0,
+    1.0,
+    4,  !- c
+    6,
+    0.260,
+    1.0,
+    VeryRough,
+    0.25,
+    1.0,
+    Name 11,
+    ,
+    Thing 0,
+    Schedule,
+    Thing 5,
+    Thing 3,
+    Thing 2,
+    Thing 2,
+    Name 19,
+    Name 20;
+
+  SURFACEPROPERTY:CONVECTIONCOEFFICIENTS,
+    SurfaceProperty:Convectio 0;  !- c
+
+  Coil:Cooling:DX:MultiSpeed,
+    Coil:Cooling:DX:MultiSpee 0,
+    ,
+    ,
+    .mvi",
+    Name 4,
+    evaporativelycooled,
+    Refrigeration System Condenser Pump Electric Energy,
+    Thing 2,
+    No,
+    No,
+    1.0,
+    ,
+    FUELOIL#1,
+    0.443,
+    270.1726,  !- c
+    0.060,
+    1.0,
+    11,
+    Thing 5,  !- c
+    Refrigeration System Condenser Basin Heater Electric Energy,
+    Name 20,
+    Name 21,
+    Name 22,
+    ,
+    0.0,
+    0.0,
+    0.0,
+    -1,
+    Rack Sensible Heating Energy To HVAC Return Air,
+    0.9,  !- c
+    1,
+    1.0,
+    0.0,
+    594.9107,
+    1.0,
+    1.964,
+    AvailabilityManager:Scheduled,
+    Schedule,
+    Thing 5,  !- c
+    Name 39,
+    Thing 3,
+    1.8103,  !- c
+    11,
+    0.977,
+    1.0,  !- c
+    12,
+    ,
+    1.0,
+    1.0,
+    2,
+    0.067,
+    1.0,
+    0,
+    3,
+    Thing 4,  !- c
+    Thing 3,
+    Refrigeration System Condenser Basin Heater Electric Energy,
+    Refrigeration Secondary Loop Pump Electric Energy,
+    Name 58,
+    0.0;
+
+  Coil:Cooling:DX:MultiSpeed,
+    Thing 0,
+    Refrigeration Secondary Loop Receiver Heat Gain,
+    Thing 3,
+    Thing 3,
+    Name 4,
+    AirCooled,
+    ,
+    Name 7,
+    NO,
+    ,
+    1.772,
+    681.8270,
+    FUELOIL#1,
+    1.5E-3,
+    ,  !- c
+    488.4373,
+    0.119,  !- c
+    2,
+    Thing 2,  !- c
+    Name 19,
+    Thing 4,
+    ,
+    Name 22,
+    -62.1399,
+    2,
+    170.4270,  !- c
+    1,
+    -1,
+    Rack Sensible Heating Energy To HVAC Return Air,
+    1.731,
+    1.5E-3,  !- c
+    1.0,
+    0,
+    ,
+    0.161,  !- c
+    ,
+    Refrigeration Secondary Loop Pipe Heat Gain,
+    Name 37,
+    Thing 3,
+    ,
+    Thing 3,  !- c
+    1.0,  !- c
+    ,
+    11,
+    11,  !- c
+    169.1464,  !- c
+    Thing 0,
+    2,
+    5,  !- c
+    ;
+
+  Coil:Cooling:DX:MultiSpeed,
+    Thing 0,
+    Site:GroundReflectance:SnowModifier,
+    Thing 3,
+    ".,
+    0.25,
+    EvaporativelyCooled,
+    Thing 2,
+    ZoneCooling,  !- c
+    ,  !- c
+    Yes,
+    1.860,
+    1,
+    Gasoline,
+    336.0928,
+    ,
+    2,
+    592.0470,  !- c
+    100000,  !- c
+    Thing 5,
+    ,
+    ,
+    Refrigerated Case Evaporator Total Heat Transfer,
+    Thing 4,  !- c
+    1.796,
+    1.0,
+    1.0,  !- c
+    0.0,
+    1.0,
+    Thing 4,
+    1.0,
+    1.555,
+    0.0,
+    0.0,  !- c
+    0.382,
+    1.0,
+    0.75,  !- c
+    Refrigeration Secondary Loop Pipe Heat Gain,
+    Thing 5,
+    Name 38,
+    Thing 3,  !- c
+    PLANTEQUIPMENTOPERATION:OUTDOORDEWPOINTDIFFERENCE,
+    5,
+    1.0,
+    3,  !- c
+    0.0,  !- c
+    1.841,
+    Refrigeration Secondary Loop Receiver Heat Gain,
+    1.5E-3,  !- c
+    0,
+    .5;
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,
+    Thing 1,
+    PLANTEQUIPMENTOPERATION:OUTDOORDEWPOINTDIFFERENCE;
+
+  SURFACECONVECTIONALGORITHM:INSIDE,
+    CeilingDiffuser;
+
+  WindowProperty:ShadingControl,
+    Thing 0,  !- c
+    Name 1,  !- c
+    ,
+    OnNightAndOnDayIfCoolingAndHighSolarOnWindow,
+    AIRLOOPHVAC:UNITARY:FURNACE:HEATONLY,
+    1.716,
+    NO,
+    NO,  !- c
+    ,
+    FixedSlatAngle,  !- c
+    Refrigeration System Total Heat Rejected Energy;
+
+  WindowProperty:ShadingControl,
+    WindowProperty:ShadingCon 1,
+    BetweenGlassShade,
+    Thing 2,  !- c
+    onifhighsolaronwindow,
+    old variable name,
+    ,  !- c
+    No,
+    Yes,
+    Thing 5,  !- c
+    FixedSlatAngle,
+    Thing 1;  !- c
+
+  WindowProperty:ShadingControl,
+    Thing 1,
+    exteriorshade,
+    ,
+    OnIfScheduleAllows,  !- c
+    ,
+    100000,
+    Yes,
+    ,
+    Roof,
+    FixedSlatAngle,
+    OUTPUT:TABLE:MONTHLY,  !- c
+    11;
+
+  COMPONENTCOST:LINEITEM,
+    ComponentCost:LineItem 0,
+    " is not in the "new" IDD.,
+    General,
+    Name 3,
+    Refrigeration System Condenser Pump Electric Energy,
+    0.972,
+    1.0,  !- c
+    1.0,
+    -1;
+
+  AirLoopHVAC:Unitary:Furnace:HeatCool,
+    Thing 0,
+    Refrigeration Secondary Loop Pump Electric Energy,
+    Thing 0,
+    Thing 0,
+    RoomAir:TemperaturePattern:NondimensionalHeight,
+    12.,  !- c
+    7,
+    667.2210,
+    0.913,  !- c
+    Name 9,
+    1,
+    Fan:ConstantVolume,
+    Name 12,
+    DrawThrough,  !- c
+    Name 14,
+    Thing 4,
+    Coil:Cooling:DX:SingleSpeed,
+    Thing 0,  !- c
+    none;
+
+  Output:Variable,Thing 1,Rack Sensible Heating Rate To HVAC Return Air,RunPeriod;
+  Output:Variable,*,Refrigeration System Condenser Fan Electric Energy [W],RunPeriod;
+  Output:Variable,abc,Refrigeration System Condenser Basin Heater Electric Energy [W],timestep;
+  Output:Variable,,Refrigeration System Total Heat Rejected Energy,timestep;
+  Output:Variable,*,Refrigeration System Total Heat Recovered Rate [W],timestep;
+  Output:Variable,*,Rack Sensible Heating Energy To Zone [W],timestep;
+  Output:Variable,,Refrigeration Secondary Loop Pump Electric Energy,timestep;
+  Output:Variable,abc,Refrigerated Case Evaporator Total Heat Transfer,timestep;
+  Output:Variable,Thing 1,Refrigeration Secondary Loop Receiver Heat Gain [W],hourly;
+  Output:Variable,Thing 1,old variable name,timestep;
+  Output:Variable,,Rack Sensible Heating Energy To HVAC Return Air,RunPeriod;
+  Output:Variable,*,Heat Transfer Rate,timestep;
+  Output:Variable,,Refrigeration System Total Heat Rejected Rate [W],timestep;
+  Output:Variable,abc,Refrigeration System Condenser Pump Electric Energy [W],RunPeriod;
+  Output:Variable,Thing 1,Refrigeration Secondary Loop Pipe Heat Gain [W],hourly;
+  Output:Variable,,Rack Sensible Heating Rate to Zone,timestep;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

@@ -1,0 +1,1298 @@
+! fuzz 9-3-0 2
+  Version,9.2;
+  GroundHeatTransfer:Basement:ComBldg,
+    1.0e+05,
+    22,
+    12.,
+    1.090,
+    ,
+    1.0,
+    22,
+    100000,
+    1.0,  !- c
+    522.8087,
+    .5,
+    0.457,
+    0;
+
+! comment ChillerHeater:Absorption:DirectFired
+  ChillerHeater:Absorption:DirectFired,
+    Thing 2,
+    1.844,
+    0.8,
+    2,  !- c
+    1.0,
+    ,  !- c
+    0,
+    Thing 0,
+    Thing 5,  !- c
+    ;  !- c
+
+  CHILLERHEATER:ABSORPTION:DIRECTFIRED,
+    Thing 1,
+    3,
+    131.5184,
+    1.0,
+    1.0,
+    4,
+    -86.7726,
+    Water to Water Heat Pump Load Side Outlet Temperature,
+    ,
+    ,
+    Name 10,
+    OUTPUT:VARIABLE,
+    AirLoopHVAC:UnitaryHeatOnly,
+    0.1,
+    1.0,
+    233.4692,
+    1.0,  !- c
+    ,
+    100000,
+    1.0,  !- c
+    3,
+    AirTerminal:SingleDuct:VAV:NoReheat,
+    Thing 3,
+    Thing 1,
+    Name 24,
+    Thing 4;
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 2,
+    1.0,
+    586.4254,
+    0.97,
+    ,  !- c
+    493.0525,
+    .5,
+    Water to Water Heat Pump Load Side Outlet Temperature,  !- c
+    ".,
+    old variable name,  !- c
+    Thing 3,
+    FUELFACTORS,  !- c
+    Thing 3,
+    0.1,
+    1.0,
+    ,
+    1.0e+05,
+    0.203,
+    1.0,  !- c
+    6,
+    0.295,
+    Thing 4,
+    ,
+    CW,
+    ,  !- c
+    FUELFACTORS,
+    Thing 2,
+    ,
+    leavingcondenser,
+    WaterCooled,
+    ,
+    251.3992,
+    Gasoline,  !- c
+    8;  !- c
+
+! comment LifeCycleCost:UseAdjustment
+  LifeCycleCost:UseAdjustment,
+    Thing 4,
+    Gasoline,  !- c
+    -1,
+    1.0,
+    3,
+    1.0,
+    1.0,
+    0.893,
+    100000,
+    100000,  !- c
+    ,  !- c
+    9,  !- c
+    409.3284,
+    1,
+    1,
+    0.75,
+    0,  !- c
+    ,  !- c
+    0.344,
+    535.4920,
+    ,
+    40.0555,
+    10,
+    1.0,
+    autosize,
+    ;
+
+! comment Exterior:FuelEquipment
+  Exterior:FuelEquipment,
+    Thing 3,
+    Name 1,
+    Thing 4,
+    ,
+    Water to Water Heat Pump Source Side Inlet Temperature;  !- c
+
+! comment Exterior:FuelEquipment
+  Exterior:FuelEquipment,
+    Thing 2,
+    Name 1,
+    Name 2,
+    1.5E-3,
+    mvi;
+
+  HVACTemplate:System:VRF,
+    Thing 4,
+    ,  !- c
+    ,
+    1.0,
+    1.0,
+    43.0,
+    1.5E-3,
+    6,
+    1.0,  !- c
+    1.0,  !- c
+    1.0,
+    1.465,  !- c
+    Thing 0,
+    ThermostatOffsetPriority,
+    Name 14,
+    Yes,
+    30.0,
+    1.0,  !- c
+    2,
+    303.9328,
+    ,  !- c
+    0.5,
+    4,
+    Resistive,  !- c
+    Timed,
+    0.058333,
+    1.0,
+    ,
+    ,
+    4,
+    1.667,
+    ,
+    1.494,  !- c
+    1.0,
+    2.0,
+    Water to Water Heat Pump Load Side Outlet Temperature,
+    Electricity,
+    1.0,
+    ;
+
+  HVACTEMPLATE:SYSTEM:VRF,
+    Thing 2,  !- c
+    Name 1,
+    849.7945,  !- c
+    1.193,
+    1.5E-3,
+    0.741,
+    1.0,
+    1.0e+05,
+    109.1769,
+    0.491,
+    3,
+    0.15,
+    Thing 3,
+    scheduled,
+    Name 14,  !- c
+    NO,
+    30.0,
+    1.410,
+    0.0,
+    337.4069,
+    6,  !- c
+    0.5,  !- c
+    5.0,
+    RESISTIVE,
+    Timed,
+    8,
+    ,
+    1.0,
+    AirCooled,
+    1.643,
+    0.026,
+    7,
+    1.0,
+    ,
+    216.9822,
+    Coil:Heating:Fuel,
+    Electricity,
+    12.,
+    ;  !- c
+
+! comment SwimmingPool:Indoor
+  SwimmingPool:Indoor,
+    SwimmingPool:Indoor 0,
+    Thing 2,
+    0,
+    SurfaceProperty:Underwater,
+    Thing 0,
+    Thing 3,
+    108.7073,
+    1.153,
+    0.0,
+    0.0,
+    EnergyManagementSystem:MeteredOutputVariable,
+    Name 11,
+    -1,
+    1.0;
+
+  Chiller:EngineDriven,
+    Chiller:EngineDriven 0,
+    AirCooled,
+    4,
+    95.5729,
+    Water to Water Heat Pump Electric Energy,  !- c
+    Water to Water Heat Pump Load Side Heat Transfer Energy,
+    EIO,
+    Thing 4,
+    1,
+    1.569,
+    100000,
+    ,
+    0.183,
+    ,
+    1.0,
+    ,  !- c
+    246.1278,
+    7,
+    1.0,
+    664.5434,
+    0.0,
+    7,
+    8,  !- c
+    787.1977,
+    autosize,
+    1.0,
+    Thing 0,
+    *delim* input line too long,
+    Thing 2,  !- c
+    HeatBalanceSettings:ConductionFiniteDifference,
+    Thing 3,
+    1.084,
+    8,
+    2,
+    1.5E-3,
+    ,  !- c
+    0.806,
+    8,
+    DISTILLATEOIL,
+    Thing 5,
+    NotModulated,
+    1.330,
+    1.0,
+    0,
+    2.0;
+
+  Chiller:EngineDriven,
+    Chiller:EngineDriven 1,
+    EvaporativelyCooled,
+    7,
+    339.9466,
+    Water to Water Heat Pump Load Side Inlet Temperature,
+    ,  !- c
+    ,  !- c
+    AirflowNetwork:Distribution:Linkage,
+    1.5E-3,  !- c
+    161.6702,
+    249.3276,
+    1.0,
+    1.5E-3,
+    1.0,
+    ,
+    138.6281,  !- c
+    1.094,
+    778.9890,
+    6,
+    ,  !- c
+    3,
+    261.7644,  !- c
+    0.0,
+    6,  !- c
+    5,
+    12.,  !- c
+    Thing 4,
+    Thing 5,
+    Name 28,
+    Name 29,
+    old variable name,
+    1.954,
+    2,
+    0.048,
+    1.0,  !- c
+    NaturalGas,
+    1.0,
+    ,
+    Thing 3,
+    Water to Water Heat Pump Source Side Mass Flow Rate,
+    ConstantFlow,
+    60.0,
+    6;
+
+  AirflowNetwork:Distribution:Linkage,
+    AirflowNetwork:Distributi 0,
+    Name 1,
+    Name 2,  !- c
+    Thing 5,
+    ;  !- c
+
+  Output:Table:SummaryReports,
+    condloopdemandreportmonthly;  !- c
+
+! comment Output:Table:SummaryReports
+  Output:Table:SummaryReports,
+    OutdoorGroundConditionsMonthly;  !- c
+
+! comment LifeCycleCost:UsePriceEscalation
+  LifeCycleCost:UsePriceEscalation,
+    Thing 0,
+    ,
+    5,
+    November,
+    1.0,
+    0,
+    9,  !- c
+    3,  !- c
+    100000,  !- c
+    ;
+
+  GroundHeatTransfer:Basement:ManualGrid,
+    0.75,  !- c
+    1.156,
+    10,
+    0.908;  !- c
+
+  GROUNDHEATTRANSFER:BASEMENT:MANUALGRID,
+    4,
+    225.2588,
+    11,
+    0,
+    12.,
+    1.0e+05,
+    0.014;
+
+  GroundHeatTransfer:Basement:ManualGrid,
+    911.3083;
+
+  SurfaceConvectionAlgorithm:Outside:AdaptiveModelSelections,
+    SurfaceConvectionAlgorith 0,
+    nusseltjurges,
+    SequentialLoad,
+    Mitchell,
+    Thing 4,  !- c
+    DOE2Windward,  !- c
+    Name 6,
+    ISO15099Windows,
+    Name 8,
+    None,  !- c
+    Name 10,
+    WaltonUnstableHorizontalOrTilt;
+
+  SurfaceConvectionAlgorithm:Outside:AdaptiveModelSelections,
+    Thing 2,  !- c
+    NUSSELTJURGES;
+
+  Refrigeration:Condenser:WaterCooled,
+    Refrigeration:Condenser:W 0;
+
+  Refrigeration:Condenser:WaterCooled,
+    Thing 5,
+    ,
+    1.206,
+    ,
+    0.546,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,  !- c
+    SolarCollectorPerformance:PhotovoltaicThermal:Simple,
+    VariableFlow,  !- c
+    Name 8,  !- c
+    0.75,
+    749.4510,
+    ,
+    0.453,
+    Water to Water Heat Pump Load Side Mass Flow Rate,
+    ,
+    0.661,
+    38.4865;
+
+  Refrigeration:Condenser:WaterCooled,
+    Thing 4;
+
+  Connector:Mixer,
+    Connector:Mixer 0,  !- c
+    AirTerminal:SingleDuct:Uncontrolled,
+    Name 2,
+    METER:CUSTOMDECREMENT,  !- c
+    Thing 0,
+    Thing 1,
+    Name 6,
+    Thing 3,
+    ,
+    Thing 4,
+    Name 10,
+    BOILER:STEAM,
+    Thing 4,
+    Thing 2;
+
+  Connector:Mixer,
+    Thing 2,
+    WATERHEATER:MIXED,
+    ;
+
+  Connector:Mixer,
+    Thing 3,  !- c
+    Thing 5,  !- c
+    Thing 1,
+    Water to Water Heat Pump Load Side Mass Flow Rate,
+    Thing 2,
+    Name 5,
+    Thing 2,
+    Thing 4,
+    Absolute,
+    ,
+    Name 10,
+    Thing 4,
+    Name 12,  !- c
+    Thing 0,
+    Name 14,
+    GeometryTransform,
+    BOILER:STEAM,
+    AIRLOOPHVAC,  !- c
+    Name 18,
+    Thing 1,
+    ,
+    Water to Water Heat Pump Load Side Inlet Temperature,
+    Thing 3,
+    Wall:Exterior,
+    FUEL OIL #1,  !- c
+    Name 25,  !- c
+    ,  !- c
+    Thing 5,  !- c
+    Name 28,
+    ,
+    Name 30,
+    Name 31,
+    ,
+    Refrigeration:TransferLoadList,
+    //TRIM(ArgIDFExtension)//,
+    NODELIST,  !- c
+    Thing 2,  !- c
+    Thing 4,
+    Name 38,  !- c
+    ,  !- c
+    Thing 1,
+    ,
+    ,
+    Water to Water Heat Pump Load Side Mass Flow Rate,
+    ThermostatSetpoint:DualSetpoint,
+    Water to Water Heat Pump Source Side Mass Flow Rate,  !- c
+    Thing 4,
+    Water to Water Heat Pump Source Side Heat Transfer Rate,
+    FUELOIL#1,
+    Thing 3,
+    ,
+    Name 51,
+    Thing 1,
+    Thing 1,
+    ,
+    ,
+    Name 56,
+    Thing 4,
+    Name 58,
+    Name 59;
+
+  AirLoopHVAC,
+    AirLoopHVAC 0,  !- c
+    ,
+    AvailabilityManager:ScheduledOn,
+    5,
+    ,  !- c
+    Water to Water Heat Pump Electric Power,  !- c
+    Name 6,
+    ENERGYMANAGEMENTSYSTEM:SUBROUTINE,
+    SetpointManager:SingleZone:OneStageCooling,
+    Water to Water Heat Pump Source Side Outlet Temperature,
+    1.0;
+
+  AirLoopHVAC,
+    Thing 4,
+    ,
+    ,
+    1.0,
+    Name 4,  !- c
+    Name 5,  !- c
+    ZONEHVAC:HYBRIDUNITARYHVAC,
+    Thing 4,  !- c
+    Thing 2,  !- c
+    Name 9,
+    498.9704;
+
+! comment FaultModel:Fouling:Boiler
+  FAULTMODEL:FOULING:BOILER,
+    FaultModel:Fouling:Boiler 0,
+    FluidCooler:SingleSpeed,
+    Thing 4,
+    Name 3,
+    Name 4,
+    1.0;
+
+! comment Generator:CombustionTurbine
+  Generator:CombustionTurbine,
+    Thing 1,
+    8,
+    Name 2,  !- c
+    12.,
+    764.3941,
+    1.0,
+    GENERATOR:COMBUSTIONTURBINE,
+    Name 7,
+    Thing 0,
+    Name 9,
+    ENERGYMANAGEMENTSYSTEM:ACTUATOR,
+    CHILLER:ENGINEDRIVEN,
+    236.4877,  !- c
+    1.0,
+    1.384,
+    1.0,  !- c
+    633.7989,
+    1.0,
+    1.0,
+    Name 19,
+    Name 20,  !- c
+    fueloil#2,
+    1.0,
+    Thing 2;
+
+  GENERATOR:INTERNALCOMBUSTIONENGINE,
+    Generator:InternalCombust 0,
+    5,
+    Name 2,
+    1.0,
+    .5,
+    12,
+    Thing 4,
+    CHILLER:ENGINEDRIVEN,
+    Water to Water Heat Pump Source Side Outlet Temperature,
+    AirLoopHVAC:UnitaryHeatPump:AirToAir:MultiSpeed,
+    ,
+    ,
+    0.727,
+    ,
+    1.0,
+    ,
+    ,  !- c
+    ,
+    Name 18,
+    ,
+    12.;
+
+  GENERATOR:INTERNALCOMBUSTIONENGINE,
+    Generator:InternalCombust 1,  !- c
+    948.2049,  !- c
+    Thing 1,
+    1.0,
+    450.0495,
+    0,  !- c
+    Thing 1,
+    ElectricLoadCenter:Inverter:FunctionOfPower,
+    Name 8,  !- c
+    Thing 2,
+    .mvinew,  !- c
+    4.7644,  !- c
+    ,
+    100000,
+    537.5375,
+    419.5199,
+    -0.8837;  !- c
+
+! comment Generator:InternalCombustionEngine
+  GENERATOR:INTERNALCOMBUSTIONENGINE,
+    Generator:InternalCombust 2,
+    -1,  !- c
+    ,
+    5,
+    ,
+    1.0,
+    Electricity,
+    Name 7,
+    Thing 3,  !- c
+    Thing 2,
+    Thing 5,  !- c
+    1.5E-3,
+    ,
+    2,
+    3,  !- c
+    autosize,
+    ,
+    Thing 2;
+
+  HVACTemplate:Plant:Boiler,
+    HVACTemplate:Plant:Boiler 0,
+    Name 1,
+    1.0e+05,
+    357.7675,
+    Gasoline,
+    Thing 4,
+    1.0;
+
+! comment HVACTemplate:Plant:Boiler
+  HVACTemplate:Plant:Boiler,
+    HVACTemplate:Plant:Boiler 1,
+    HotWaterBoiler,
+    0.0,
+    1.0,
+    coal,
+    Water to Water Heat Pump Load Side Outlet Temperature,
+    ,
+    5,
+    1.1;  !- c
+
+  ENERGYMANAGEMENTSYSTEM:PROGRAM,
+    Thing 0,
+    Thing 4,  !- c
+    Thing 4,
+    HVACTemplate:System:VRF,
+    ,  !- c
+    Thing 4,
+    Name 6,
+    Thing 3,
+    Natural Gas,
+    Thing 3,
+    Thing 0,
+    Absolute,
+    Thing 2,
+    Name 13,  !- c
+    ,
+    Thing 2,  !- c
+    Name 16,
+    Thing 5,
+    Name 18,
+    Name 19,
+    OutputControl:Table:Style,
+    Thing 1,
+    SurfaceConvectionAlgorithm:Inside:UserCurve,
+    ABUPS,
+    rvi,  !- c
+    Thing 3,
+    Water to Water Heat Pump Load Side Inlet Temperature,
+    WorldCoordinateSystem,
+    Name 28,
+    Water to Water Heat Pump Load Side Outlet Temperature,
+    Thing 0,
+    old variable name,
+    Name 32,
+    AirflowNetwork:Distribution:Linkage,
+    Thing 5,
+    OUTPUT:TABLE:MONTHLY,
+    AIRFLOWNETWORK:DISTRIBUTION:COMPONENT:DUCT,  !- c
+    ,
+    ,
+    Thing 0,
+    ,
+    GLOBALGEOMETRYRULES,
+    Thing 4,  !- c
+    Name 43,
+    Thing 3,  !- c
+    AirTerminal:SingleDuct:Uncontrolled,  !- c
+    (F0.5),  !- c
+    Thing 5,
+    Thing 3,
+    OUTPUT:TABLE:TIMEBINS,
+    AIRLOOPHVAC:ZONESPLITTER,
+    ZONEHVAC:HYBRIDUNITARYHVAC,
+    ,
+    Name 53,  !- c
+    Name 54,  !- c
+    ,
+    Water to Water Heat Pump Source Side Mass Flow Rate,
+    Thing 1,
+    Thing 4,
+    Thing 4;
+
+  GroundHeatExchanger:Slinky,
+    GroundHeatExchanger:Slink 0,
+    Water to Water Heat Pump Source Side Heat Transfer Rate,
+    ,
+    ,
+    256.1402,  !- c
+    1.815,  !- c
+    1.0,
+    2,
+    -1,
+    371.8157,
+    ,
+    352.2379,
+    HORIZONTAL,  !- c
+    1.0,
+    ,
+    -84.7886,
+    7,
+    0,
+    688.8449,
+    SITE:GROUNDTEMPERATURE:UNDISTURBED:KUSUDAACHENBACH,
+    GENERATOR:INTERNALCOMBUSTIONENGINE;
+
+  PlantEquipmentOperation:ThermalEnergyStorage,
+    PlantEquipmentOperation:T 0,
+    Thing 2,
+    Thing 4,  !- c
+    -17.6649,
+    782.2777,
+    ,
+    Water to Water Heat Pump Electric Power;
+
+  AirflowNetwork:Distribution:Node,
+    Thing 2,
+    Name 1,  !- c
+    AirLoopHVAC:ZoneMixer,
+    694.6503;  !- c
+
+  WaterHeater:Stratified,
+    WaterHeater:Stratified 0;
+
+  AirConditioner:VariableRefrigerantFlow,
+    Thing 5,
+    Name 1,  !- c
+    ,
+    3.3,
+    1.0,
+    1.0,  !- c
+    ,
+    ZoneControl:Thermostat:TemperatureAndHumidity,
+    Thing 3,
+    Name 9,
+    Thing 1,
+    Thing 3,
+    AirTerminal:SingleDuct:Uncontrolled Maximum Mass Flow Rate,
+    AIRFLOWNETWORK:DISTRIBUTION:LINKAGE,
+    Thing 2,
+    ,  !- c
+    1.0,
+    ,
+    369.5694,  !- c
+    0.310,
+    1.0,  !- c
+    Name 21,
+    Name 22,
+    ,
+    SetpointManager:FollowOutdoorAirTemperature,
+    Thing 1,
+    Thing 2,
+    DryBulbTemperature,
+    Thing 1,
+    Name 29,
+    ,
+    WATERHEATER:STRATIFIED,
+    ,
+    AirTerminal:SingleDuct:Uncontrolled Maximum Mass Flow Rate,
+    ThermostatOffsetPriority,  !- c
+    Water to Water Heat Pump Load Side Heat Transfer Rate,  !- c
+    ,
+    No,  !- c
+    1.674,
+    1,
+    AirTerminal:SingleDuct:Uncontrolled Maximum Mass Flow Rate,
+    0.301,
+    0.810,
+    Thing 5,
+    0.0,
+    0.932,
+    4;
+
+  AirConditioner:VariableRefrigerantFlow,
+    AirConditioner:VariableRe 1,
+    0.0,  !- c
+    .5,
+    ,
+    391.1890,
+    1.210,
+    Relative,
+    ,
+    old variable name,
+    <DELETE>,
+    Thing 2,
+    Thing 4,
+    FUEL OIL #2,
+    Name 13,
+    Name 14,
+    Thing 5,
+    343.0956,
+    1,
+    ,  !- c
+    -20.0,
+    16.0,
+    AirTerminal:SingleDuct:Mixer,
+    Name 22,
+    ,  !- c
+    Site:GroundTemperature:Undisturbed:Xing,  !- c
+    Name 25,  !- c
+    Thing 1,
+    WetBulbTemperature;
+
+! comment Boiler:HotWater
+  Boiler:HotWater,
+    Thing 1,  !- c
+    Gasoline,
+    1.0,
+    autosize,
+    enteringboiler,  !- c
+    Thing 3,
+    autosize,  !- c
+    1.0,
+    0.068,
+    0.75,
+    Water to Water Heat Pump Source Side Heat Transfer Rate,  !- c
+    ,
+    601.5930,
+    LeavingSetpointModulated,
+    12,
+    ,
+    AirflowNetwork:Distribution:Component:Coil;
+
+! comment Boiler:HotWater
+  Boiler:HotWater,
+    Thing 4,  !- c
+    ,
+    1.0e+05,
+    ,
+    ENTERINGBOILER,
+    ,
+    1.0,
+    7,  !- c
+    1.0,
+    1.0,
+    Thing 1,
+    Thing 1;
+
+  EnergyManagementSystem:Sensor,
+    Thing 1,
+    AirTerminal:SingleDuct:Uncontrolled Maximum Mass Flow Rate,
+    Thing 4;
+
+! comment GlobalGeometryRules
+  GlobalGeometryRules,
+    UpperRightCorner;
+
+  GlobalGeometryRules,
+    UpperRightCorner;
+
+  GENERATOR:MICROTURBINE,
+    Thing 5,
+    ,
+    1.0,
+    1,  !- c
+    4,
+    15.0,  !- c
+    1.088,
+    -92.6822,
+    LIFECYCLECOST:USEPRICEESCALATION,
+    Thing 2,
+    Thing 5,  !- c
+    PropaneGas,
+    ,
+    1.0,  !- c
+    112.7105,
+    0.0,  !- c
+    Name 16,
+    Thing 2;
+
+! comment Generator:MicroTurbine
+  Generator:MicroTurbine,
+    Thing 5,
+    1.0,
+    1.0,
+    12.,
+    10.5271,
+    1.0,
+    1.0,
+    1.0,  !- c
+    Thing 5,  !- c
+    Thing 0,
+    ,  !- c
+    PropaneGas,
+    50000,
+    ,
+    ,
+    1.0,
+    Name 16,
+    Name 17,
+    Name 18,
+    ,
+    351.9241,
+    InternalControl;  !- c
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 4,  !- c
+    Name 1,  !- c
+    RunPeriod,
+    Thing 0;
+
+  Curve:Triquadratic,
+    Thing 0;
+
+  Coil:Cooling:DX:MultiSpeed,
+    Thing 4,
+    UtilityCost:Charge:Simple,
+    FUEL OIL #1,
+    Name 3,
+    People,
+    EvaporativelyCooled,
+    ,
+    Thing 4,
+    Name 8,
+    No,  !- c
+    No,
+    1.405,
+    1.690,
+    0.0,  !- c
+    1.092,
+    Coil:Heating:Desuperheater,
+    ,
+    0.406,
+    3,
+    5,
+    0.843,
+    ,  !- c
+    773.3,
+    HVACTemplate:Zone:VRF,
+    Thing 0,  !- c
+    Thing 5,  !- c
+    Thing 5,
+    Thing 1,
+    ,
+    0.452,  !- c
+    0.0,  !- c
+    1.345,
+    0.760,  !- c
+    Thing 5,
+    690.1287,
+    1.0,  !- c
+    119.2729,
+    952.9993,
+    12,
+    0.802,
+    1.0,
+    10,
+    ,
+    Name 43,
+    CoolingTower:TwoSpeed,
+    Water to Water Heat Pump Source Side Outlet Temperature,
+    Rel,  !- c
+    192.9976,
+    ,
+    3,
+    0.0,
+    ,
+    ,
+    0.9,
+    1.0,
+    0.0,
+    12.,
+    1.005,
+    1.0e+05,  !- c
+    ,
+    1.460,
+    AIRLOOPHVAC:SUPPLYPLENUM;
+
+  ZoneHVAC:HybridUnitaryHVAC,
+    Thing 0,  !- c
+    Name 1;
+
+  SurfaceProperty:SurroundingSurfaces,
+    Thing 1,  !- c
+    0.514,
+    RESIDUAL OIL,
+    188.0242,
+    ,
+    Thing 0,
+    12,
+    Thing 1,
+    Thing 4,
+    62.9846,
+    Thing 5,  !- c
+    Thing 0,
+    0.0,
+    Thing 4,  !- c
+    Water to Water Heat Pump Source Side Heat Transfer Rate,  !- c
+    12,
+    old variable name,
+    Thing 5,  !- c
+    ,  !- c
+    Name 19,
+    AirflowNetwork:MultiZone:Surface,
+    1.0,
+    OUTPUT:METER:CUMULATIVE,
+    Name 23,
+    1.0,
+    Water to Water Heat Pump Load Side Outlet Temperature,  !- c
+    Name 26,
+    9,
+    Name 28,
+    Name 29,
+    8,
+    Thing 3,
+    Name 32,
+    4,
+    ;  !- c
+
+  ENERGYMANAGEMENTSYSTEM:CURVEORTABLEINDEXVARIABLE,
+    EnergyManagementSystem:Cu 0,
+    Name 1;  !- c
+
+  EnergyManagementSystem:CurveOrTableIndexVariable,
+    Thing 1,
+    Water to Water Heat Pump Load Side Inlet Temperature;
+
+! comment Parametric:RunControl
+  Parametric:RunControl,
+    Parametric:RunControl 0,
+    YES;
+
+  OUTPUT:METER:METERFILEONLY,
+    Thing 5;  !- c
+
+! comment Output:Meter:MeterFileOnly
+  OUTPUT:METER:METERFILEONLY,
+    Thing 4;  !- c
+
+  OUTPUT:METER:METERFILEONLY,
+    Thing 3;
+
+  RoomAir:Node:AirflowNetwork:HVACEquipment,
+    Thing 4,
+    AIRTERMINAL:SINGLEDUCT:CONSTANTVOLUME:FOURPIPEINDUCTION,  !- c
+    Thing 2,
+    1.0;
+
+  RoomAir:Node:AirflowNetwork:HVACEquipment,
+    RoomAir:Node:AirflowNetwo 1,
+    ZoneHVAC:IdealLoadsAirSystem,
+    @CpAirFnWTdb,
+    ,
+    1.0,  !- c
+    airterminal:singleduct:seriespiu:reheat,
+    Name 6,  !- c
+    autosize;  !- c
+
+! comment EnergyManagementSystem:Subroutine
+  EnergyManagementSystem:Subroutine,
+    Thing 3,
+    LowerRightCorner,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    ZoneHVAC:Baseboard:Convective:Water,
+    ;  !- c
+
+  EnergyManagementSystem:Subroutine,
+    EnergyManagementSystem:Su 1,  !- c
+    Thing 4,
+    Name 2,
+    Thing 4,
+    EvaporativeCooler:Direct:ResearchSpecial,
+    ExternalInterface:FunctionalMockupUnitExport:To:Schedule,
+    Name 6,
+    Thing 5,
+    BEPS;
+
+! comment EnergyManagementSystem:Subroutine
+  EnergyManagementSystem:Subroutine,
+    EnergyManagementSystem:Su 2,
+    .mviold,
+    ,
+    Name 3,
+    Thing 5,
+    Thing 1,
+    Name 6,
+    ,  !- c
+    Thing 4,  !- c
+    Water to Water Heat Pump Source Side Heat Transfer Rate,
+    ,  !- c
+    Name 11,
+    ,
+    Name 13,
+    ,
+    WaterUse:RainCollector,
+    AIRLOOPHVAC:ZONESPLITTER,  !- c
+    Thing 5,
+    ,
+    AirTerminal:SingleDuct:Uncontrolled Maximum Mass Flow Rate,
+    ,  !- c
+    Fan:OnOff,  !- c
+    ZoneAirBalance:OutdoorAir,  !- c
+    ,  !- c
+    ,
+    Name 25,
+    Thing 0,
+    Thing 2,
+    COIL:COOLING:DX:MULTISPEED,
+    Name 29,
+    Thing 3,
+    Thing 5,
+    Name 32,  !- c
+    Thing 1,
+    LoadProfile:Plant,
+    0.0001,  !- c
+    Thing 4,
+    Water to Water Heat Pump Source Side Heat Transfer Rate,
+    Water to Water Heat Pump Source Side Outlet Temperature,
+    .rvi,
+    AIRLOOPHVAC:SUPPLYPLENUM,
+    Natural Gas,  !- c
+    Thing 5,
+    Water to Water Heat Pump Load Side Heat Transfer Energy,
+    Name 44,
+    ,
+    Thing 1,
+    <DELETE>,
+    AIRLOOPHVAC:SUPPLYPLENUM,  !- c
+    Thing 1,
+    Name 50,
+    Thing 2,  !- c
+    Thing 5,
+    Thing 2,
+    OUTPUT:TABLE:MONTHLY,
+    Output:Constructions,
+    Thing 0,
+    FaultModel:Fouling:Boiler,
+    Thing 3,  !- c
+    Name 59;
+
+  PHOTOVOLTAICPERFORMANCE:EQUIVALENTONE-DIODE,
+    Thing 2;
+
+  PHOTOVOLTAICPERFORMANCE:EQUIVALENTONE-DIODE,
+    PhotovoltaicPerformance:E 1;  !- c
+
+  PhotovoltaicPerformance:EquivalentOne-Diode,
+    PhotovoltaicPerformance:E 2;
+
+  SurfaceConvectionAlgorithm:Inside:UserCurve,
+    Thing 5,
+    SupplyAirTemperature,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    Name 3,
+    Thing 4,
+    ;  !- c
+
+  ZoneHVAC:CoolingPanel:RadiantConvective:Water,
+    Thing 2,
+    Water to Water Heat Pump Load Side Inlet Temperature,
+    ... will be listed as comments on the new output file.,  !- c
+    Thing 1,
+    359.8658,
+    233.9638,
+    1.0,
+    FractionOfAutosizedCoolingCapacity;  !- c
+
+! comment ShadowCalculation
+  ShadowCalculation,
+    timestepfrequency,  !- c
+    1.479,
+    1.0,
+    SutherlandHodgman;
+
+  ShadowCalculation,
+    timestepfrequency,
+    20,
+    1,
+    SutherlandHodgman,
+    ,
+    INTERNALCALCULATION,
+    No,
+    ,
+    Yes,
+    Name 9,
+    Thing 1,
+    Thing 3;
+
+  GroundHeatTransfer:Basement:MatlProps,
+    ,
+    1.0,  !- c
+    1,
+    0.809,
+    ,  !- c
+    2000,  !- c
+    449,
+    1.338,  !- c
+    0,
+    .5;
+
+  GroundHeatTransfer:Basement:MatlProps,
+    1.0,
+    10,
+    ,
+    ,
+    911.8509,
+    2,
+    ,
+    1.0,
+    7,
+    1530,
+    1.0,
+    1.389,
+    371.0838;
+
+  DEMANDMANAGER:VENTILATION,
+    DemandManager:Ventilation 0,
+    Thing 0,
+    ,  !- c
+    132.9463,
+    5,
+    457.0130,
+    757.8262,  !- c
+    ,
+    1.0,
+    WindowProperty:AirflowControl;
+
+  DemandManager:Ventilation,
+    Thing 4,
+    Thing 4,
+    ReductionRatio,
+    80.1691,
+    100000,
+    0.508,
+    100000,
+    all,  !- c
+    0.260,
+    WATERHEATER:MIXED;
+
+  Output:Variable,,Water to Water Heat Pump Load Side Heat Transfer Energy,RunPeriod;
+  Output:Variable,*,Water to Water Heat Pump Source Side Heat Transfer Rate [W],RunPeriod;
+  Output:Variable,*,Water to Water Heat Pump Source Side Heat Transfer Energy,RunPeriod;
+  Output:Variable,*,Water to Water Heat Pump Source Side Inlet Temperature,RunPeriod;
+  Output:Variable,,Water to Water Heat Pump Source Side Outlet Temperature,hourly;
+  Output:Variable,Thing 1,AirTerminal:SingleDuct:Uncontrolled,timestep;
+  Output:Variable,*,Water to Water Heat Pump Electric Energy [W],timestep;
+  Output:Variable,,old variable name,RunPeriod;
+  Output:Variable,,Water to Water Heat Pump Load Side Mass Flow Rate,timestep;
+  Output:Variable,Thing 1,AirTerminal:SingleDuct:Uncontrolled Maximum Mass Flow Rate,timestep;
+  Output:Variable,abc,Water to Water Heat Pump Load Side Heat Transfer Rate [W],hourly;
+  Output:Variable,abc,Water to Water Heat Pump Source Side Mass Flow Rate,hourly;
+  Output:Variable,*,Water to Water Heat Pump Load Side Inlet Temperature [W],RunPeriod;
+  Output:Variable,*,Water to Water Heat Pump Electric Power [W],timestep;
+  Output:Variable,abc,Water to Water Heat Pump Load Side Outlet Temperature,hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

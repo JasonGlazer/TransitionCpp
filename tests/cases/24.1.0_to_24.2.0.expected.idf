@@ -1,0 +1,594 @@
+! fuzz 24-2-0 1
+
+  Version,24.2;
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 2,                 !- Output:Variable Index Key Name
+    Thing 0,                 !- Output:Variable Name
+    Name 2,                  !- FMU File Name
+    ,                        !- FMU Instance Name
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow;  !- FMU Variable Name
+
+  Fan:VariableVolume,
+    Fan:VariableVolume 0,    !- Name
+    " has the following caution ",  !- Availability Schedule Name
+    49.8997,                 !- Fan Total Efficiency
+    6,                       !- Pressure Rise {Pa}
+    382.8309,                !- Maximum Flow Rate {m3/s}
+    FRACTION,                !- Fan Power Minimum Flow Rate Input Method
+    0.25,                    !- Fan Power Minimum Flow Fraction
+    0.303,                   !- Fan Power Minimum Air Flow Rate {m3/s}
+    718.0007,                !- Motor Efficiency
+    1.449,                   !- Motor In Airstream Fraction
+    1,                       !- Fan Power Coefficient 1
+    ,                        !- Fan Power Coefficient 2
+    12,                      !- Fan Power Coefficient 3
+    0,                       !- Fan Power Coefficient 4
+    0.812,                   !- Fan Power Coefficient 5
+    Thing 0,                 !- Air Inlet Node Name
+    " has the following caution ";  !- Air Outlet Node Name
+
+  Fan:VariableVolume,
+    Thing 0,                 !- Name
+    HVACTemplate:Plant:Tower,!- Availability Schedule Name
+    ,                        !- Fan Total Efficiency
+    ,                        !- Pressure Rise {Pa}
+    3,                       !- Maximum Flow Rate {m3/s}
+    ,                        !- Fan Power Minimum Flow Rate Input Method
+    ,                        !- Fan Power Minimum Flow Fraction
+    342.6845,                !- Fan Power Minimum Air Flow Rate {m3/s}
+    9,                       !- Motor Efficiency
+    0,                       !- Motor In Airstream Fraction
+    0.889,                   !- Fan Power Coefficient 1
+    3,                       !- Fan Power Coefficient 2
+    1.0,                     !- Fan Power Coefficient 3
+    ,                        !- Fan Power Coefficient 4
+    1.0,                     !- Fan Power Coefficient 5
+    Thing 1,                 !- Air Inlet Node Name
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy,  !- Air Outlet Node Name
+    ;                        !- End-Use Subcategory
+
+  GroundHeatTransfer:Slab:BoundConds,
+    FALSE,                   !- EVTR: Is surface evapotranspiration modeled
+    TRUE,                    !- FIXBC: is the lower boundary at a fixed temperature
+    ,                        !- TDEEPin {C}
+    Name 3,                  !- USRHflag: Is the ground surface h specified by the user?
+    1.5E-3;                  !- USERH: User specified ground surface heat transfer coefficient {W/m2-K}
+
+! comment DemandManagerAssignmentList
+
+  DemandManagerAssignmentList,
+    Thing 5,                 !- Name
+    Thing 0,                 !- Meter Name
+    .rvinew,                 !- Demand Limit Schedule Name
+    ,                        !- Demand Limit Safety Fraction
+    Zone Windows Total Transmitted Solar Radiation Rate,  !- Billing Period Schedule Name
+    Thing 1,                 !- Peak Period Schedule Name
+    3,                       !- Demand Window Length {minutes}
+    All,                     !- Demand Manager Priority
+    demandmanager:thermostats,  !- DemandManager 1 Object Type
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,  !- DemandManager 1 Name
+    ,                        !- DemandManager 2 Object Type
+    Thing 2;                 !- DemandManager 2 Name
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,  !- Name
+    2,                       !- Digits After Decimal
+    ZoneHVAC:OutdoorAirUnit, !- Variable or Meter 1 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 1
+    Reallocate,              !- Variable or Meter 2 Name
+    maximum,                 !- Aggregation Type for Variable or Meter 2
+    Enclosure Windows Total Transmitted Solar Radiation Rate,  !- Variable or Meter 3 Name
+    Name 7,                  !- Aggregation Type for Variable or Meter 3
+    Name 8,                  !- Variable or Meter 4 Name
+    MaximumDuringHoursShown, !- Aggregation Type for Variable or Meter 4
+    Name 10,                 !- Variable or Meter 5 Name
+    sumoraverage,            !- Aggregation Type for Variable or Meter 5
+    Thing 0,                 !- Variable or Meter 6 Name
+    ;                        !- Aggregation Type for Variable or Meter 6
+
+  WindowProperty:StormWindow,
+    WindowProperty:StormWindo 0,  !- Window Name
+    Name 1,                  !- Storm Glass Layer Name
+    ,                        !- Distance Between Storm Glass Layer and Adjacent Glass {m}
+    716.7660,                !- Month that Storm Glass Layer is Put On
+    1.773,                   !- Day of Month that Storm Glass Layer is Put On
+    2,                       !- Month that Storm Glass Layer is Taken Off
+    1.0e+05;                 !- Day of Month that Storm Glass Layer is Taken Off
+
+  WindowProperty:StormWindow,
+    WindowProperty:StormWindo 1,  !- Window Name
+    Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Rate,  !- Storm Glass Layer Name
+    8,                       !- Distance Between Storm Glass Layer and Adjacent Glass {m}
+    0.635,                   !- Month that Storm Glass Layer is Put On
+    0.970,                   !- Day of Month that Storm Glass Layer is Put On
+    ,                        !- Month that Storm Glass Layer is Taken Off
+    1.0;                     !- Day of Month that Storm Glass Layer is Taken Off
+
+! comment ShadowCalculation
+
+  SHADOWCALCULATION,
+    PolygonClipping,         !- Shading Calculation Method
+    Periodic,                !- Shading Calculation Update Frequency Method
+    20,                      !- Shading Calculation Update Frequency
+    9,                       !- Maximum Figures in Shadow Overlap Calculations
+    sutherlandhodgman,       !- Polygon Clipping Algorithm
+    512,                     !- Pixel Counting Resolution
+    SimpleSkyDiffuseModeling,!- Sky Diffuse Modeling Algorithm
+    No,                      !- Output External Shading Calculation Results
+    No,                      !- Disable Self-Shading Within Shading Zone Groups
+    YES,                     !- Disable Self-Shading From Shading Zone Groups to Other Zones
+    ,                        !- Shading Zone Group 1 ZoneList Name
+    ,                        !- Shading Zone Group 2 ZoneList Name
+    Thing 4,                 !- Shading Zone Group 3 ZoneList Name
+    .mviold,                 !- Shading Zone Group 4 ZoneList Name
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,  !- Shading Zone Group 5 ZoneList Name
+    Thing 1;                 !- Shading Zone Group 6 ZoneList Name
+
+  ShadowCalculation,
+    Imported,                !- Shading Calculation Method
+    ,                        !- Shading Calculation Update Frequency Method
+    ,                        !- Shading Calculation Update Frequency
+    1.0,                     !- Maximum Figures in Shadow Overlap Calculations
+    ConvexWeilerAtherton,    !- Polygon Clipping Algorithm
+    548.2021,                !- Pixel Counting Resolution
+    DetailedSkyDiffuseModeling;  !- Sky Diffuse Modeling Algorithm
+
+  ShadowCalculation,
+    PolygonClipping,         !- Shading Calculation Method
+    Timestep,                !- Shading Calculation Update Frequency Method
+    20,                      !- Shading Calculation Update Frequency
+    ;                        !- Maximum Figures in Shadow Overlap Calculations
+
+  Meter:Custom,
+    Meter:Custom 0,          !- Name
+    Coal,                    !- Resource Type
+    RoomAir:TemperaturePattern:TwoGradient,  !- Key Name 1
+    (F15.5),                 !- Output Variable or Meter Name 1
+    Name 4,                  !- Key Name 2
+    Thing 5,                 !- Output Variable or Meter Name 2
+    Thing 1,                 !- Key Name 3
+    Name 7,                  !- Output Variable or Meter Name 3
+    ,                        !- Key Name 4
+    Thing 3,                 !- Output Variable or Meter Name 4
+    Indoor Living Wall Energy Required For Evapotranspiration Per Unit Area,  !- Key Name 5
+    Thing 1,                 !- Output Variable or Meter Name 5
+    Thing 5,                 !- Key Name 6
+    Thing 3,                 !- Output Variable or Meter Name 6
+    Thing 0,                 !- Key Name 7
+    Thing 1,                 !- Output Variable or Meter Name 7
+    ,                        !- Key Name 8
+    Enclosure Interior Windows Total Transmitted Beam Solar Radiation Rate;  !- Output Variable or Meter Name 8
+
+! comment Meter:Custom
+
+  Meter:Custom,
+    Thing 1,                 !- Name
+    FuelOilNo1,              !- Resource Type
+    Thing 3,                 !- Key Name 1
+    ,                        !- Output Variable or Meter Name 1
+    Name 4,                  !- Key Name 2
+    Thing 3,                 !- Output Variable or Meter Name 2
+    ZoneList,                !- Key Name 3
+    ,                        !- Output Variable or Meter Name 3
+    ,                        !- Key Name 4
+    Thing 5,                 !- Output Variable or Meter Name 4
+    ,                        !- Key Name 5
+    SolarCollector:UnglazedTranspired:Multisystem,  !- Output Variable or Meter Name 5
+    Name 12,                 !- Key Name 6
+    Thing 0,                 !- Output Variable or Meter Name 6
+    Thing 1,                 !- Key Name 7
+    Thing 3,                 !- Output Variable or Meter Name 7
+    Thing 2,                 !- Key Name 8
+    Name 17,                 !- Output Variable or Meter Name 8
+    Forkeq,                  !- Key Name 9
+    Thing 3,                 !- Output Variable or Meter Name 9
+    Thing 4,                 !- Key Name 10
+    Name 21,                 !- Output Variable or Meter Name 10
+    Thing 3,                 !- Key Name 11
+    OBJECTNAMEHERE,          !- Output Variable or Meter Name 11
+    .rviold,                 !- Key Name 12
+    Thing 1,                 !- Output Variable or Meter Name 12
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Energy,  !- Key Name 13
+    LifeCycleCost:UseAdjustment,  !- Output Variable or Meter Name 13
+    Thing 0,                 !- Key Name 14
+    Dimensionless,           !- Output Variable or Meter Name 14
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,  !- Key Name 15
+    METER:CUSTOMDECREMENT,   !- Output Variable or Meter Name 15
+    DistrictHeating:Steam,   !- Key Name 16
+    ,                        !- Output Variable or Meter Name 16
+    Thing 4,                 !- Key Name 17
+    ,                        !- Output Variable or Meter Name 17
+    Name 36,                 !- Key Name 18
+    Enclosure Interior Windows Total Transmitted Diffuse Solar Radiation Energy,  !- Output Variable or Meter Name 18
+    Indoor Living Wall Energy Required For Evapotranspiration Per Unit Area,  !- Key Name 19
+    Thing 4,                 !- Output Variable or Meter Name 19
+    Thing 3,                 !- Key Name 20
+    Enclosure Interior Windows Total Transmitted Beam Solar Radiation Energy,  !- Output Variable or Meter Name 20
+    Name 42,                 !- Key Name 21
+    Name 43,                 !- Output Variable or Meter Name 21
+    Thing 5,                 !- Key Name 22
+    OUTPUT:METER:METERFILEONLY,  !- Output Variable or Meter Name 22
+    Name 46,                 !- Key Name 23
+    ,                        !- Output Variable or Meter Name 23
+    ,                        !- Key Name 24
+    Name 49,                 !- Output Variable or Meter Name 24
+    Thing 0,                 !- Key Name 25
+    Thing 5,                 !- Output Variable or Meter Name 25
+    Thing 5,                 !- Key Name 26
+    Name 53,                 !- Output Variable or Meter Name 26
+    Name 54,                 !- Key Name 27
+    Thing 4,                 !- Output Variable or Meter Name 27
+    Thing 0,                 !- Key Name 28
+    Dimensionless,           !- Output Variable or Meter Name 28
+    Processing IDF -- Processing idf objects . . .,  !- Key Name 29
+    Name 59;                 !- Output Variable or Meter Name 29
+
+  Meter:Custom,
+    Thing 4,                 !- Name
+    OtherFuel1,              !- Resource Type
+    Thing 0,                 !- Key Name 1
+    ,                        !- Output Variable or Meter Name 1
+    ,                        !- Key Name 2
+    Enclosure Windows Total Transmitted Solar Radiation Energy,  !- Output Variable or Meter Name 2
+    ,                        !- Key Name 3
+    Name 7,                  !- Output Variable or Meter Name 3
+    old variable name,       !- Key Name 4
+    ,                        !- Output Variable or Meter Name 4
+    Thing 4,                 !- Key Name 5
+    Thing 2,                 !- Output Variable or Meter Name 5
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,  !- Key Name 6
+    Thing 2,                 !- Output Variable or Meter Name 6
+    EnvironmentalImpactFactors,  !- Key Name 7
+    Thing 1,                 !- Output Variable or Meter Name 7
+    Indoor Living Wall Energy Required For Evapotranspiration Per Unit Area,  !- Key Name 8
+    ,                        !- Output Variable or Meter Name 8
+    Name 18,                 !- Key Name 9
+    ,                        !- Output Variable or Meter Name 9
+    Thing 3,                 !- Key Name 10
+    Name 21,                 !- Output Variable or Meter Name 10
+    Thing 1,                 !- Key Name 11
+    Name 23,                 !- Output Variable or Meter Name 11
+    Thing 1,                 !- Key Name 12
+    Output:EnvironmentalImpactFactors,  !- Output Variable or Meter Name 12
+    Thing 2,                 !- Key Name 13
+    Name 27,                 !- Output Variable or Meter Name 13
+    rvi,                     !- Key Name 14
+    Name 29,                 !- Output Variable or Meter Name 14
+    SurfaceProperty:ConvectionCoefficients,  !- Key Name 15
+    Thing 4,                 !- Output Variable or Meter Name 15
+    DELETE,                  !- Key Name 16
+    Forkeq,                  !- Output Variable or Meter Name 16
+    Thing 2,                 !- Key Name 17
+    Enclosure Exterior Windows Total Transmitted Diffuse Solar Radiation Energy,  !- Output Variable or Meter Name 17
+    Thing 2,                 !- Key Name 18
+    Thing 2,                 !- Output Variable or Meter Name 18
+    Name 38,                 !- Key Name 19
+    Thing 5,                 !- Output Variable or Meter Name 19
+    ,                        !- Key Name 20
+    Thing 5,                 !- Output Variable or Meter Name 20
+    Thing 1,                 !- Key Name 21
+    ,                        !- Output Variable or Meter Name 21
+    Name 44,                 !- Key Name 22
+    Name 45,                 !- Output Variable or Meter Name 22
+    Name 46,                 !- Key Name 23
+    ,                        !- Output Variable or Meter Name 23
+    //TRIM(ArgIDFExtension)//,  !- Key Name 24
+    Enclosure Exterior Windows Total Transmitted Beam Solar Radiation Energy,  !- Output Variable or Meter Name 24
+    ,                        !- Key Name 25
+    Curve:Quartic,           !- Output Variable or Meter Name 25
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy,  !- Key Name 26
+    Name 53,                 !- Output Variable or Meter Name 26
+    Name 54,                 !- Key Name 27
+    Name 55,                 !- Output Variable or Meter Name 27
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,  !- Key Name 28
+    ElectricLoadCenter:Storage:LiIonNMCBattery,  !- Output Variable or Meter Name 28
+    old variable name,       !- Key Name 29
+    Thing 3;                 !- Output Variable or Meter Name 29
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 0,RunPeriod;
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 1;
+
+  Output:Meter:Cumulative,Thing 4,;
+
+  SHADING:FIN,
+    Thing 1,                 !- Name
+    Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed,  !- Window or Door Name
+    851.2200,                !- Left Extension from Window/Door {m}
+    1.321,                   !- Left Distance Above Top of Window {m}
+    ;                        !- Left Distance Below Bottom of Window {m}
+
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0; !- Name
+
+  OUTPUT:METER,Thing 1,Annual;
+
+  Output:Meter,Thing 3;
+
+  ElectricLoadCenter:Distribution,
+    ElectricLoadCenter:Distri 0;  !- Name
+
+  ZoneHVAC:LowTemperatureRadiant:SurfaceGroup,
+    Thing 2,                 !- Name
+    Thing 3,                 !- Surface 1 Name
+    1,                       !- Flow Fraction for Surface 1
+    Name 3,                  !- Surface 2 Name
+    1.910,                   !- Flow Fraction for Surface 2
+    Zone Windows Total Transmitted Solar Radiation Rate,  !- Surface 3 Name
+    1;                       !- Flow Fraction for Surface 3
+
+  Coil:WaterHeating:AirToWaterHeatPump:Wrapped,
+    Coil:WaterHeating:AirToWa 0,  !- Name
+    -1,                      !- Rated Heating Capacity {W}
+    2,                       !- Rated COP {W/W}
+    0.85,                    !- Rated Sensible Heat Ratio
+    8,                       !- Rated Evaporator Inlet Air Dry-Bulb Temperature {C}
+    12.,                     !- Rated Evaporator Inlet Air Wet-Bulb Temperature {C}
+    57.5,                    !- Rated Condenser Water Temperature {C}
+    ,                        !- Rated Evaporator Air Flow Rate {m3/s}
+    ,                        !- Evaporator Fan Power Included in Rated COP
+    Name 9,                  !- Evaporator Air Inlet Node Name
+    Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Rate,  !- Evaporator Air Outlet Node Name
+    0,                       !- Crankcase Heater Capacity {W}
+    Thing 3,                 !- Crankcase Heater Capacity Function of Temperature Curve Name
+    10,                      !- Maximum Ambient Temperature for Crankcase Heater Operation {C}
+    DryBulbTemperature,      !- Evaporator Air Temperature Type for Curve Objects
+    Thing 0,                 !- Heating Capacity Function of Temperature Curve Name
+    old variable name,       !- Heating Capacity Function of Air Flow Fraction Curve Name
+    Processing IDF -- Processing idf objects . . .,  !- Heating COP Function of Temperature Curve Name
+    MaterialProperty:MoisturePenetrationDepth:Settings,  !- Heating COP Function of Air Flow Fraction Curve Name
+    FAN:VARIABLEVOLUME;      !- Part Load Fraction Correlation Curve Name
+
+! comment Coil:WaterHeating:AirToWaterHeatPump:Wrapped
+
+  Coil:WaterHeating:AirToWaterHeatPump:Wrapped,
+    Thing 5,                 !- Name
+    0.75,                    !- Rated Heating Capacity {W}
+    ,                        !- Rated COP {W/W}
+    1.739,                   !- Rated Sensible Heat Ratio
+    1.850,                   !- Rated Evaporator Inlet Air Dry-Bulb Temperature {C}
+    12,                      !- Rated Evaporator Inlet Air Wet-Bulb Temperature {C}
+    57.5,                    !- Rated Condenser Water Temperature {C}
+    1.583,                   !- Rated Evaporator Air Flow Rate {m3/s}
+    ,                        !- Evaporator Fan Power Included in Rated COP
+    FluidProperties:Name,    !- Evaporator Air Inlet Node Name
+    Reallocate,              !- Evaporator Air Outlet Node Name
+    ,                        !- Crankcase Heater Capacity {W}
+    Thing 3,                 !- Crankcase Heater Capacity Function of Temperature Curve Name
+    1.446,                   !- Maximum Ambient Temperature for Crankcase Heater Operation {C}
+    DryBulbTemperature,      !- Evaporator Air Temperature Type for Curve Objects
+    Name 15,                 !- Heating Capacity Function of Temperature Curve Name
+    (F15.5),                 !- Heating Capacity Function of Air Flow Fraction Curve Name
+    Thing 4;                 !- Heating COP Function of Temperature Curve Name
+
+! comment Coil:WaterHeating:AirToWaterHeatPump:Wrapped
+
+  COIL:WATERHEATING:AIRTOWATERHEATPUMP:WRAPPED,
+    Thing 2,                 !- Name
+    0,                       !- Rated Heating Capacity {W}
+    5,                       !- Rated COP {W/W}
+    1.128,                   !- Rated Sensible Heat Ratio
+    643.0549,                !- Rated Evaporator Inlet Air Dry-Bulb Temperature {C}
+    2,                       !- Rated Evaporator Inlet Air Wet-Bulb Temperature {C}
+    6,                       !- Rated Condenser Water Temperature {C}
+    11,                      !- Rated Evaporator Air Flow Rate {m3/s}
+    Yes,                     !- Evaporator Fan Power Included in Rated COP
+    Thing 5,                 !- Evaporator Air Inlet Node Name
+    Name 10,                 !- Evaporator Air Outlet Node Name
+    1.0,                     !- Crankcase Heater Capacity {W}
+    PROGRAMCONTROL,          !- Crankcase Heater Capacity Function of Temperature Curve Name
+    1.022,                   !- Maximum Ambient Temperature for Crankcase Heater Operation {C}
+    WetBulbTemperature,      !- Evaporator Air Temperature Type for Curve Objects
+    old variable name,       !- Heating Capacity Function of Temperature Curve Name
+    Thing 5,                 !- Heating Capacity Function of Air Flow Fraction Curve Name
+    Zone Windows Total Transmitted Solar Radiation Energy,  !- Heating COP Function of Temperature Curve Name
+    ,                        !- Heating COP Function of Air Flow Fraction Curve Name
+    Name 19;                 !- Part Load Fraction Correlation Curve Name
+
+  CentralHeatPumpSystem,
+    CentralHeatPumpSystem 0, !- Name
+    SmartMixing,             !- Control Method
+    Name 2,                  !- Cooling Loop Inlet Node Name
+    Curve:Quartic,           !- Cooling Loop Outlet Node Name
+    Name 4,                  !- Source Loop Inlet Node Name
+    Thing 4,                 !- Source Loop Outlet Node Name
+    old variable name,       !- Heating Loop Inlet Node Name
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,  !- Heating Loop Outlet Node Name
+    0.0,                     !- Ancillary Power {W}
+    ,                        !- Ancillary Operation Schedule Name
+    Name 10,                 !- Chiller Heater Modules Performance Component Object Type 1
+    Name 11,                 !- Chiller Heater Modules Performance Component Name 1
+    Name 12,                 !- Chiller Heater Modules Control Schedule Name 1
+    6,                       !- Number of Chiller Heater Modules 1
+    ;                        !- Chiller Heater Modules Performance Component Object Type 2
+
+  EvaporativeCooler:Direct:CelDekPad,
+    Thing 2,                 !- Name
+    Thing 1,                 !- Availability Schedule Name
+    1.0e+05,                 !- Direct Pad Area {m2}
+    10,                      !- Direct Pad Depth {m}
+    1.5E-3,                  !- Recirculating Water Pump Power Consumption {W}
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Rate,  !- Air Inlet Node Name
+    Name 6,                  !- Air Outlet Node Name
+    OBJECTNAMEHERE,          !- Control Type
+    ;                        !- Water Supply Storage Tank Name
+
+  EVAPORATIVECOOLER:DIRECT:CELDEKPAD,
+    EvaporativeCooler:Direct: 1,  !- Name
+    Name 1,                  !- Availability Schedule Name
+    6,                       !- Direct Pad Area {m2}
+    5,                       !- Direct Pad Depth {m}
+    1,                       !- Recirculating Water Pump Power Consumption {W}
+    Continuous,              !- Air Inlet Node Name
+    Thing 2;                 !- Air Outlet Node Name
+
+  AirflowNetwork:Distribution:DuctViewFactors,
+    AirflowNetwork:Distributi 0;  !- Linkage Name
+
+  AIRFLOWNETWORK:DISTRIBUTION:DUCTVIEWFACTORS,
+    AirflowNetwork:Distributi 1,  !- Linkage Name
+    68.1485,                 !- Duct Surface Exposure Fraction
+    0.687,                   !- Duct Surface Emittance
+    ,                        !- Surface 1 Name
+    9,                       !- Surface 1 View Factor
+    Thing 5,                 !- Surface 2 Name
+    autosize,                !- Surface 2 View Factor
+    Thing 2,                 !- Surface 3 Name
+    0.630,                   !- Surface 3 View Factor
+    Warning,                 !- Surface 4 Name
+    100000,                  !- Surface 4 View Factor
+    Thing 2,                 !- Surface 5 Name
+    ,                        !- Surface 5 View Factor
+    Name 13,                 !- Surface 6 Name
+    1.0,                     !- Surface 6 View Factor
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,  !- Surface 7 Name
+    1,                       !- Surface 7 View Factor
+    Name 17,                 !- Surface 8 Name
+    -32.7437,                !- Surface 8 View Factor
+    Thing 5,                 !- Surface 9 Name
+    1.0,                     !- Surface 9 View Factor
+    Warning,                 !- Surface 10 Name
+    76.4113,                 !- Surface 10 View Factor
+    Thing 3,                 !- Surface 11 Name
+    1.0,                     !- Surface 11 View Factor
+    ,                        !- Surface 12 Name
+    11,                      !- Surface 12 View Factor
+    ;                        !- Surface 13 Name
+
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    HeatPump:WaterToWater:Equ 0,  !- Name
+    Name 1,                  !- Source Side Inlet Node Name
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,  !- Source Side Outlet Node Name
+    Name 3,                  !- Load Side Inlet Node Name
+    Thing 0,                 !- Load Side Outlet Node Name
+    1.0,                     !- Reference Load Side Flow Rate {m3/s}
+    ,                        !- Reference Source Side Flow Rate {m3/s}
+    ,                        !- Reference Cooling Capacity {W}
+    1.0,                     !- Reference Cooling Power Consumption {W}
+    FAN:VARIABLEVOLUME,      !- Cooling Capacity Curve Name
+    Thing 4,                 !- Cooling Compressor Power Curve Name
+    3,                       !- Reference Coefficient of Performance {W/W}
+    ,                        !- Sizing Factor
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Rate;  !- Companion Heating Heat Pump Name
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    Thing 0,                 !- Zone Terminal Unit Name
+    Name 1,                  !- Terminal Unit Availability Schedule
+    rvi,                     !- Terminal Unit Air Inlet Node Name
+    Name 3,                  !- Terminal Unit Air Outlet Node Name
+    1.0,                     !- Cooling Supply Air Flow Rate {m3/s}
+    ,                        !- No Cooling Supply Air Flow Rate {m3/s}
+    ,                        !- Heating Supply Air Flow Rate {m3/s}
+    .5,                      !- No Heating Supply Air Flow Rate {m3/s}
+    6,                       !- Cooling Outdoor Air Flow Rate {m3/s}
+    2,                       !- Heating Outdoor Air Flow Rate {m3/s}
+    1.845,                   !- No Load Outdoor Air Flow Rate {m3/s}
+    Thing 1,                 !- Supply Air Fan Operating Mode Schedule Name
+    DrawThrough,             !- Supply Air Fan Placement
+    Fan:SystemModel,         !- Supply Air Fan Object Type
+    Thing 0,                 !- Supply Air Fan Object Name
+    ,                        !- Outside Air Mixer Object Type
+    AirLoopHVAC:UnitaryHeatPump:WaterToAir,  !- Outside Air Mixer Object Name
+    Coil:Cooling:DX:VariableRefrigerantFlow:FluidTemperatureControl,  !- Cooling Coil Object Type
+    ,                        !- Cooling Coil Object Name
+    Coil:Heating:DX:VariableRefrigerantFlow,  !- Heating Coil Object Type
+    ,                        !- Heating Coil Object Name
+    100000,                  !- Zone Terminal Unit On Parasitic Electric Energy Use {W}
+    9,                       !- Zone Terminal Unit Off Parasitic Electric Energy Use {W}
+    1,                       !- Rated Heating Capacity Sizing Ratio {W/W}
+    Name 24,                 !- Availability Manager List Name
+    Continuous,              !- Design Specification ZoneHVAC Sizing Object Name
+    ,                        !- Supplemental Heating Coil Object Type
+    Name 27,                 !- Supplemental Heating Coil Name
+    3,                       !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    21.0;                    !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+
+! comment Output:Variable
+
+  Output:Variable,Thing 5,Thing 4,timestep;
+
+! comment Output:Variable
+
+  Output:Variable,Output:Variable 1,Thing 4,Daily;
+
+  Output:Variable,*,Indoor Living Wall Energy Rate Required For Evapotranspiration Per Unit Area,hourly;
+
+  Output:Variable,*,Enclosure Windows Total Transmitted Solar Radiation Rate,RunPeriod;
+
+  Output:Variable,*,Enclosure Exterior Windows Total Transmitted Beam Solar Radiation Energy,hourly;
+
+  Output:Variable,abc,Enclosure Interior Windows Total Transmitted Beam Solar Radiation Energy,hourly;
+
+  Output:Variable,*,Enclosure Interior Windows Total Transmitted Diffuse Solar Radiation Rate,hourly;
+
+  Output:Variable,*,Enclosure Exterior Windows Total Transmitted Diffuse Solar Radiation Rate,RunPeriod;
+
+  Output:Variable,Thing 1,Enclosure Exterior Windows Total Transmitted Diffuse Solar Radiation Energy,timestep;
+
+  Output:Variable,abc,old variable name,hourly;
+
+  Output:Variable,*,Enclosure Exterior Windows Total Transmitted Beam Solar Radiation Rate,timestep;
+
+  Output:Variable,abc,Enclosure Interior Windows Total Transmitted Beam Solar Radiation Rate,RunPeriod;
+
+  Output:Variable,Thing 1,Enclosure Windows Total Transmitted Solar Radiation Energy,hourly;
+
+  Output:Variable,abc,Enclosure Interior Windows Total Transmitted Diffuse Solar Radiation Energy,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

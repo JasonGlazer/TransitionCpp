@@ -1,0 +1,5633 @@
+! fuzz 3-0-0 1
+  Version,2.2;
+  UNIT VENTILATOR,
+    UNIT VENTILATOR 0,
+    Cooling:PurchasedCooling,
+    3,
+    ,  !- c
+    ,
+    Thing 0,
+    1.323,
+    Thing 5,  !- c
+    ComfortViewFactorAngles,
+    ,
+    Name 10,  !- c
+    ScheduleTypeLimits,
+    Thing 1,
+    Thing 4,
+    PV Array Current at 1/2 Voc,
+    none,
+    Name 16,
+    Variable Flow,
+    ,
+    1.0,  !- c
+    COIL:WATER:DETAILEDFLATCOOLING,
+    THERMALCHIMNEY;  !- c
+
+! comment UNIT VENTILATOR
+  UNIT VENTILATOR,
+    Thing 1,
+    Name 1,
+    2,  !- c
+    FIXED AMOUNT,
+    0.530;
+
+  SET POINT MANAGER:SCHEDULED:DUALSETPOINT,
+    SET POINT MANAGER:SCHEDUL 0;
+
+! comment CoilPerformance:DX:CoolingBypassFactorEmpirical
+  CoilPerformance:DX:CoolingBypassFactorEmpirical,
+    Thing 1,
+    2,
+    8,
+    1.0,
+    1.0,
+    ,
+    ThermostatSetpoint:SingleHeatingOrCooling,
+    AIR PRIMARY LOOP,  !- c
+    Thing 3,
+    Thing 0,  !- c
+    Thing 0,
+    ContFanCycComp,
+    377.6763;
+
+! comment CoilPerformance:DX:CoolingBypassFactorEmpirical
+  COILPERFORMANCE:DX:COOLINGBYPASSFACTOREMPIRICAL,
+    CoilPerformance:DX:Coolin 1,  !- c
+    1.0,
+    0.75,
+    ,
+    1.0e+05,
+    0.942,
+    Thing 3,
+    Thing 3,
+    Thing 1,
+    PV Array Voltage,
+    Name 10,
+    ContFanCycComp,
+    947.4349,
+    1.0,
+    1.0,
+    9,
+    Refrigeration:Condenser:AirCooled,
+    AIR COOLED,
+    1.5E-3,
+    ,
+    11;
+
+  COILPERFORMANCE:DX:COOLINGBYPASSFACTOREMPIRICAL,
+    CoilPerformance:DX:Coolin 2,  !- c
+    100000,
+    ,  !- c
+    -9.5035,
+    ,
+    10,
+    Thing 2,
+    Thing 4,
+    Thing 4,
+    Thing 0,
+    Thing 0,
+    ContFanCycComp,  !- c
+    4,
+    ,
+    0.118,  !- c
+    1.653,
+    SIZING PARAMETERS,
+    AIR COOLED,  !- c
+    0.619;
+
+! comment SINGLE DUCT:SERIES PIU:REHEAT
+  SINGLE DUCT:SERIES PIU:REHEAT,
+    SINGLE DUCT:SERIES PIU:RE 0,
+    Thing 5,
+    ,  !- c
+    1.0e+05,
+    690.1266,  !- c
+    Thing 4,
+    Thing 0,
+    Report Cumulative MeterFileOnly,
+    Exposed,
+    NoLockout,
+    Thing 0,
+    Name 11,
+    Thing 1,  !- c
+    1.0,
+    ,
+    Thing 1,
+    1.0;  !- c
+
+! comment SINGLE DUCT:SERIES PIU:REHEAT
+  SINGLE DUCT:SERIES PIU:REHEAT,
+    SINGLE DUCT:SERIES PIU:RE 1;
+
+  BOILER:STEAM,
+    Thing 0,
+    Coal,
+    ,
+    1.0e+05,
+    0.977,
+    ,  !- c
+    .5,
+    1.156;
+
+! comment BOILER:STEAM
+  BOILER:STEAM,
+    BOILER:STEAM 1,
+    ,
+    autosize,
+    ,  !- c
+    ,
+    12.,
+    ,
+    -1,
+    0.853,
+    1.0e+05,
+    .5,
+    1.103,
+    Hot Water Equipment Purchased Heating Consumption Rate,
+    SOLAR COLLECTOR:UNGLAZED TRANSPIRED:MULTISYSTEM;
+
+  UCSD UFAD INTERIOR MODEL CONTROLS,
+    UCSD UFAD INTERIOR MODEL  0,
+    ,
+    1.0,
+    599.5451,
+    410.0236,
+    0.469,  !- c
+    ,
+    1.1,
+    127.2727,
+    0.4,
+    DISPLACEMENT,
+    1.0e+05;
+
+  UCSD UFAD INTERIOR MODEL CONTROLS,
+    Thing 3,
+    Direct,
+    ,
+    6,
+    0,
+    1.0,
+    1.0,
+    8,
+    572.7126,
+    0.220,
+    SWIRL,
+    6;  !- c
+
+  UCSD UFAD INTERIOR MODEL CONTROLS,
+    Thing 0,
+    ,
+    1.0,  !- c
+    autosize,
+    0.388,
+    .5,
+    0.75,
+    1.5E-3,
+    0,
+    0.4,
+    swirl,
+    5;  !- c
+
+! comment SET POINT MANAGER:SINGLE ZONE MIN HUM
+  SET POINT MANAGER:SINGLE ZONE MIN HUM,
+    Thing 4,  !- c
+    Thing 0,  !- c
+    Thing 5,
+    Thing 1,
+    ;
+
+  HEAT PUMP:WATER HEATER,
+    Thing 4,
+    LIST:REFRIGERATION:CASES,
+    ,
+    10,
+    ScheduleNameOnly,  !- c
+    AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY;  !- c
+
+  HEAT PUMP:WATER HEATER,
+    HEAT PUMP:WATER HEATER 1,
+    ,
+    ,  !- c
+    12,
+    Thing 5,  !- c
+    Thing 4,
+    1.0,
+    ,
+    zone air only,  !- c
+    Thing 4,  !- c
+    Thing 2,
+    UCSD DISPLACEMENT VENTILATION MODEL CONTROLS,  !- c
+    Name 12,
+    Thing 3,
+    Output:SQLite,
+    Name 15,
+    WATER HEATER:MIXED,
+    Refrigerated Case Compressor Rack COP,
+    Name 18,
+    AIRFLOWNETWORK:MULTIZONE:SURFACE CRACK DATA,
+    ,
+    Name 21,
+    1,  !- c
+    EXTERIOR,  !- c
+    ,
+    ,
+    Name 26,
+    ,
+    ,
+    1.0,
+    ZONE,
+    Thing 1,
+    Thing 2,  !- c
+    Name 33;
+
+  COIL:WATER:DETAILEDFLATCOOLING,
+    Thing 2,
+    Thing 4;
+
+  COIL:Water:DetailedFlatCooling,
+    Thing 3,
+    Thing 0,
+    3;
+
+  GROUNDWATER WELL,
+    Thing 0,
+    Thing 4,
+    -87.6872,
+    0.194,
+    956.3190,
+    1.956,
+    2,  !- c
+    0.306;
+
+! comment GROUNDWATER WELL
+  GROUNDWATER WELL,
+    GROUNDWATER WELL 1,  !- c
+    Do Not Model,  !- c
+    0.749,  !- c
+    3,  !- c
+    1.505,
+    1,
+    0.218,
+    1.063,
+    143.2212,
+    SCHEDULED,  !- c
+    12,  !- c
+    Thing 0;
+
+! comment SPLITTER
+  SPLITTER,
+    SPLITTER 0,
+    Thing 1,  !- c
+    Name 2,
+    Purchased Cooling Outlet Temp,
+    Ideal,  !- c
+    Thing 0,
+    OutdoorDryBulbTemperature,
+    Thing 1,  !- c
+    Case Temperature Method,  !- c
+    Thing 0;
+
+  SPLITTER,
+    SPLITTER 1,
+    Name 1,
+    Thing 0,  !- c
+    AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY,  !- c
+    Thing 3,
+    ,
+    Thing 5,
+    ,
+    PV Generator Inverter Power Delivered,  !- c
+    Thing 4,
+    Zone Heating Summary Monthly,
+    Name 11,
+    PhotovoltaicPerformance:Sandia,
+    Thing 4,
+    Name 14,
+    Thing 4,
+    Name 16,
+    Thing 0,
+    Name 18,  !- c
+    Name 19,
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Consumption,
+    PV Array Electric Power Generated,
+    CHILLER:ELECTRIC:REFORMULATEDEIR,
+    OneNodeDisplacementVentilation,
+    INSIDE CONVECTION ALGORITHM,
+    Blow Through,  !- c
+    Name 26,
+    Thing 1,  !- c
+    ,  !- c
+    OutdoorConditionsMaximumWetBulbMonthly;
+
+! comment SPLITTER
+  SPLITTER,
+    Thing 0,
+    Thing 4,
+    Thing 4;  !- c
+
+  GROUND HEAT EXCHANGER:POND,
+    GROUND HEAT EXCHANGER:PON 0,
+    Name 1,
+    Thing 5,  !- c
+    Zone Steam Equipment Purchased Heating Consumption,
+    623.8937;
+
+! comment ZONE CONTROL:THERMAL COMFORT
+  ZONE CONTROL:THERMAL COMFORT,
+    Thing 0,
+    Thing 4,
+    Object Average,
+    Name 3,
+    0,
+    1,  !- c
+    PIPE HEAT TRANSFER PIPE TEMPERATURE AT OUTLET,
+    ,
+    Thing 0,
+    Single Thermal Comfort Cooling SetPoint:Fanger;
+
+  HIGH TEMP RADIANT SYSTEM,
+    HIGH TEMP RADIANT SYSTEM 0,
+    ,
+    Pump:VariableSpeed,
+    954.8294,
+    GAS,
+    ,
+    629.8393,
+    -1,
+    0,
+    OPERATIVE,  !- c
+    ,  !- c
+    Intermittent,
+    99.1471,
+    Thing 3,
+    2,
+    SOLAR COLLECTOR PARAMETERS:FLAT PLATE,
+    1.0,
+    Thing 4,
+    349.9649,
+    Thing 5,
+    225.8688,
+    PV Array Electric Energy Generated,  !- c
+    1.838,  !- c
+    ,
+    1,
+    Thing 3,
+    1.0e+05,
+    Thing 4,
+    ,
+    Thing 1,
+    1,
+    ,
+    1.5E-3,  !- c
+    Name 33,
+    5,  !- c
+    AIR COOLED,
+    .5,
+    Hot Water Equipment Purchased Heating Consumption Rate,
+    3,
+    Purchased Hot Water Rate,
+    1.0e+05,
+    MATERIAL:WINDOWSHADE,
+    ,  !- c
+    Thing 2,
+    autosize,  !- c
+    Refrigerant,
+    6,
+    COIL:WaterToAirHP:ParameterEstimation:Heating,
+    1,
+    flow/system,
+    1.0,  !- c
+    SINGLE THERMAL COMFORT HEATING SETPOINT:FANGER,
+    1.0;
+
+! comment HIGH TEMP RADIANT SYSTEM
+  HIGH TEMP RADIANT SYSTEM,
+    HIGH TEMP RADIANT SYSTEM 1,
+    DryBulbTemperature,  !- c
+    Name 2,
+    1.0,
+    GAS,
+    0.75,
+    1.0,
+    ,
+    ,
+    OPERATIVESP,
+    0.011;
+
+  HIGH TEMP RADIANT SYSTEM,
+    HIGH TEMP RADIANT SYSTEM 2,  !- c
+    CHILLER:CONST COP,
+    Thing 3,
+    1.826,  !- c
+    GAS,
+    .5,
+    1.5E-3;
+
+! comment Report:Table:Predefined
+  REPORT:TABLE:PREDEFINED,
+    Lighting Summary,
+    Lighting Summary,
+    OUTSIDE AIR SUMMARY,
+    CLIMATE SUMMARY,
+    ENVELOPE SUMMARY,
+    Input Verification and Results Summary,  !- c
+    Name 6,  !- c
+    ,  !- c
+    HVAC Sizing Summary,  !- c
+    ,
+    IVRS,
+    System Summary;
+
+! comment ZONE CONTROL:HUMIDISTAT
+  ZONE CONTROL:HUMIDISTAT,
+    Thing 4,
+    Name 1,
+    Thing 4;
+
+  OTHERSIDECONDITIONSMODEL,
+    Thing 3;
+
+! comment OtherSideConditionsModel
+  OtherSideConditionsModel,
+    Thing 3;
+
+  OtherSideConditionsModel,
+    Thing 2,
+    Name 1;
+
+  UCSD UFAD EXTERIOR MODEL CONTROLS,
+    UCSD UFAD EXTERIOR MODEL  0,
+    Name 1,
+    .5,
+    -40.0920,
+    100000,
+    827.9586,
+    263.7302,
+    0.967,
+    0.4,
+    LINEAR BAR GRILLE,
+    1.0;
+
+! comment UCSD UFAD EXTERIOR MODEL CONTROLS
+  UCSD UFAD EXTERIOR MODEL CONTROLS,
+    Thing 3,
+    SINGLE DUCT:VAVHEATANDCOOL:REHEAT,  !- c
+    12,
+    455.0383,
+    1.5E-3,  !- c
+    -0.5,
+    1.0,
+    1.232,
+    1,  !- c
+    SWIRL,
+    76.8208;
+
+  UCSD UFAD EXTERIOR MODEL CONTROLS,
+    UCSD UFAD EXTERIOR MODEL  2,
+    Purchased Air Sensible Cooling Energy,
+    2;
+
+  SpecialDayPeriod,
+    SpecialDayPeriod 0;
+
+  WATER HEATER:MIXED,
+    WATER HEATER:MIXED 0,
+    977.6755,  !- c
+    SCHEDULE:COMPACT,  !- c
+    1.0,
+    ,
+    MODULATE,
+    0.233,
+    3,  !- c
+    0.444,  !- c
+    1,
+    Steam,
+    ,
+    ,
+    2,
+    ,
+    0.0,
+    0.0,
+    ,
+    1.192,
+    ZONE,
+    ,
+    EndUseEnergyConsumptionElectricityMonthly,
+    ;
+
+  WATER HEATER:MIXED,
+    WATER HEATER:MIXED 1;
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT LEAKAGE RATIO,
+    AIRFLOWNETWORK:DISTRIBUTI 0,
+    12.,  !- c
+    ,
+    0.75,  !- c
+    3;
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT LEAKAGE RATIO,
+    AIRFLOWNETWORK:DISTRIBUTI 1,
+    100000,
+    -1,
+    1.0,  !- c
+    1;
+
+  Fuel Factors,
+    Electricity,
+    ,  !- c
+    1.075,  !- c
+    7,
+    Name 4,
+    ;
+
+  UNITARYSYSTEM:HEATPUMP:AIRTOAIR,
+    UNITARYSYSTEM:HEATPUMP:AI 0,
+    Thing 2,  !- c
+    Thing 0,  !- c
+    Thing 0,
+    0.503,
+    329.2715,  !- c
+    ,
+    Thing 2,
+    10,
+    FAN:SIMPLE:CONSTVOLUME,  !- c
+    End-Use Energy Consumption - Coal Monthly,
+    ,
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Consumption,
+    COIL:DX:COOLINGHEATEXCHANGERASSISTED,  !- c
+    Name 14,  !- c
+    COIL:ELECTRIC:HEATING,
+    ,
+    0.145,
+    3,
+    blow through;
+
+! comment UNITARYSYSTEM:HEATPUMP:AIRTOAIR
+  UNITARYSYSTEM:HEATPUMP:AIRTOAIR,
+    UNITARYSYSTEM:HEATPUMP:AI 1,
+    Thing 4,  !- c
+    ,
+    old variable name,
+    109.5818,  !- c
+    1.5E-3,
+    1.0,
+    ,  !- c
+    1.0,
+    FAN:SIMPLE:CONSTVOLUME,
+    Thing 0,  !- c
+    COIL:DX:HeatingEmpirical,  !- c
+    Purchased Cooling Mass Flow Rate,
+    COIL:DX:CoolingBypassFactorEmpirical,
+    Thing 3,
+    Name 15,
+    Name 16,
+    0,
+    -1,
+    ;
+
+  FAN:SIMPLE:VariableVolume,
+    FAN:SIMPLE:VariableVolume 0;  !- c
+
+  SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT,
+    Thing 5,  !- c
+    ZoneHVAC:IdealLoadsAirSystem,
+    Thing 4,  !- c
+    1.0,
+    12.;
+
+  SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT,
+    Thing 5,
+    Thing 0,
+    Thing 2,
+    1.0,
+    1.0;
+
+  SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT,
+    SYSTEM AVAILABILITY MANAG 2,
+    Thing 2,
+    Thing 3;
+
+  PLANT OPERATION SCHEMES,
+    PLANT OPERATION SCHEMES 0,
+    component setpoint based operation,
+    Name 2,  !- c
+    Name 3,
+    Uncontrolled Loop Operation,
+    Thing 0,  !- c
+    Pipe Heat Transfer Mass Flow Rate,
+    Name 7,
+    Name 8,
+    Thing 5,
+    Component SetPoint Based Operation,
+    Thing 5,  !- c
+    ,
+    Heating Load Range Based Operation,
+    Thing 5,
+    Thing 1,
+    ,  !- c
+    Name 17,
+    Thing 0,
+    cooling load range based operation,
+    Name 20,
+    ,  !- c
+    Uncontrolled Loop Operation,
+    Name 23,  !- c
+    Refrigerated Case Compressor Rack Electric Consumption;
+
+! comment CONTROLLER:SIMPLE
+  CONTROLLER:SIMPLE,
+    Thing 0,
+    FLOW,
+    NORMAL,
+    FLOW,
+    Thing 4,
+    Name 5,  !- c
+    3,  !- c
+    1.789,  !- c
+    0.0000001;
+
+  Report Cumulative Meter,
+    Thing 3;  !- c
+
+  Report Cumulative Meter,
+    Report Cumulative Meter 1;  !- c
+
+  OUTDOOR WETBULB RANGE BASED OPERATION,
+    Thing 0,  !- c
+    582.6365,
+    0.782,
+    Name 3,  !- c
+    1.321,
+    7,
+    Name 6;  !- c
+
+  OUTDOOR WETBULB RANGE BASED OPERATION,
+    Thing 5,
+    0.627,  !- c
+    0.457,
+    ,  !- c
+    1.746,  !- c
+    0,
+    Surrounding Zone;
+
+! comment OUTDOOR WETBULB RANGE BASED OPERATION
+  OUTDOOR WETBULB RANGE BASED OPERATION,
+    OUTDOOR WETBULB RANGE BAS 2,
+    autosize,
+    0,
+    AIRFLOWNETWORK SIMULATION,
+    ,
+    ,
+    ROOMAIR NODE,
+    1.239,
+    730.3473,
+    SMART SCHEDULE,  !- c
+    1.0,
+    0.631;
+
+  PUMP:CONSTANT SPEED,
+    Thing 5,
+    Name 1,
+    PV Array Electric Power Generated,
+    0.0,
+    179352,
+    ,
+    0.9,
+    0,
+    ,
+    Controller:MechanicalVentilation;
+
+! comment PUMP:CONSTANT SPEED
+  PUMP:CONSTANT SPEED,
+    PUMP:CONSTANT SPEED 1,
+    ,
+    USER LOSS FACTOR,
+    ,
+    1,
+    47.3757,
+    0.9,
+    25.2473,
+    CONTINUOUS;
+
+  PUMP:CONSTANT SPEED,
+    PUMP:CONSTANT SPEED 2,
+    Refrigerated Case Rack Condenser Fan Electric Power,
+    Name 2,  !- c
+    10,
+    ,
+    ,
+    8,
+    ,  !- c
+    INTERMITTENT,
+    Name 9;
+
+  LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    LOW TEMP RADIANT SYSTEM:H 0,
+    PurchasedCooling:*,
+    PV Generator Inverter Power Delivered,
+    Thing 5,
+    184.1265,
+    1.0,
+    ,
+    -1;
+
+  SITE PRECIPITATION,
+    SCHEDULED DESIGN;
+
+  SITE PRECIPITATION,
+    SCHEDULED DESIGN,
+    -1,
+    Mech Ventilation - Purchased Energy Decrease,
+    0.932;
+
+! comment SYSTEM AVAILABILITY MANAGER:NIGHT CYCLE
+  SYSTEM AVAILABILITY MANAGER:NIGHT CYCLE,
+    SYSTEM AVAILABILITY MANAG 0;
+
+  SYSTEM AVAILABILITY MANAGER:NIGHT CYCLE,
+    Thing 4,
+    Thing 5,
+    SetpointManager:Scheduled,  !- c
+    Cycle On Any - Zone Fans Only,
+    1.0,
+    1.387,
+    RoomAir:TemperaturePattern:UserDefined;
+
+! comment SYSTEM AVAILABILITY MANAGER:NIGHT CYCLE
+  SYSTEM AVAILABILITY MANAGER:NIGHT CYCLE,
+    Thing 2,
+    Name 1,
+    Purchased Cooling Mass Flow Rate,
+    Cycle On Any,  !- c
+    1.532;
+
+! comment AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS
+  AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,
+    AIRFLOWNETWORK:MULTIZONE: 0,
+    1.0,
+    100000,  !- c
+    ;
+
+  PLANT LOAD PROFILE,
+    PLANT LOAD PROFILE 0;
+
+  Economics:Qualify,
+    Thing 0;
+
+  Economics:Qualify,
+    Economics:Qualify 1;
+
+  AIRFLOWNETWORK:MULTIZONE:SURFACE CRACK DATA,
+    Thing 2,
+    1.5E-3,
+    0.65,
+    monthly;
+
+  AIRFLOWNETWORK:MULTIZONE:SURFACE CRACK DATA,
+    AIRFLOWNETWORK:MULTIZONE: 1,
+    38.8149,  !- c
+    0.65;  !- c
+
+  AIRFLOWNETWORK:MULTIZONE:SURFACE CRACK DATA,
+    Thing 3,
+    84.1333,
+    0.0,
+    Name 3;
+
+  ScheduleType,
+    ScheduleType 0,
+    Thing 1;
+
+! comment PURCHASED:CHILLED WATER
+  PURCHASED:CHILLED WATER,
+    Thing 5;  !- c
+
+  MATERIAL:REGULAR-R,
+    Thing 1,  !- c
+    ROUGH,
+    3,
+    10,  !- c
+    520.7917,
+    ;
+
+  MATERIAL:AIR,
+    MATERIAL:AIR 0,
+    975.5988;
+
+  ROOMAIR MODEL,
+    Thing 4;  !- c
+
+! comment PEOPLE
+  PEOPLE,
+    PEOPLE 0;
+
+  PEOPLE,
+    Thing 3,
+    PV Array Excess Electric Power,
+    Thing 4,
+    people,
+    1.0,
+    12.,  !- c
+    2,
+    100000;
+
+  PEOPLE,
+    Thing 4,  !- c
+    Name 1,  !- c
+    Name 2,
+    area/person,
+    1.0,
+    1.927,  !- c
+    0.652,
+    5,
+    0.75,
+    Duct,
+    No,
+    ZoneAveraged;
+
+  ConvectionCoefficients:MultipleSurface,
+    AllExteriorSurfaces,
+    Interior,
+    ,
+    10,  !- c
+    Name 4;
+
+  ConvectionCoefficients:MultipleSurface,
+    Name 0,
+    Exterior,
+    Name 2,
+    6,
+    Thing 3,
+    exterior,
+    DOE-2,
+    1.546,
+    HEATING AND COOLING;  !- c
+
+! comment ConvectionCoefficients:MultipleSurface
+  ConvectionCoefficients:MultipleSurface,
+    AllInteriorWindows,
+    ,
+    ;  !- c
+
+! comment CONSTRUCTION FROM WINDOW5 DATA FILE
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    Thing 2;
+
+  CONSTRUCTION FROM WINDOW5 DATA FILE,
+    CONSTRUCTION FROM WINDOW5 1,
+    ;
+
+  COMPACT HVAC:ZONE:PURCHASED AIR,
+    Thing 1,
+    Thing 1;  !- c
+
+  HEAT EXCHANGER:HYDRONIC:FREE COOLING,
+    HEAT EXCHANGER:HYDRONIC:F 0,  !- c
+    ,  !- c
+    Name 2,
+    Thing 0,
+    Thing 3,
+    Thing 1,
+    Thing 0,
+    ,  !- c
+    Thing 0,
+    NoOutdoorAir;
+
+  OUTSIDE AIR NODE,
+    Thing 1,
+    4;
+
+  OUTSIDE AIR NODE,
+    OUTSIDE AIR NODE 1,
+    0.611;  !- c
+
+  ELECTRIC LOAD CENTER:DISTRIBUTION,
+    ELECTRIC LOAD CENTER:DIST 0;
+
+  Sizing:Output:Style,
+    Name 0;
+
+! comment STEAM EQUIPMENT
+  STEAM EQUIPMENT,
+    Thing 5,
+    CHILLER:SPARK:ECHILLER,
+    Name 2,
+    WATTS/AREA,
+    ,
+    2,
+    2,
+    ,
+    0,  !- c
+    ,
+    MovableInsulation;
+
+! comment STEAM EQUIPMENT
+  STEAM EQUIPMENT,
+    STEAM EQUIPMENT 1,  !- c
+    ;
+
+  STEAM EQUIPMENT,
+    Thing 2,  !- c
+    Name 1,
+    PLANT LOAD PROFILE,
+    Equipment Level,  !- c
+    3,
+    -1,
+    991.2788,  !- c
+    1.0,
+    1.965,
+    409.5704,
+    ;
+
+  MovableInsulation,
+    EXTERIOR;  !- c
+
+  MovableInsulation,
+    ;
+
+  DEMAND MANAGER:EXTERIOR LIGHTS,
+    Thing 5,  !- c
+    ConvectionCoefficients:MultipleSurface,
+    off,
+    1,
+    0.75,
+    1.0,
+    ROTATE MANY,  !- c
+    1.0,
+    Thing 2,
+    Thing 1,
+    Name 10,
+    CONTROLLER LIST,
+    Schedule:Week:Compact,
+    Name 13,
+    Name 14,
+    Thing 5,  !- c
+    ,
+    ;
+
+  DEMAND MANAGER:EXTERIOR LIGHTS,
+    DEMAND MANAGER:EXTERIOR L 1,
+    Thing 0,  !- c
+    OFF,
+    54.7011,  !- c
+    ,
+    8,
+    ,
+    ,
+    Thing 3,
+    ;
+
+  DEMAND MANAGER:EXTERIOR LIGHTS,
+    Thing 1;
+
+  GlycolConcentrations,
+    Thing 0,
+    EthyleneGlycol,
+    1.0,
+    Thing 5,  !- c
+    EthyleneGlycol,
+    ,
+    Name 6,
+    PropyleneGlycol;
+
+  BASEBOARD HEATER:Water:Convective,
+    BASEBOARD HEATER:Water:Co 0,
+    Thing 2,
+    Thing 5,  !- c
+    WATER-COOLED,
+    ,
+    12,  !- c
+    0.0;  !- c
+
+! comment AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING
+  AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING,
+    Thing 2,
+    1.0,
+    ,  !- c
+    2,
+    1.877;
+
+! comment AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING
+  AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING,
+    AIRFLOWNETWORK:MULTIZONE: 1,
+    834.7785,  !- c
+    autosize,
+    1.0,
+    11;
+
+! comment AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING
+  AIRFLOWNETWORK:MULTIZONE:COMPONENT SIMPLE OPENING,
+    Thing 5,
+    0.257,  !- c
+    1.837,
+    0.525,  !- c
+    ;
+
+! comment DEMAND MANAGER:THERMOSTATS
+  DEMAND MANAGER:THERMOSTATS,
+    DEMAND MANAGER:THERMOSTAT 0,  !- c
+    Name 1,  !- c
+    OFF,  !- c
+    ,
+    0.289,
+    ,
+    1.0,
+    ,  !- c
+    1.0,  !- c
+    ,
+    Thing 5;
+
+! comment EARTHTUBE
+  EARTHTUBE,
+    EARTHTUBE 0,  !- c
+    Thing 4,
+    ,
+    0.532,
+    3,
+    1,
+    Natural,  !- c
+    ,  !- c
+    0,
+    0.245,
+    988.2158,
+    1.0,
+    4,
+    ,  !- c
+    ,
+    12,
+    442.8433,
+    1,
+    1.0,  !- c
+    0.867,
+    7,
+    1.5E-3;
+
+  GENERATOR:FUEL CELL:AIR SUPPLY,
+    Thing 0,
+    ,  !- c
+    ,
+    537.4915,
+    quadratic function of fuel rate,  !- c
+    1.0,
+    sellToUtility,
+    autosize,
+    Thing 0,
+    Recover Burner Inverter Storage,
+    User Defined Constituents,
+    331.3675,  !- c
+    Name 12,
+    ,
+    oxygen,
+    10,
+    ,
+    0,  !- c
+    CARBON DIOXIDE,
+    .5,
+    WATER,
+    1.0;
+
+! comment AIRFLOWNETWORK:DISTRIBUTION:COMPONENT CONSTANT VOLUME FAN
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT CONSTANT VOLUME FAN,
+    Thing 0,  !- c
+    FAN:SIMPLE:CONSTVOLUME;
+
+  DAYLIGHTING:DElight:Reference Point,
+    DAYLIGHTING:DElight:Refer 0,
+    Thing 2,
+    ,  !- c
+    0.312,  !- c
+    1.0,
+    204.9429,
+    289.5782;
+
+  DUAL DUCT:CONST VOLUME,
+    DUAL DUCT:CONST VOLUME 0;
+
+  DUAL DUCT:CONST VOLUME,
+    Thing 3,
+    Name 1,
+    Regular Polyline,  !- c
+    ,  !- c
+    Thing 0,
+    autosize;
+
+! comment DUAL DUCT:CONST VOLUME
+  DUAL DUCT:CONST VOLUME,
+    DUAL DUCT:CONST VOLUME 2,
+    ,  !- c
+    MultiplierSchedule,
+    Thing 3,
+    Fan:ConstantVolume;  !- c
+
+  Surface:HeatTransfer,
+    Thing 4;
+
+  SURFACE:HEATTRANSFER,
+    Thing 1;
+
+  OUTSIDE AIR SYSTEM,
+    OUTSIDE AIR SYSTEM 0,
+    Name 1,
+    MovableInsulation,
+    OnNight/OnDayIfCoolingAndHighSolarOnWindow;
+
+  CHILLER:ELECTRIC,
+    Thing 1,
+    evap cooled,
+    0,
+    ,
+    ,
+    ,
+    //TRIM(ArgIDFExtension)//,
+    Name 7,
+    1.0,  !- c
+    0.643,
+    6,
+    0.0,
+    1.810,
+    1.377,
+    1,
+    0.586,
+    0.780,  !- c
+    0.0,
+    12,  !- c
+    5,
+    -1,
+    866.0533,  !- c
+    9,  !- c
+    ,
+    1.0,
+    1.0;  !- c
+
+  CHILLER:ELECTRIC,
+    Thing 1,  !- c
+    WATER COOLED,
+    4,  !- c
+    1.5E-3,
+    ,
+    ZONE CONTROL:THERMOSTATIC,
+    Thing 2,
+    Name 7,
+    1,  !- c
+    1.0,  !- c
+    1.0,
+    5,
+    ,  !- c
+    96.1463,  !- c
+    1.604,
+    1.0,
+    0.024,
+    53.6098,  !- c
+    1.0,  !- c
+    1.0e+05,  !- c
+    1.0,
+    11,
+    0.0,
+    2,
+    1.0;  !- c
+
+  GAS EQUIPMENT,
+    GAS EQUIPMENT 0;  !- c
+
+  GAS EQUIPMENT,
+    Thing 4,
+    Thing 0,  !- c
+    Thing 0,
+    Watts/area,
+    1.0,
+    0.669,  !- c
+    ,  !- c
+    6,
+    0,
+    2;
+
+  ExteriorWaterEquipment,
+    Thing 3,
+    Water,  !- c
+    OTHER,
+    -14.0682;
+
+  ExteriorWaterEquipment,
+    ExteriorWaterEquipment 1,
+    WATER,
+    Purchased Chilled Water Rate,
+    1.0,
+    COIL:Water:SimpleHeating;
+
+! comment BRANCH LIST
+  BRANCH LIST,
+    Thing 0;
+
+! comment WEEKSCHEDULE
+  WEEKSCHEDULE,
+    Thing 2,
+    INFILTRATION,  !- c
+    Name 2,
+    PV Array Voltage at MPP,
+    Thing 5,
+    Version,  !- c
+    Thing 4,
+    ,
+    Thing 4,
+    ,
+    Name 10,
+    HEAT PUMP:WATER HEATER,  !- c
+    Thing 2;
+
+  WEEKSCHEDULE,
+    Thing 3,
+    ,
+    ,
+    Thing 0,
+    SIMPLEANALYSIS,
+    Humidity-Ratio,
+    Refrigerated Case Rack Evap Condenser Pump Elec Consumption,
+    WEEKSCHEDULE:COMPACT,
+    ,
+    PV Generator Inverter Energy Delivered,
+    Thing 0,
+    Thing 0,
+    Thing 2;
+
+  Economics:Component Cost:Reference,
+    1;
+
+! comment GENERATOR:FUEL SUPPLY
+  GENERATOR:FUEL SUPPLY,
+    GENERATOR:FUEL SUPPLY 0,  !- c
+    Temperature from Air Node,
+    OffCycle,
+    ,  !- c
+    Refrigeration:Condenser:EvaporativeCooled,  !- c
+    1.0e+05,
+    Gaseous Constituents,
+    1.0,
+    1.569;
+
+  SET POINT MANAGER:SCHEDULED,
+    SET POINT MANAGER:SCHEDUL 0,  !- c
+    HUMRAT;
+
+  SET POINT MANAGER:SCHEDULED,
+    SET POINT MANAGER:SCHEDUL 1,
+    Name 1,
+    Name 2;
+
+  SET POINT MANAGER:SCHEDULED,
+    Thing 5,  !- c
+    MINHUMRAT,
+    ,
+    ;
+
+! comment COMPRESSOR RACK:REFRIGERATED CASE
+  COMPRESSOR RACK:REFRIGERATED CASE,
+    COMPRESSOR RACK:REFRIGERA 0,
+    Outdoors,
+    ,
+    Thing 0,
+    250.0,
+    Name 5,
+    water cooled,
+    ,
+    Pump Report Monthly,
+    CONSTANT FLOW,
+    ELECTRIC,
+    852.6876,
+    -1,
+    1.0,
+    12,
+    ,
+    0.9,
+    0.596,
+    0.112,
+    1,
+    1000.0,  !- c
+    SET POINT MANAGER:SINGLE ZONE MIN HUM,
+    ,
+    Thing 0,
+    DIRECT AIR,
+    Thing 4,
+    Economics:Charge:Block,
+    Pipe Heat Transfer Mass Flow Rate,
+    WindowProperty:StormWindow,
+    ElectricEquipment,
+    Thing 1,
+    Thing 0,
+    RoomAir:TemperaturePattern:NondimensionalHeight,
+    ;
+
+! comment UnitarySystem:HeatPump:WaterToAir
+  UnitarySystem:HeatPump:WaterToAir,
+    Thing 0,
+    CHILLER:ELECTRIC:EIR,
+    Thing 0,
+    Economics:Component Cost:Reference,  !- c
+    1.0,  !- c
+    ROOF IRRIGATION,
+    9,
+    FAN:Simple:OnOff,
+    Thing 1,
+    coil:watertoairhp:parameterestimation:heating,
+    Thing 4,
+    5,
+    ,
+    Thing 1,
+    861.8949,
+    ,
+    1.415,
+    ,
+    3,
+    COIL:Gas:Heating,
+    ,
+    1,
+    ,
+    Thing 1,
+    blow through,
+    ZONE CONTROL:THERMAL COMFORT;
+
+! comment DUCT
+  DUCT,
+    DUCT 0,
+    ,
+    COIL:DX:CoolingHeatExchangerAssisted;
+
+  SYSTEM CONVERGENCE LIMITS,
+    .5,
+    20;
+
+! comment AIR DISTRIBUTION UNIT
+  AIR DISTRIBUTION UNIT,
+    AIR DISTRIBUTION UNIT 0;
+
+! comment WATER USE CONNECTIONS
+  WATER USE CONNECTIONS,
+    WATER USE CONNECTIONS 0;
+
+  MIXER,
+    Thing 1,
+    WindowFrameAndDivider,  !- c
+    Thing 5,
+    Name 3,  !- c
+    ,
+    Thing 0,  !- c
+    OnNight/OnDayIfCoolingAndHighSolarOnWindow,  !- c
+    Name 7,
+    Name 8,
+    ,  !- c
+    Name 10,  !- c
+    Name 11,
+    ,
+    Name 13,
+    Thing 4,
+    Name 15,
+    Thing 5,  !- c
+    Pipe Heat Transfer Inlet Temperature,
+    RADIANT SYSTEM SURFACE GROUP,
+    ;  !- c
+
+  MIXER,
+    MIXER 1,  !- c
+    Zone Hot Water Equipment Purchased Heating Consumption Rate,
+    Thing 3;
+
+  AngleFactorList,
+    Thing 3,  !- c
+    PlantEquipmentOperation:OutdoorWetBulbDifference,
+    Thing 1,
+    5,  !- c
+    ,  !- c
+    12,
+    Name 6,
+    812.7751,
+    Pipe Heat Transfer Mass Flow Rate,
+    11,
+    Thing 5,
+    5,
+    ,
+    1.0,  !- c
+    Thing 3,
+    1.733,
+    Thing 4,
+    2,
+    PV Array Excess Electric Energy,
+    1.0,
+    ,  !- c
+    1.0,
+    Thing 4,  !- c
+    1.0e+05,
+    WEEKSCHEDULE,
+    1.0,
+    Thing 3,
+    ,
+    Thing 4,  !- c
+    2,
+    PV Array Current,
+    1.985,
+    CORRELATION,
+    ,  !- c
+    Thing 2,
+    1,
+    Name 36,
+    0.647,  !- c
+    Thing 4,
+    326.1071,
+    Name 40,
+    600.9098;
+
+! comment AngleFactorList
+  ANGLEFACTORLIST,
+    Thing 5,
+    MixedPVandOtherInGenerators,
+    ,
+    1.0;
+
+  AngleFactorList,
+    AngleFactorList 2,
+    ,
+    PV Generator Inverter Energy Delivered,
+    1.0,
+    Thing 2,
+    ,
+    ,
+    ,
+    Name 8,
+    0,
+    Name 10,
+    0.392,
+    Name 12,  !- c
+    1.0,
+    Thing 2,
+    -1,
+    Economics:Ratchet,  !- c
+    1.0,  !- c
+    ZONE CONTROL:THERMAL COMFORT,
+    0.564,
+    CrossVentilation,  !- c
+    12,  !- c
+    Thing 4,
+    1.0,  !- c
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Power,
+    895.1070,
+    Thing 3,
+    489.0536,  !- c
+    Purchased Air Heating Rate,
+    0,
+    ,
+    597.3479,
+    ,
+    1.0,
+    Thing 4,
+    1.0,
+    AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,
+    1.359,
+    Thing 5,
+    1.175,
+    Name 40,
+    547.3538;
+
+! comment COOLING TOWER:VARIABLE SPEED:YORKCALC MODEL COEFFICIENTS
+  COOLING TOWER:VARIABLE SPEED:YORKCALC MODEL COEFFICIENTS,
+    COOLING TOWER:VARIABLE SP 0,
+    1.0,
+    ,
+    ,
+    553.8882,  !- c
+    1.435,
+    ,
+    47.4792,  !- c
+    0.030,  !- c
+    2,  !- c
+    1.0,  !- c
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.403,  !- c
+    0.385,
+    1.0,
+    ,
+    ,
+    0.0,
+    731.5271,
+    365.1618,
+    794.1373,
+    ,
+    ,
+    0,
+    1.0,
+    ,  !- c
+    1.0e+05,
+    241.7910,
+    5,
+    1,
+    0,  !- c
+    1.0,
+    0.486,
+    407.2489;
+
+! comment COOLING TOWER:VARIABLE SPEED:YORKCALC MODEL COEFFICIENTS
+  COOLING TOWER:VARIABLE SPEED:YORKCALC MODEL COEFFICIENTS,
+    Thing 2,
+    256.1044,
+    0.75,
+    1.5E-3,
+    10.5638,
+    0.602,
+    7,
+    11,  !- c
+    ,
+    ,
+    988.4130,
+    0.953,
+    1.0;
+
+  COOLING TOWER:VARIABLE SPEED:YORKCALC MODEL COEFFICIENTS,
+    COOLING TOWER:VARIABLE SP 2,  !- c
+    0.439,
+    ,
+    1.0,
+    1,  !- c
+    1.0,
+    1.0,  !- c
+    1.450,
+    443.8102,
+    1.0,
+    571.9859,
+    1.040,
+    10,
+    ,  !- c
+    ,
+    0.166,
+    1.0,
+    0,
+    0,
+    406.2094,
+    ,
+    0.416,  !- c
+    2,
+    100000,
+    2,
+    9,
+    0.75,  !- c
+    autosize,
+    1.437,  !- c
+    100000,
+    9,
+    1.0,
+    9,  !- c
+    3,
+    0.75,  !- c
+    1.0,
+    699.6839;
+
+  MATERIAL:WINDOWGAS,
+    Thing 5,
+    Name 1,
+    1.722,
+    907.9020,
+    1.131,
+    100000;
+
+  MATERIAL:WINDOWGAS,
+    Thing 5,
+    Name 1,  !- c
+    70.2255;
+
+  MATERIAL:WINDOWGAS,
+    Thing 4,
+    custom,
+    0.75;
+
+  SYSTEM AVAILABILITY MANAGER LIST,
+    SYSTEM AVAILABILITY MANAG 0,  !- c
+    ,
+    Steam Equipment Purchased Heating Consumption Rate,
+    SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT,
+    Thing 3,
+    ,
+    Purchased Air Sensible Cooling Energy;
+
+  COMPACT HVAC:PLANT:HOT WATER LOOP,
+    COMPACT HVAC:PLANT:HOT WA 0,
+    Name 1,  !- c
+    CONTINUOUS,
+    USER DEFINED,
+    ,
+    Thing 3,
+    991.4756,
+    variable flow,
+    179352,  !- c
+    None,  !- c
+    ,  !- c
+    0.338,
+    17.5991,  !- c
+    824.1980;
+
+! comment Daylighting:Illuminance Map
+  Daylighting:Illuminance Map,
+    Thing 0,
+    ,
+    1.0,
+    883.3178,  !- c
+    1.038,
+    15.3707,
+    1.0,  !- c
+    0,
+    ;
+
+! comment Daylighting:Illuminance Map
+  Daylighting:Illuminance Map,
+    Thing 0,
+    Thing 4,
+    3,
+    autosize,
+    914.4832,  !- c
+    1.0,
+    0.927,  !- c
+    9,
+    2;
+
+  PIPE:EXTERIOR,
+    Thing 0,
+    Thing 4;
+
+  CONNECTION COMPONENT:PLANTLOOP,
+    CONNECTION COMPONENT:PLAN 0,
+    ,
+    Zone Steam Equipment Purchased Heating Consumption;
+
+  OtherSideCoefficients,
+    Thing 2,
+    0,
+    953.6256,
+    ;
+
+  OTHERSIDECOEFFICIENTS,
+    Thing 0,
+    ,
+    0,
+    9,
+    7,
+    0.0,
+    1.0e+05,
+    780.3857,  !- c
+    WindDrivenFlow;
+
+  OtherSideCoefficients,
+    Thing 2,
+    258.1274,  !- c
+    1.0,  !- c
+    ,
+    1.0,  !- c
+    1,
+    0.714,
+    660.2472;
+
+  INFILTRATION,
+    INFILTRATION 0,  !- c
+    Refrigerated Case Rack Evap Condenser Water Consumption,
+    ExteriorNonInsulatingShade,
+    flow/area,
+    7,  !- c
+    ,  !- c
+    ,
+    132.2953,
+    1.0,
+    0,
+    3,
+    ;
+
+  SOLAR COLLECTOR:UNGLAZED TRANSPIRED:MULTISYSTEM,
+    Thing 1,
+    Name 1,
+    GENERATOR:COMBUSTION TURBINE;
+
+! comment SOLAR COLLECTOR:UNGLAZED TRANSPIRED:MULTISYSTEM
+  SOLAR COLLECTOR:UNGLAZED TRANSPIRED:MULTISYSTEM,
+    Thing 3,
+    STEAM EQUIPMENT,
+    Name 2,
+    Name 3,
+    Name 4,  !- c
+    Purchased Air Sensible Cooling Rate,
+    ,  !- c
+    Thing 2,
+    ZoneGroup,
+    CUSTOM METER:DECREMENT,
+    Refrigerated Case Rack Evap Condenser Water Consumption,
+    Peak Energy End-Use - Propane Monthly,
+    ,
+    Thing 4,
+    Thing 3,
+    Thing 4,  !- c
+    PurchasedCooling:*,  !- c
+    Report:SurfaceColorScheme,
+    Name 18,
+    Thing 1,
+    PV Array Load Unmet;
+
+  COIL:DX:HEATINGEMPIRICAL,
+    COIL:DX:HeatingEmpirical 0,
+    Thing 2,
+    0,
+    1.207,
+    11,
+    ,
+    ,
+    Thing 1,
+    Pipe Heat Transfer Inlet Temperature,
+    Thing 3,
+    daily,
+    Purchased Chilled Water Rate,
+    ,
+    CONTFANCYCCOMP,
+    -8.0,
+    444.1019,
+    0.6804,
+    10.0,  !- c
+    resistive,
+    ;
+
+  COIL:DX:HEATINGEMPIRICAL,
+    COIL:DX:HeatingEmpirical 1,
+    ,
+    2,
+    2,
+    723.9823,
+    HEAT EXCHANGER:AIR TO AIR:FLAT PLATE,
+    Thing 3,
+    Thing 4,  !- c
+    Thing 2,
+    BuyFromUtility,
+    ,
+    Name 11,
+    Thing 3,  !- c
+    CycFanCycComp,
+    1.0,  !- c
+    ,
+    590.7405,
+    0.014,
+    ,
+    timed,
+    1.720,
+    ;
+
+  COIL:DX:HeatingEmpirical,
+    Thing 3,
+    ,
+    9,
+    1.0,
+    11,
+    PlantEquipmentOperation:OutdoorDryBulbDifference,
+    Thing 1,
+    Thing 4,
+    Thing 5,
+    Name 9,
+    OnIfHighOutdoorAirTempAndHighHorizontalSolar,
+    Thing 0,
+    ,  !- c
+    CONTFANCYCCOMP,
+    1,
+    4,
+    4,  !- c
+    ,
+    reverse-cycle,  !- c
+    on-demand,
+    698.1990,
+    1.0;
+
+  OUTDOOR RHPERCENT RANGE BASED OPERATION,
+    Thing 2,
+    0.679,  !- c
+    ,
+    PURCHASED:CHILLED WATER,
+    1.101,
+    1.0,
+    Purchased Chilled Water Energy,
+    ,
+    0.75,
+    Thing 3,
+    ,
+    2,
+    Thing 5,
+    291.0318,
+    0,
+    PROPORTIONAL MINIMUM,
+    autosize,
+    1.0,
+    PurchasedHeating:*,  !- c
+    1.0,  !- c
+    0.75,
+    ,
+    1.121,
+    0.688;
+
+  OUTDOOR RHPERCENT RANGE BASED OPERATION,
+    Thing 1,
+    ,
+    439.1029,
+    Daylighting:DELight:Controls,
+    798.2149,  !- c
+    1.0,
+    Name 6,  !- c
+    ,
+    0.336,
+    PV Array Current at 1/2(Voc + Vmpp),  !- c
+    5,
+    1,
+    ,
+    ,
+    1,  !- c
+    Name 15,
+    0.817,  !- c
+    3,
+    Thing 2,
+    1.443,
+    1,  !- c
+    WATER USE EQUIPMENT,  !- c
+    1.161,
+    autosize,
+    SURFACE:HEATTRANSFER:INTERNALMASS,
+    1.024,
+    0.590;
+
+  OUTDOOR RHPERCENT RANGE BASED OPERATION,
+    OUTDOOR RHPERCENT RANGE B 2,
+    1,
+    0.813,
+    Name 3,
+    .5,
+    1.615,
+    Name 6,
+    0.0,  !- c
+    -40.4549,
+    Thing 0,
+    1,
+    1.018,
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Power,
+    3,
+    3,
+    Thing 4,
+    6,
+    0.656,
+    Thing 4,
+    1.0,
+    ,  !- c
+    PV MODULE:SANDIA PARAMETERS,
+    0.0,
+    -1,
+    CHILLER:ENGINEDRIVEN,
+    8,
+    1.0,
+    Thing 3,  !- c
+    0,
+    -1,
+    Hot Water Equipment Purchased Heating Consumption Rate;
+
+  BRANCH,
+    BRANCH 0,
+    0.928,  !- c
+    Thing 1,
+    Thing 5,
+    Purchased Air Sensible Cooling Rate,  !- c
+    Thing 3,  !- c
+    ,
+    ,
+    Thing 0,
+    Thing 4,  !- c
+    Thing 0,
+    seriesactive,
+    ZoneControl:Thermostat,
+    Name 13,
+    GENERATOR:FUEL CELL:POWER MODULE,
+    ,
+    BYPASS,
+    Name 17,  !- c
+    PUMP:VARIABLE SPEED,
+    ,
+    CONSTRUCTION,  !- c
+    SERIESACTIVE,
+    Purchased Cooling Rate,
+    Thing 4,
+    COMPACT HVAC:ZONE:PTHP,
+    Purchased Air Heating Rate,
+    SERIESACTIVE,
+    Thing 5,
+    Controller:MechanicalVentilation,
+    Name 29;
+
+  BRANCH,
+    BRANCH 1,  !- c
+    10,
+    Name 2,
+    Thing 5,
+    Thing 5,
+    Name 5;  !- c
+
+  BRANCH,
+    BRANCH 2,
+    9,
+    ,  !- c
+    AIRFLOWNETWORK:MULTIZONE:COMPONENT ZONE EXHAUST FAN,
+    AirLoopSystemEnergyAndWaterUseMonthly,
+    WaterHeater:Stratified,  !- c
+    seriesactive;
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT TERMINAL UNIT,
+    AIRFLOWNETWORK:DISTRIBUTI 0,
+    ,
+    100000,
+    0.863;
+
+! comment AIRFLOWNETWORK:DISTRIBUTION:COMPONENT TERMINAL UNIT
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT TERMINAL UNIT,
+    Thing 5,
+    single duct:const volume:reheat,
+    587.4823,
+    0.859;  !- c
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT TERMINAL UNIT,
+    AIRFLOWNETWORK:DISTRIBUTI 2,
+    Name 1,
+    ,
+    153.0446;
+
+  DESICCANT DEHUMIDIFIER:SOLID,
+    Thing 1,
+    Heating:PurchasedHeating,
+    ,
+    Name 3,
+    ,  !- c
+    Thing 0,
+    FIXED LEAVING HUMRAT SETPOINT:BYPASS,
+    0.340,
+    1.0,
+    1.5E-3,  !- c
+    0.828,
+    COIL:Electric:Heating,
+    Name 12,
+    FAN:SIMPLE:ConstVolume,  !- c
+    Thing 0,
+    USER CURVES,
+    Pipe Heat Transfer Mass Flow Rate,
+    FluidProperties:Concentration,
+    Thing 5,
+    ,
+    Thing 3,
+    ,
+    OUTDOOR DEWPOINT TEMPERATURE DIFFERENCE BASED OPERATION,
+    LOWRISE,
+    1.0;
+
+! comment HEATING LOAD RANGE BASED OPERATION
+  HEATING LOAD RANGE BASED OPERATION,
+    Thing 5;
+
+  HEATING LOAD RANGE BASED OPERATION,
+    HEATING LOAD RANGE BASED  1,  !- c
+    12.,
+    ,
+    Name 3;
+
+  HEATING LOAD RANGE BASED OPERATION,
+    Thing 2,  !- c
+    12.,
+    0,
+    ElectricReciprocatingChiller,
+    0.75,
+    ,  !- c
+    Name 6,
+    8;
+
+  Report Environmental Impact Factors,
+    daily;
+
+  REPORT ENVIRONMENTAL IMPACT FACTORS,
+    timestep;
+
+! comment Report Environmental Impact Factors
+  REPORT ENVIRONMENTAL IMPACT FACTORS,
+    runperiod;
+
+  COIL:Water:DesuperheaterHeating,
+    COIL:Water:DesuperheaterH 0,
+    Thing 5,
+    ,
+    5,  !- c
+    2,
+    1.0e+05,
+    527.0711,
+    1.723,
+    Thing 2,  !- c
+    Thing 5,  !- c
+    Purchased Air Sensible Cooling Energy,
+    WATER HEATER:MIXED,
+    Thing 3,
+    COMPRESSOR RACK:REFRIGERATED CASE,  !- c
+    LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    1.0,
+    1.0,
+    1.147,
+    ,
+    ;
+
+  COIL:Water:DesuperheaterHeating,
+    Thing 0,
+    Thing 1,
+    Name 2,
+    ,
+    ,
+    3,  !- c
+    0.694,
+    9,
+    Thing 4,
+    ReverseCycle,  !- c
+    Thing 4,
+    WATER HEATER:MIXED,
+    Thing 3,
+    COIL:DX:COOLINGBYPASSFACTOREMPIRICAL,
+    Thing 5,
+    .5,  !- c
+    ,  !- c
+    739.1949,
+    1.0,
+    1.940;
+
+  GENERATOR:MICRO CHP:NON NORMALIZED PARAMETERS,
+    Thing 0;
+
+  GENERATOR:MICRO CHP:NON NORMALIZED PARAMETERS,
+    Thing 5;
+
+  GENERATOR:MICRO CHP:NON NORMALIZED PARAMETERS,
+    GENERATOR:MICRO CHP:NON N 2,  !- c
+    9,  !- c
+    2,
+    539.3737,
+    ,
+    REPORT CUMULATIVE METER,
+    Name 6,
+    Plant Control,
+    Thing 2,
+    AIR DISTRIBUTION UNIT;
+
+! comment GENERATOR:FUEL CELL:INVERTER
+  GENERATOR:FUEL CELL:INVERTER,
+    Thing 1,  !- c
+    Constant,
+    .5,  !- c
+    Name 3;
+
+! comment PURCHASED AIR
+  PURCHASED AIR,
+    Thing 0,  !- c
+    LIGHTS,
+    0,  !- c
+    1.920,
+    8,
+    1.101,
+    LIMIT,
+    0.0,
+    no limit,
+    284.4532,  !- c
+    NO OUTSIDE AIR,
+    ;
+
+! comment PURCHASED AIR
+  PURCHASED AIR,
+    PURCHASED AIR 1,
+    Name 1,
+    9,
+    4,  !- c
+    1.0,
+    1,
+    NO LIMIT,
+    415.1423,
+    LIMIT,  !- c
+    1.5E-3,
+    NO OUTSIDE AIR,
+    1;
+
+  SYSTEM SIZING,
+    SYSTEM SIZING 0,
+    sensible,
+    852.4414,
+    0.75,
+    1.0,
+    12.,  !- c
+    100.3560,  !- c
+    1.731,  !- c
+    808.7068,  !- c
+    24.4646,
+    coincident,  !- c
+    no,  !- c
+    no,  !- c
+    2;
+
+  BOILER:SPARK:SBOILER,
+    Thing 3,
+    FuelOil#2,
+    1.190,
+    autosize,  !- c
+    6,  !- c
+    197.6287;
+
+  ZONE MIXER,
+    ZONE MIXER 0,  !- c
+    COMPACT HVAC:SYSTEM:VAV,  !- c
+    Thing 1,
+    Thing 4,
+    ,  !- c
+    ELECTRICLOADCENTER:STORAGE:SIMPLE,
+    Hot Water Equipment Purchased Heating Consumption Rate,  !- c
+    Thing 4,
+    COMMON PIPE,  !- c
+    Thing 0,
+    Daylighting Device:Shelf,
+    Thing 0,
+    SET POINT MANAGER:SCHEDULED,  !- c
+    ,
+    PV Array Load Met,  !- c
+    COMPACT HVAC:SYSTEM:UNITARY,  !- c
+    ,
+    Thing 1,  !- c
+    PLATEFRAME,
+    Name 19,
+    Name 20,
+    Thing 1,
+    COIL:Water:SimpleHeating,
+    AVERAGE,  !- c
+    ,
+    Name 25,
+    Thing 5,
+    YorkCalcUserDefined,  !- c
+    Thing 2,
+    GroundTemperatures,
+    Return air temperature,  !- c
+    ,
+    Thing 5,  !- c
+    GENERATOR:FUEL CELL:INVERTER,
+    ,
+    " is not in the "new" IDD.,
+    SolarCollector:FlatPlate:Water,
+    Thing 3,
+    Name 38,
+    ZoneElectricSummaryMonthly,
+    Thing 1,
+    Thing 4,
+    COOLING TOWER:VARIABLE SPEED:COOLTOOLS MODEL COEFFICIENTS,
+    ,
+    Purchased Air Total Cooling Rate,
+    PlantEquipmentOperation:HeatingLoad,
+    Name 46,
+    Thing 4,
+    Economics:Ratchet,  !- c
+    Thing 2,  !- c
+    Thing 5,
+    PIPE HEAT TRANSFER PIPE TEMPERATURE AT OUTLET;
+
+! comment ZONE MIXER
+  ZONE MIXER,
+    ZONE MIXER 1,
+    Thing 2,
+    Name 2,
+    Name 3;  !- c
+
+! comment ZONE MIXER
+  ZONE MIXER,
+    ZONE MIXER 2,
+    Thing 3,
+    ThermostatSetpoint:DualSetpoint,  !- c
+    ,
+    Relative Humidity Method,
+    ,
+    Purchased Air Sensible Cooling Energy,
+    Thing 1,
+    ,
+    Purchased Cooling Inlet Temp,
+    CUSTOM METER:DECREMENT,  !- c
+    ,
+    COIL:WaterToAirHP:ParameterEstimation:Cooling,  !- c
+    ,
+    Purchased Air Sensible Cooling Energy,  !- c
+    Thing 2,
+    Name 16,
+    OA MIXER OUTSIDE AIR STREAM NODE,
+    MundtRoom,
+    DetailedAnalysis,
+    Report:Table:Monthly,
+    Purchased Air Heating Energy,
+    Purchased Heating Inlet Temp,  !- c
+    Thing 3,
+    COIL:WaterToAirHP:EquationFit:Cooling,
+    Purchased Air Total Cooling Energy,  !- c
+    Thing 3,  !- c
+    ,
+    Daylighting Device:Tubular,
+    Thing 2,
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Consumption,
+    ScheduleTypeLimits,
+    ,
+    PurchasedCooling,
+    COMPACT HVAC:ZONE:PTHP,  !- c
+    FAN:NIGHT VENT PERFORMANCE,
+    CURVE:QUADRATICLINEAR,
+    Thing 4,
+    Name 38,
+    Purchased Air Heating Rate,
+    HEATPUMP:WATERTOWATER:PARAMETERESTIMATION:HEATING,  !- c
+    Name 41,  !- c
+    Thing 5,
+    Thing 5,
+    COMPACT HVAC:THERMOSTAT,
+    Thing 2,
+    ,  !- c
+    Thing 4,  !- c
+    CoolTools CrossFlow,
+    Thing 4,
+    Name 50,
+    ;  !- c
+
+! comment BASEBOARD HEAT
+  BASEBOARD HEAT,
+    BASEBOARD HEAT 0,
+    Name 1,
+    AlternatingCurrent,
+    0.234,
+    1.085,
+    1.0,
+    1.0;  !- c
+
+  BASEBOARD HEAT,
+    Thing 1,  !- c
+    Name 1,
+    Thing 1,  !- c
+    0.0,
+    1.0,
+    727.3512,
+    0.147;
+
+  BASEBOARD HEAT,
+    Thing 0,
+    Thing 5,
+    OtherSideConditionsModel,
+    0,
+    autosize,
+    980.8545,
+    1.0;
+
+! comment HeatPump:WaterToWater:ParameterEstimation:Heating
+  HeatPump:WaterToWater:ParameterEstimation:Heating,
+    HeatPump:WaterToWater:Par 0;
+
+  HeatPump:WaterToWater:ParameterEstimation:Heating,
+    HeatPump:WaterToWater:Par 1,
+    Thing 3,
+    Optional Cool-Down,  !- c
+    Thing 2,  !- c
+    ZoneMixing,
+    7.3879,  !- c
+    0.059,  !- c
+    0,
+    0,
+    0,
+    1.0,  !- c
+    0.504,
+    .5,
+    1.5E-3,
+    ,  !- c
+    ,
+    1.0,
+    -1,  !- c
+    2,  !- c
+    4;
+
+  DEMAND MANAGER:LIGHTS,
+    Thing 1,
+    ,
+    FIXED,
+    671.5695,
+    -1,
+    1,
+    all,  !- c
+    337.6176,
+    Name 8,
+    Thing 2;
+
+  DEMAND MANAGER:LIGHTS,
+    DEMAND MANAGER:LIGHTS 1,
+    Name 1,
+    fixed,
+    ,
+    1,
+    1.472,
+    Name 6,
+    autosize,
+    Name 8,
+    Thing 3,  !- c
+    Thing 5,
+    Thing 0,  !- c
+    ,
+    ,
+    ,
+    Thing 0,
+    PV Array Current,  !- c
+    ;
+
+! comment Report:Table:Style
+  REPORT:TABLE:STYLE,
+    Name 0,  !- c
+    None;
+
+  Report:Table:Style,
+    ,
+    Name 1;
+
+  Report:Table:Style,
+    tab and HTML,
+    JtoKWH;
+
+  PACKAGEDTERMINAL:HEATPUMP:AIRTOAIR,
+    PACKAGEDTERMINAL:HEATPUMP 0,
+    Thing 4,
+    HOT WATER EQUIPMENT,  !- c
+    Thing 1,  !- c
+    Report Environmental Impact Factors,  !- c
+    270.2076,
+    ,
+    -36.0012,
+    1.5E-3,
+    0.735,
+    808.6173,
+    Name 11,
+    Name 12,  !- c
+    ,
+    ,
+    1.0,
+    1.0,  !- c
+    COIL:DX:CoolingHeatExchangerAssisted,
+    Thing 0,
+    1.0,
+    Name 20,
+    ,  !- c
+    12,
+    1.5E-3,
+    draw through,  !- c
+    ;
+
+  PACKAGEDTERMINAL:HEATPUMP:AIRTOAIR,
+    Thing 4,  !- c
+    Thing 1,
+    ZoneControl:Thermostat:ThermalComfort,
+    ,
+    Name 4,
+    1.0,
+    1.004,  !- c
+    ,
+    .5,
+    ,
+    1,
+    FAN:SIMPLE:CONSTVOLUME,
+    Thing 4,
+    coil:dx:heatingempirical,
+    Name 14,
+    1.188,  !- c
+    2,
+    coil:dx:coolingheatexchangerassisted,
+    ,
+    0.001,
+    coil:gas:heating,  !- c
+    FLUIDPROPERTYSATURATED,  !- c
+    29.4412,
+    21.0,
+    draw through,
+    Hot Water Equipment Purchased Heating Consumption Rate;
+
+  PACKAGEDTERMINAL:HEATPUMP:AIRTOAIR,
+    PACKAGEDTERMINAL:HEATPUMP 2,
+    Name 1,
+    Refrigerated Case Rack Total Heat Transfer Rate,
+    Name 3,  !- c
+    Name 4,
+    1.111,
+    .5,
+    0.0,
+    317.9823,
+    ,
+    1.5E-3,  !- c
+    fan:simple:onoff,
+    OUTDOOR WETBULB TEMPERATURE DIFFERENCE BASED OPERATION,
+    ,
+    CARBON DIOXIDE,  !- c
+    2,
+    -8.0,
+    COIL:DX:CoolingHeatExchangerAssisted,
+    Thing 4,  !- c
+    820.0163,
+    COIL:ELECTRIC:HEATING,
+    Purchased Heating Rate,  !- c
+    1.0,
+    -39.1946,  !- c
+    draw through,
+    ;
+
+! comment CURVE:QUADRATICLINEAR
+  CURVE:QUADRATICLINEAR,
+    CURVE:QUADRATICLINEAR 0;
+
+  SET POINT MANAGER:SINGLE ZONE HEATING,
+    SET POINT MANAGER:SINGLE  0,
+    ,
+    -99,
+    2,  !- c
+    Report:Table:Predefined,
+    ,  !- c
+    HEAT PUMP:WATER HEATER,
+    Name 7;  !- c
+
+  RADIANT SYSTEM SURFACE GROUP,
+    RADIANT SYSTEM SURFACE GR 0;  !- c
+
+  RADIANT SYSTEM SURFACE GROUP,
+    RADIANT SYSTEM SURFACE GR 1,
+    GENERATOR:FUEL CELL:EXHAUST GAS TO WATER HEAT EXCHANGER;
+
+  RADIANT SYSTEM SURFACE GROUP,
+    RADIANT SYSTEM SURFACE GR 2;
+
+  VALVE:TEMPERING,
+    VALVE:TEMPERING 0,
+    Thing 2;
+
+  VALVE:TEMPERING,
+    Thing 1,
+    Thing 0,  !- c
+    LiquidGeneric;
+
+  VALVE:TEMPERING,
+    Thing 5;
+
+  ZONE CONTROL:THERMOSTATIC,
+    Thing 5;
+
+! comment ZONE CONTROL:THERMOSTATIC
+  ZONE CONTROL:THERMOSTATIC,
+    ZONE CONTROL:THERMOSTATIC 1;
+
+  ExteriorFuelEquipment,
+    ExteriorFuelEquipment 0;
+
+  ExteriorFuelEquipment,
+    Thing 0,
+    fueloil#1,
+    ,
+    489.8764;  !- c
+
+! comment ExteriorFuelEquipment
+  ExteriorFuelEquipment,
+    ExteriorFuelEquipment 2,  !- c
+    Electricity,  !- c
+    Name 2,
+    0,
+    ConvectionCoefficients:MultipleSurface;
+
+  TIMESTEP IN HOUR,
+    1.0;
+
+  TIMESTEP IN HOUR,
+    4;  !- c
+
+! comment LOW TEMP RADIANT SYSTEM:CONSTANT FLOW
+  LOW TEMP RADIANT SYSTEM:CONSTANT FLOW,
+    LOW TEMP RADIANT SYSTEM:C 0,
+    HeatPump:WaterToWater:EquationFit:Heating,
+    ZONE CONTROL:THERMOSTATIC:OPERATIVE TEMPERATURE,
+    Thing 3,
+    1;
+
+  LOW TEMP RADIANT SYSTEM:CONSTANT FLOW,
+    LOW TEMP RADIANT SYSTEM:C 1,
+    Any Number,
+    Thing 2,
+    EXTERIOR;  !- c
+
+  MIXING,
+    Thing 2,
+    Thing 1,
+    Thing 1,  !- c
+    flow/zone,
+    1.5E-3,
+    1.5E-3;
+
+  ZONE,
+    Thing 0,
+    12.,
+    0,
+    373.9975,
+    1.655,
+    1.0,
+    ,
+    0.659,
+    100000,
+    TrombeWall,
+    BLAST;  !- c
+
+  ZONE,
+    Thing 1,  !- c
+    10,  !- c
+    0,
+    387.5641,
+    0,
+    417.9974,
+    10,
+    ,
+    1.0,
+    Simple,
+    Simple,
+    No;
+
+  COOLING TOWER:VARIABLE SPEED:COOLTOOLS MODEL COEFFICIENTS,
+    COOLING TOWER:VARIABLE SP 0,
+    2,
+    ,  !- c
+    6,
+    1.0,  !- c
+    0.75,
+    0.0,
+    ,
+    1.0,
+    12,
+    -1,
+    1.453,
+    1.0e+05,
+    1.0,
+    1.0,  !- c
+    1.0,
+    284.8309,
+    611.2876,
+    79.5643,  !- c
+    1.5E-3,
+    47.5625,
+    1.5E-3,
+    1.0,
+    773.4450,
+    ,
+    1.0,
+    1.0,
+    508.8307,  !- c
+    852.1494,
+    1.0,
+    0.75,
+    12,
+    1.631,
+    ,  !- c
+    1.0,
+    1.0e+05,
+    1.733,
+    .5,
+    1.0,
+    0,
+    .5,
+    ,  !- c
+    12.,
+    1.0;
+
+  COOLING TOWER:VARIABLE SPEED:COOLTOOLS MODEL COEFFICIENTS,
+    COOLING TOWER:VARIABLE SP 1,
+    2,
+    ,
+    457.0397,  !- c
+    1.0,  !- c
+    ;
+
+  COOLING TOWER:VARIABLE SPEED:COOLTOOLS MODEL COEFFICIENTS,
+    COOLING TOWER:VARIABLE SP 2,
+    3,
+    1.737,
+    3,
+    1.884,
+    3,
+    520.4322,
+    1,
+    .5,
+    5,
+    -1,
+    1.0,  !- c
+    1,  !- c
+    854.4325,
+    0.75,
+    2,  !- c
+    1.169,
+    0.109,
+    354.4364,
+    100000,
+    1.0,
+    0,
+    777.4280,
+    129.2565,
+    ,
+    1.0,  !- c
+    1.0,
+    1.0e+05,
+    1.833,
+    0,  !- c
+    733.2156,  !- c
+    12.,  !- c
+    0.577,  !- c
+    .5,
+    1.0,
+    8,
+    0.488,
+    ,
+    1.5E-3,
+    9,
+    2,  !- c
+    ,
+    1,
+    1.0;  !- c
+
+  DAYLIGHTING:DETAILED,
+    Thing 1,
+    1,
+    1.0,
+    0.75,
+    664.6432,
+    12.,
+    ,  !- c
+    12,
+    1.0e+05,
+    4,
+    148.1018,
+    5,  !- c
+    915.8067,
+    1.5E-3,
+    1.665,
+    12.,
+    2,
+    11,  !- c
+    3;
+
+  CONTROLLED ZONE EQUIP CONFIGURATION,
+    Thing 1,
+    AirflowNetwork:SimulationControl,
+    Name 2,
+    Thing 4,
+    Name 4,
+    ;
+
+  CONTROLLED ZONE EQUIP CONFIGURATION,
+    Thing 3,
+    Name 1,
+    Purchased Heating Mass Flow Rate,
+    Thing 2,  !- c
+    Thing 1,  !- c
+    Thing 2;
+
+  HEADERED PUMPS:SIMPLE:VARIABLE SPEED,
+    Thing 4,
+    ,
+    Thing 1,
+    117.3969,
+    ,
+    SEQUENTIAL,
+    12,
+    0.657,
+    ,
+    ,
+    1.0,
+    0,
+    3,
+    ,
+    1.922,
+    CONTINUOUS,
+    Name 16;
+
+! comment AIRFLOWNETWORK:DISTRIBUTION:LINKAGE
+  AIRFLOWNETWORK:DISTRIBUTION:LINKAGE,
+    Thing 5,
+    Thing 3,
+    Thing 0,
+    Thing 0,
+    Thing 0;
+
+! comment CONDENSER OPERATION SCHEMES
+  CONDENSER OPERATION SCHEMES,
+    Thing 5,
+    Outdoor Drybulb Temperature Difference Based Operation;
+
+  CHILLER:ABSORPTION,
+    CHILLER:ABSORPTION 0,
+    923.1870,
+    0,
+    OnNightIfLowOutsideTemp/OnDayIfCooling,
+    ,  !- c
+    OUTDOOR DRYBULB TEMPERATURE DIFFERENCE BASED OPERATION,  !- c
+    PV Array Excess Electric Energy,
+    1.651,
+    8,
+    0.811,
+    11,
+    12.,
+    0.916,
+    8,
+    0.75,
+    1.0,  !- c
+    4,
+    1.0,  !- c
+    901.5738,
+    1.598,  !- c
+    Sensible,
+    Thing 1,
+    ;
+
+  CHILLER:ABSORPTION,
+    Thing 5,
+    1,
+    0.0,
+    UCSD DISPLACEMENT VENTILATION MODEL CONTROLS,
+    PV Array Electric Energy Generated,
+    Thing 1,
+    COOLING LOAD RANGE BASED OPERATION,
+    12.,
+    1,
+    10,
+    1.0,
+    1.0,
+    -69.7458,  !- c
+    537.5785,  !- c
+    0.75;
+
+! comment CONSTRUCTION
+  CONSTRUCTION,
+    CONSTRUCTION 0;
+
+! comment CHILLER:COMBUSTION TURBINE
+  CHILLER:COMBUSTION TURBINE,
+    Thing 5,
+    AIR COOLED,
+    100000,
+    1.0,
+    Thing 2,  !- c
+    Thing 4,
+    Name 6,
+    Thing 4,
+    0.75,  !- c
+    1.640,
+    ,
+    0,
+    12,  !- c
+    359.5220,
+    autosize,  !- c
+    48.5125,
+    1.0,
+    1.5E-3,
+    1.0,  !- c
+    763.0950,  !- c
+    ,
+    6,  !- c
+    1,
+    1.0,
+    ,
+    1.0e+05,
+    ,
+    1.0,
+    1.0,
+    12.,  !- c
+    1.0,
+    11,
+    729.6743,
+    0,
+    1.0,  !- c
+    0.805,
+    -1,
+    20.1965,
+    3,
+    -1,
+    100000,
+    2,
+    601.6226,  !- c
+    ,
+    -1,
+    772.5355,
+    701.2923,
+    100000,
+    -26.0407,
+    5,
+    0,
+    ,
+    ,
+    VariableFlow,
+    NaturalGas,
+    12;  !- c
+
+! comment FluidPropertySaturated
+  FluidPropertySaturated,
+    FluidPropertySaturated 0,
+    Name 1,  !- c
+    FLUIDGAS,  !- c
+    Thing 0,
+    1.383,
+    1,  !- c
+    ,
+    1.0,
+    100000,
+    160.7512,
+    1.0,  !- c
+    2,
+    ;
+
+  FluidPropertySaturated,
+    FluidPropertySaturated 1;
+
+! comment AIRFLOWNETWORK:DISTRIBUTION:NODE
+  AIRFLOWNETWORK:DISTRIBUTION:NODE,
+    AIRFLOWNETWORK:DISTRIBUTI 0,
+    Name 1,
+    OA MIXER OUTSIDE AIR STREAM NODE,
+    1.0;
+
+  AIRFLOWNETWORK:DISTRIBUTION:NODE,
+    AIRFLOWNETWORK:DISTRIBUTI 1,
+    BRANCH LIST,
+    MIXER,
+    0.0;
+
+  DUAL DUCT:VAV,
+    DUAL DUCT:VAV 0,  !- c
+    Thing 2,
+    Thing 2,
+    PV Array Current at 1/2 Voc,
+    Name 4,
+    246.6305,
+    ;
+
+! comment DUAL DUCT:VAV
+  DUAL DUCT:VAV,
+    DUAL DUCT:VAV 1;
+
+! comment DUAL DUCT:VAV
+  DUAL DUCT:VAV,
+    Thing 4,
+    Curve:Quadratic,
+    Name 2,
+    Name 3,
+    Refrigerated Case Rack Evap Condenser Pump Electric Power,
+    1.0,
+    5;
+
+  AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY,
+    Thing 1,
+    1.0e+05,
+    0.223,
+    698.6454,
+    1,
+    1.0,
+    157.2941,
+    3,
+    ,
+    ,
+    ;
+
+  AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY,
+    Thing 1,
+    12,
+    3,
+    1.0,
+    1.0,
+    0,
+    7,
+    1.624,
+    581.8654,
+    ,
+    ,  !- c
+    1.0,  !- c
+    ,
+    0.893,
+    5,  !- c
+    1,
+    12.,  !- c
+    1.0,
+    8,  !- c
+    0.903,
+    0.75,  !- c
+    12.,
+    ,
+    1.097,
+    1.0,
+    4,
+    0.935,
+    799.5970,
+    ,
+    .5,
+    2,  !- c
+    0.658,
+    1.322,
+    2,
+    1.0,
+    9,
+    -73.6574,
+    ;  !- c
+
+  StormWindow,
+    StormWindow 0,
+    Thing 3,
+    1.0,
+    1.0,
+    0.005,
+    0.249,
+    1.0e+05;
+
+! comment ZONE RETURN AIR PATH
+  ZONE RETURN AIR PATH,
+    Thing 4;
+
+  ZONE RETURN AIR PATH,
+    Thing 3,
+    ,
+    Name 2,  !- c
+    Thing 0,
+    Thing 0,
+    Thing 2,  !- c
+    AIR PRIMARY LOOP,
+    UtilityCost:Charge:Block,
+    .mvinew,
+    Name 9,
+    ZONE CONTROL:THERMOSTATIC:OPERATIVE TEMPERATURE,
+    COOLTOWER:SHOWER,
+    Thing 2,
+    Thing 2,
+    Thing 5,
+    Thing 4,
+    Thing 0,
+    ,
+    ,
+    Name 19,
+    Refrigerated Case Compressor Rack COP,
+    PV Generator Inverter Energy Delivered,
+    CHILLER:ABSORPTION,  !- c
+    GENERATOR:MICRO CHP,
+    Thing 1,
+    Thing 0,
+    PV Array Load Unmet,
+    Name 27,
+    Name 28,
+    Case Temperature Method,
+    PV Array Current,
+    Thing 2,
+    Thing 2,  !- c
+    Output:PreprocessorMessage,
+    PurchasedHeating:*,
+    Name 35,
+    Thing 2,
+    Thing 5,
+    Report:Table:Predefined,
+    DEMAND MANAGER:THERMOSTATS,
+    Thing 0,
+    Name 41,
+    Thing 3,
+    ,
+    Thing 5,
+    Name 45,
+    Name 46,
+    Glare,
+    Refrigerated Case Rack Condenser Fan Electric Power,  !- c
+    ,
+    Thing 5,
+    Name 51;
+
+  COMPACT HVAC:ZONE:VAV:FAN POWERED,
+    COMPACT HVAC:ZONE:VAV:FAN 0,
+    ZONELOADCONTROL,
+    Thing 4,
+    1.417,
+    776.3468,
+    ,
+    1.0,
+    SERIES,  !- c
+    469.8378,
+    sum,
+    1.097,
+    1.023,  !- c
+    939.6213,
+    ,
+    ,
+    0,
+    ;
+
+  COMPACT HVAC:ZONE:VAV:FAN POWERED,
+    COMPACT HVAC:ZONE:VAV:FAN 1,
+    Thing 0,  !- c
+    Name 2,
+    ,
+    ,
+    0.0,
+    1.0,
+    series,  !- c
+    2,  !- c
+    ,
+    ,
+    1.0,
+    1.0,
+    ,
+    Thing 4,
+    9,
+    1.0,  !- c
+    ,  !- c
+    Thing 3,
+    ,
+    None,  !- c
+    Name 21,
+    ;
+
+  COMPACT HVAC:ZONE:VAV:FAN POWERED,
+    Thing 0,
+    CONTROLLER LIST,
+    Name 2,
+    127.5592,
+    411.3080,
+    ,
+    2,
+    Series,  !- c
+    1.0,  !- c
+    flow/area,
+    0.00944,  !- c
+    6,
+    7,
+    Hot Water,
+    Thing 3,
+    1.101,
+    0.008,
+    1.577,
+    Thing 4,
+    Thing 5,
+    none,
+    ,  !- c
+    0.841;
+
+  AIRFLOWNETWORK:MULTIZONE:ZONE,
+    Thing 2,
+    CONSTANT,
+    Thing 4,  !- c
+    0.0,
+    ,  !- c
+    0.929,
+    1.917,
+    395.0292;
+
+! comment AIRFLOWNETWORK:MULTIZONE:ZONE
+  AIRFLOWNETWORK:MULTIZONE:ZONE,
+    Thing 3,
+    CONSTANT,
+    Name 2,  !- c
+    1.200,
+    393.9375,  !- c
+    4,
+    564.1559,
+    ;
+
+! comment AIRFLOWNETWORK:MULTIZONE:ZONE
+  AIRFLOWNETWORK:MULTIZONE:ZONE,
+    Thing 3,
+    NOVENT,
+    DAYLIGHTING:DElight:Reference Point,
+    0.093,  !- c
+    1.0,
+    1.626,
+    1.0,
+    10,  !- c
+    Thing 3;
+
+  ZONE RETURN PLENUM,
+    ZONE RETURN PLENUM 0,
+    Thing 3,
+    OTHER EQUIPMENT,
+    Thing 4,  !- c
+    Thing 0,
+    Fan:Simple:ConstVolume,
+    ,
+    Name 7,  !- c
+    Thing 4,
+    Thing 3,
+    Refrigerated Case Rack Total Heat Transfer Energy,
+    Thing 3,
+    Purchased Cooling Mass Flow Rate;
+
+  ZONE RETURN PLENUM,
+    ZONE RETURN PLENUM 1;
+
+  ZONE RETURN PLENUM,
+    ZONE RETURN PLENUM 2;
+
+! comment SOLAR COLLECTOR:UNGLAZED TRANSPIRED
+  SOLAR COLLECTOR:UNGLAZED TRANSPIRED,
+    Thing 3,
+    SOLAR COLLECTOR:UNGLAZED TRANSPIRED,
+    ,
+    Thing 4,  !- c
+    COIL:DX:HEATPUMPWATERHEATER,
+    ,
+    Purchased Cooling Outlet Temp,
+    MUNDT MODEL CONTROLS,
+    1.0,
+    1.006,  !- c
+    622.3174,
+    ,
+    .5,
+    768.6100,
+    1.636,
+    Triangle,
+    Kutscher 1994,
+    ,
+    ROUGH,
+    1.0,  !- c
+    ,
+    0,
+    ,
+    Name 23,  !- c
+    Thing 3,
+    Name 25,
+    Name 26,
+    ,
+    Thing 5,  !- c
+    Thing 3,
+    Thing 2,
+    ;
+
+  SOLAR COLLECTOR:UNGLAZED TRANSPIRED,
+    SOLAR COLLECTOR:UNGLAZED  1;
+
+! comment FluidPropertyTemperatures
+  FluidPropertyTemperatures,
+    Thing 1,  !- c
+    -81.7296,
+    0.75,  !- c
+    12.,  !- c
+    0.054,
+    1.245;
+
+  COIL:Water:Cooling,
+    Thing 0,
+    Thing 2,
+    11,
+    ,
+    1.0e+05,
+    1.0,
+    1.0,
+    2,
+    1.0,
+    Name 9,
+    Name 10,
+    Variable Primary Constant Secondary,
+    UnglazedTranspiredSolarCollectorSummaryMonthly,
+    ,
+    crossflow,
+    Thing 1;
+
+! comment UNIT HEATER
+  UNIT HEATER,
+    Thing 1,
+    Thing 5,  !- c
+    Refrigerated Case Rack Evap Condenser Pump Electric Power,
+    Thing 2,
+    Refrigerated Case Compressor Rack Electric Power,  !- c
+    -1,  !- c
+    ONOFF,
+    ,
+    ,
+    Name 9,
+    1.5E-3,
+    29.6341,
+    OutdoorAir,
+    0.75;
+
+  NODE LIST,
+    Thing 0,
+    Name 1,
+    WEATHER STATION,
+    Refrigerated Case Compressor Rack Electric Consumption,
+    Name 4,
+    Name 5,
+    Thing 0,  !- c
+    PACKAGEDTERMINAL:AIRCONDITIONER,
+    MaterialProperty:HeatAndMoistureTransfer:Redistribution,
+    Thing 5,
+    Thing 1,
+    MIXING,
+    Name 12,
+    PurchasedHeating:*,
+    Name 14,
+    ,
+    Purchased Air Total Cooling Energy,  !- c
+    ,
+    Thing 3,
+    Name 19,
+    Thing 2,
+    Name 21,  !- c
+    Thing 5,
+    Name 23,
+    PV Array Load Met,
+    Purchased Heating Mass Flow Rate;
+
+  NODE LIST,
+    NODE LIST 1,
+    TranspiredCollector,
+    Name 2,
+    SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN OFF,  !- c
+    UCSD UFAD EXTERIOR MODEL CONTROLS,
+    Thing 1,
+    Name 6,  !- c
+    Reverse,
+    Thing 3,
+    Thing 1,
+    ,
+    Thing 2,
+    WATER HEATER:SIZING,
+    Name 13,
+    Name 14,
+    ,
+    Thing 5,
+    Name 17,
+    Thing 0,
+    Name 19,
+    Purchased Chilled Water Energy,
+    Name 21,  !- c
+    Name 22,
+    Name 23,
+    Name 24,
+    PLANT LOAD PROFILE;
+
+  NODE LIST,
+    NODE LIST 2,  !- c
+    Hot Water Equipment Purchased Heating Consumption Rate,
+    UCSD CROSS VENTILATION MODEL CONTROLS,
+    ConstantPrimaryNoSecondary;  !- c
+
+  SET POINT MANAGER:WARMEST,
+    SET POINT MANAGER:WARMEST 0,
+    TEMP,
+    Mechanical Ventilation Loads Monthly,
+    546.9768,
+    1,
+    MaxTemp,
+    COIL:DX:HeatingEmpirical;
+
+  CONDENSER LOOP,
+    Thing 0,  !- c
+    water,
+    Refrigerated Case Compressor Rack Electric Consumption,
+    RUN CONTROL,
+    1.0,
+    0.535,
+    1.0,
+    1.628,
+    0.75,
+    Thing 1,  !- c
+    Thing 5,
+    INTEGRATED EXTERIOR VENTED CAVITY,
+    Thing 5,
+    SET POINT MANAGER:WARMEST,
+    ,  !- c
+    ,  !- c
+    PV Array Electric Power Generated,
+    Sequential;
+
+  OUTDOOR DRYBULB TEMPERATURE DIFFERENCE BASED OPERATION,
+    OUTDOOR DRYBULB TEMPERATU 0;  !- c
+
+  OUTDOOR DRYBULB TEMPERATURE DIFFERENCE BASED OPERATION,
+    Thing 0,
+    PlantEquipmentOperation:OutdoorDewpointDifference,
+    8,
+    6,  !- c
+    ON;
+
+  OUTDOOR DRYBULB TEMPERATURE DIFFERENCE BASED OPERATION,
+    Thing 5,
+    Name 1,  !- c
+    4,
+    1.5E-3,  !- c
+    ,
+    Name 5;
+
+  GroundTemperatures:Deep,
+    ,
+    16,
+    16,  !- c
+    1,  !- c
+    1.0,
+    0.642,  !- c
+    1.216,
+    8,
+    1.0,
+    ,  !- c
+    261.2789,
+    ;
+
+  GROUNDTEMPERATURES:DEEP,
+    ,
+    1.927,
+    1.0,
+    10,
+    ,
+    1.0,  !- c
+    ,
+    1.550,  !- c
+    1,  !- c
+    16,
+    ,
+    ;
+
+! comment RunPeriod:DesignSelectionFromWeatherFile
+  RunPeriod:DesignSelectionFromWeatherFile,
+    RunPeriod:DesignSelection 0,  !- c
+    Name 1,
+    Sunday,
+    YES,
+    Yes;
+
+  FluidNames,
+    FluidNames 0,
+    GLYCOL,
+    ,  !- c
+    GLYCOL,  !- c
+    Thing 1,  !- c
+    REFRIGERANT,
+    HEAT PUMP:WATER HEATER,
+    GLYCOL,
+    Thing 5,
+    ,  !- c
+    ZoneCapacitanceMultiplier,
+    Name 11,
+    Name 12,
+    REFRIGERANT,
+    ,
+    REFRIGERANT,
+    Purchased Chilled Water Energy,  !- c
+    GLYCOL,
+    INTEGRATED SURFACE OUTSIDE FACE,
+    ;
+
+  AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT VALUES,
+    Thing 4,
+    ,
+    0.635,
+    autosize;
+
+  GroundTemperatures:Surface,
+    ,
+    13,
+    0.374,
+    13,
+    13,
+    8,
+    0.75,
+    1.0,
+    ,  !- c
+    13,
+    639.7477,
+    ;  !- c
+
+  UNITARYSYSTEM:HEATCOOL,
+    Thing 1,
+    ,
+    Thing 3,
+    Quadratic Function of Fuel Rate,  !- c
+    Thing 1,
+    269.5339,  !- c
+    ,
+    1.0,
+    1.0,
+    Thing 1,
+    100000,
+    ,
+    ZoneControl:Thermostat:OperativeTemperature,  !- c
+    draw through,
+    ,
+    ,
+    COIL:DX:CoolingHeatExchangerAssisted,
+    Thing 2,  !- c
+    COOLREHEAT,
+    COIL:GAS:HEATING,  !- c
+    Detailed;
+
+  UNITARYSYSTEM:HEATCOOL,
+    UNITARYSYSTEM:HEATCOOL 1,  !- c
+    ,
+    Thing 1,
+    Thing 0,
+    Refrigerated Case Rack Evap Condenser Pump Electric Power,
+    ,
+    1.0,
+    1.0,
+    1.057,
+    System Cycle On/Off Status,
+    0,
+    Name 11,  !- c
+    Thing 5,
+    ,
+    COIL:GAS:HEATING,
+    Thing 3,  !- c
+    COIL:DX:CoolingBypassFactorEmpirical,
+    Controller:MechanicalVentilation,
+    NONE,  !- c
+    coil:gas:heating;
+
+  UNITARYSYSTEM:HEATCOOL,
+    Thing 1,
+    Name 1,
+    Watts/person,
+    Steam Equipment Purchased Heating Consumption,
+    Thing 1,
+    63.7368,
+    1,
+    ,
+    2,  !- c
+    SINGLE DUCT:CONST VOLUME:REHEAT,
+    1.0e+05,  !- c
+    Name 11,  !- c
+    ,
+    blow through,
+    COIL:ELECTRIC:HEATING,
+    Refrigerated Case Compressor Rack Electric Power,
+    ,
+    Thing 5,  !- c
+    NONE,
+    COIL:GAS:HEATING,  !- c
+    Off-Cycle;
+
+! comment SINGLE DUCT:PARALLEL PIU:REHEAT
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 4;
+
+  PV MODULE:SANDIA PARAMETERS,
+    PV MODULE:SANDIA PARAMETE 0,  !- c
+    5,
+    327.0361,  !- c
+    1,
+    753.1493,
+    1.0,
+    1.0e+05,
+    3,
+    0.437,  !- c
+    0.75,
+    3,
+    9,
+    1.0;
+
+! comment PV MODULE:SANDIA PARAMETERS
+  PV MODULE:SANDIA PARAMETERS,
+    Thing 1,
+    0.541,
+    1.0,
+    ,
+    0.75,
+    1.0,
+    ,
+    1.0,
+    963.8448,
+    1.0,
+    0.737,
+    605.1763,
+    ,
+    autosize,
+    1,
+    1.702,  !- c
+    autosize,  !- c
+    1.0,
+    12,
+    0.709;
+
+! comment PV MODULE:SANDIA PARAMETERS
+  PV MODULE:SANDIA PARAMETERS,
+    Thing 4,
+    11,
+    689.3610,
+    1.0e+05;
+
+  ELECTRIC LOAD CENTER:GENERATORS,
+    Thing 4,
+    ,
+    GENERATOR:PV:EQUIVALENT ONE-DIODE,  !- c
+    0.437,
+    System Cycle On/Off Status,
+    ,
+    Name 6,
+    GENERATOR:PV:EQUIVALENT ONE-DIODE,
+    4,  !- c
+    HeatPump:WaterToWater:ParameterEstimation:Heating,  !- c
+    1.0;  !- c
+
+  DIRECT AIR,
+    DIRECT AIR 0;
+
+  Economics:Charge:Simple,
+    Economics:Charge:Simple 0,
+    Name 1,  !- c
+    Counter Flow,  !- c
+    Fall,
+    ,  !- c
+    Thing 3;  !- c
+
+  Economics:Charge:Simple,
+    Economics:Charge:Simple 1,  !- c
+    Name 1,
+    Thing 2,
+    Winter,
+    DemandCharges,
+    Name 5;
+
+  Economics:Charge:Simple,
+    Thing 0;
+
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    SET POINT MANAGER:SINGLE  0,
+    TEMP,
+    -99,
+    .5,
+    Thing 1,
+    SYSTEM AVAILABILITY MANAGER LIST,
+    Thing 4;
+
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    Thing 5;
+
+! comment SET POINT MANAGER:SINGLE ZONE REHEAT
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    SET POINT MANAGER:SINGLE  2;  !- c
+
+  SCHEDULE:FILE:COMMA,
+    SCHEDULE:FILE:COMMA 0,
+    Thing 0,  !- c
+    Outdoor Wetbulb Temperature Difference Based Operation,
+    0.674,
+    1.0;
+
+  COIL:Electric:Heating,
+    Thing 4,  !- c
+    ,
+    0.656,
+    1,
+    Thing 1,
+    Name 5,
+    Purchased Air Sensible Cooling Rate;
+
+! comment COIL:Desuperheater:Heating
+  COIL:Desuperheater:Heating,
+    Thing 3,
+    Daylighting Device:Shelf,
+    ,
+    Name 3,  !- c
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Consumption,
+    COMPRESSOR RACK:REFRIGERATED CASE,
+    Thing 3,
+    Thing 2,
+    68.9373;
+
+! comment COIL:Desuperheater:Heating
+  COIL:Desuperheater:Heating,
+    Thing 3,
+    ,  !- c
+    72.3499,
+    OnIfHighOutdoorAirTempAndHighSolarOnWindow,
+    Name 4,
+    Name 5,
+    Stay Off,  !- c
+    Thing 5,
+    12.;
+
+  COIL:Desuperheater:Heating,
+    COIL:Desuperheater:Heatin 2,
+    Thing 5,  !- c
+    1.0,
+    Thing 1,
+    Thing 4,  !- c
+    COIL:DX:COOLINGBYPASSFACTOREMPIRICAL,
+    Name 6,
+    Name 7,
+    544.9481;  !- c
+
+  AIR CONDITIONER:WINDOW:CYCLING,
+    AIR CONDITIONER:WINDOW:CY 0,
+    CoilPerformance:DX:CoolingBypassFactorEmpirical,
+    2,
+    252.1644,  !- c
+    Thing 3,
+    Thing 5,
+    Heating:PurchasedHeating,
+    Name 7,
+    condenser,
+    ,
+    Nominal Capacity,
+    Thing 1,
+    draw through,
+    ,
+    COIL:DX:CoolingHeatExchangerAssisted;  !- c
+
+  AIR CONDITIONER:WINDOW:CYCLING,
+    Thing 1,
+    ,
+    ,
+    1.0,
+    AirflowNetwork:MultiZone:Surface,  !- c
+    Thing 3,
+    Purchased Heating Outlet Temp,
+    Liquid Generic,
+    Thing 1,
+    Name 9,
+    Refrigeration:System,
+    ,
+    draw through,
+    189.6940,  !- c
+    ;
+
+  AIR CONDITIONER:WINDOW:CYCLING,
+    AIR CONDITIONER:WINDOW:CY 2,
+    ASHRAE90.1-2004AppendixG,
+    1.434,
+    0,
+    Purchased Air Sensible Cooling Energy,
+    Thing 1,
+    CUSTOM METER,
+    MATERIAL:WINDOWSCREEN,
+    Thing 1,
+    ,
+    Name 10,
+    Thing 2,
+    Name 12,
+    0.001,  !- c
+    ;  !- c
+
+  RunPeriod:Design,
+    Thing 1,
+    0.0,
+    6;
+
+  EvapCooler:InDirect:RDDSpecial,
+    Thing 1,
+    ,
+    ,
+    0.781;
+
+  EvapCooler:InDirect:RDDSpecial,
+    Thing 4,
+    Thing 3,  !- c
+    383.2833,
+    1.5E-3,  !- c
+    ,
+    1.681,
+    10,  !- c
+    2,
+    ,
+    DAYSCHEDULE:INTERVAL,  !- c
+    ETHANOL;
+
+! comment AIRFLOWNETWORK:DISTRIBUTION:COMPONENT LEAK
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT LEAK,
+    Thing 5,
+    647.9687,  !- c
+    0.675;
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT LEAK,
+    Thing 4,  !- c
+    1.0,
+    ;
+
+  WindowFrameAndDivider,
+    Thing 4,
+    ,
+    0.207,
+    0.0,
+    1.5E-3,
+    -1,
+    0.7,
+    ,
+    1.0e+05,
+    DividedLite,
+    0.0,
+    0.744,
+    0,
+    0.75,  !- c
+    0.0,  !- c
+    ,
+    autosize,
+    1.820,
+    .5,
+    0.9;  !- c
+
+! comment WindowFrameAndDivider
+  WINDOWFRAMEANDDIVIDER,
+    Thing 1,
+    251.9042;
+
+  FAN COIL UNIT:4 PIPE,
+    FAN COIL UNIT:4 PIPE 0,
+    SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN OFF,  !- c
+    996.0354,
+    1.505,
+    ,  !- c
+    Name 5,
+    Thing 2,
+    Thing 1,  !- c
+    WATER USE CONNECTIONS,
+    Thing 1,
+    Indirect,
+    ,
+    ,
+    1.363,
+    ,
+    1.721,
+    Name 16,
+    ,  !- c
+    1.0,
+    5,  !- c
+    COIL:Water:DetailedFlatCooling;
+
+  CONNECTOR LIST,
+    CONNECTOR LIST 0;
+
+! comment ROOMAIR TEMPERATURE PATTERN:NON-DIMENSIONAL HEIGHT
+  ROOMAIR TEMPERATURE PATTERN:NON-DIMENSIONAL HEIGHT,
+    Thing 5;
+
+  COMPACT HVAC:ZONE:FAN COIL,
+    Thing 0,
+    Name 1,
+    ,
+    1.0,  !- c
+    flow/area,
+    1.0,
+    0.75,  !- c
+    .5,
+    Name 8,
+    1.0,
+    12,
+    1.0,  !- c
+    1.614,
+    Chilled Water,
+    AirflowNetwork:Distribution:Component:LeakageRatio,
+    100000,
+    Hot Water,
+    Name 17,
+    12.;
+
+! comment HeatPump:WaterToWater:EquationFit:Cooling
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    Thing 5,
+    Purchased Hot Water Rate,
+    OutputControl:Sizing:Style,
+    Name 3,
+    ,  !- c
+    3,
+    .5,
+    12.,
+    ,
+    0.75,
+    333.6346,
+    1.573,
+    1.441,  !- c
+    0,
+    10,
+    100000,
+    1.5E-3,
+    autosize,
+    1.0,
+    0.938;
+
+! comment HeatPump:WaterToWater:EquationFit:Cooling
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    Thing 5,
+    Purchased Hot Water Energy,
+    ,
+    Mech Ventilation - Purchased Energy Decrease,  !- c
+    Thing 4,
+    1.0,  !- c
+    1.085,
+    677.3291,
+    0.742,  !- c
+    0,  !- c
+    0.266,
+    1.388,
+    11,  !- c
+    ,
+    ,
+    11,
+    0.593,  !- c
+    ,
+    10,  !- c
+    1.0;
+
+! comment SCHEDULE:COMPACT
+  SCHEDULE:COMPACT,
+    SCHEDULE:COMPACT 0,
+    UtilityCost:Charge:Block,
+    Name 2;
+
+! comment AIRFLOWNETWORK:DISTRIBUTION:COMPONENT DUCT
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT DUCT,
+    Thing 2,  !- c
+    100000,
+    0.956,
+    0.323,  !- c
+    ,  !- c
+    0.0,
+    1,
+    0.001;
+
+! comment AIRFLOWNETWORK:DISTRIBUTION:COMPONENT DUCT
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT DUCT,
+    AIRFLOWNETWORK:DISTRIBUTI 1,
+    ,
+    1.0,
+    -86.3107,
+    100000,
+    ,
+    ,
+    ;  !- c
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT DUCT,
+    AIRFLOWNETWORK:DISTRIBUTI 2,
+    1.0,
+    12.,  !- c
+    1.988,
+    ,
+    1.0,
+    0.772,
+    1.0;
+
+! comment SET POINT MANAGER:RETURN AIR BYPASS FLOW
+  SET POINT MANAGER:RETURN AIR BYPASS FLOW,
+    Thing 0,  !- c
+    FLOW,
+    ,
+    Thing 0;
+
+! comment SET POINT MANAGER:RETURN AIR BYPASS FLOW
+  SET POINT MANAGER:RETURN AIR BYPASS FLOW,
+    SET POINT MANAGER:RETURN  1,  !- c
+    FLOW,  !- c
+    Thing 2,  !- c
+    Name 3;
+
+  COIL:WaterToAirHP:EquationFit:Heating,
+    COIL:WaterToAirHP:Equatio 0;  !- c
+
+! comment COIL:WaterToAirHP:EquationFit:Heating
+  COIL:WaterToAirHP:EquationFit:Heating,
+    Thing 5,  !- c
+    Thing 5,
+    Name 2,
+    Name 3,
+    Refrigerated Case Rack Evap Condenser Pump Electric Power,  !- c
+    523.5815,
+    1.0e+05,
+    1,
+    8,
+    ,
+    11,
+    1.931,
+    0.75;
+
+  Report Variable,
+    Report Variable 0,
+    ,  !- c
+    Name 2,
+    Thing 3;
+
+  Report Variable,
+    Report Variable 1,  !- c
+    Name 1;
+
+  Report Variable,
+    Report Variable 2,  !- c
+    Name 1,
+    runperiod,  !- c
+    Name 3;
+
+  ZONE EXHAUST FAN,
+    ZONE EXHAUST FAN 0;
+
+! comment COMPACT HVAC:ZONE:UNITARY
+  COMPACT HVAC:ZONE:UNITARY,
+    Thing 2,  !- c
+    Thing 5,
+    PV Array Electric Power Generated,
+    2,  !- c
+    2,
+    flow/person,
+    1.0,
+    731.9062,
+    1,
+    PV Array Current at 1/2(Voc + Vmpp),  !- c
+    Thing 5,
+    None,
+    Purchased Air Total Cooling Rate,
+    1.0;
+
+! comment MATERIAL:WINDOWGASMIXTURE
+  MATERIAL:WINDOWGASMIXTURE,
+    MATERIAL:WINDOWGASMIXTURE 0,
+    3,
+    100000,
+    Air,
+    autosize,
+    Air,  !- c
+    100000,
+    Xenon,
+    ,
+    Name 9,
+    0.597;  !- c
+
+! comment PUMP:CONDENSATE
+  PUMP:CONDENSATE,
+    Thing 5,  !- c
+    Thing 3,
+    Refrigerated Case Rack Total Heat Transfer Energy,
+    autosize,  !- c
+    179352,
+    1.0,
+    11,
+    0.0;
+
+  PUMP:CONDENSATE,
+    Thing 3,  !- c
+    Thing 1,
+    Name 2,
+    1.0e+05,
+    179352,
+    1.0,
+    1.0,
+    597.9178,
+    1.842,  !- c
+    0,
+    7,
+    0.0,
+    ;
+
+! comment Report Cumulative MeterFileOnly
+  Report Cumulative MeterFileOnly,
+    Report Cumulative MeterFi 0,  !- c
+    monthly;
+
+  Report Cumulative MeterFileOnly,
+    Thing 0;  !- c
+
+  Report Cumulative MeterFileOnly,
+    Thing 3;  !- c
+
+  DUAL THERMAL COMFORT SETPOINT WITH DEADBAND:FANGER,
+    DUAL THERMAL COMFORT SETP 0;
+
+  DUAL THERMAL COMFORT SETPOINT WITH DEADBAND:FANGER,
+    DUAL THERMAL COMFORT SETP 1,
+    ,
+    Thing 3;
+
+! comment DUAL THERMAL COMFORT SETPOINT WITH DEADBAND:FANGER
+  DUAL THERMAL COMFORT SETPOINT WITH DEADBAND:FANGER,
+    DUAL THERMAL COMFORT SETP 2,
+    AIRFLOWNETWORK:MULTIZONE:SURFACE,
+    Thing 1;
+
+  SOLAR COLLECTOR:FLAT PLATE,
+    Thing 4,
+    Name 1,  !- c
+    FLUIDPROPERTYCONCENTRATION,
+    ,
+    Thing 0,
+    718.2188;
+
+  SOLAR COLLECTOR:FLAT PLATE,
+    Thing 5,
+    Exhaust only,
+    Thing 4,  !- c
+    Pipe Heat Transfer Inlet Temperature,
+    ,
+    1.0;
+
+  Economics:Ratchet,
+    Thing 2,  !- c
+    Name 1,
+    ,
+    System Convergence Limits,
+    Annual,
+    Summer,
+    Thing 0,  !- c
+    ZoneCooling;
+
+  Economics:Ratchet,
+    Economics:Ratchet 1;
+
+! comment ROOMAIR TEMPERATURE PATTERN:TWO GRADIENT INTERPOLATION
+  ROOMAIR TEMPERATURE PATTERN:TWO GRADIENT INTERPOLATION,
+    ROOMAIR TEMPERATURE PATTE 0;
+
+  DAYSCHEDULE:INTERVAL,
+    Thing 5;
+
+! comment DAYSCHEDULE:INTERVAL
+  DAYSCHEDULE:INTERVAL,
+    DAYSCHEDULE:INTERVAL 1;
+
+  DAYSCHEDULE:INTERVAL,
+    Thing 1,
+    ,
+    No,
+    PV Array Excess Electric Energy,
+    4,
+    ,
+    382.8874,
+    Name 7,
+    ,
+    Surface:HeatTransfer,  !- c
+    1.0,
+    Purchased Cooling Outlet Temp,
+    ,
+    Thing 3,
+    ,
+    Name 15,  !- c
+    3,
+    Thing 0,
+    0.122,
+    Name 19,
+    autosize,  !- c
+    ,
+    71.7516,
+    Refrigerated Case Rack Evap Condenser Water Consumption Rate,
+    12.,
+    Name 25,
+    ,
+    QuadraticFunctionofFuelRate,  !- c
+    -1,
+    TropicalHot,
+    ,
+    Name 31,  !- c
+    1.0,  !- c
+    Purchased Air Heating Rate,
+    ,
+    ,
+    1.415,
+    ,
+    1.0,
+    ,
+    1.254,
+    PIPE HEAT TRANSFER PIPE TEMPERATURE AT INLET,
+    1.0,
+    Name 43,
+    3,
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Consumption,  !- c
+    1.0,
+    Name 47,
+    ,
+    Thing 5,
+    ,  !- c
+    Thing 3,
+    325.8366,
+    Name 53,
+    0.236,
+    environment,
+    2,
+    ,
+    ,
+    Heating:PurchasedHeating;  !- c
+
+  HUMIDIFIER:STEAM:ELECTRICAL,
+    Thing 0,
+    Name 1,
+    1.0,  !- c
+    1.0;
+
+! comment SET POINT MANAGER:SINGLE ZONE MAX HUM
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    Thing 1,
+    Steam Equipment Purchased Heating Consumption Rate,
+    Name 2,
+    ,
+    Thing 1;
+
+  GENERATOR:COMBUSTION TURBINE,
+    Thing 5,
+    3,
+    Refrigerated Case Rack Evap Condenser Water Consumption,
+    ,
+    1.300,
+    3.1716,  !- c
+    Name 6,
+    Thing 5,
+    PUMP:VARIABLE SPEED,
+    Name 9,
+    AverageOutdoorConditionsMonthly,
+    WaterFlowSchedule,  !- c
+    ,
+    .5,
+    2,
+    247.0635,  !- c
+    32.8386,
+    3,
+    683.9798,
+    Thing 0,
+    GENERATOR:FUEL CELL:AIR SUPPLY,
+    ,  !- c
+    3,
+    PurchasedCooling:*;
+
+  GENERATOR:COMBUSTION TURBINE,
+    Thing 3,
+    4,
+    ,
+    683.1923,
+    ,
+    ,
+    Thing 2,
+    Purchased Heating Outlet Temp,
+    Refrigerated Case Rack Evap Condenser Pump Electric Power,
+    Thing 3,
+    ,
+    Thing 5,
+    735.8047,
+    0.439,  !- c
+    1.5E-3,
+    1.0e+05,
+    1.0,
+    2,
+    0.0,
+    Thing 0,
+    Thing 2;
+
+  ZONE GROUP,
+    ZONE GROUP 0,
+    Name 1,  !- c
+    1.302;
+
+! comment WindowGapAirflowControl
+  WindowGapAirflowControl,
+    WindowGapAirflowControl 0,  !- c
+    InsideAir,
+    ReturnAir,
+    2,
+    ,
+    Yes,
+    Thing 2;
+
+  OUTSIDE CONVECTION ALGORITHM,
+    doe-2;  !- c
+
+  ECONOMICS:COMPUTATION,
+    Thing 1,
+    Outside,
+    ConvectionCoefficients:MultipleSurface,
+    Name 3,
+    Pipe Heat Transfer Mass Flow Rate,
+    Thing 3,  !- c
+    ,
+    Economics:Qualify;
+
+  ECONOMICS:COMPUTATION,
+    Thing 3,
+    ,
+    Name 2,
+    SpecialDayPeriod,
+    Name 4,  !- c
+    Hot Water Equipment Purchased Heating Consumption,
+    EVAPCOOLER:INDIRECT:WETCOIL,
+    Thing 1,  !- c
+    Thing 5,  !- c
+    Thing 3,
+    Name 10,
+    Name 11,
+    Thing 4,
+    Zone Hot Water Equipment Purchased Heating Consumption Rate,
+    Thing 0,
+    Thing 1,
+    ,
+    ,
+    ,  !- c
+    COOLING TOWER:SINGLE SPEED,
+    PurchasedHeating:*,  !- c
+    ,
+    Thing 0,  !- c
+    Control,
+    Thing 2,  !- c
+    Name 25,
+    ,
+    ,
+    Purchased Air Heating Energy,
+    USER LOSS FACTOR,  !- c
+    Thing 3,
+    Name 31;
+
+  Economics:Computation,
+    Economics:Computation 2,
+    Name 1,
+    OutsideAirTemp,
+    Hot Water Equipment Purchased Heating Consumption Rate,
+    Thing 2,
+    Thing 1,
+    ,
+    PIPE HEAT TRANSFER PIPE TEMPERATURE AT OUTLET;  !- c
+
+  WindowShadingControl,
+    WindowShadingControl 0,  !- c
+    BetweenGlassBlind,
+    ,
+    Name 3,
+    ,
+    ,
+    ,
+    ,
+    Name 8,
+    BlockBeamSolar,
+    Thing 2;
+
+! comment DAYSCHEDULE:LIST
+  DAYSCHEDULE:LIST,
+    DAYSCHEDULE:LIST 0;  !- c
+
+  CUSTOM METER,
+    CUSTOM METER 0,
+    DIESEL,
+    PUMP:CONSTANT SPEED,
+    NominalEngineTemperature,
+    Name 4,
+    Name 5,
+    SPECIALDAYPERIOD,
+    Thing 1,  !- c
+    Thing 5,
+    Mech Ventilation - Purchased Energy Decrease,  !- c
+    MasterSlave,  !- c
+    Heating:PurchasedHeating,  !- c
+    MultizoneWithoutDistribution,
+    Name 13,
+    PLANT SIZING,  !- c
+    ,
+    Name 16,
+    Thing 0,
+    ,  !- c
+    Thing 0,
+    Purchased Air Heating Energy,
+    Thing 5,
+    ,
+    Thing 4,
+    Thing 0,  !- c
+    ,
+    Thing 4,
+    ;
+
+! comment CONSTRUCTION WITH INTERNAL SOURCE
+  CONSTRUCTION WITH INTERNAL SOURCE,
+    Thing 0,
+    315.1026,
+    10,
+    100000,  !- c
+    100000,
+    Name 5,
+    Name 6,
+    Name 7,
+    ,  !- c
+    Name 9,
+    ZONE EQUIPMENT LIST,  !- c
+    Name 11,
+    Thing 5;
+
+! comment ROOF IRRIGATION
+  ROOF IRRIGATION,
+    SCHEDULED DESIGN;
+
+! comment ROOF IRRIGATION
+  ROOF IRRIGATION,
+    SCHEDULED DESIGN;
+
+  ROOF IRRIGATION,
+    SMART SCHEDULE,
+    UNIT VENTILATOR;  !- c
+
+! comment GROUND HEAT EXCHANGER:SURFACE
+  GROUND HEAT EXCHANGER:SURFACE,
+    GROUND HEAT EXCHANGER:SUR 0,
+    Zone Steam Equipment Purchased Heating Consumption Rate,  !- c
+    Thing 0,
+    Name 3,
+    water,
+    950.9777,
+    1,
+    ,
+    1.990,
+    5,
+    GROUND;
+
+! comment GROUND HEAT EXCHANGER:SURFACE
+  GROUND HEAT EXCHANGER:SURFACE,
+    Thing 4;
+
+  GROUND HEAT EXCHANGER:SURFACE,
+    GROUND HEAT EXCHANGER:SUR 2,
+    ,
+    Name 2,
+    Thing 0,  !- c
+    Thing 4,
+    ,
+    ,
+    0.864,
+    100000,  !- c
+    1.0,
+    GROUND;
+
+! comment ENERGY RECOVERY VENTILATOR:STAND ALONE
+  ENERGY RECOVERY VENTILATOR:STAND ALONE,
+    ENERGY RECOVERY VENTILATO 0,
+    Thing 5,  !- c
+    Thing 0;
+
+  HOT WATER EQUIPMENT,
+    HOT WATER EQUIPMENT 0,
+    SINGLE HEATING COOLING SETPOINT,
+    CoolToolsCrossFlow,
+    Equipment Level;
+
+! comment FluidPropertyConcentration
+  FluidPropertyConcentration,
+    Thing 2;
+
+  FluidPropertyConcentration,
+    FluidPropertyConcentratio 1,
+    conductivity,
+    Thing 3,  !- c
+    311.4531,
+    ,
+    ,
+    ,  !- c
+    1.5E-3,
+    247.7331,
+    ,  !- c
+    8,
+    .5,
+    1,
+    .5,  !- c
+    .5,
+    811.6775,
+    ,
+    ,
+    82.4739,  !- c
+    0.305,
+    405.6233,  !- c
+    382.6962,
+    ,
+    2,  !- c
+    1.654,
+    ,
+    586.8023,
+    766.5504,
+    11,
+    3,
+    0.75,  !- c
+    ,
+    0.0,
+    6,
+    ,  !- c
+    autosize,
+    1.0,  !- c
+    -1,
+    1,
+    226.9488,
+    100000,  !- c
+    774.3715,
+    1,
+    1.5E-3,
+    1.0e+05,
+    12.,
+    3,
+    -1,
+    3,
+    1.0e+05,
+    6,
+    421.1752,
+    1.5E-3,
+    3,
+    ,
+    836.8513,
+    598.5045,  !- c
+    279.6048,
+    1.0,
+    7;
+
+  FluidPropertyConcentration,
+    Thing 0,
+    density,
+    Purchased Air Sensible Cooling Energy,
+    263.0610,
+    ,
+    1.0,
+    12.,  !- c
+    ,
+    621.1615,
+    1,
+    0.75,
+    1,
+    925.7845;
+
+  COMPONENT SETPOINT BASED OPERATION,
+    COMPONENT SETPOINT BASED  0,
+    Thing 5,  !- c
+    Thing 1,  !- c
+    Thing 0,
+    Schedule:Day:List,
+    5,  !- c
+    COOLING,
+    Name 7,
+    .mviold";
+
+  COMPONENT SETPOINT BASED OPERATION,
+    Thing 3,  !- c
+    Name 1,  !- c
+    Refrigerated Case Rack Condenser Fan Electric Consumption,  !- c
+    Name 3,
+    Steam Equipment Purchased Heating Consumption Rate,
+    103.1765,
+    Name 6,
+    ,
+    Thing 3,
+    DEBUG OUTPUT,  !- c
+    Name 10,
+    10,
+    COOLING,
+    Name 13,
+    Thing 0,
+    ,  !- c
+    ,
+    1.0,  !- c
+    Name 18,
+    Name 19,
+    Name 20,
+    Thing 1,
+    DUAL DUCT:CONST VOLUME,
+    12,
+    Name 24,  !- c
+    Name 25,  !- c
+    CONTROLLED ZONE EQUIP CONFIGURATION,
+    RecoverAuxiliaryBurner,
+    Name 28,
+    1.0e+05,
+    HEATING,
+    Thing 2,
+    Name 32,
+    Thing 4,
+    Name 34,
+    -66.9686,  !- c
+    ,
+    Thing 4,
+    ,  !- c
+    Name 39,
+    Peak Energy End-Use - Diesel Monthly,
+    10,
+    cooling,
+    Name 43,  !- c
+    Name 44,
+    ,
+    Thing 2,
+    1.159,
+    dual,
+    ,
+    Name 50,
+    Name 51,  !- c
+    PV Generator Inverter Power Delivered,
+    0.187,
+    Name 54,
+    ,
+    Thing 4,  !- c
+    Thing 2,
+    DESICCANT DEHUMIDIFIER,
+    ;
+
+! comment COMPONENT SETPOINT BASED OPERATION
+  COMPONENT SETPOINT BASED OPERATION,
+    COMPONENT SETPOINT BASED  2;
+
+  FAN:SIMPLE:ConstVolume,
+    FAN:SIMPLE:ConstVolume 0,
+    Thing 4,
+    621.0077,  !- c
+    1.464,
+    ,
+    1.0,
+    1.0,
+    Name 7,  !- c
+    PV Array Excess Electric Power;
+
+  FAN:SIMPLE:ConstVolume,
+    Thing 3,
+    Zone Steam Equipment Purchased Heating Consumption Rate,
+    1.0,
+    263.0217,
+    12,
+    10,
+    354.3088,
+    ,
+    ElectronicEnthalpy,
+    Thing 1;  !- c
+
+  FAN:SIMPLE:CONSTVOLUME,
+    FAN:SIMPLE:ConstVolume 2,
+    PV Generator Inverter Energy Delivered,  !- c
+    ,
+    ;
+
+  INSIDE CONVECTION ALGORITHM,
+    CeilingDiffuser;
+
+  SINGLE COOLING SETPOINT,
+    Thing 1,  !- c
+    AvailabilityManager:HybridVentilation;
+
+  MATERIAL:WINDOWSCREEN,
+    MATERIAL:WINDOWSCREEN 0,
+    ,
+    0.188,  !- c
+    1.5E-3,
+    148.1197,
+    9,
+    656.0682,
+    1.0,
+    1.0,
+    0.211,
+    1.0,  !- c
+    0.0,
+    ;
+
+  PIPE,
+    Thing 1;
+
+  PIPE,
+    PIPE 1;  !- c
+
+  PIPE,
+    PIPE 2,
+    COIL:Gas:Heating,
+    MaterialProperty:HeatAndMoistureTransfer:Settings;
+
+  SINGLE THERMAL COMFORT COOLING SETPOINT:FANGER,
+    Thing 0,
+    Thing 5;
+
+! comment Daylighting Device:Tubular
+  Daylighting Device:Tubular,
+    Thing 4;
+
+  GENERATOR:MICRO CHP,
+    GENERATOR:MICRO CHP 0,
+    Floor,
+    Name 2,
+    PurchasedCooling:*,
+    Name 4,
+    Hot Water Equipment Purchased Heating Consumption,  !- c
+    Thing 5,
+    Name 7,
+    Name 8;
+
+! comment GENERATOR:MICRO CHP
+  GENERATOR:MICRO CHP,
+    GENERATOR:MICRO CHP 1,
+    ,
+    ;  !- c
+
+! comment CUSTOM METER:DECREMENT
+  CUSTOM METER:DECREMENT,
+    Thing 5,
+    ,
+    Name 2,
+    Name 3;
+
+! comment CUSTOM METER:DECREMENT
+  CUSTOM METER:DECREMENT,
+    Thing 1,
+    diesel,
+    ,
+    Thing 5,
+    Purchased Chilled Water Energy,
+    Thing 1,
+    Thing 0,
+    ,
+    GAS EQUIPMENT,  !- c
+    Thing 5,  !- c
+    Thing 4,
+    Thing 1,
+    Name 12;
+
+  CUSTOM METER:DECREMENT,
+    Thing 3,
+    Name 1,
+    Name 2,
+    Name 3,
+    Thing 5,
+    Thing 2,  !- c
+    Thing 0,
+    Thing 5,
+    Purchased Air Total Cooling Energy,  !- c
+    For: AllDays,
+    old variable name,
+    Name 11,
+    Thing 4;
+
+! comment Economics:Component Cost:Adjustments
+  Economics:Component Cost:Adjustments,
+    1.0,
+    .5,
+    1.753,
+    12.,  !- c
+    4,
+    999.0216,
+    ;  !- c
+
+! comment DESICCANT DEHUMIDIFIER
+  DESICCANT DEHUMIDIFIER,
+    DESICCANT DEHUMIDIFIER 0,
+    WaterUse:Storage,
+    HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,
+    ,
+    Thing 5,
+    Name 5,  !- c
+    CHILLER:DIRECT FIRED ABSORPTION,
+    Blow through,
+    Coil:Electric:Heating,
+    TIMESTEP IN HOUR,
+    1.0,
+    Coil:DX:CoolingBypassFactorEmpirical,
+    ZONE CONTROL:THERMAL COMFORT,  !- c
+    No,
+    No,
+    530.3896;
+
+! comment SINGLE DUCT:CONST VOLUME:4 PIPE INDUC
+  SINGLE DUCT:CONST VOLUME:4 PIPE INDUC,
+    SINGLE DUCT:CONST VOLUME: 0;
+
+! comment SINGLE DUCT:CONST VOLUME:4 PIPE INDUC
+  SINGLE DUCT:CONST VOLUME:4 PIPE INDUC,
+    SINGLE DUCT:CONST VOLUME: 1,
+    ,
+    81.5203,
+    1.0,
+    Name 4,
+    Name 5,
+    Thing 5,
+    SINGLE THERMAL COMFORT HEATING COOLING SETPOINT:FANGER,
+    Thing 4;  !- c
+
+  COMPACT HVAC:SYSTEM:VAV,
+    Thing 5,
+    CONSTRUCTION FROM WINDOW5 DATA FILE,  !- c
+    4,
+    1.0,
+    -1,
+    1.0,
+    651.1901,
+    -1,
+    Chilled Water,
+    Thing 3,
+    Name 10,  !- c
+    12.8,  !- c
+    Electric,
+    Name 13,
+    ,  !- c
+    autosize,
+    0.8,  !- c
+    8,
+    Electric,
+    CounterFlow,  !- c
+    ,
+    1.0,
+    0.8,  !- c
+    2,
+    ,
+    ,
+    ,  !- c
+    Thing 3,
+    None,
+    no lockout,
+    1.0,
+    0.75,
+    ,
+    Thing 2,
+    ,  !- c
+    Blow Through,
+    outlet dampers,  !- c
+    Cycle On Any,
+    Thing 0,
+    enthalpy,  !- c
+    0.75,
+    0.65,
+    Outdoor Air Temperature Reset,
+    Outdoor Air Temperature Reset,
+    None,  !- c
+    PV Array Voltage,  !- c
+    421.3098,
+    None,
+    GROUND HEAT EXCHANGER:VERTICAL,
+    0.000001,  !- c
+    2690.0,
+    Thing 0,
+    7;  !- c
+
+! comment COMPACT HVAC:SYSTEM:VAV
+  COMPACT HVAC:SYSTEM:VAV,
+    COMPACT HVAC:SYSTEM:VAV 1,
+    AIRFLOWNETWORK SIMULATION,
+    2,
+    1.0,
+    1.0,  !- c
+    ,
+    0.9,
+    0.584,  !- c
+    CHILLED WATER DETAILED FLAT MODEL,
+    Daylighting:Illuminance Map,  !- c
+    Name 10,
+    12.8;
+
+  COMPACT HVAC:SYSTEM:VAV,
+    Thing 4,  !- c
+    Hot Water Equipment Purchased Heating Consumption Rate,
+    ,
+    698.5073,
+    0.7,
+    0.75,
+    1.0e+05,
+    886.8369,
+    Chilled Water Detailed Flat Model,
+    ,  !- c
+    ,
+    ,
+    None,
+    CUSTOM METER,
+    SET POINT MANAGER:COLDEST,
+    ,  !- c
+    309.6068,
+    11,
+    electric,
+    Building,
+    Name 20,
+    12,  !- c
+    0.290,
+    0.0,
+    0.170,
+    800.6837,  !- c
+    PROPORTIONAL MINIMUM,
+    Thing 3,
+    Return air temperature and enthalpy,
+    NO LOCKOUT,
+    8,  !- c
+    1.939,
+    autosize,
+    SYSTEM AVAILABILITY MANAGER:HYBRID VENTILATION CONTROL,
+    ,
+    blow through,
+    outlet dampers,
+    Cycle On Control Zone,
+    AIRFLOWNETWORK:DISTRIBUTION:COMPONENT CONSTANT PRESSURE DROP,  !- c
+    ,
+    619.1215,
+    714.5251,
+    OUTDOOR AIR TEMPERATURE RESET,
+    None,  !- c
+    Cool-Reheat,
+    Thing 1,  !- c
+    1.0,
+    ,
+    PhotovoltaicPerformance:Sandia,
+    0.000001,
+    2690.0,
+    Thing 1,
+    629.6276;  !- c
+
+  SYSTEM AVAILABILITY MANAGER:NIGHT VENTILATION,
+    SYSTEM AVAILABILITY MANAG 0,
+    Thing 1;
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    Thing 5,
+    Name 1,
+    1.527,  !- c
+    2,
+    2,
+    1.0,  !- c
+    Name 6,
+    Name 7,  !- c
+    PLANT,
+    ,
+    Thing 3;
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    Thing 3,
+    TEMP,
+    -99,
+    3,
+    0.00001,  !- c
+    1.0,
+    Thing 3,
+    Refrigerated Case Rack Evap Condenser Water Consumption Rate,
+    OTHER TANK,
+    Thing 4,
+    Name 10;
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    SET POINT MANAGER:OUTSIDE 2,
+    Name 1,  !- c
+    666.2249,
+    1.0,
+    786.8041,
+    1.0e+05,  !- c
+    Thing 3;
+
+  SITE ATMOSPHERIC VARIATION,
+    0.22,
+    ;
+
+! comment SITE ATMOSPHERIC VARIATION
+  SITE ATMOSPHERIC VARIATION,
+    4,
+    12.,
+    1;
+
+! comment SITE ATMOSPHERIC VARIATION
+  SITE ATMOSPHERIC VARIATION,
+    12,
+    899.9523,  !- c
+    ;  !- c
+
+  PLANT LOOP,
+    Thing 1,
+    Water,
+    PIPE HEAT TRANSFER PIPE TEMPERATURE AT INLET,
+    Name 3,
+    0.75,
+    943.2188,
+    1.0,
+    -9.8700,
+    1.045,
+    OUTSIDE CONVECTION ALGORITHM,
+    ElectricLoadCenter:Inverter:LookUpTable;
+
+! comment CONDENSER EQUIPMENT LIST
+  CONDENSER EQUIPMENT LIST,
+    CONDENSER EQUIPMENT LIST 0,  !- c
+    ,  !- c
+    End-Use Energy Consumption - Coal Monthly;
+
+  COIL:WaterToAirHP:EquationFit:Cooling,
+    COIL:WaterToAirHP:Equatio 0,
+    Purchased Heating Inlet Temp,  !- c
+    GENERATOR:FUEL SUPPLY,
+    Coil:DX;
+
+  SINGLE DUCT:VAV:REHEAT:VS FAN,
+    SINGLE DUCT:VAV:REHEAT:VS 0,
+    Name 1,  !- c
+    1.0,
+    0;  !- c
+
+! comment Report
+  Report,
+    ,
+    DetailsWithVertices,  !- c
+    ,
+    Name 3;
+
+  PLANT EQUIPMENT LIST,
+    PLANT EQUIPMENT LIST 0;
+
+  RAINWATER COLLECTOR,
+    RAINWATER COLLECTOR 0,
+    AirTerminal:SingleDuct:VAV:NoReheat,
+    ,
+    0.626,
+    ,  !- c
+    ,
+    PIPE HEAT TRANSFER PIPE TEMPERATURE AT OUTLET,
+    PurchasedHeating:*,
+    Zone Steam Equipment Purchased Heating Consumption,
+    Thing 3,
+    ,
+    Name 11,
+    Thing 0,
+    old variable name,
+    ,  !- c
+    ;
+
+  RAINWATER COLLECTOR,
+    Thing 4,
+    Name 1,
+    Name 2,
+    -1,
+    ,
+    ,
+    Steam Equipment Purchased Heating Consumption,  !- c
+    ;
+
+! comment Economics:Component Cost:Line Item
+  Economics:Component Cost:Line Item,
+    Thing 3,
+    ,
+    GENERATOR:PV:SIMPLE,
+    Steam Equipment Purchased Heating Consumption,
+    ,
+    1,
+    1.0,
+    1,
+    ,
+    4,
+    ,
+    0,  !- c
+    ,  !- c
+    4,  !- c
+    1;  !- c
+
+  AIR LOOP EQUIPMENT LIST,
+    Thing 0;
+
+  COOLING TOWER:VARIABLE SPEED,
+    Thing 2,  !- c
+    Name 1,
+    Name 2,  !- c
+    CoolTools CrossFlow,
+    Exhaust air recirculation,
+    602.2901,  !- c
+    3.9,
+    0.256,  !- c
+    ,
+    1.978,
+    1.879,
+    Name 11,  !- c
+    1.555,
+    3,
+    1.899,
+    1.373,
+    Name 16,  !- c
+    SATURATED EXIT,
+    1,  !- c
+    0.0,
+    CONCENTRATION RATIO,
+    11,
+    ,
+    Name 23,
+    Thing 2;
+
+  COOLING TOWER:VARIABLE SPEED,
+    Thing 4,  !- c
+    Thing 4,  !- c
+    Thing 5,
+    CoolTools CrossFlow,  !- c
+    Thing 0,
+    7,
+    0.708,  !- c
+    212.4002,
+    1.0,
+    -1,
+    39.1690,
+    Purchased Air Total Cooling Rate,
+    1.0,
+    0.75,  !- c
+    ,  !- c
+    1.422,
+    Thing 3,  !- c
+    Name 17,
+    1.0,
+    100000,
+    SCHEDULED RATE,  !- c
+    3,
+    Thing 3,
+    ,
+    Thing 3;
+
+  COOLING TOWER:VARIABLE SPEED,
+    COOLING TOWER:VARIABLE SP 2,
+    Thing 4,
+    Thing 1,  !- c
+    YorkCalc User Defined,
+    UFactorTimesAreaAndDesignWaterFlowRate,
+    ,
+    0,
+    0.443,
+    -1,
+    612.9482,  !- c
+    9,  !- c
+    ,
+    0.2,
+    .5,
+    1.466;
+
+! comment DaylightSavingPeriod
+  DaylightSavingPeriod,
+    DaylightSavingPeriod 0,
+    ;
+
+  DaylightSavingPeriod,
+    Thing 2,
+    Thing 1;  !- c
+
+  DaylightSavingPeriod,
+    DaylightSavingPeriod 2,
+    VENTILATION;
+
+  Snow Ground Reflectance Modifiers,
+    0,
+    1.0;  !- c
+
+  SNOW GROUND REFLECTANCE MODIFIERS,
+    1.0,
+    1.0;
+
+  Snow Ground Reflectance Modifiers,
+    0;
+
+  UNCONTROLLED LOOP OPERATION,
+    Thing 5;
+
+  WEEKSCHEDULE:COMPACT,
+    Thing 3,  !- c
+    WINTERDESIGNDAY,
+    Thing 4,
+    Sunday,
+    Name 4,
+    Sunday,  !- c
+    Thing 2,  !- c
+    Tuesday,
+    Thing 0,  !- c
+    Name 9,
+    Name 10;  !- c
+
+  DAYSCHEDULE,
+    Thing 3,
+    Thing 4,
+    1.387,
+    0,
+    0.962,  !- c
+    ,
+    0,
+    0,  !- c
+    5,  !- c
+    ,
+    10,
+    0,  !- c
+    1.0,  !- c
+    2,
+    1.842,
+    -1,  !- c
+    0,
+    5,
+    7,
+    ,  !- c
+    0,
+    .5,
+    1.0,
+    521.1666,
+    0,
+    1.0;
+
+  SYSTEM AVAILABILITY MANAGER:SCHEDULED,
+    SYSTEM AVAILABILITY MANAG 0,
+    DAYLIGHTING:DElight;
+
+! comment DAYLIGHTING:DElight:Complex Fenestration
+  DAYLIGHTING:DElight:Complex Fenestration,
+    Thing 0;  !- c
+
+! comment DAYLIGHTING:DElight:Complex Fenestration
+  DAYLIGHTING:DElight:Complex Fenestration,
+    Thing 4,
+    Name 1,
+    Name 2,
+    Name 3,
+    76.9956;
+
+! comment SET POINT MANAGER:MIXED AIR
+  SET POINT MANAGER:MIXED AIR,
+    SET POINT MANAGER:MIXED A 0;  !- c
+
+  Light Well,
+    Light Well 0,
+    0.476,
+    0.793,
+    6,
+    514.9754;
+
+! comment COIL:Water:CoolingHeatExchangerAssisted
+  COIL:Water:CoolingHeatExchangerAssisted,
+    Thing 0,
+    Name 1;  !- c
+
+! comment COIL:Water:CoolingHeatExchangerAssisted
+  COIL:Water:CoolingHeatExchangerAssisted,
+    COIL:Water:CoolingHeatExc 1,  !- c
+    HEAT EXCHANGER:AIR TO AIR:GENERIC,
+    OUTDOOR DRYBULB RANGE BASED OPERATION;
+
+  COIL:Water:CoolingHeatExchangerAssisted,
+    Thing 2;
+
+! comment AIRFLOWNETWORK:MULTIZONE:SURFACE
+  AIRFLOWNETWORK:MULTIZONE:SURFACE,
+    Thing 5,  !- c
+    Thing 4,
+    Thing 0,
+    1.0,  !- c
+    ;
+
+  AIRFLOWNETWORK:MULTIZONE:SURFACE,
+    AIRFLOWNETWORK:MULTIZONE: 1,
+    ,  !- c
+    Name 2,  !- c
+    0.843,
+    ENTHALPIC;
+
+  AIRFLOWNETWORK:MULTIZONE:SURFACE,
+    AIRFLOWNETWORK:MULTIZONE: 2,
+    Thing 5,
+    Thing 5,  !- c
+    12.;
+
+  LIGHTS,
+    LIGHTS 0,
+    Thing 0,
+    Zone Drybulb Temperature,
+    Watts/area,
+    1.5E-3,
+    0.75,
+    -1,
+    0,
+    0.595,  !- c
+    -50.3820,
+    7.5831,  !- c
+    Thing 0,
+    ,
+    ,
+    ;
+
+  AIRFLOWNETWORK SIMULATION,
+    Thing 0,
+    no multizone or distribution,
+    SURFACE-AVERAGE CALCULATION,
+    Thing 1,
+    LOWRISE,  !- c
+    500,
+    Zero Node Pressures,
+    1.E-4,
+    485.6955,
+    ,
+    5,
+    .14,
+    0.0,
+    ;
+
+! comment AIRFLOWNETWORK SIMULATION
+  AIRFLOWNETWORK SIMULATION,
+    Thing 1,
+    MULTIZONE WITH DISTRIBUTION ONLY DURING FAN OPERATION,  !- c
+    INPUT,
+    Name 3,  !- c
+    ;  !- c
+
+! comment GENERATOR:PV:EQUIVALENT ONE-DIODE
+  GENERATOR:PV:EQUIVALENT ONE-DIODE,
+    GENERATOR:PV:EQUIVALENT O 0,
+    Thing 1,
+    Name 2,  !- c
+    Integrated Exterior Vented Cavity,  !- c
+    5,
+    1;
+
+  Report Meter,
+    Report Meter 0;
+
+! comment Report Meter
+  REPORT METER,
+    Thing 1;  !- c
+
+  Report Meter,
+    Thing 1;
+
+! comment PLANT SIZING
+  PLANT SIZING,
+    PLANT SIZING 0,
+    heating,
+    -1,  !- c
+    ;
+
+! comment PLANT SIZING
+  PLANT SIZING,
+    Thing 0,
+    cooling,
+    ,  !- c
+    0.584;
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT CONSTANT PRESSURE DROP,
+    Thing 0,
+    1.0;  !- c
+
+! comment AIRFLOWNETWORK:MULTIZONE:COMPONENT ZONE EXHAUST FAN
+  AIRFLOWNETWORK:MULTIZONE:COMPONENT ZONE EXHAUST FAN,
+    Thing 5,
+    728.0063,
+    0.65,
+    Thing 3;  !- c
+
+! comment AIRFLOWNETWORK:MULTIZONE:COMPONENT ZONE EXHAUST FAN
+  AIRFLOWNETWORK:MULTIZONE:COMPONENT ZONE EXHAUST FAN,
+    AIRFLOWNETWORK:MULTIZONE: 1,
+    0.314,
+    0.679;
+
+  COIL:DX:MULTISPEED:COOLING,
+    Thing 4,
+    Name 1,
+    Name 2,
+    Cooling:PurchasedCooling,
+    ContFanCycComp,
+    PLANT EQUIPMENT LIST,
+    EVAP COOLED,  !- c
+    SYSTEM AVAILABILITY MANAGER:HYBRID VENTILATION CONTROL,
+    Thing 3,
+    No,
+    ,
+    10,  !- c
+    422.2949,
+    NaturalGas,
+    -1,
+    -1,  !- c
+    0.0,
+    906.8098,
+    593.0118,
+    SCHEDULE:FILE:COMMA,
+    Economics:Charge:Block,
+    HeatBalanceMethod,
+    Name 22,  !- c
+    Thing 2,
+    1.0,
+    0.75,
+    11,
+    143.8911,
+    0.020,
+    Name 29,
+    264.8588,  !- c
+    1.0,  !- c
+    8,
+    1.0,  !- c
+    480.1819,
+    512.1887,
+    0.641,
+    Thing 2,  !- c
+    ,
+    PEOPLE,
+    Name 40,
+    Thing 3,
+    0.0,  !- c
+    345.6702,
+    0.681,
+    1.679,
+    1.997,
+    PV Array Voltage,
+    1.0,
+    0.526,
+    ,  !- c
+    .5,
+    0.0,
+    1.430,
+    0.690,
+    Name 55,
+    ,
+    Name 57,  !- c
+    Name 58;
+
+  AIRFLOWNETWORK:MULTIZONE:COMPONENT DETAILED OPENING,
+    AIRFLOWNETWORK:MULTIZONE: 0,
+    12.,
+    ,
+    Horizontally pivoted,  !- c
+    ,
+    0.847,
+    0,
+    826.4786,
+    ,
+    3,  !- c
+    ,
+    ,
+    958.0092,
+    1,
+    0.112,
+    ;
+
+  HeatPump:WaterToWater:ParameterEstimation:Cooling,
+    Thing 2,
+    Name 1,
+    Thing 0,
+    CROSS MIXING,
+    ,
+    2,  !- c
+    1.0e+05,
+    1.0,
+    1.0,
+    ,
+    6,  !- c
+    0,
+    ,
+    1.0,  !- c
+    505.2679,  !- c
+    0.070,
+    1.0,
+    632.1293,
+    1.0,
+    1.0,
+    11,
+    1.0,
+    1.0;
+
+! comment LOW TEMP RADIANT SYSTEM:ELECTRIC
+  LOW TEMP RADIANT SYSTEM:ELECTRIC,
+    Thing 0;
+
+  LOW TEMP RADIANT SYSTEM:ELECTRIC,
+    LOW TEMP RADIANT SYSTEM:E 1,
+    Refrigerated Case Rack Evap Cond Basin Heater Elec Consumption,
+    System Cycle On/Off Status,
+    Name 3,
+    10,
+    ,
+    1.0;
+
+  UCSD DISPLACEMENT VENTILATION MODEL CONTROLS,
+    Thing 4,
+    Thing 3,
+    1.0,
+    -1,  !- c
+    ,
+    0.4;
+
+  ROOMAIR TEMPERATURE PATTERN:SURFACE MAPPING,
+    Thing 2;
+
+  HEAT EXCHANGER:PLATE:FREE COOLING,
+    HEAT EXCHANGER:PLATE:FREE 0,
+    Thing 3,
+    ,  !- c
+    Thing 5,
+    AvailabilityManager:LowTemperatureTurnOn,
+    Thing 5,  !- c
+    PV Generator Inverter Energy Delivered,
+    PV Array Current at 1/2(Voc + Vmpp),
+    PV Array Current at 1/2(Voc + Vmpp),
+    ua-effectiveness,
+    1.0,
+    1.601,
+    0.979;
+
+  SHADING SURFACE REFLECTANCE,
+    Thing 2,
+    1,
+    319.0499,
+    0.75,
+    ;
+
+  Shading Surface Reflectance,
+    Shading Surface Reflectan 1,
+    832.2671,
+    0.2,
+    ,
+    ;
+
+  DEBUG OUTPUT,
+    9,  !- c
+    11;  !- c
+
+! comment DEBUG OUTPUT
+  DEBUG OUTPUT,
+    701.0534;
+
+  ZONE SUPPLY PLENUM,
+    ZONE SUPPLY PLENUM 0,
+    OFF,
+    ,
+    Name 3,
+    Name 4,  !- c
+    Thing 1,
+    Name 6,
+    Thing 1,
+    PV Array Current,
+    ZONE MIXER,
+    MaterialProperty:HeatAndMoistureTransfer:Settings,  !- c
+    DELETE,
+    ,  !- c
+    ,
+    Reallocate,  !- c
+    Name 15,
+    Thing 3,
+    Thing 4,
+    Name 18,
+    ,
+    Thing 2,
+    Name 21,
+    PV Generator Inverter Energy Delivered,
+    QuarterHour,
+    Name 24,  !- c
+    Name 25,
+    Thing 4,
+    Name 27,
+    Name 28,
+    Purchased Heating Mass Flow Rate,  !- c
+    DEMAND MANAGER:LIGHTS,
+    Zone Steam Equipment Purchased Heating Consumption Rate,
+    Name 32,  !- c
+    Name 33;
+
+  GENERATOR:PV:SANDIA,
+    GENERATOR:PV:SANDIA 0;
+
+  GENERATOR:PV:SANDIA,
+    Thing 5,
+    Thing 1,
+    Thing 2,
+    Purchased Cooling Mass Flow Rate,  !- c
+    SANDIA RACK;
+
+  COMPACT HVAC:ZONE:VAV,
+    Thing 4,
+    Thing 5,
+    WATER HEATER:STRATIFIED,
+    123.1396,
+    .5,
+    ,  !- c
+    SUM,
+    0.0,
+    ,  !- c
+    0.0,  !- c
+    ,
+    Name 11,
+    NORMAL,
+    End-Use Energy Consumption - Fuel Oil Monthly,
+    AIRFLOWNETWORK:MULTIZONE:SITE WIND CONDITIONS,
+    Electric,
+    DAYLIGHTING DEVICE:SHELF,
+    2;
+
+  GENERATOR:FUEL CELL:WATER SUPPLY,
+    Thing 2;  !- c
+
+  GENERATOR:FUEL CELL:WATER SUPPLY,
+    Thing 5,
+    Name 1,
+    ,  !- c
+    ,
+    temperature from air node,
+    NominalEngineTemperature,
+    PV Array Excess Electric Energy;  !- c
+
+  GENERATOR:FUEL CELL:WATER SUPPLY,
+    GENERATOR:FUEL CELL:WATER 2,
+    CHILLER:COMBUSTION TURBINE,
+    SANDIA RACK;
+
+  BASEBOARD HEATER:ELECTRIC:Convective,
+    Thing 4,
+    ,
+    11,
+    1.0;
+
+  OUTDOOR DEWPOINT TEMPERATURE DIFFERENCE BASED OPERATION,
+    OUTDOOR DEWPOINT TEMPERAT 0,
+    Thing 4,
+    ,
+    1.0,
+    OFF,  !- c
+    Thing 1,
+    1.843,
+    1,
+    ,
+    UCSD DISPLACEMENT VENTILATION,
+    1;
+
+  COMPACT HVAC:PLANT:CHILLER,
+    COMPACT HVAC:PLANT:CHILLE 0,
+    purchased chilled water,  !- c
+    1.039,  !- c
+    1,
+    ,
+    ;
+
+  COMPACT HVAC:PLANT:CHILLER,
+    Thing 5,
+    Electric Reciprocating Chiller,  !- c
+    1.0,
+    250.7502,  !- c
+    AIR COOLED,
+    Intermittent;  !- c
+
+  UNITARYSYSTEM:MULTISPEEDHEATPUMP:AIRTOAIR,
+    Thing 4,  !- c
+    Name 1,  !- c
+    ,
+    Thing 0,
+    Thing 0,
+    ,
+    FAN:SIMPLE:ONOFF,
+    Thing 3,
+    blow through,
+    Thing 4,
+    coil:dx:multispeed:heating,
+    Thing 2,  !- c
+    816.1261,  !- c
+    coil:dx:multispeed:cooling;
+
+  UNITARYSYSTEM:MULTISPEEDHEATPUMP:AIRTOAIR,
+    UNITARYSYSTEM:MULTISPEEDH 1,
+    ,
+    Name 2,
+    Area/Person,
+    End-Use Energy Consumption - Propane Monthly,
+    503.0736,
+    FAN:SIMPLE:ONOFF,
+    Name 7,
+    blow through,
+    ,
+    coil:dx:multispeed:heating,  !- c
+    Thing 3,
+    0,
+    COIL:DX:MultiSpeed:Cooling,
+    Name 14,
+    COIL:GAS:HEATING,
+    Name 16,
+    0.498,
+    389.8808,
+    0,
+    1.0,
+    0.0,
+    ,
+    Thing 3,
+    Name 24,  !- c
+    0.0,
+    1.0,
+    autosize,
+    0.524,
+    1,  !- c
+    1.967,
+    ,
+    112.1330,
+    ,
+    .5,  !- c
+    0.75;
+
+  MATERIAL:WINDOWGLASS:ALTINPUT,
+    MATERIAL:WINDOWGLASS:AltI 0;
+
+  SET POINT MANAGER:COLDEST,
+    Thing 0,
+    temp,
+    Thing 0,
+    0.960,
+    1.0;
+
+! comment SET POINT MANAGER:COLDEST
+  SET POINT MANAGER:COLDEST,
+    Thing 3;
+
+  ELECTRIC EQUIPMENT,
+    Thing 1,  !- c
+    Thing 3,
+    MATERIAL:AIR,
+    Watts/area,
+    ,
+    1.0,
+    ,
+    ,
+    8,
+    5;
+
+  Report Variable,Thing 1,Pipe Heat Transfer Outlet Temperature,hourly;
+  Report Variable,,Purchased Cooling Inlet Temp,timestep;
+  Report Variable,*,Purchased Heating Mass Flow Rate,timestep;
+  Report Variable,Thing 1,PV Array Current at 1/2(Voc + Vmpp) [W],timestep;
+  Report Variable,*,Refrigerated Case Compressor Rack COP [W],timestep;
+  Report Variable,abc,PV Array Electric Power Generated,timestep;
+  Report Variable,*,Mech Ventilation - Purchased Energy Increase [W],hourly;
+  Report Variable,*,Refrigerated Case Rack Evap Condenser Pump Elec Consumption,RunPeriod;
+  Report Variable,Thing 1,Steam Equipment Purchased Heating Consumption Rate,hourly;
+  Report Variable,abc,Mech Ventilation - Purchased Energy Decrease [W],RunPeriod;
+  Report Variable,abc,Refrigerated Case Rack Evap Condenser Water Consumption [W],RunPeriod;
+  Report Variable,*,Refrigerated Case Rack Evap Cond Basin Heater Elec Power [W],timestep;
+  Report Variable,abc,Purchased Heating Inlet Temp [W],RunPeriod;
+  Report Variable,*,Refrigerated Case Compressor Rack Electric Power,RunPeriod;
+  Report Variable,abc,PV Array Voltage,RunPeriod;
+  Report Variable,*,Refrigerated Case Rack Evap Condenser Pump Electric Power,hourly;
+  Report Variable,abc,PV Array Current,hourly;
+  Report Variable,abc,Refrigerated Case Rack Condenser Fan Electric Power,RunPeriod;
+  Report Variable,,Hot Water Equipment Purchased Heating Consumption Rate [W],RunPeriod;
+  Report Variable,Thing 1,PV Generator Inverter Power Delivered [W],hourly;
+  Report Variable,,Purchased Heating Outlet Temp [W],hourly;
+  Report Variable,Thing 1,PV Array Voltage at MPP [W],RunPeriod;
+  Report Variable,*,PV Array Excess Electric Power,timestep;
+  Report Variable,Thing 1,Pipe Heat Transfer Inlet Temperature,timestep;
+  Report Variable,*,Steam Equipment Purchased Heating Consumption,hourly;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

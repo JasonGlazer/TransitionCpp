@@ -1,0 +1,380 @@
+! fuzz 1-2-2 1
+
+  Version,
+    1.2.2;                   !- Version Identifier
+
+  COIL:WaterToAirHP:Heating,
+    COIL:WaterToAirHP:Heating 1,  !- Heat Pump Heating Coil Name
+    Rotary,                  !- Compressor Type
+    Water,                   !- Source Side Fluid name
+    R22,                     !- Refrigerant Type
+    1.156,                   !- Design Source Side Flow Rate of Heat Pump {m3/s}
+    967.7330,                !- Nominal HP Heating Coil Capacity {W}
+    1.117,                   !- High Pressure CutOff
+    15.6808,                 !- Low Pressure CutOff {Pa}
+    LOAD RANGE EQUIPMENT LIST,  !- Heat Pump Heating Coil Water Inlet Node Name
+    Thing 3,                 !- Heat Pump Heating Coil Water Outlet Node Name
+    Thing 1,                 !- Heating Coil Air Inlet Node Name
+    old variable name,       !- Heating Coil Air Outlet Node Name
+    0.966,                   !- Parameter 1 (Load Side Total Heat Transfer Coefficient) {W/K}
+    ,                        !- Parameter 2 (Superheat Temperature) {C}
+    1.0,                     !- Parameter 3 (Compressor Power Losses) {W}
+    -38.4456,                !- Parameter 4 (Compressor Efficiency)
+    12,                      !- Parameter 5
+    6,                       !- Parameter 6
+    1.992,                   !- Parameter 7
+    12.,                     !- Parameter 8
+    ;                        !- Parameter 9
+
+  COIL:WATERTOAIRHP:HEATING,
+    Thing 0,                 !- Heat Pump Heating Coil Name
+    Reciprocating,           !- Compressor Type
+    Water,                   !- Source Side Fluid name
+    R22,                     !- Refrigerant Type
+    5,                       !- Design Source Side Flow Rate of Heat Pump {m3/s}
+    255.1968,                !- Nominal HP Heating Coil Capacity {W}
+    ,                        !- High Pressure CutOff
+    1.225,                   !- Low Pressure CutOff {Pa}
+    Thing 5,                 !- Heat Pump Heating Coil Water Inlet Node Name
+    Name 7,                  !- Heat Pump Heating Coil Water Outlet Node Name
+    Name 8,                  !- Heating Coil Air Inlet Node Name
+    Thing 5,                 !- Heating Coil Air Outlet Node Name
+    -80.7905,                !- Parameter 1 (Load Side Total Heat Transfer Coefficient) {W/K}
+    12.,                     !- Parameter 2 (Superheat Temperature) {C}
+    0.159,                   !- Parameter 3 (Compressor Power Losses) {W}
+    autosize,                !- Parameter 4 (Compressor Efficiency)
+    ,                        !- Parameter 5
+    1.0e+05,                 !- Parameter 6
+    0,                       !- Parameter 7
+    2,                       !- Parameter 8
+    ;                        !- Parameter 9
+
+  Fuel Factors,
+    Thing 5,                 !- name - would be name of existing resources
+    Thing 0,                 !- measure units (kg or m3)
+    ,                        !- J per measure unit factor
+    1.0,                     !- source energy factor {J/J}
+    copy ",                  !- source energy schedule
+    0.0,                     !- CO2 emission factor {g/MJ}
+    ,                        !- CO2 emission factor schedule
+    ,                        !- CO emission factor {g/MJ}
+    Thing 3,                 !- CO emission factor schedule
+    1.0,                     !- CH4 emission factor {g/MJ}
+    Name 10,                 !- CH4 emission factor schedule
+    0.001,                   !- NOx emission factor {g/MJ}
+    AIR CONDITIONER:WINDOW:CYCLING,  !- NOx emission factor schedule
+    1.0e+05,                 !- N2O emission factor {g/MJ}
+    Thing 3,                 !- N2O emission factor schedule
+    0.0,                     !- SO2 emission factor {g/MJ}
+    60,                      !- SO2 emission factor schedule
+    0.630,                   !- PM emission factor {g/MJ}
+    WithReflections,         !- PM emission factor schedule
+    1.461,                   !- PM10 emission factor {g/MJ}
+    ,                        !- PM10 emission factor schedule
+    ,                        !- PM2.5 emission factor {g/MJ}
+    ,                        !- PM2.5 emission factor schedule
+    1.507,                   !- NH3 emission factor {g/MJ}
+    old variable name,       !- NH3 emission factor schedule
+    ,                        !- NMVOC emission factor {g/MJ}
+    CONSTRUCTION,            !- NMVOC emission factor schedule
+    985.5591,                !- Hg emission factor {g/MJ}
+    Name 28,                 !- Hg emission factor schedule
+    0.333,                   !- Pb emission factor {g/MJ}
+    Thing 3,                 !- Pb emission factor schedule
+    4,                       !- Water emission factor {L/MJ}
+    ,                        !- Water emission factor schedule
+    ,                        !- Nuclear High Level emission factor {g/MJ}
+    Thing 5,                 !- Nuclear High Level emission factor schedule
+    ,                        !- Nuclear Low Level emission factor {m3/MJ}
+    File is already at latest version.  No new diff file made.;  !- Nuclear Low Level emission factor schedule
+
+  BUILDING,
+    Thing 0,                 !- Building Name
+    0.289,                   !- North Axis {deg}
+    ,                        !- Terrain
+    .04,                     !- Loads Convergence Tolerance Value {W}
+    1.713,                   !- Temperature Convergence Tolerance Value {deltaC}
+    FullExterior,            !- Solar Distribution
+    0.873;                   !- Maximum Number of Warmup Days
+
+  CHILLER:ENGINEDRIVEN,
+    Thing 2,                 !- Chiller Name
+    AIR COOLED,              !- Condenser Type
+    1.929,                   !- Nominal Capacity {W}
+    ,                        !- COP
+    old variable name,       !- Plant_Side_Inlet_Node
+    R22,                     !- Plant_Side_Outlet_Node
+    InteriorNonInsulatingShade,  !- Condenser_Side_Inlet_Node
+    Name 7,                  !- Condenser_Side_Outlet_Node
+    1.582,                   !- Minimum Part Load Ratio
+    1.0,                     !- Maximum Part Load Ratio
+    688.4835,                !- Opt Part Load Ratio
+    0.75,                    !- Temp Design Condenser Inlet {C}
+    2,                       !- Temp Rise Coefficient
+    552.3367,                !- Temp Design Evaporator Outlet {C}
+    1.0,                     !- Design Evaporator Volumetric Water Flow Rate {m3/s}
+    11,                      !- Design Condenser Volumetric Water Flow Rate {m3/s}
+    143.1365,                !- Coefficient1 of the capacity ratio curve
+    ,                        !- Coefficient2 of the capacity ratio curve
+    1.0e+05,                 !- Coefficient3 of the capacity ratio curve
+    0.539,                   !- Coefficient1 of the power ratio curve
+    ,                        !- Coefficient2 of the power ratio curve
+    12,                      !- Coefficient3 of the power ratio curve
+    ,                        !- Coefficient1 of the full load ratio curve
+    0.197,                   !- Coefficient2 of the full load ratio curve
+    ,                        !- Coefficient3 of the full load ratio curve
+    10,                      !- Temp Lower Limit Evaporator Outlet {C}
+    Thing 3,                 !- the Fuel Use Curve
+    Reallocate,              !- the Recovery Jacket Heat curve
+    Thing 4,                 !- the Recovery Lube Heat curve
+    Thing 2,                 !- the Total Exhaust Energy curve
+    ,                        !- the Exhaust Temperature curve
+    1.866,                   !- Coefficient1 of UA curve
+    191.9107,                !- Coefficient2 of UA curve
+    0.860,                   !- Maximum Exhaust Flow per W of Power Output {(kg/s)/W}
+    0.75,                    !- Design Minimum Exhaust temp. (Steam Saturation Temperature) {C}
+    FuelOil#2,               !- fuel Type
+    2,                       !- Fuel Heating Value {KJ/Kg}
+    ,                        !- Design heat recovery water flow rate {m3/s}
+    MUNDT MODEL CONTROLS,    !- Heat_Recovery_Side_Inlet_Node
+    Name 39,                 !- Heat_Recovery_Side_Outlet_Node
+    VariableFlow,            !- Chiller Flow Mode
+    0.0;                     !- Maximum Temp for Heat Recovery. This sets max availability for usage. {C}
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 0;  !- Meter_Name
+
+  Report MeterFileOnly,
+    Thing 5;                 !- Meter_Name
+
+  GENERATOR:IC ENGINE,
+    Thing 3,                 !- Generator Name
+    ,                        !- Rated Power Output {W}
+    ,                        !- Electric Circuit Node
+    ,                        !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Opt Part Load Ratio
+    ,                        !- the Shaft Power curve
+    ,                        !- the Recovery Jacket Heat curve
+    ,                        !- the Recovery Lube Heat curve
+    ,                        !- the Total Exhaust Energy curve
+    ,                        !- the Exhaust Temperature curve
+    ,                        !- Coefficient1 of UA curve
+    ,                        !- Coefficient2 of UA curve
+    ,                        !- Maximum Exhaust Flow per W of Generator Output {(kg/s)/W}
+    ,                        !- Design Minimum Exhaust temp. (Steam Saturation Temperature) {C}
+    ,                        !- Fuel Heating Value {KJ/Kg}
+    ,                        !- Design heat recovery water flow rate {m3/s}
+    ,                        !- Heat_Recovery_Side_Inlet_Node
+    ,                        !- Heat_Recovery_Side_Outlet_Node
+    ;                        !- fuel Type
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 0, !- Key_Value
+    Thing 3,                 !- Variable_Name
+    1.5E-3,                  !- IntervalStart
+    -1,                      !- IntervalSize
+    ;                        !- IntervalCount
+
+! comment Report:Table:TimeBins
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 1, !- Key_Value
+    Name 1,                  !- Variable_Name
+    14.5315,                 !- IntervalStart
+    ,                        !- IntervalSize
+    ;                        !- IntervalCount
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 2, !- Key_Value
+    Thing 5,                 !- Variable_Name
+    1.029,                   !- IntervalStart
+    4,                       !- IntervalSize
+    0.0;                     !- IntervalCount
+
+  GENERATOR:PV:SANDIA,
+    Thing 1,                 !- Array Name
+    Thing 3,                 !- Array Type
+    Economics:Tariff,        !- Surface Name
+    1.0,                     !- PV Module Name
+    EPLUS INTEGRATED,        !- Simulation Temperature modeling Mode
+    100000,                  !- Number of Modules in Series {dimensionless}
+    1.854,                   !- Number of Modules in Parallel {dimensionless}
+    0.613,                   !- inverter efficiency. {dimensionless}
+    2;                       !- inverter capacity {W}
+
+  GENERATOR:PV:SANDIA,
+    Thing 2,                 !- Array Name
+    Thing 5,                 !- Array Type
+    Name 2,                  !- Surface Name
+    Thing 1,                 !- PV Module Name
+    ,                        !- Simulation Temperature modeling Mode
+    10,                      !- Number of Modules in Series {dimensionless}
+    1,                       !- Number of Modules in Parallel {dimensionless}
+    430.8995;                !- inverter efficiency. {dimensionless}
+
+  GENERATOR:PV:SANDIA,
+    Thing 0,                 !- Array Name
+    ,                        !- Array Type
+    Name 2,                  !- Surface Name
+    Thing 1,                 !- PV Module Name
+    EPLUS INTEGRATED,        !- Simulation Temperature modeling Mode
+    2,                       !- Number of Modules in Series {dimensionless}
+    1,                       !- Number of Modules in Parallel {dimensionless}
+    441.3101,                !- inverter efficiency. {dimensionless}
+    ;                        !- inverter capacity {W}
+
+  LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    Thing 0;                 !- name of hydronic low temperature radiant system
+
+! comment LOW TEMP RADIANT SYSTEM:HYDRONIC
+
+  LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    LOW TEMP RADIANT SYSTEM:H 1;  !- name of hydronic low temperature radiant system
+
+  WindowShadingControl,
+    WindowShadingControl 0,  !- User Supplied Shading Control Name
+    Name 1,                  !- Shading Type
+    Name 2,                  !- Name of construction with shading
+    OnIfHighHorizontalSolar, !- Shading Control Type
+    Thing 4,                 !- Schedule Name
+    838.1151,                !- SetPoint {W/m2, W or deg C}
+    Yes,                     !- Shading Control Is Scheduled
+    no,                      !- Glare Control Is Active
+    Thing 1,                 !- Material Name of Shading Device
+    BlockBeamSolar,          !- Type of Slat Angle Control for Blinds
+    Name 10,                 !- Slat Angle Schedule Name
+    ;                        !- SetPoint2 {W/m2 or deg C}
+
+! comment WindowShadingControl
+
+  WindowShadingControl,
+    WindowShadingControl 1,  !- User Supplied Shading Control Name
+    ExteriorShade,           !- Shading Type
+    Thing 5,                 !- Name of construction with shading
+    Name 3,                  !- Shading Control Type
+    OnIfHighZoneAirTemp,     !- Schedule Name
+    0.0,                     !- SetPoint {W/m2, W or deg C}
+    ,                        !- Shading Control Is Scheduled
+    no,                      !- Glare Control Is Active
+    ,                        !- Material Name of Shading Device
+    ScheduledSlatAngle,      !- Type of Slat Angle Control for Blinds
+    WindowGapAirflowControl, !- Slat Angle Schedule Name
+    ;                        !- SetPoint2 {W/m2 or deg C}
+
+! comment WindowShadingControl
+
+  WindowShadingControl,
+    WindowShadingControl 2,  !- User Supplied Shading Control Name
+    ExteriorShade,           !- Shading Type
+    Name 2,                  !- Name of construction with shading
+    onifscheduleallows,      !- Shading Control Type
+    Name 4,                  !- Schedule Name
+    0.0,                     !- SetPoint {W/m2, W or deg C}
+    ,                        !- Shading Control Is Scheduled
+    No,                      !- Glare Control Is Active
+    old variable name,       !- Material Name of Shading Device
+    BlockBeamSolar,          !- Type of Slat Angle Control for Blinds
+    Thing 0,                 !- Slat Angle Schedule Name
+    8;                       !- SetPoint2 {W/m2 or deg C}
+
+! comment Report Variable
+
+  REPORT VARIABLE,Thing 0,Thing 5;
+
+  COMIS Surface Data,
+    COMIS Surface Data 0,    !- Name of Associated EnergyPlus Surface
+    File is already at latest version.  No new diff file made.,  !- Name of Air Flow Crack or Opening Type
+    Shading Surface Reflectance,  !- External Node Name
+    702.1105;                !- Crack Actual Value or Window Open Factor for Ventilation {dimensionless}
+
+! comment PIPE
+
+  PIPE,
+    PIPE 0,                  !- PipeName
+    ,                        !- Inlet Node Name
+    Name 2;                  !- Outlet Node Name
+
+  PIPE,
+    Thing 4,                 !- PipeName
+    .mvi" ";                 !- Inlet Node Name
+
+  RunPeriod,
+    3,                       !- Begin Month
+    1.0,                     !- Begin Day Of Month
+    369.6030,                !- End Month
+    1.5E-3,                  !- End Day Of Month
+    FRIDAY,                  !- Day Of Week For Start Day
+    No,                      !- Use WeatherFile Holidays/Special Days
+    No,                      !- Use WeatherFile DaylightSavingPeriod
+    No,                      !- Apply Weekend Holiday Rule
+    Yes,                     !- Use WeatherFile Rain Indicators
+    Yes,                     !- Use WeatherFile Snow Indicators
+    1.129;                   !- Number of years of simulation
+
+! comment UNITARYSYSTEM:HEATPUMP:WATERTOAIR
+
+  UNITARYSYSTEM:HEATPUMP:WATERTOAIR,
+    UNITARYSYSTEM:HEATPUMP:WA 0,  !- Heat pump Name
+    Name 1,                  !- Availability schedule
+    ,                        !- Heat pump air inlet node name
+    Thing 2,                 !- Heat pump air outlet node name
+    1.0,                     !- Design air flow rate through the heat pump {m3/s}
+    SINGLE HEATING COOLING SETPOINT,  !- Controlling zone or thermostat location
+    0.263,                   !- Fraction of the total volume flow that goes through the controlling zone
+    ,                        !- Supply air fan type
+    ,                        !- Supply air fan name
+    COIL:WATERTOAIRHP:HEATING,  !- Heating coil type
+    Name 10,                 !- Heating coil name
+    COIL:WATERTOAIRHP:COOLING,  !- Cooling coil type
+    Thing 3,                 !- Cooling coil name
+    2.5,                     !- Maximum ON/OFF Cycling Rate {cycles/hr}
+    60,                      !- Heat Pump Time Constant {s}
+    0.01,                    !- Fraction of On-Cycle Power Use
+    60,                      !- Heat pump fan delay time {s}
+    coil:electric:heating,   !- Supplemental heating coil type
+    Thing 3,                 !- Supplemental heating coil name
+    1.0e+05,                 !- Supplemental heating coil capacity {W}
+    -42.9980,                !- Maximum supply air temperature from heat pump supplemental heater {C}
+    89.0060,                 !- Maximum outdoor dry-bulb temperature for supplemental heater operation {C}
+    blow through,            !- Fan placement
+    CycFanCycComp;           !- Heat pump operating mode
+
+  Report Variable,Thing 1,old variable name,hourly;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

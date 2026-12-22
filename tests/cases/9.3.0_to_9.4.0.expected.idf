@@ -1,0 +1,765 @@
+! fuzz 9-4-0 1
+
+  Version,9.4;
+
+  HeatExchanger:FluidToFluid,
+    HeatExchanger:FluidToFlui 0,  !- Name
+    ".,                      !- Availability Schedule Name
+    Name 2,                  !- Loop Demand Side Inlet Node Name
+    Water Heater Off Cycle Ancillary FuelOil#1 Rate,  !- Loop Demand Side Outlet Node Name
+    0,                       !- Loop Demand Side Design Flow Rate {m3/s}
+    Name 5,                  !- Loop Supply Side Inlet Node Name
+    Thing 5,                 !- Loop Supply Side Outlet Node Name
+    -1,                      !- Loop Supply Side Design Flow Rate {m3/s}
+    Ideal,                   !- Heat Exchange Model Type
+    0.75,                    !- Heat Exchanger U-Factor Times Area Value {W/K}
+    ,                        !- Control Type
+    ,                        !- Heat Exchanger Setpoint Node Name
+    1.217,                   !- Minimum Temperature Difference to Activate Heat Exchanger {deltaC}
+    LoopToLoop,              !- Heat Transfer Metering End Use Type
+    Name 14,                 !- Component Override Loop Supply Side Inlet Node Name
+    Name 15,                 !- Component Override Loop Demand Side Inlet Node Name
+    WetBulbTemperature;      !- Component Override Cooling Control Temperature Mode
+
+  HeatExchanger:FluidToFluid,
+    Thing 4,                 !- Name
+    GroundHeatTransfer:Basement:YFACE,  !- Availability Schedule Name
+    OUTPUT:METER,            !- Loop Demand Side Inlet Node Name
+    Name 3,                  !- Loop Demand Side Outlet Node Name
+    1.079,                   !- Loop Demand Side Design Flow Rate {m3/s}
+    Name 5,                  !- Loop Supply Side Inlet Node Name
+    Name 6,                  !- Loop Supply Side Outlet Node Name
+    0.103,                   !- Loop Supply Side Design Flow Rate {m3/s}
+    ,                        !- Heat Exchange Model Type
+    -1,                      !- Heat Exchanger U-Factor Times Area Value {W/K}
+    DualDeadbandSetpointModulated,  !- Control Type
+    Thing 4,                 !- Heat Exchanger Setpoint Node Name
+    1.0,                     !- Minimum Temperature Difference to Activate Heat Exchanger {deltaC}
+    HEATREJECTION,           !- Heat Transfer Metering End Use Type
+    HVACTemplate:System:PackagedVAV,  !- Component Override Loop Supply Side Inlet Node Name
+    Thing 0;                 !- Component Override Loop Demand Side Inlet Node Name
+
+  FaultModel:Fouling:Coil,
+    Thing 4,                 !- Name
+    Thing 3,                 !- Coil Name
+    Thing 1,                 !- Availability Schedule Name
+    CoolingTower:SingleSpeed,!- Severity Schedule Name
+    foulingfactor,           !- Fouling Input Method
+    877.5723,                !- UAFouled {W/K}
+    1.574,                   !- Water Side Fouling Factor {m2-K/W}
+    0.75,                    !- Air Side Fouling Factor {m2-K/W}
+    ;                        !- Outside Coil Surface Area {m2}
+
+! comment FaultModel:Fouling:Coil
+
+  FaultModel:Fouling:Coil,
+    FaultModel:Fouling:Coil 1,  !- Name
+    Name 1,                  !- Coil Name
+    Name 2,                  !- Availability Schedule Name
+    Name 3,                  !- Severity Schedule Name
+    ,                        !- Fouling Input Method
+    autosize,                !- UAFouled {W/K}
+    1.0,                     !- Water Side Fouling Factor {m2-K/W}
+    0.0,                     !- Air Side Fouling Factor {m2-K/W}
+    0.516,                   !- Outside Coil Surface Area {m2}
+    1.0;                     !- Inside to Outside Coil Surface Area Ratio {dimensionless}
+
+! comment FaultModel:Fouling:Coil
+
+  FaultModel:Fouling:Coil,
+    FaultModel:Fouling:Coil 2,  !- Name
+    :FuelOilNo1,             !- Coil Name
+    ,                        !- Availability Schedule Name
+    ,                        !- Severity Schedule Name
+    ,                        !- Fouling Input Method
+    ;                        !- UAFouled {W/K}
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 0;
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 1;
+
+  AIRLOOPHVAC,
+    AirLoopHVAC 0,           !- Name
+    Thing 1,                 !- Controller List Name
+    MaterialProperty:HeatAndMoistureTransfer:Settings,  !- Availability Manager List Name
+    712.4495,                !- Design Supply Air Flow Rate {m3/s}
+    Thing 5,                 !- Branch List Name
+    Thing 2,                 !- Connector List Name
+    OUTPUT:METER:METERFILEONLY,  !- Supply Side Inlet Node Name
+    Name 7,                  !- Demand Side Outlet Node Name
+    Name 8,                  !- Demand Side Inlet Node Names
+    ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,  !- Supply Side Outlet Node Names
+    9;                       !- Design Return Air Flow Fraction of Supply Air Flow
+
+  AirLoopHVAC,
+    AirLoopHVAC 1,           !- Name
+    :NaturalGas,             !- Controller List Name
+    Thing 3,                 !- Availability Manager List Name
+    .5,                      !- Design Supply Air Flow Rate {m3/s}
+    Name 4,                  !- Branch List Name
+    Name 5,                  !- Connector List Name
+    ,                        !- Supply Side Inlet Node Name
+    Thing 0,                 !- Demand Side Outlet Node Name
+    ,                        !- Demand Side Inlet Node Names
+    ;                        !- Supply Side Outlet Node Names
+
+  AirLoopHVAC,
+    Thing 1,                 !- Name
+    NaturalGas:,             !- Controller List Name
+    Thing 2,                 !- Availability Manager List Name
+    0,                       !- Design Supply Air Flow Rate {m3/s}
+    Thing 0,                 !- Branch List Name
+    Thing 0,                 !- Connector List Name
+    ,                        !- Supply Side Inlet Node Name
+    Name 7,                  !- Demand Side Outlet Node Name
+    Thing 4,                 !- Demand Side Inlet Node Names
+    Generator FuelOil#1 Mass Flow Rate,  !- Supply Side Outlet Node Names
+    777.1621;                !- Design Return Air Flow Fraction of Supply Air Flow
+
+! comment GroundHeatTransfer:Basement:SimParameters
+
+  GroundHeatTransfer:Basement:SimParameters,
+    ,                        !- F: Multiplier for the ADI solution
+    0.042;                   !- IYRS: Maximum number of yearly iterations:
+
+  GroundHeatTransfer:Basement:SimParameters,
+    722.2305,                !- F: Multiplier for the ADI solution
+    11;                      !- IYRS: Maximum number of yearly iterations:
+
+  GroundHeatTransfer:Basement:SimParameters,
+    1.0;                     !- F: Multiplier for the ADI solution
+
+! comment Output:Meter:MeterFileOnly
+
+  OUTPUT:METER:METERFILEONLY,Output:Meter:MeterFileOnl 0;
+
+! comment ZoneVentilation:WindandStackOpenArea
+
+  ZoneVentilation:WindandStackOpenArea,
+    Thing 2,                 !- Name
+    Thing 1,                 !- Zone Name
+    1.0,                     !- Opening Area {m2}
+    ELECTRIC POWER LEVEL,    !- Opening Area Fraction Schedule Name
+    .5,                      !- Opening Effectiveness {dimensionless}
+    1.0,                     !- Effective Angle {deg}
+    2,                       !- Height Difference {m}
+    .5,                      !- Discharge Coefficient for Opening
+    1.0,                     !- Minimum Indoor Temperature {C}
+    HybridModel:Zone;        !- Minimum Indoor Temperature Schedule Name
+
+  ZoneVentilation:WindandStackOpenArea,
+    Thing 3,                 !- Name
+    Chiller Heater Cooling Electric Energy Unit*,  !- Zone Name
+    1.5E-3,                  !- Opening Area {m2}
+    OUTPUT:TABLE:ANNUAL,     !- Opening Area Fraction Schedule Name
+    ,                        !- Opening Effectiveness {dimensionless}
+    0.891,                   !- Effective Angle {deg}
+    436.6216,                !- Height Difference {m}
+    10,                      !- Discharge Coefficient for Opening
+    1.0,                     !- Minimum Indoor Temperature {C}
+    Electricity:;            !- Minimum Indoor Temperature Schedule Name
+
+  Output:DebuggingData,
+    No;                      !- Report Debugging Data
+
+  COMFORTVIEWFACTORANGLES,
+    ComfortViewFactorAngles 0,  !- Name
+    Thing 5,                 !- Zone Name
+    Name 2,                  !- Surface 1 Name
+    1.0,                     !- Angle Factor 1
+    Name 4,                  !- Surface 2 Name
+    10,                      !- Angle Factor 2
+    FaultModel:Fouling:Boiler,  !- Surface 3 Name
+    1.0,                     !- Angle Factor 3
+    ,                        !- Surface 4 Name
+    ,                        !- Angle Factor 4
+    ,                        !- Surface 5 Name
+    1.5E-3,                  !- Angle Factor 5
+    EvaporativeCooler:Indirect:WetCoil,  !- Surface 6 Name
+    909.6344,                !- Angle Factor 6
+    ENERGYMANAGEMENTSYSTEM:SENSOR,  !- Surface 7 Name
+    7,                       !- Angle Factor 7
+    ,                        !- Surface 8 Name
+    1,                       !- Angle Factor 8
+    Wall:Exterior,           !- Surface 9 Name
+    ,                        !- Angle Factor 9
+    Thing 3,                 !- Surface 10 Name
+    3,                       !- Angle Factor 10
+    0.016,                   !- Surface 11 Name
+    1.996,                   !- Angle Factor 11
+    ,                        !- Surface 12 Name
+    729.0475,                !- Angle Factor 12
+    Thing 0,                 !- Surface 13 Name
+    1.594,                   !- Angle Factor 13
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Surface 14 Name
+    ,                        !- Angle Factor 14
+    Name 30,                 !- Surface 15 Name
+    2,                       !- Angle Factor 15
+    Name 32,                 !- Surface 16 Name
+    1.5E-3,                  !- Angle Factor 16
+    ,                        !- Surface 17 Name
+    11,                      !- Angle Factor 17
+    Thing 1,                 !- Surface 18 Name
+    0.063,                   !- Angle Factor 18
+    PYTHONPLUGIN:INSTANCE,   !- Surface 19 Name
+    3,                       !- Angle Factor 19
+    Name 40,                 !- Surface 20 Name
+    814.6631;                !- Angle Factor 20
+
+! comment ComfortViewFactorAngles
+
+  ComfortViewFactorAngles,
+    Thing 4;                 !- Name
+
+! comment ZoneHVAC:LowTemperatureRadiant:ConstantFlow
+
+  ZoneHVAC:LowTemperatureRadiant:ConstantFlow,
+    Thing 5,                 !- Name
+    DELETE,                  !- Availability Schedule Name
+    Thing 3,                 !- Zone Name
+    Thing 3,                 !- Surface Name or Radiant Surface Group Name
+    ConvectionOnly,          !- Fluid to Radiant Surface Heat Transfer Model
+    1.0,                     !- Hydronic Tubing Inside Diameter {m}
+    0.016,                   !- Hydronic Tubing Outside Diameter {m}
+    -39.6885,                !- Hydronic Tubing Length {m}
+    0.35,                    !- Hydronic Tubing Conductivity {W/m-K}
+    OutdoorWetBulbTemperature,  !- Temperature Control Type
+    0.8,                     !- Running Mean Outdoor Dry-Bulb Temperature Weighting Factor
+    1.292,                   !- Rated Flow Rate {m3/s}
+    ,                        !- Pump Flow Rate Schedule Name
+    1.0,                     !- Rated Pump Head {Pa}
+    0.910,                   !- Rated Power Consumption {W}
+    ,                        !- Motor Efficiency
+    1.0e+05,                 !- Fraction of Motor Inefficiencies to Fluid Stream
+    Thing 0,                 !- Heating Water Inlet Node Name
+    Heating Coil Gas Energy, !- Heating Water Outlet Node Name
+    Name 15,                 !- Heating High Water Temperature Schedule Name
+    Thing 1,                 !- Heating Low Water Temperature Schedule Name
+    ,                        !- Heating High Control Temperature Schedule Name
+    :FuelOil#1,              !- Heating Low Control Temperature Schedule Name
+    ,                        !- Cooling Water Inlet Node Name
+    ,                        !- Cooling Water Outlet Node Name
+    Thing 3,                 !- Cooling High Water Temperature Schedule Name
+    Thing 3,                 !- Cooling Low Water Temperature Schedule Name
+    Environmental Impact Fuel Oil #2 Source Energy,  !- Cooling High Control Temperature Schedule Name
+    CONSTRUCTION:INTERNALSOURCE,  !- Cooling Low Control Temperature Schedule Name
+    ,                        !- Condensation Control Type
+    1.268,                   !- Condensation Control Dewpoint Offset {C}
+    CALCULATEFROMCIRCUITLENGTH,  !- Number of Circuits
+    3;                       !- Circuit Length {m}
+
+! comment ZoneHVAC:LowTemperatureRadiant:ConstantFlow
+
+  ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,
+    ZoneHVAC:LowTemperatureRa 1,  !- Name
+    Thing 4,                 !- Availability Schedule Name
+    ,                        !- Zone Name
+    Thing 1,                 !- Surface Name or Radiant Surface Group Name
+    ConvectionOnly,          !- Fluid to Radiant Surface Heat Transfer Model
+    11,                      !- Hydronic Tubing Inside Diameter {m}
+    0.016,                   !- Hydronic Tubing Outside Diameter {m}
+    1.255,                   !- Hydronic Tubing Length {m}
+    0.35,                    !- Hydronic Tubing Conductivity {W/m-K}
+    OperativeTemperature,    !- Temperature Control Type
+    0.8,                     !- Running Mean Outdoor Dry-Bulb Temperature Weighting Factor
+    5,                       !- Rated Flow Rate {m3/s}
+    ITE Fan Electric Energy at Design Inlet Conditions,  !- Pump Flow Rate Schedule Name
+    0.594,                   !- Rated Pump Head {Pa}
+    1.176,                   !- Rated Power Consumption {W}
+    1.716,                   !- Motor Efficiency
+    ,                        !- Fraction of Motor Inefficiencies to Fluid Stream
+    Thing 4,                 !- Heating Water Inlet Node Name
+    Name 14,                 !- Heating Water Outlet Node Name
+    Air System Gas Energy,   !- Heating High Water Temperature Schedule Name
+    Name 16,                 !- Heating Low Water Temperature Schedule Name
+    Name 17,                 !- Heating High Control Temperature Schedule Name
+    Name 18,                 !- Heating Low Control Temperature Schedule Name
+    Name 19,                 !- Cooling Water Inlet Node Name
+    ,                        !- Cooling Water Outlet Node Name
+    ,                        !- Cooling High Water Temperature Schedule Name
+    Thing 5,                 !- Cooling Low Water Temperature Schedule Name
+    Name 23,                 !- Cooling High Control Temperature Schedule Name
+    ZONEHVAC:LOWTEMPERATURERADIANT:VARIABLEFLOW,  !- Cooling Low Control Temperature Schedule Name
+    SimpleOff,               !- Condensation Control Type
+    1.0,                     !- Condensation Control Dewpoint Offset {C}
+    onepersurface,           !- Number of Circuits
+    1;                       !- Circuit Length {m}
+
+! comment ZoneHVAC:LowTemperatureRadiant:ConstantFlow
+
+  ZoneHVAC:LowTemperatureRadiant:ConstantFlow,
+    ZoneHVAC:LowTemperatureRa 2,  !- Name
+    Refrigeration Air Chiller System Total High Stage Compressor Electric Energy,  !- Availability Schedule Name
+    Thing 4,                 !- Zone Name
+    Thing 0,                 !- Surface Name or Radiant Surface Group Name
+    ConvectionOnly,          !- Fluid to Radiant Surface Heat Transfer Model
+    0.013,                   !- Hydronic Tubing Inside Diameter {m}
+    0.016,                   !- Hydronic Tubing Outside Diameter {m}
+    1,                       !- Hydronic Tubing Length {m}
+    0.35,                    !- Hydronic Tubing Conductivity {W/m-K}
+    OutdoorDryBulbTemperature,  !- Temperature Control Type
+    0.8,                     !- Running Mean Outdoor Dry-Bulb Temperature Weighting Factor
+    1.0,                     !- Rated Flow Rate {m3/s}
+    ,                        !- Pump Flow Rate Schedule Name
+    0.0,                     !- Rated Pump Head {Pa}
+    ,                        !- Rated Power Consumption {W}
+    0.9,                     !- Motor Efficiency
+    1.0,                     !- Fraction of Motor Inefficiencies to Fluid Stream
+    Thing 0,                 !- Heating Water Inlet Node Name
+    Output:Diagnostics,      !- Heating Water Outlet Node Name
+    ZoneList,                !- Heating High Water Temperature Schedule Name
+    Name 16,                 !- Heating Low Water Temperature Schedule Name
+    ,                        !- Heating High Control Temperature Schedule Name
+    ,                        !- Heating Low Control Temperature Schedule Name
+    Name 19,                 !- Cooling Water Inlet Node Name
+    Thing 5,                 !- Cooling Water Outlet Node Name
+    Thing 5,                 !- Cooling High Water Temperature Schedule Name
+    ,                        !- Cooling Low Water Temperature Schedule Name
+    ,                        !- Cooling High Control Temperature Schedule Name
+    Yes,                     !- Cooling Low Control Temperature Schedule Name
+    Off,                     !- Condensation Control Type
+    681.7866,                !- Condensation Control Dewpoint Offset {C}
+    CalculateFromCircuitLength,  !- Number of Circuits
+    5;                       !- Circuit Length {m}
+
+  Output:Table:Monthly,
+    Thing 0,                 !- Name
+    2,                       !- Digits After Decimal
+    METER:CUSTOMDECREMENT,   !- Variable or Meter 1 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 1
+    ELECTRIC POWER CHARGE RATE,  !- Variable or Meter 2 Name
+    SumOrAverage,            !- Aggregation Type for Variable or Meter 2
+    Name 6,                  !- Variable or Meter 3 Name
+    SumOrAverage,            !- Aggregation Type for Variable or Meter 3
+    Thing 1,                 !- Variable or Meter 4 Name
+    Maximum;                 !- Aggregation Type for Variable or Meter 4
+
+! comment Output:Table:Monthly
+
+  Output:Table:Monthly,
+    Thing 0,                 !- Name
+    1.0,                     !- Digits After Decimal
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Variable or Meter 1 Name
+    hourszero,               !- Aggregation Type for Variable or Meter 1
+    Name 4,                  !- Variable or Meter 2 Name
+    HoursPositive,           !- Aggregation Type for Variable or Meter 2
+    Thing 3,                 !- Variable or Meter 3 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 3
+    Thing 4,                 !- Variable or Meter 4 Name
+    minimumduringhoursshown, !- Aggregation Type for Variable or Meter 4
+    Refrigeration Secondary Loop Pump Electricity Energy,  !- Variable or Meter 5 Name
+    HoursNonPositive,        !- Aggregation Type for Variable or Meter 5
+    Thing 4,                 !- Variable or Meter 6 Name
+    SumOrAverageDuringHoursShown,  !- Aggregation Type for Variable or Meter 6
+    Name 14,                 !- Variable or Meter 7 Name
+    Name 15,                 !- Aggregation Type for Variable or Meter 7
+    GAS POWER LEVEL,         !- Variable or Meter 8 Name
+    HOURSPOSITIVE,           !- Aggregation Type for Variable or Meter 8
+    Zone Gas Equipment NaturalGas Energy,  !- Variable or Meter 9 Name
+    ,                        !- Aggregation Type for Variable or Meter 9
+    Thing 3,                 !- Variable or Meter 10 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 10
+    Thing 2,                 !- Variable or Meter 11 Name
+    SumOrAverage;            !- Aggregation Type for Variable or Meter 11
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 2,  !- Name
+    7;                       !- Digits After Decimal
+
+  DEMANDMANAGERASSIGNMENTLIST,
+    Thing 2,                 !- Name
+    Name 1,                  !- Meter Name
+    ,                        !- Demand Limit Schedule Name
+    ,                        !- Demand Limit Safety Fraction
+    Thing 4,                 !- Billing Period Schedule Name
+    Name 5,                  !- Peak Period Schedule Name
+    3,                       !- Demand Window Length {minutes}
+    All,                     !- Demand Manager Priority
+    DemandManager:Ventilation,  !- DemandManager 1 Object Type
+    :Gas,                    !- DemandManager 1 Name
+    ,                        !- DemandManager 2 Object Type
+    ,                        !- DemandManager 2 Name
+    ,                        !- DemandManager 3 Object Type
+    Zone Ventilator Electric Energy,  !- DemandManager 3 Name
+    demandmanager:electricequipment,  !- DemandManager 4 Object Type
+    ,                        !- DemandManager 4 Name
+    DemandManager:Ventilation,  !- DemandManager 5 Object Type
+    Thing 2,                 !- DemandManager 5 Name
+    ,                        !- DemandManager 6 Object Type
+    Thing 2,                 !- DemandManager 6 Name
+    demandmanager:lights,    !- DemandManager 7 Object Type
+    Thing 1,                 !- DemandManager 7 Name
+    DemandManager:Ventilation,  !- DemandManager 8 Object Type
+    Coil:Heating:Fuel,       !- DemandManager 8 Name
+    ,                        !- DemandManager 9 Object Type
+    Fan Coil Fan Electric Energy,  !- DemandManager 9 Name
+    DemandManager:ElectricEquipment,  !- DemandManager 10 Object Type
+    Charge Electricity Rate; !- DemandManager 10 Name
+
+  FaultModel:HumiditySensorOffset:OutdoorAir,
+    Thing 3,                 !- Name
+    ENERGYMANAGEMENTSYSTEM:SENSOR,  !- Availability Schedule Name
+    Thing 0,                 !- Severity Schedule Name
+    Name 3,                  !- Controller Object Type
+    Name 4,                  !- Controller Object Name
+    866.1336;                !- Humidity Sensor Offset {kgWater/kgDryAir}
+
+! comment RoomAir:Node:AirflowNetwork:AdjacentSurfaceList
+
+  RoomAir:Node:AirflowNetwork:AdjacentSurfaceList,
+    Thing 5,                 !- Name
+    .rvinew,                 !- Surface 1 Name
+    Zone Outdoor Air Unit Fan Electric Power,  !- Surface 2 Name
+    ,                        !- Surface 3 Name
+    Thing 3,                 !- Surface 4 Name
+    Coil:Cooling:DX:TwoStageWithHumidityControlMode,  !- Surface 5 Name
+    Name 6,                  !- Surface 6 Name
+    Thing 5,                 !- Surface 7 Name
+    ,                        !- Surface 8 Name
+    0.35,                    !- Surface 9 Name
+    Thing 3,                 !- Surface 10 Name
+    ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,  !- Surface 11 Name
+    Thing 2,                 !- Surface 12 Name
+    Thing 3;                 !- Surface 13 Name
+
+  RoomAir:Node:AirflowNetwork:AdjacentSurfaceList,
+    RoomAir:Node:AirflowNetwo 1,  !- Name
+    ,                        !- Surface 1 Name
+    Thing 2,                 !- Surface 2 Name
+    Thing 0,                 !- Surface 3 Name
+    OUTPUT:METER,            !- Surface 4 Name
+    Thing 4,                 !- Surface 5 Name
+    Thing 0,                 !- Surface 6 Name
+    Name 7,                  !- Surface 7 Name
+    Thing 3,                 !- Surface 8 Name
+    Thing 2,                 !- Surface 9 Name
+    Name 10,                 !- Surface 10 Name
+    ,                        !- Surface 11 Name
+    ,                        !- Surface 12 Name
+    0.016,                   !- Surface 13 Name
+    Name 14,                 !- Surface 14 Name
+    " is not in the "new" IDD.,  !- Surface 15 Name
+    ,                        !- Surface 16 Name
+    :FuelOilNo2,             !- Surface 17 Name
+    Thing 4,                 !- Surface 18 Name
+    Thing 5,                 !- Surface 19 Name
+    Chiller Gas Rate,        !- Surface 20 Name
+    Water Heater Gas Consumption;  !- Surface 21 Name
+
+  Output:Variable,Output:Variable 0,Name 1,Detailed;
+
+  Output:Variable,Thing 4,Thing 2;
+
+  FAULTMODEL:TEMPERATURESENSOROFFSET:CHILLERSUPPLYWATER,
+    Thing 1,                 !- Name
+    Name 1,                  !- Availability Schedule Name
+    Name 2,                  !- Severity Schedule Name
+    ,                        !- Chiller Object Type
+    Refrigeration Walk In Ancillary Electric Power,  !- Chiller Object Name
+    1.0;                     !- Reference Sensor Offset {deltaC}
+
+  FaultModel:TemperatureSensorOffset:ChillerSupplyWater,
+    FaultModel:TemperatureSen 1,  !- Name
+    Thing 1,                 !- Availability Schedule Name
+    Name 2,                  !- Severity Schedule Name
+    chiller:constantcop,     !- Chiller Object Type
+    Name 4,                  !- Chiller Object Name
+    ;                        !- Reference Sensor Offset {deltaC}
+
+! comment SetpointManager:OutdoorAirReset
+
+  SetpointManager:OutdoorAirReset,
+    SetpointManager:OutdoorAi 0,  !- Name
+    MaximumTemperature,      !- Control Variable
+    0.728,                   !- Setpoint at Outdoor Low Temperature {C}
+    4,                       !- Outdoor Low Temperature {C}
+    ,                        !- Setpoint at Outdoor High Temperature {C}
+    0,                       !- Outdoor High Temperature {C}
+    0.35,                    !- Setpoint Node or NodeList Name
+    Name 7,                  !- Schedule Name
+    0.420,                   !- Setpoint at Outdoor Low Temperature 2 {C}
+    89.5876,                 !- Outdoor Low Temperature 2 {C}
+    0,                       !- Setpoint at Outdoor High Temperature 2 {C}
+    1.663;                   !- Outdoor High Temperature 2 {C}
+
+  MaterialProperty:MoisturePenetrationDepth:Settings,
+    MaterialProperty:Moisture 0,  !- Name
+    1.0,                     !- Water Vapor Diffusion Resistance Factor {dimensionless}
+    1.5E-3,                  !- Moisture Equation Coefficient a {dimensionless}
+    .5,                      !- Moisture Equation Coefficient b {dimensionless}
+    1.556,                   !- Moisture Equation Coefficient c {dimensionless}
+    2,                       !- Moisture Equation Coefficient d {dimensionless}
+    12.,                     !- Surface Layer Penetration Depth {m}
+    autosize,                !- Deep Layer Penetration Depth {m}
+    867.9949,                !- Coating Layer Thickness {m}
+    1.0;                     !- Coating Layer Water Vapor Diffusion Resistance Factor {dimensionless}
+
+  MATERIALPROPERTY:MOISTUREPENETRATIONDEPTH:SETTINGS,
+    Thing 1,                 !- Name
+    639.8726,                !- Water Vapor Diffusion Resistance Factor {dimensionless}
+    1.0,                     !- Moisture Equation Coefficient a {dimensionless}
+    1,                       !- Moisture Equation Coefficient b {dimensionless}
+    3,                       !- Moisture Equation Coefficient c {dimensionless}
+    1.0,                     !- Moisture Equation Coefficient d {dimensionless}
+    2,                       !- Surface Layer Penetration Depth {m}
+    ,                        !- Deep Layer Penetration Depth {m}
+    1.0,                     !- Coating Layer Thickness {m}
+    1.0;                     !- Coating Layer Water Vapor Diffusion Resistance Factor {dimensionless}
+
+  MaterialProperty:MoisturePenetrationDepth:Settings,
+    Thing 4,                 !- Name
+    423.5837,                !- Water Vapor Diffusion Resistance Factor {dimensionless}
+    1.0,                     !- Moisture Equation Coefficient a {dimensionless}
+    1.0,                     !- Moisture Equation Coefficient b {dimensionless}
+    0.181,                   !- Moisture Equation Coefficient c {dimensionless}
+    1.0,                     !- Moisture Equation Coefficient d {dimensionless}
+    1.5E-3,                  !- Surface Layer Penetration Depth {m}
+    10,                      !- Deep Layer Penetration Depth {m}
+    0.386,                   !- Coating Layer Thickness {m}
+    1.0;                     !- Coating Layer Water Vapor Diffusion Resistance Factor {dimensionless}
+
+  Output:Diagnostics,
+    ReportDetailedWarmupConvergence,  !- Key 1
+    DISPLAYZONEAIRHEATBALANCEOFFBALANCE;  !- Key 2
+
+! comment Output:Meter:Cumulative
+
+  OUTPUT:METER:CUMULATIVE,Output:Meter:Cumulative 0;
+
+  FluidProperties:Name,
+    Thing 2,                 !- Fluid Name
+    Refrigerant;             !- Fluid Type
+
+  PipingSystem:Underground:PipeCircuit,
+    Thing 5,                 !- Name
+    0,                       !- Pipe Thermal Conductivity {W/m-K}
+    4,                       !- Pipe Density {kg/m3}
+    .5,                      !- Pipe Specific Heat {J/kg-K}
+    4,                       !- Pipe Inner Diameter {m}
+    ,                        !- Pipe Outer Diameter {m}
+    ,                        !- Design Flow Rate {m3/s}
+    Thing 1,                 !- Circuit Inlet Node
+    ,                        !- Circuit Outlet Node
+    0.797,                   !- Convergence Criterion for the Inner Radial Iteration Loop {deltaC}
+    500,                     !- Maximum Iterations in the Inner Radial Iteration Loop
+    8,                       !- Number of Soil Nodes in the Inner Radial Near Pipe Mesh Region
+    ,                        !- Radial Thickness of Inner Radial Near Pipe Mesh Region
+    2,                       !- Number of Pipe Segments Entered for this Pipe Circuit
+    Environmental Impact Fuel Oil #1 PM2.5 Emissions Mass,  !- Pipe Segment 1
+    Name 15,                 !- Pipe Segment 2
+    Name 16,                 !- Pipe Segment 3
+    ,                        !- Pipe Segment 4
+    Thing 0,                 !- Pipe Segment 5
+    Thing 1;                 !- Pipe Segment 6
+
+! comment PipingSystem:Underground:PipeCircuit
+
+  PipingSystem:Underground:PipeCircuit,
+    Thing 2,                 !- Name
+    8,                       !- Pipe Thermal Conductivity {W/m-K}
+    0.186,                   !- Pipe Density {kg/m3}
+    ,                        !- Pipe Specific Heat {J/kg-K}
+    1.5E-3,                  !- Pipe Inner Diameter {m}
+    9,                       !- Pipe Outer Diameter {m}
+    2,                       !- Design Flow Rate {m3/s}
+    Thing 4,                 !- Circuit Inlet Node
+    Thing 2,                 !- Circuit Outlet Node
+    0.001,                   !- Convergence Criterion for the Inner Radial Iteration Loop {deltaC}
+    ,                        !- Maximum Iterations in the Inner Radial Iteration Loop
+    1.0,                     !- Number of Soil Nodes in the Inner Radial Near Pipe Mesh Region
+    670.7058,                !- Radial Thickness of Inner Radial Near Pipe Mesh Region
+    1.0,                     !- Number of Pipe Segments Entered for this Pipe Circuit
+    .rvinew,                 !- Pipe Segment 1
+    PYTHONPLUGIN:INSTANCE;   !- Pipe Segment 2
+
+! comment PipingSystem:Underground:PipeCircuit
+
+  PIPINGSYSTEM:UNDERGROUND:PIPECIRCUIT,
+    Thing 0,                 !- Name
+    ,                        !- Pipe Thermal Conductivity {W/m-K}
+    .5,                      !- Pipe Density {kg/m3}
+    901.1423,                !- Pipe Specific Heat {J/kg-K}
+    0.813,                   !- Pipe Inner Diameter {m}
+    -1,                      !- Pipe Outer Diameter {m}
+    1.0,                     !- Design Flow Rate {m3/s}
+    ,                        !- Circuit Inlet Node
+    OutdoorAir:NodeList,     !- Circuit Outlet Node
+    1.0,                     !- Convergence Criterion for the Inner Radial Iteration Loop {deltaC}
+    ,                        !- Maximum Iterations in the Inner Radial Iteration Loop
+    3,                       !- Number of Soil Nodes in the Inner Radial Near Pipe Mesh Region
+    autosize,                !- Radial Thickness of Inner Radial Near Pipe Mesh Region
+    ,                        !- Number of Pipe Segments Entered for this Pipe Circuit
+    Thing 0,                 !- Pipe Segment 1
+    Thing 4,                 !- Pipe Segment 2
+    ,                        !- Pipe Segment 3
+    Name 17;                 !- Pipe Segment 4
+
+  GroundHeatExchanger:System,
+    GroundHeatExchanger:Syste 0,  !- Name
+    Thing 4,                 !- Inlet Node Name
+    ,                        !- Outlet Node Name
+    1.117,                   !- Design Flow Rate {m3/s}
+    ,                        !- Undisturbed Ground Temperature Model Type
+    Refrigeration Air Chiller System Total Compressor Electric Energy,  !- Undisturbed Ground Temperature Model Name
+    -1,                      !- Ground Thermal Conductivity {W/m-K}
+    0,                       !- Ground Thermal Heat Capacity {J/m3-K}
+    Name 8,                  !- GHE:Vertical:ResponseFactors Object Name
+    Matrix:TwoDimension,     !- GHE:Vertical:Array Object Name
+    CoilSystem:Cooling:DX:HeatExchangerAssisted,  !- GHE:Vertical:Single Object Name 1
+    ZONEHVAC:HYBRIDUNITARYHVAC,  !- GHE:Vertical:Single Object Name 2
+    ,                        !- GHE:Vertical:Single Object Name 3
+    Air System Fan Electric Energy,  !- GHE:Vertical:Single Object Name 4
+    Refrigeration Air Chiller System Total Low and High Stage Compressor Electric Energy,  !- GHE:Vertical:Single Object Name 5
+    Name 15,                 !- GHE:Vertical:Single Object Name 6
+    ,                        !- GHE:Vertical:Single Object Name 7
+    :Electric,               !- GHE:Vertical:Single Object Name 8
+    ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,  !- GHE:Vertical:Single Object Name 9
+    Name 19,                 !- GHE:Vertical:Single Object Name 10
+    Thing 5,                 !- GHE:Vertical:Single Object Name 11
+    Name 21,                 !- GHE:Vertical:Single Object Name 12
+    Thing 2,                 !- GHE:Vertical:Single Object Name 13
+    Thing 1,                 !- GHE:Vertical:Single Object Name 14
+    Thing 4,                 !- GHE:Vertical:Single Object Name 15
+    ,                        !- GHE:Vertical:Single Object Name 16
+    Refrigeration System Total Compressor Electric Power,  !- GHE:Vertical:Single Object Name 17
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY;  !- GHE:Vertical:Single Object Name 18
+
+! comment EnergyManagementSystem:Sensor
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- Name
+    Name 1,                  !- Output:Variable or Output:Meter Index Key Name
+    Thing 3;                 !- Output:Variable or Output:Meter Name
+
+! comment WindowMaterial:GlazingGroup:Thermochromic
+
+  WindowMaterial:GlazingGroup:Thermochromic,
+    Thing 3,                 !- Name
+    1.0,                     !- Optical Data Temperature 1 {C}
+    Thing 3,                 !- Window Material Glazing Name 1
+    398.8060,                !- Optical Data Temperature 2 {C}
+    ,                        !- Window Material Glazing Name 2
+    1.547,                   !- Optical Data Temperature 3 {C}
+    Name 6,                  !- Window Material Glazing Name 3
+    1;                       !- Optical Data Temperature 4 {C}
+
+  ZoneHVAC:HybridUnitaryHVAC,
+    ZoneHVAC:HybridUnitaryHVA 0,  !- Name
+    OUTPUT:TABLE:MONTHLY,    !- Availability Schedule Name
+    Thing 1,                 !- Availability Manager List Name
+    ,                        !- Minimum Supply Air Temperature Schedule Name
+    Thing 5,                 !- Maximum Supply Air Temperature Schedule Name
+    Name 5,                  !- Minimum Supply Air Humidity Ratio Schedule Name
+    Zone Radiant HVAC Gas Energy,  !- Maximum Supply Air Humidity Ratio Schedule Name
+    ,                        !- Method to Choose Controlled Inputs and Part Runtime Fraction
+    Name 8,                  !- Return Air Node Name
+    Thing 1,                 !- Outdoor Air Node Name
+    Thing 1,                 !- Supply Air Node Name
+    Thing 1,                 !- Relief Node Name
+    ,                        !- System Maximum Supply Air Flow Rate {m3/s}
+    ;                        !- External Static Pressure at System Maximum Supply Air Flow Rate {Pa}
+
+  Output:Variable,*,Facility Total Purchased Electricity Rate,RunPeriod;
+
+  Output:Variable,abc,Environmental Impact FuelOilNo1 CO2 Emissions Mass,hourly;
+
+  Output:Variable,*,Water Heater Off Cycle Ancillary NaturalGas Energy,RunPeriod;
+
+  Output:Variable,Thing 1,Refrigeration System Condenser Fan Electricity Rate,RunPeriod;
+
+  Output:Variable,Thing 1,Environmental Impact FuelOilNo2 CO Emissions Mass,hourly;
+
+  Output:Variable,Thing 1,Transformer Input Electricity Rate,timestep;
+
+  Output:Variable,*,VRF Heat Pump Basin Heater Electricity Rate,hourly;
+
+  Output:Variable,Thing 1,Cooling Coil Electricity Energy,timestep;
+
+  Output:Variable,*,Dehumidifier Exhaust Fan Electricity Rate,hourly;
+
+  Output:Variable,Thing 1,Refrigeration Case Evaporator Fan Electricity Energy,timestep;
+
+  Output:Variable,*,Cooling:NaturalGas,timestep;
+
+  Output:Variable,abc,Zone ITE UPS Electricity Energy,hourly;
+
+  Output:Variable,abc,Refrigeration Transcritical System Total Compressor Electricity Energy,hourly;
+
+  Output:Variable,abc,Chiller Heater Heating Electricity Energy,hourly;
+
+  Output:Variable,*,Environmental Impact FuelOilNo1 Nuclear Low Level Waste Volume,hourly;
+
+  Output:Variable,Thing 1,Zone Electric Equipment Electricity Rate,hourly;
+
+  Output:Variable,abc,Zone Baseboard Electricity Energy,hourly;
+
+  Output:Variable,abc,Environmental Impact FuelOilNo2 NH3 Emissions Mass,hourly;
+
+  Output:Variable,abc,ExteriorEquipment:NaturalGas,hourly;
+
+  Output:Variable,abc,Air System Electricity Energy,hourly;
+
+  Output:Variable,abc,FuelOilNo2Emissions:Pb,RunPeriod;
+
+  Output:Variable,*,Humidifier Auxiliary Electricity Rate,timestep;
+
+  Output:Variable,Thing 1,Water Heater On Cycle Parasitic FuelOilNo2 Energy,RunPeriod;
+
+  Output:Variable,Thing 1,Water Heater Off Cycle Parasitic Electricity Energy,hourly;
+
+  Output:Variable,*,ITE CPU Electricity Energy at Design Inlet Conditions,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,NaturalGas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electricity:Building,monthly;
+
+  OUTPUT:METER,Heating:NaturalGas,monthly;
+
+  OUTPUT:METER,FuelOilNo1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,NaturalGas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:NaturalGas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOilNo1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,NaturalGas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:NaturalGas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOilNo1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

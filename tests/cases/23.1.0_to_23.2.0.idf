@@ -1,0 +1,1164 @@
+! fuzz 23-2-0 1
+  Version,23.1;
+! comment PythonPlugin:OutputVariable
+  PythonPlugin:OutputVariable,
+    Thing 1,  !- c
+    Thing 3;
+
+! comment Refrigeration:Condenser:EvaporativeCooled
+  REFRIGERATION:CONDENSER:EVAPORATIVECOOLED,
+    Refrigeration:Condenser:E 0,
+    ,  !- c
+    ,
+    FixedLinear,
+    1.0,
+    0.031,  !- c
+    1.0,
+    343.2464,
+    -29.2242,
+    ,
+    ,
+    0.941,
+    Thing 5,
+    1.0,
+    6;  !- c
+
+! comment Refrigeration:Condenser:EvaporativeCooled
+  Refrigeration:Condenser:EvaporativeCooled,
+    Refrigeration:Condenser:E 1,
+    ,
+    ,
+    ,
+    ,
+    ,
+    2,
+    0.75,
+    ,  !- c
+    1.0,
+    0.608,
+    0.718,  !- c
+    ,  !- c
+    ,  !- c
+    ,
+    3,
+    ,
+    Thing 5,
+    Name 18,  !- c
+    District Cooling Rate,  !- c
+    3,
+    0.0,  !- c
+    0.0;  !- c
+
+  ElectricLoadCenter:Distribution,
+    Thing 5;  !- c
+
+  ELECTRICLOADCENTER:DISTRIBUTION,
+    Thing 1,  !- c
+    Thing 5,
+    ,
+    1,
+    AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat,  !- c
+    Thing 4,
+    directcurrentwithinverteracstorage,
+    Thing 5,  !- c
+    Thing 5,
+    Name 9,
+    TrackFacilityElectricDemandStoreExcessOnSite,
+    Thing 0,
+    Thing 5,
+    1.0,
+    1.0,
+    1.0,
+    District Cooling Outlet Temperature,
+    ,
+    Thing 4,
+    ,
+    DistrictHeating:Facility;
+
+  Coil:Heating:WaterToAirHeatPump:ParameterEstimation,
+    Coil:Heating:WaterToAirHe 0,  !- c
+    ,
+    R22,  !- c
+    autosize,
+    0.208,  !- c
+    1.0,
+    316.0672,
+    ,
+    Name 8,  !- c
+    Thing 4,
+    ,
+    8,
+    1.5E-3,  !- c
+    ,  !- c
+    0.085;
+
+  Coil:Heating:WaterToAirHeatPump:ParameterEstimation,
+    Thing 0,
+    Reciprocating,
+    .rvinew,
+    ,  !- c
+    818.5597,
+    3,  !- c
+    ,
+    Thing 0,  !- c
+    ZoneHVAC:WaterToAirHeatPump,
+    ,
+    Thing 1,
+    1.0,
+    0.0,  !- c
+    1.0,
+    ,
+    5,
+    1.0,
+    490.8948,
+    ,
+    6,
+    1.455,  !- c
+    ,
+    1.986,
+    12.;  !- c
+
+! comment ZoneHVAC:WaterToAirHeatPump
+  ZONEHVAC:WATERTOAIRHEATPUMP,
+    ZoneHVAC:WaterToAirHeatPu 0,
+    Thing 5,
+    ,
+    Name 3,
+    outdoorair:mixer,
+    ThermostatSetpoint:ThermalComfort:Fanger:SingleHeating,
+    1.0,
+    autosize,
+    1.5E-3,
+    494.5106,
+    0.710,
+    465.2090,
+    Fan:SystemModel,  !- c
+    ,
+    Name 14,
+    Thing 5,
+    Coil:Cooling:WaterToAirHeatPump:EquationFit,
+    Reallocate,
+    ,  !- c
+    1.0,
+    166.9578,
+    60,
+    Coil:Heating:Steam,
+    Name 23,
+    1.0,
+    .5,
+    Thing 1,  !- c
+    ;
+
+! comment ZoneHVAC:WaterToAirHeatPump
+  ZoneHVAC:WaterToAirHeatPump,
+    Thing 1,  !- c
+    Thing 2,  !- c
+    District Heating Mass Flow Rate,
+    MaterialProperty:HeatAndMoistureTransfer:SorptionIsotherm,
+    OutdoorAir:Mixer,
+    ThermalStorage:ChilledWater:Mixed,
+    0,
+    9,
+    1.0,
+    100000,  !- c
+    4,
+    430.1699,  !- c
+    fan:systemmodel,
+    Thing 3,
+    ,
+    District Heating Inlet Temperature,
+    Coil:Cooling:WaterToAirHeatPump:EquationFit,
+    ,
+    2.5,
+    1.237,
+    0.01,  !- c
+    0,
+    ,
+    Thing 0,
+    ,
+    11,
+    ,
+    BlowThrough,
+    Thing 2,
+    Name 29,
+    Cycling,
+    Thing 0;
+
+! comment EnergyManagementSystem:MeteredOutputVariable
+  ENERGYMANAGEMENTSYSTEM:METEREDOUTPUTVARIABLE,
+    Thing 2,
+    OUTPUT:TABLE:MONTHLY;
+
+  EnergyManagementSystem:MeteredOutputVariable,
+    Thing 4;
+
+  AirLoopHVAC:SupplyPath,
+    AirLoopHVAC:SupplyPath 0;  !- c
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Thing 5,
+    Thing 0,
+    Name 2;
+
+  Output:Meter:MeterFileOnly,
+    Output:Meter:MeterFileOnl 0;
+
+  Output:Meter:MeterFileOnly,
+    Thing 3;
+
+  Output:Meter:MeterFileOnly,
+    Thing 3;
+
+  Shading:Site:Detailed,
+    Shading:Site:Detailed 0,  !- c
+    District Heating Rate,
+    9,
+    968.7742,
+    autosize,
+    2,
+    0.490,
+    1.0;
+
+! comment ElectricLoadCenter:Inverter:LookUpTable
+  ElectricLoadCenter:Inverter:LookUpTable,
+    ElectricLoadCenter:Invert 0;
+
+! comment Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed
+  Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed,
+    Coil:WaterHeating:AirToWa 0,
+    1.537,
+    0.503,
+    10,  !- c
+    118.7976,
+    ,
+    572.4690,  !- c
+    ,
+    8,
+    NO,  !- c
+    No,
+    No,
+    1.163,
+    Name 13,
+    OUTPUT:METER:METERFILEONLY,
+    Thing 2,
+    COIL:COOLING:DX:MULTISPEED,
+    0,
+    248.0450,
+    drybulbtemperature,
+    Name 20,
+    10,
+    ,
+    3,  !- c
+    ,
+    1.0,
+    autosize,
+    Name 27,
+    Name 28,
+    District Cooling Mass Flow Rate,
+    Thing 1,  !- c
+    Thing 4,
+    Thing 3;
+
+  EXTERNALINTERFACE,
+    PtolemyServer;
+
+  Meter:Custom,
+    Meter:Custom 0;
+
+! comment Meter:Custom
+  Meter:Custom,
+    Thing 1;
+
+! comment Meter:Custom
+  Meter:Custom,
+    Meter:Custom 2,
+    Name 1,
+    District Heating Mass Flow Rate,
+    District Heating Hot Water Energy,
+    WindowMaterial:Shade:EquivalentLayer,  !- c
+    District Cooling Rate,
+    Thing 0,
+    Name 7,
+    ,
+    ZoneGroup,
+    Name 10;
+
+! comment PlantEquipmentOperation:ComponentSetpoint
+  PlantEquipmentOperation:ComponentSetpoint,
+    Thing 1,  !- c
+    ZONEHVAC:WATERTOAIRHEATPUMP,  !- c
+    District Heating Rate,  !- c
+    ,
+    ,
+    1.0,
+    Cooling;
+
+  PlantEquipmentOperation:ComponentSetpoint,
+    PlantEquipmentOperation:C 1,
+    Reallocate,
+    Thing 0,
+    District Cooling Inlet Temperature,
+    Name 4,
+    3,
+    Dual,
+    Name 7,
+    DISTRICTHEATING,
+    ,  !- c
+    Thing 2,
+    ,
+    Name 12,
+    Thing 4,
+    File is already at latest version.  No new diff file made.;
+
+  Meter:CustomDecrement,
+    Thing 1;
+
+! comment Meter:CustomDecrement
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 1,
+    Name 1,  !- c
+    ,
+    District Cooling Mass Flow Rate,  !- c
+    AirflowNetwork:MultiZone:SpecifiedFlowRate,  !- c
+    District Cooling Chilled Water Energy,  !- c
+    Thing 3,
+    Thing 2,
+    ,
+    Thing 4,
+    District Cooling Chilled Water Rate,
+    Heating:DistrictHeating,
+    Name 12,  !- c
+    District Cooling Inlet Temperature,
+    ,  !- c
+    Name 15,  !- c
+    Thing 1,
+    Thing 2,
+    Thing 0,
+    Thing 5,
+    Thing 4,  !- c
+    Thing 5,  !- c
+    District Cooling Chilled Water Rate,
+    ;
+
+  ROOMAIR:TEMPERATUREPATTERN:NONDIMENSIONALHEIGHT,
+    RoomAir:TemperaturePatter 0,
+    1.700,
+    autosize,  !- c
+    1.0,
+    1.0,  !- c
+    374.1172,
+    20.3596,
+    1.002,
+    -1,
+    ,
+    6,
+    267.6531,
+    193.5420,  !- c
+    1.0,  !- c
+    3,  !- c
+    -34.8578,
+    1.0,  !- c
+    1,
+    100000,  !- c
+    868.7281,
+    autosize,
+    0.75,
+    1.702,
+    1.364,
+    227.3169,
+    0.883,
+    1.0,  !- c
+    5,
+    7,
+    .5,
+    .5,
+    0,
+    0,
+    1.0,
+    5,
+    3,
+    -19.2391,
+    2,
+    1.0,
+    1.043,
+    801.3972,  !- c
+    905.7900,
+    1.0;
+
+  AirLoopHVAC:UnitaryHeatPump:WaterToAir,
+    AirLoopHVAC:UnitaryHeatPu 0,
+    AirflowNetwork:IntraZone:Linkage,
+    ,  !- c
+    ,  !- c
+    .5,
+    Thing 5,
+    FAN:ONOFF,  !- c
+    Name 7,  !- c
+    Name 8,  !- c
+    Name 9,  !- c
+    0.525,
+    Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit,  !- c
+    Thing 1,
+    1.0,
+    1.0,
+    1.0,
+    0,  !- c
+    ,  !- c
+    COIL:HEATING:FUEL,  !- c
+    Thing 3,
+    339.6607,  !- c
+    2,
+    Thing 1,
+    DrawThrough,
+    Name 24,
+    CoolReheat;
+
+  AirLoopHVAC:UnitaryHeatPump:WaterToAir,
+    Thing 0,
+    Thing 0,
+    EnergyManagementSystem:ConstructionIndexVariable,
+    Regular,
+    -15.2452,  !- c
+    Thing 0,
+    fan:onoff,
+    Thing 5;
+
+  EvaporativeCooler:Direct:CelDekPad,
+    EvaporativeCooler:Direct: 0,
+    Thing 3,  !- c
+    1.0,
+    ,
+    ,
+    Thing 1;
+
+  EvaporativeCooler:Direct:CelDekPad,
+    EvaporativeCooler:Direct: 1,
+    ,  !- c
+    1,
+    1.734,
+    322.0877,  !- c
+    Name 5,  !- c
+    Thing 1;  !- c
+
+! comment EvaporativeCooler:Direct:CelDekPad
+  EvaporativeCooler:Direct:CelDekPad,
+    Thing 3,  !- c
+    Thing 1,
+    1.0,  !- c
+    1.0,  !- c
+    ,
+    ,  !- c
+    ;  !- c
+
+! comment Output:Meter
+  OUTPUT:METER,
+    Thing 1;
+
+! comment PlantEquipmentList
+  PlantEquipmentList,
+    PlantEquipmentList 0,  !- c
+    Regular,
+    Parametric:SetValueForRun,
+    Thing 3,  !- c
+    Name 4,  !- c
+    Name 5,
+    Thing 3,
+    Output:Variable;
+
+! comment PlantEquipmentList
+  PlantEquipmentList,
+    PlantEquipmentList 1,
+    COIL:COOLING:WATERTOAIRHEATPUMP:VARIABLESPEEDEQUATIONFIT,
+    Name 2,
+    District Cooling Mass Flow Rate,  !- c
+    Name 4,
+    Name 5,
+    Name 6,
+    Thing 3;  !- c
+
+! comment PlantEquipmentList
+  PlantEquipmentList,
+    PlantEquipmentList 2,
+    ZoneHVAC:EnergyRecoveryVentilator:Controller,
+    Thing 3,
+    .mvinew,  !- c
+    Name 4,
+    OUTPUT:METER:CUMULATIVE,
+    Thing 0,
+    Thing 4;
+
+  COIL:HEATING:DX:SINGLESPEED,
+    Coil:Heating:DX:SingleSpe 0,
+    " is not in the "new" IDD.,
+    -1,
+    0.686,
+    0,
+    0.0,  !- c
+    0.510,
+    District Heating Inlet Temperature,
+    Thing 5;
+
+  Coil:Heating:DX:SingleSpeed,
+    Thing 5,
+    Thing 1,  !- c
+    1.0,
+    0.0,  !- c
+    ,
+    7,
+    10,  !- c
+    ,
+    Thing 1,  !- c
+    Processing IDF -- Processing idf objects . . .,
+    UTILITYCOST:TARIFF,
+    Thing 1,
+    COIL:COOLING:DX:TWOSPEED,
+    Name 13,
+    ,
+    9,  !- c
+    1.856,  !- c
+    1.799,
+    65.8839,
+    11,
+    ReverseCycle,
+    Timed,
+    -80.3916,
+    10,  !- c
+    4,
+    ,
+    Thing 4,
+    1.0,
+    1.25,
+    1.0;
+
+! comment Coil:Cooling:DX:VariableSpeed
+  COIL:COOLING:DX:VARIABLESPEED,
+    Coil:Cooling:DX:VariableS 0,
+    Thing 0,
+    Name 2,
+    1.250,
+    2,
+    -44.6791,
+    ,
+    0.75,
+    248.3032,  !- c
+    Name 9,
+    Name 10,  !- c
+    EvaporativelyCooled,
+    -41.9631,
+    1.0,  !- c
+    1.0,  !- c
+    6,
+    District Heating Hot Water Rate,  !- c
+    Thing 4,
+    12,  !- c
+    ,
+    DistrictHeating:Facility,
+    .5,
+    ,
+    12,
+    1.0,
+    1.236,
+    6,
+    OUTPUT:METER,  !- c
+    ,  !- c
+    ZoneHVAC:Baseboard:Convective:Water,
+    Thing 0;
+
+  Coil:Cooling:DX:TwoSpeed,
+    Thing 5,
+    Thing 2,
+    872.7046,
+    5,
+    7,
+    100000,  !- c
+    1.0,
+    .mvinew,
+    Thing 2,  !- c
+    Thing 2,  !- c
+    Thing 1,  !- c
+    Thing 4,  !- c
+    Thing 3,
+    Output:PreprocessorMessage,
+    1.5E-3,
+    8,
+    3.0,  !- c
+    2,
+    Thing 0,  !- c
+    District Cooling Mass Flow Rate,
+    Exterior:Lights,
+    AirCooled,
+    1.0,
+    0.9,
+    70.8842;
+
+  COIL:COOLING:DX:TWOSPEED,
+    Coil:Cooling:DX:TwoSpeed 1,
+    Name 1,
+    12.,
+    ,  !- c
+    ,  !- c
+    1,  !- c
+    ,
+    PerformancePrecisionTradeoffs,
+    SolarCollectorPerformance:PhotovoltaicThermal:Simple,
+    Thing 4,
+    Name 10,
+    Name 11,
+    Name 12,
+    ZoneHVAC:UnitHeater,
+    ,
+    ,  !- c
+    1.0,
+    2,
+    Thing 3,
+    ,
+    Thing 1,
+    EvaporativelyCooled,
+    0,
+    0.9,
+    -1,
+    .5,  !- c
+    0.515,
+    ,
+    1.723,
+    Name 29,
+    OUTPUT:METER,  !- c
+    0.333,
+    813.3186,
+    Name 33,
+    District Heating Hot Water Rate,
+    ,
+    " is not in the "new" IDD.,  !- c
+    Name 37,
+    COIL:COOLING:WATERTOAIRHEATPUMP:EQUATIONFIT;
+
+  Coil:Cooling:DX:TwoSpeed,
+    Coil:Cooling:DX:TwoSpeed 2,
+    Thing 4,
+    1.467,
+    896.2603,
+    0.806,
+    1.0,
+    3,
+    ,  !- c
+    Thing 0,
+    VERSION,
+    District Cooling Chilled Water Energy,
+    Name 11,  !- c
+    Name 12,
+    ,
+    5,  !- c
+    1.0,  !- c
+    3.0,  !- c
+    ,  !- c
+    PlantEquipmentOperation:ComponentSetpoint,
+    Thing 0;
+
+  COIL:COOLING:WATERTOAIRHEATPUMP:PARAMETERESTIMATION,
+    Coil:Cooling:WaterToAirHe 0,
+    Reciprocating,
+    Thing 3,
+    0.818,
+    0,
+    0.0,  !- c
+    11,
+    0.048,
+    365.6472,
+    OUTPUT:TABLE:MONTHLY,
+    Thing 0,
+    ,
+    Name 12,
+    6,
+    ;
+
+  Coil:Cooling:WaterToAirHeatPump:ParameterEstimation,
+    Thing 4,
+    Scroll,
+    COIL:COOLING:DX:CURVEFIT:PERFORMANCE,
+    0.552,
+    2,
+    100000,  !- c
+    1.0,  !- c
+    2,
+    0.352,
+    OUTPUT:TABLE:MONTHLY,  !- c
+    ,
+    COIL:WATERHEATING:AIRTOWATERHEATPUMP:VARIABLESPEED,  !- c
+    Thing 1,  !- c
+    1.0e+05,
+    0,
+    1,
+    1,  !- c
+    1.0,
+    1.0,  !- c
+    .5,
+    0,
+    autosize,
+    0,
+    1.0,
+    4,
+    0.582,
+    -32.8246;
+
+  DISTRICTHEATING,
+    DistrictHeating 0;
+
+  DistrictHeating,
+    DistrictHeating 1;
+
+! comment Output:Table:Monthly
+  Output:Table:Monthly,
+    Thing 2;  !- c
+
+  Coil:Cooling:WaterToAirHeatPump:VariableSpeedEquationFit,
+    Coil:Cooling:WaterToAirHe 0,
+    District Cooling Chilled Water Energy,
+    Name 2,
+    Name 3,
+    Thing 5,
+    1.0,
+    1.0,
+    ,
+    1.570,  !- c
+    396.6449,
+    1.0,
+    1.5E-3,
+    0.112,
+    Name 13,
+    -1,  !- c
+    0.290,
+    1.0e+05,
+    1.5E-3,
+    1.0,
+    Name 19,
+    Thing 3,
+    Thing 0,
+    Name 22,  !- c
+    WATERHEATER:MIXED,  !- c
+    Name 24,
+    ,
+    District Cooling Chilled Water Energy;
+
+  COIL:COOLING:WATERTOAIRHEATPUMP:VARIABLESPEEDEQUATIONFIT,
+    Coil:Cooling:WaterToAirHe 1,
+    Thing 3,
+    Curve:Biquadratic,
+    Name 3,  !- c
+    Name 4,
+    2,
+    3,
+    11,  !- c
+    1.5E-3,  !- c
+    0;  !- c
+
+  COIL:COOLING:WATERTOAIRHEATPUMP:VARIABLESPEEDEQUATIONFIT,
+    Coil:Cooling:WaterToAirHe 2,
+    Name 1,
+    District Cooling Rate,  !- c
+    Thing 2,
+    Thing 0,
+    6,
+    397.1075,
+    8,
+    ,
+    1.0,
+    0.143;
+
+! comment Output:Meter:Cumulative
+  Output:Meter:Cumulative,
+    Thing 2,
+    ;
+
+  OUTPUT:METER:CUMULATIVE,
+    Output:Meter:Cumulative 1,  !- c
+    Hourly;
+
+! comment LifeCycleCost:UseAdjustment
+  LifeCycleCost:UseAdjustment,
+    LifeCycleCost:UseAdjustme 0,
+    ,
+    3,
+    1.0,
+    685.6465,
+    100000;
+
+! comment WaterHeater:Stratified
+  WATERHEATER:STRATIFIED,
+    WaterHeater:Stratified 0,
+    Thing 2;
+
+  WaterHeater:Stratified,
+    WaterHeater:Stratified 1;
+
+  ZoneHVAC:FourPipeFanCoil,
+    ZoneHVAC:FourPipeFanCoil 0,
+    Thing 4,
+    ASHRAE90VariableFan,  !- c
+    5,
+    0.33,
+    12,
+    1.172,
+    ,
+    District Cooling Chilled Water Energy,
+    mvi,
+    OutdoorAir:Mixer,
+    ,  !- c
+    fan:systemmodel,
+    Name 13,
+    Coil:Cooling:Water,
+    Name 15,
+    ,
+    1.139,
+    0.439,
+    ,
+    Name 20,
+    580.5228,
+    0.0,
+    2;
+
+  ZoneHVAC:FourPipeFanCoil,
+    ZoneHVAC:FourPipeFanCoil 1,  !- c
+    District Cooling Mass Flow Rate,  !- c
+    ,
+    1.022,
+    1.0,
+    2,
+    385.5852,
+    FluidProperties:GlycolConcentration,  !- c
+    Name 8,
+    Thing 4,  !- c
+    OutdoorAir:Mixer,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,  !- c
+    ,  !- c
+    ,
+    Coil:Cooling:Water,
+    Thing 3,
+    9,
+    ,
+    ,  !- c
+    COIL:HEATING:WATER,
+    AirLoopHVAC:UnitarySystem,
+    7,
+    1.554,
+    ,
+    Thing 4,  !- c
+    <DELETE>,
+    Name 26,
+    autosize,
+    534.8027;  !- c
+
+! comment ZoneHVAC:FourPipeFanCoil
+  ZoneHVAC:FourPipeFanCoil,
+    Thing 5,
+    Name 1,
+    ASHRAE90VariableFan,
+    -43.5105,
+    1.0,
+    11,
+    0.605,  !- c
+    Name 7,
+    ,
+    ,
+    OutdoorAir:Mixer,
+    COIL:HEATING:DX:VARIABLESPEED,
+    Fan:SystemModel,
+    COIL:COOLING:WATERTOAIRHEATPUMP:EQUATIONFIT,
+    Name 14,
+    Name 15,
+    12.,
+    0,  !- c
+    0.001,
+    Coil:Heating:Water,
+    ,  !- c
+    ,
+    0.412,
+    0.638;
+
+  Coil:Heating:DX:VariableSpeed,
+    Coil:Heating:DX:VariableS 0,
+    Thing 0,  !- c
+    DistrictHeating:Facility,  !- c
+    .5,
+    ,  !- c
+    0.294,
+    0,
+    ,
+    District Cooling Mass Flow Rate,
+    0.018,
+    11;
+
+! comment Coil:Heating:DX:VariableSpeed
+  Coil:Heating:DX:VariableSpeed,
+    Thing 3,
+    Thing 1,
+    Thing 4,
+    2,
+    1.0,  !- c
+    1.167,
+    0.474,
+    COIL:COOLING:DX:TWOSPEED,
+    ,
+    9,
+    ,
+    1.074,  !- c
+    644.2035,
+    1.717,
+    ReverseCycle,
+    ,
+    ,
+    2,  !- c
+    autosize,  !- c
+    1.5E-3,
+    12,
+    District Cooling Inlet Temperature,
+    ZONEHVAC:HYBRIDUNITARYHVAC,
+    Name 23,
+    Thing 4,
+    8,
+    3,
+    1.0,
+    COIL:COOLING:DX:TWOSPEED,  !- c
+    ... will be listed as comments on the new output file.,
+    COIL:HEATING:DX:VARIABLESPEED,  !- c
+    Thing 4,
+    ,
+    0.287,
+    1.0,  !- c
+    rvi,  !- c
+    ,
+    Thing 2,
+    ConstructionProperty:InternalHeatSource,
+    -80.1073,
+    100000,
+    1.0,
+    Thing 5,
+    Thing 1,
+    Name 44,  !- c
+    AirflowNetwork:MultiZone:Surface,  !- c
+    -1,  !- c
+    1.0,
+    1.0,
+    Thing 0,
+    District Heating Hot Water Energy,  !- c
+    Name 51,
+    District Heating Hot Water Rate,
+    ,  !- c
+    ,  !- c
+    autosize,
+    Name 56,
+    District Heating Mass Flow Rate,
+    COIL:WATERHEATING:AIRTOWATERHEATPUMP:WRAPPED,  !- c
+    Thing 2;
+
+  GroundHeatTransfer:Basement:EquivAutoGrid,
+    15,  !- c
+    9,
+    13.9991;
+
+  GroundHeatTransfer:Basement:EquivAutoGrid,
+    1.0,
+    1.0,
+    1.0;
+
+  GroundHeatTransfer:Basement:EquivAutoGrid,
+    9,
+    0.1,
+    656.0233;
+
+! comment Coil:Heating:DX:VariableRefrigerantFlow
+  Coil:Heating:DX:VariableRefrigerantFlow,
+    Coil:Heating:DX:VariableR 0,
+    SurfaceProperty:LocalEnvironment,
+    1.121,
+    1.0,
+    Thing 5,
+    Name 5,
+    District Heating Inlet Temperature,
+    SurfaceProperty:ExteriorNaturalVentedCavity;  !- c
+
+  Coil:Heating:DX:VariableRefrigerantFlow,
+    Thing 0,
+    Thing 0,
+    1.0,
+    ,
+    COIL:HEATING:WATERTOAIRHEATPUMP:PARAMETERESTIMATION,
+    Thing 3,  !- c
+    Name 6,
+    Name 7;
+
+! comment PlantEquipmentOperation:ThermalEnergyStorage
+  PlantEquipmentOperation:ThermalEnergyStorage,
+    PlantEquipmentOperation:T 0,
+    mvi,
+    Name 2,
+    100000,
+    11,
+    Chiller:ConstantCOP,
+    METER:CUSTOMDECREMENT,
+    Name 7,
+    District Heating Hot Water Rate,
+    0.865,
+    Heating,
+    chiller:electric;
+
+! comment PlantEquipmentOperation:ThermalEnergyStorage
+  PlantEquipmentOperation:ThermalEnergyStorage,
+    PlantEquipmentOperation:T 1,
+    Name 1,
+    .mvinew,
+    -52.7451,
+    0,  !- c
+    THERMALSTORAGE:ICE:SIMPLE,
+    ,
+    Thing 4,
+    Thing 4,  !- c
+    -1,
+    dual,  !- c
+    Chiller:CombustionTurbine,
+    Thing 1,  !- c
+    Thing 0,
+    ,  !- c
+    ,  !- c
+    ,
+    ;
+
+  Coil:Cooling:DX:CurveFit:Performance,
+    Thing 2,
+    1.0;
+
+  COIL:COOLING:DX:CURVEFIT:PERFORMANCE,
+    Coil:Cooling:DX:CurveFit: 1,
+    2,
+    1.0,
+    4,
+    1.0,
+    Continuous,
+    236.9375,
+    1.0,
+    ,
+    otherfuel2,
+    Thing 0;  !- c
+
+! comment Coil:Cooling:DX:CurveFit:Performance
+  Coil:Cooling:DX:CurveFit:Performance,
+    Thing 5,
+    0.0,  !- c
+    0.355,
+    10.0,
+    0.942,
+    Discrete,  !- c
+    941.6223,
+    6,
+    OTHEREQUIPMENT,
+    Electricity,
+    ,
+    COIL:COOLING:WATERTOAIRHEATPUMP:PARAMETERESTIMATION;
+
+  Coil:Cooling:WaterToAirHeatPump:EquationFit,
+    Thing 0;
+
+  Exterior:FuelEquipment,
+    Exterior:FuelEquipment 0,  !- c
+    DistrictHeating,
+    UtilityCost:Charge:Block,
+    ,
+    General;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 2,
+    RunPeriod;  !- c
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 2,
+    ;
+
+  Site:GroundTemperature:Shallow,
+    13,
+    13,  !- c
+    13,
+    772.0180,
+    13,
+    1.5E-3,
+    1.0,
+    13,
+    1.464,
+    13,
+    12,
+    0.041;
+
+  OtherEquipment,
+    Thing 0,
+    ;
+
+  OtherEquipment,
+    OtherEquipment 1,  !- c
+    Propane,  !- c
+    Thing 0,  !- c
+    ,
+    EquipmentLevel,
+    1.0,
+    4,
+    1.0,
+    12,  !- c
+    0,
+    0;
+
+! comment OtherEquipment
+  OtherEquipment,
+    Thing 5,
+    Diesel,  !- c
+    Name 2,  !- c
+    District Cooling Rate,  !- c
+    Power/Area,  !- c
+    1.0,
+    12.;
+
+  Output:Variable,
+    Thing 0;  !- c
+
+! comment Output:Variable
+  OUTPUT:VARIABLE,
+    Thing 5;
+
+  Output:Variable,Thing 1,Heating:DistrictHeating,hourly;
+  Output:Variable,*,District Cooling Inlet Temperature,RunPeriod;
+  Output:Variable,*,District Heating Mass Flow Rate,hourly;
+  Output:Variable,Thing 1,District Heating Rate,timestep;
+  Output:Variable,abc,District Cooling Mass Flow Rate,hourly;
+  Output:Variable,,District Heating Inlet Temperature,hourly;
+  Output:Variable,abc,District Cooling Outlet Temperature,hourly;
+  Output:Variable,*,District Heating Hot Water Energy,RunPeriod;
+  Output:Variable,Thing 1,DistrictHeating:Facility [W],hourly;
+  Output:Variable,,District Heating Hot Water Rate [W],RunPeriod;
+  Output:Variable,abc,ExteriorEquipment:DistrictHeating [W],timestep;
+  Output:Variable,*,District Heating Outlet Temperature,timestep;
+  Output:Variable,Thing 1,District Cooling Rate [W],RunPeriod;
+  Output:Variable,,District Cooling Chilled Water Energy,hourly;
+  Output:Variable,*,District Cooling Chilled Water Rate,timestep;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

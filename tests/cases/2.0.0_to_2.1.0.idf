@@ -1,0 +1,696 @@
+! fuzz 2-1-0 1
+  Version,2.0;
+! comment OUTSIDE AIR INLET NODE LIST
+  OUTSIDE AIR INLET NODE LIST,
+    Thing 1,
+    .rvi" ",
+    Diff Sol Intensity from Int Windows on Inside of Surface,
+    CURVE:BICUBIC,
+    InteriorNonInsulatingShade,
+    HorizontalSolar,
+    //TRIM(ArgIDFExtension)//,  !- c
+    Thing 2,  !- c
+    ,  !- c
+    VERSION,
+    CURVE:TRIQUADRATIC,
+    Thing 5,
+    Name 12,
+    Thing 5,
+    Thing 3,
+    Domestic Hot Water Heating Energy,
+    Name 16,
+    ,
+    ,  !- c
+    Thing 5,
+    WATER HEATER:MIXED;
+
+  OUTSIDE AIR INLET NODE LIST,
+    OUTSIDE AIR INLET NODE LI 1,
+    Diff Sol Amount from Int Windows on Inside of Surface Energy,
+    HorizontalSolar,  !- c
+    Diff Sol Amount from Int Windows on Inside of Surface Energy,
+    Thing 1,
+    Thing 4,
+    COMPRESSOR RACK:REFRIGERATED CASE,  !- c
+    Name 7,
+    Thing 2,
+    Name 9,  !- c
+    .mvi,
+    ZoneAirTemp,  !- c
+    Name 12,  !- c
+    Name 13;  !- c
+
+  OUTSIDE AIR INLET NODE LIST,
+    OUTSIDE AIR INLET NODE LI 2,
+    ,  !- c
+    Thing 4,  !- c
+    ,
+    Thing 5,
+    Domestic Hot Water Mass Flow Rate,  !- c
+    COIL:DX:CoolingBypassFactorEmpirical,
+    REPORT CUMULATIVE METERFILEONLY,
+    Thing 3,
+    Thing 4,  !- c
+    Name 10,  !- c
+    Thing 0,  !- c
+    Thing 3,
+    Thing 4,
+    Name 14,  !- c
+    Thing 4,
+    Diff Sol Amount from Int Windows on Inside of Surface,
+    OnIfHighGlare,
+    REPORT VARIABLE,  !- c
+    Name 19,
+    Name 20,
+    Name 21,
+    Thing 3,
+    Diff Sol Amount from Ext Windows on Inside of Surface,
+    Name 24;
+
+! comment COMPACT HVAC:ZONE:VAV
+  COMPACT HVAC:ZONE:VAV,
+    Thing 0,
+    copy ",
+    Thing 3,
+    ,
+    ,  !- c
+    flow/person,  !- c
+    1.0,  !- c
+    Hot Water,  !- c
+    WATER HEATER:MIXED;
+
+  COMPACT HVAC:ZONE:VAV,
+    COMPACT HVAC:ZONE:VAV 1,
+    Thing 3,
+    Name 2,
+    -1,
+    1,
+    flow/area,  !- c
+    5,
+    Hot Water,
+    Name 8,
+    Normal,  !- c
+    ,
+    WATER HEATER:MIXED;  !- c
+
+  COMPACT HVAC:ZONE:VAV,
+    Thing 2,
+    HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,
+    Name 2,
+    1.0,
+    0,  !- c
+    flow/zone,
+    ,  !- c
+    ,
+    Thing 2;
+
+  Report Meter,
+    Thing 3;
+
+  REPORT METER,
+    Thing 5,
+    timestep;
+
+  Report Meter,
+    Report Meter 2;
+
+! comment WindowShadingControl
+  WindowShadingControl,
+    Thing 3,
+    InteriorShade;
+
+  Report:Table:Monthly,
+    Report:Table:Monthly 0,
+    2,
+    Domestic Hot Water Heating Rate,  !- c
+    ;
+
+! comment Report:Table:Monthly
+  Report:Table:Monthly,
+    Report:Table:Monthly 1,
+    933.5513,
+    Name 2,
+    HoursNonZero,  !- c
+    .rvi",
+    VALUEWHENMAXMIN,
+    Name 6,
+    Name 7,
+    ,  !- c
+    ,
+    Thing 2,  !- c
+    SumOrAverageDuringHoursShown,  !- c
+    Thing 5,
+    HoursPositive,
+    Thing 5,
+    ValueWhenMaxMin,
+    Domestic Hot Water Heating Energy,
+    Name 17,
+    Thing 3,  !- c
+    MinimumDuringHoursShown,  !- c
+    ... will be listed as comments on the new output file.,
+    HoursNegative,  !- c
+    ,
+    sumoraverage,
+    Thing 0,
+    HoursNonPositive,  !- c
+    Thing 2,
+    HOURSNEGATIVE,  !- c
+    .mviold",
+    ValueWhenMaxMin,
+    Name 30,
+    Name 31,
+    Thing 4,  !- c
+    Name 33,
+    Name 34,
+    ,
+    Thing 3,
+    hoursnonnegative,  !- c
+    old variable name,
+    MINIMUM,  !- c
+    ,
+    HoursNonZero,
+    ,
+    ,
+    ,
+    Name 45,
+    Name 46,
+    MinimumDuringHoursShown,
+    Name 48,  !- c
+    sumoraverage,  !- c
+    Name 50,  !- c
+    valuewhenmaxmin;
+
+  OUTDOOR WETBULB RANGE BASED OPERATION,
+    Thing 2;  !- c
+
+  OUTDOOR WETBULB RANGE BASED OPERATION,
+    OUTDOOR WETBULB RANGE BAS 1;
+
+  OUTDOOR WETBULB RANGE BASED OPERATION,
+    Thing 1,
+    4,
+    .5,  !- c
+    Thing 2,
+    3,
+    1.0,
+    THERMAL STORAGE:ICE:SIMPLE,
+    0,
+    2,
+    ,  !- c
+    100000,
+    ,
+    Name 12,
+    ,  !- c
+    2,
+    Thing 3,
+    876.7040,  !- c
+    1.033,
+    ,  !- c
+    ,  !- c
+    0.6425,
+    Name 21,
+    ,  !- c
+    0.772,
+    Diff Sol Amount from Ext Windows on Inside of Surface,
+    1.0,  !- c
+    5,
+    Thing 2,
+    128.8830,  !- c
+    723.8409,
+    ;  !- c
+
+  Report Variable,
+    Report Variable 0,
+    Name 1,
+    daily,
+    Thing 5;  !- c
+
+  Report Variable,
+    Thing 4,
+    Diff Sol Amount from Int Windows on Inside of Surface,
+    ,
+    OnIfHighHorizontalSolar;
+
+  Report Cumulative MeterFileOnly,
+    Report Cumulative MeterFi 0;
+
+  REPORT CUMULATIVE METERFILEONLY,
+    Report Cumulative MeterFi 1,
+    Name 1;
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1,
+    HEAT EXCHANGER:DESICCANT: 0,
+    1.751,
+    772.5432,  !- c
+    861.9625,  !- c
+    1.5E-3,
+    1.663,
+    3,
+    0,
+    194.7566,
+    1.351,
+    1.0,  !- c
+    ,  !- c
+    ,
+    autosize,
+    1.0,  !- c
+    0,
+    905.7818,  !- c
+    .5,
+    31.3952,  !- c
+    779.8254,
+    3,
+    1.804,
+    1.0,
+    297.5078,
+    1.0,  !- c
+    ,
+    1.0,
+    100000,  !- c
+    9,
+    ,
+    1.253,
+    1.0,
+    1.5E-3,
+    1,
+    1.838,  !- c
+    0,
+    10,
+    1.0e+05,
+    1.866,
+    0.296,
+    -2.7625,
+    1.0,
+    ,
+    .5,
+    0.340,  !- c
+    ,
+    6,
+    1.0,
+    9,
+    1.0,
+    631.6083,  !- c
+    -80.1623;
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1,
+    Thing 2,  !- c
+    0.199,
+    0.75,
+    1.0,  !- c
+    3,
+    7,  !- c
+    ,  !- c
+    0.956,  !- c
+    1.5E-3,  !- c
+    ,
+    ,
+    ,
+    ,
+    1.412,
+    ,
+    0.297,
+    858.7097,
+    1.0,
+    1.0,
+    1.0,  !- c
+    ,
+    autosize,
+    11,  !- c
+    1.0e+05,
+    95.7066,
+    -79.2816,
+    0.75,
+    903.6734,
+    autosize,
+    1,
+    ,
+    412.7395,
+    autosize,
+    1.147,
+    0.429,
+    .5,
+    1.0,
+    1.797,
+    0,
+    1.0,
+    3,
+    0.305,
+    0,
+    ,  !- c
+    .5,
+    831.5772,  !- c
+    1.0,
+    12.,  !- c
+    1.0,
+    -1,
+    1.0,
+    ;
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW:PERFORMANCE DATA TYPE 1,
+    HEAT EXCHANGER:DESICCANT: 2,  !- c
+    1.0,
+    1.0,
+    0.174,  !- c
+    1.587,
+    100000,  !- c
+    1.0,
+    1.5E-3,
+    12,
+    100000,
+    246.0326,  !- c
+    1.0,
+    ,
+    163.7512,  !- c
+    0.75,
+    1.0,  !- c
+    100000,
+    6,
+    .5,
+    0.0,
+    12.,  !- c
+    .5,
+    autosize,  !- c
+    0,
+    11,
+    121.4738,
+    ,
+    100000,
+    1.0,
+    0.0,
+    0,  !- c
+    1.253,
+    654.4899,
+    1.0,
+    1.0e+05,
+    -69.3829,
+    1.5E-3,
+    .5,  !- c
+    ,
+    ,
+    2,
+    1.798,
+    1.0,
+    0.948,
+    ,  !- c
+    0.0,
+    0,
+    ,
+    1.084,  !- c
+    ,
+    12.,  !- c
+    ;
+
+! comment CURVE:CUBIC
+  CURVE:CUBIC,
+    CURVE:CUBIC 0;  !- c
+
+  CURVE:CUBIC,
+    CURVE:CUBIC 1,
+    100000,
+    11,
+    -79.6635;  !- c
+
+  CURVE:CUBIC,
+    CURVE:CUBIC 2,
+    0.761,  !- c
+    1.0;
+
+  COMPACT HVAC:PLANT:HOT WATER LOOP,
+    Thing 2,
+    Name 1,
+    CONTINUOUS,
+    Default,  !- c
+    Name 4,  !- c
+    Thing 2,
+    82.0,
+    Constant Flow,
+    179352,
+    None,
+    6,
+    878.0496,
+    12,
+    1.615;
+
+! comment COMPACT HVAC:PLANT:HOT WATER LOOP
+  COMPACT HVAC:PLANT:HOT WATER LOOP,
+    Thing 2,
+    Thing 2,
+    CONTINUOUS,
+    Default,
+    Thing 3,
+    Name 5,  !- c
+    1,
+    ,
+    179352,
+    none,
+    0.954,
+    986.9780,
+    1.0,
+    1.861;
+
+  COMPACT HVAC:PLANT:HOT WATER LOOP,
+    COMPACT HVAC:PLANT:HOT WA 2,
+    Name 1,  !- c
+    CONTINUOUS,  !- c
+    Default,
+    Diff Sol Amount from Ext Windows on Inside of Surface,
+    Name 5,
+    82.0,
+    Variable Flow,
+    ,
+    none,  !- c
+    0,
+    -6.7,
+    0.287,
+    1.0;  !- c
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,
+    Thing 0,
+    Diff Sol Amount from Int Windows on Inside of Surface,  !- c
+    Diff Sol Intensity from Int Windows on Inside of Surface,
+    old variable name,
+    COMPACT HVAC:ZONE:UNITARY,
+    Thing 2,
+    Heat Exchanger:Desiccant:BalancedFlow:Performance Data Type 1,
+    Thing 4;
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,
+    Thing 5,  !- c
+    Domestic Hot Water Consumption,
+    Thing 5;
+
+  HEAT EXCHANGER:DESICCANT:BALANCEDFLOW,
+    HEAT EXCHANGER:DESICCANT: 2,
+    Thing 3,
+    Name 2,
+    REPORT METERFILEONLY,
+    Thing 0,
+    VENTILATION,
+    heat exchanger:desiccant:balancedflow:performance data type 1,
+    old variable name;
+
+  COMPACT HVAC:ZONE:FAN COIL,
+    Thing 5,
+    ,
+    5,
+    flow/person,
+    1.248,  !- c
+    Glare,  !- c
+    1.5E-3,
+    75,  !- c
+    0.9;
+
+  COMPACT HVAC:ZONE:FAN COIL,
+    Thing 1,
+    ExteriorShade,
+    159.4829,
+    ,
+    368.7657,
+    Economics:Qualify;
+
+  COMPACT HVAC:ZONE:UNITARY,
+    COMPACT HVAC:ZONE:UNITARY 0,
+    Thing 1,
+    Diff Sol Intensity from Int Windows on Inside of Surface,  !- c
+    11,  !- c
+    FLOW/PERSON,
+    6,
+    Diff Sol Intensity from Int Windows on Inside of Surface,  !- c
+    ;
+
+! comment EvapCooler:Direct:CelDekPad
+  EVAPCOOLER:DIRECT:CELDEKPAD,
+    Thing 5,
+    ,
+    ,
+    10,
+    4;
+
+  EvapCooler:Direct:CelDekPad,
+    EvapCooler:Direct:CelDekP 1,
+    HUMIDIFIER:STEAM:ELECTRICAL,
+    0.955,  !- c
+    1.0,
+    0.009,  !- c
+    COMPRESSOR RACK:REFRIGERATED CASE,
+    MeetDaylightIlluminanceSetpoint,
+    SINGLE COOLING SETPOINT,
+    Name 8;
+
+! comment BRANCH LIST
+  BRANCH LIST,
+    BRANCH LIST 0;
+
+! comment Economics:Component Cost:Line Item
+  Economics:Component Cost:Line Item,
+    Thing 0,
+    SINGLE DUCT:SERIES PIU:REHEAT;
+
+  Economics:Component Cost:Line Item,
+    Economics:Component Cost: 1;
+
+  ECONOMICS:COMPONENT COST:LINE ITEM,
+    Thing 2,
+    Domestic Hot Water Consumption,
+    ,
+    Name 3;
+
+  BRANCH,
+    Thing 5,
+    0,
+    ,  !- c
+    .rvi,
+    DEBUG OUTPUT,
+    Name 5,
+    Name 6,
+    Diff Sol Amount from Int Windows on Inside of Surface,
+    Name 8,
+    Thing 2,
+    Name 10,
+    ACTIVE,
+    Name 12,
+    Name 13,
+    Thing 3,
+    ,
+    Name 16,
+    Thing 5,
+    Thing 2,
+    ,
+    11.0,
+    PASSIVE,
+    <DELETE>,
+    Name 23,
+    Thing 2,
+    Thing 5,
+    bypass,
+    ,
+    AIRFLOWNETWORK:MULTIZONE:WIND PRESSURE COEFFICIENT ARRAY,
+    Name 29,  !- c
+    COOLING LOAD RANGE BASED OPERATION,
+    BYPASS,  !- c
+    Thing 3,
+    ,
+    MATERIALPROPERTY:TEMPERATUREDEP:CondFD,
+    ,
+    ,
+    Thing 5,
+    Thing 0,
+    Thing 2,
+    Name 40,
+    ACTIVE,
+    Domestic Hot Water Consumption,
+    ,  !- c
+    Thing 5,  !- c
+    Thing 4,
+    PASSIVE,
+    Name 47,
+    InteriorShade,  !- c
+    Thing 4,
+    rvi,
+    Name 51,
+    Thing 4,
+    Thing 3,
+    Thing 3,
+    OutsideAirTemp,  !- c
+    PASSIVE;
+
+  BRANCH,
+    BRANCH 1;
+
+  BRANCH,
+    Thing 1,  !- c
+    0.091,
+    Thing 2,
+    Thing 4,  !- c
+    Report:Table:Style,  !- c
+    Name 5,
+    BYPASS,
+    Thing 0,
+    EvapCooler:InDirect:RDDSpecial,  !- c
+    Thing 5,
+    InteriorInsulatingShade,  !- c
+    Name 11,
+    Name 12,  !- c
+    ;
+
+! comment PLANT EQUIPMENT LIST
+  PLANT EQUIPMENT LIST,
+    Thing 3,
+    Thing 3,
+    Name 2,  !- c
+    Diff Sol Intensity from Ext Windows on Inside of Surface,  !- c
+    Domestic Hot Water Consumption,
+    ,
+    Name 6,
+    Thing 0,  !- c
+    Name 8,
+    Thing 2,
+    Name 10,  !- c
+    ,  !- c
+    AIRFLOWNETWORK:DISTRIBUTION:COMPONENT DUCT;
+
+  DOMESTIC HOT WATER,
+    Thing 1,  !- c
+    StormWindow,
+    Preprocessor Message,
+    11,
+    Name 4,
+    Thing 4,
+    Thing 5;
+
+  DOMESTIC HOT WATER,
+    Thing 1;
+
+  UCSD CROSS VENTILATION MODEL CONTROLS,
+    Thing 3;
+
+  UCSD CROSS VENTILATION MODEL CONTROLS,
+    UCSD CROSS VENTILATION MO 1,
+    Thing 5,  !- c
+    RECIRCULATION;
+
+! comment UCSD CROSS VENTILATION MODEL CONTROLS
+  UCSD CROSS VENTILATION MODEL CONTROLS,
+    UCSD CROSS VENTILATION MO 2;
+
+  Report Variable,Thing 1,Domestic Hot Water Mass Flow Rate,RunPeriod;
+  Report Variable,,Diff Sol Intensity from Ext Windows on Inside of Surface,hourly;
+  Report Variable,,Domestic Hot Water Consumption,timestep;
+  Report Variable,Thing 1,Diff Sol Amount from Int Windows on Inside of Surface,timestep;
+  Report Variable,,Diff Sol Intensity from Int Windows on Inside of Surface,RunPeriod;
+  Report Variable,,Domestic Hot Water Heating Energy,hourly;
+  Report Variable,abc,Domestic Hot Water Consumption Rate,timestep;
+  Report Variable,,old variable name,timestep;
+  Report Variable,abc,Domestic Hot Water Heating Rate,RunPeriod;
+  Report Variable,,Diff Sol Amount from Int Windows on Inside of Surface Energy,timestep;
+  Report Variable,abc,Diff Sol Amount from Ext Windows on Inside of Surface Energy,hourly;
+  Report Variable,abc,Diff Sol Amount from Ext Windows on Inside of Surface,RunPeriod;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

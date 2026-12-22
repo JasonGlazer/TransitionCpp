@@ -1,0 +1,650 @@
+! fuzz 5-0-0 1
+
+  Version,5.0;
+
+! comment ElectricLoadCenter:Inverter:LookUpTable
+
+  ElectricLoadCenter:Inverter:LookUpTable,
+    Thing 2,                 !- Name
+    Thing 0,                 !- Availability Schedule Name
+    Thing 0,                 !- Zone Name
+    1.0,                     !- Radiative Fraction
+    0.0,                     !- Rated Maximum Continuous Output Power {W}
+    1,                       !- Night Tare Loss Power {W}
+    12,                      !- Nominal Voltage Input {V}
+    ,                        !- Efficiency at 10% Power and Nominal Voltage
+    0.639,                   !- Efficiency at 20% Power and Nominal Voltage
+    2;                       !- Efficiency at 30% Power and Nominal Voltage
+
+  ZoneHVAC:LowTemperatureRadiant:VariableFlow,
+    Thing 4,                 !- Name
+    Thing 3,                 !- Availability Schedule Name
+    ,                        !- Zone Name
+    Thing 0,                 !- Surface Name or Radiant Surface Group Name
+    0.013,                   !- Hydronic Tubing Inside Diameter {m}
+    ,                        !- Hydronic Tubing Length {m}
+    ,                        !- Temperature Control Type
+    219.2797,                !- Maximum Hot Water Flow {m3/s}
+    Thing 3,                 !- Heating Water Inlet Node Name
+    copy ";                  !- Heating Water Outlet Node Name
+
+  UTILITYCOST:VARIABLE,
+    Thing 0,                 !- Name
+    Thing 2,                 !- Tariff Name
+    Dimensionless,           !- Variable Type
+    11,                      !- January Value
+    12,                      !- February Value
+    ,                        !- March Value
+    577.5730,                !- April Value
+    100000,                  !- May Value
+    1.0,                     !- June Value
+    -91.9426;                !- July Value
+
+! comment UtilityCost:Variable
+
+  UtilityCost:Variable,
+    UtilityCost:Variable 1;  !- Name
+
+! comment UtilityCost:Variable
+
+  UtilityCost:Variable,
+    Thing 5,                 !- Name
+    METER:CUSTOM,            !- Tariff Name
+    Dimensionless,           !- Variable Type
+    100000,                  !- January Value
+    394.8994,                !- February Value
+    ,                        !- March Value
+    ,                        !- April Value
+    ,                        !- May Value
+    7,                       !- June Value
+    948.0002,                !- July Value
+    12.,                     !- August Value
+    1.0,                     !- September Value
+    ,                        !- October Value
+    0.0;                     !- November Value
+
+! comment SizingPeriod:DesignDay
+
+  SizingPeriod:DesignDay,
+    SizingPeriod:DesignDay 0,!- Name
+    651.3789,                !- Maximum Dry-Bulb Temperature {C}
+    0,                       !- Daily Temperature Range {deltaC}
+    1,                       !- Humidity Indicating Conditions at Maximum Dry-Bulb
+    1.489,                   !- Barometric Pressure {Pa}
+    autosize,                !- Wind Speed {m/s}
+    1.0,                     !- Wind Direction {deg}
+    41.3056,                 !- Sky Clearness
+    1.0,                     !- Rain Indicator
+    1.661,                   !- Snow Indicator
+    11,                      !- Day of Month
+    1.803,                   !- Month
+    SUMMERDESIGNDAY,         !- Day Type
+    ,                        !- Daylight Saving Time Indicator
+    WetBulb;                 !- Humidity Indicating Type
+
+  WeatherProperty:SkyTemperature,
+    Thing 1,                 !- Name
+    DifferenceScheduleDryBulbValue,  !- Calculation Type
+    Name 2;                  !- Schedule Name
+
+! comment WeatherProperty:SkyTemperature
+
+  WeatherProperty:SkyTemperature,
+    Thing 4,                 !- Name
+    differencescheduledewpointvalue,  !- Calculation Type
+    Name 2;                  !- Schedule Name
+
+  WeatherProperty:SkyTemperature,
+    WeatherProperty:SkyTemper 2,  !- Name
+    ScheduleValue,           !- Calculation Type
+    Name 2;                  !- Schedule Name
+
+! comment ZoneVentilation
+
+  ZoneVentilation:DesignFlowRate,
+    ZoneVentilation 0,       !- Name
+    Name 1,                  !- Zone Name
+    Name 2,                  !- Schedule Name
+    ,                        !- Design Flow Rate Calculation Method
+    0.820,                   !- Design Flow Rate {m3/s}
+    1,                       !- Flow Rate per Zone Floor Area {m3/s-m2}
+    0.0,                     !- Flow Rate per Person {m3/s-person}
+    11,                      !- Air Changes per Hour
+    Intake,                  !- Ventilation Type
+    1.0,                     !- Fan Pressure Rise {Pa}
+    ,                        !- Fan Total Efficiency
+    0,                       !- Constant Term Coefficient
+    1.735,                   !- Temperature Term Coefficient
+    3,                       !- Velocity Term Coefficient
+    718.4721,                !- Velocity Squared Term Coefficient
+    -100,                    !- Minimum Indoor Temperature {C}
+    Thing 2,                 !- Minimum Indoor Temperature Schedule Name
+    148.9606,                !- Maximum Indoor Temperature {C}
+    Name 18,                 !- Maximum Indoor Temperature Schedule Name
+    ,                        !- Delta Temperature {deltaC}
+    Thing 4,                 !- Delta Temperature Schedule Name
+    763.1317,                !- Minimum Outdoor Temperature {C}
+    Thing 3,                 !- Minimum Outdoor Temperature Schedule Name
+    ,                        !- Maximum Outdoor Temperature {C}
+    Thing 0,                 !- Maximum Outdoor Temperature Schedule Name
+    1.0;                     !- Maximum Wind Speed {m/s}
+
+  ZoneVentilation:DesignFlowRate,
+    ZoneVentilation 1,       !- Name
+    Thing 5,                 !- Zone Name
+    ,                        !- Schedule Name
+    FLOW/PERSON,             !- Design Flow Rate Calculation Method
+    0.584,                   !- Design Flow Rate {m3/s}
+    -1,                      !- Flow Rate per Zone Floor Area {m3/s-m2}
+    0.0,                     !- Flow Rate per Person {m3/s-person}
+    3,                       !- Air Changes per Hour
+    Intake,                  !- Ventilation Type
+    2,                       !- Fan Pressure Rise {Pa}
+    1.0,                     !- Fan Total Efficiency
+    1.0,                     !- Constant Term Coefficient
+    0,                       !- Temperature Term Coefficient
+    1.0,                     !- Velocity Term Coefficient
+    0;                       !- Velocity Squared Term Coefficient
+
+  WindowProperty:ShadingControl,
+    Thing 5,                 !- Name
+    BetweenGlassShade,       !- Shading Type
+    Thing 1,                 !- Construction with Shading Name
+    OnNightIfLowOutdoorTempAndOffDay,  !- Shading Control Type
+    ,                        !- Schedule Name
+    7,                       !- Setpoint {W/m2, W or deg C}
+    No,                      !- Shading Control Is Scheduled
+    No,                      !- Glare Control Is Active
+    ,                        !- Shading Device Material Name
+    BlockBeamSolar,          !- Type of Slat Angle Control for Blinds
+    Thing 2,                 !- Slat Angle Schedule Name
+    0;                       !- Setpoint 2 {W/m2 or deg C}
+
+! comment Output:Meter:Cumulative
+
+  OUTPUT:METER:CUMULATIVE,Output:Meter:Cumulative 0,;
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 1,Name 1;
+
+  Output:Table:TimeBins,
+    Thing 2,                 !- Key Value
+    Reallocate,              !- Variable Name
+    1.0,                     !- Interval Start
+    0,                       !- Interval Size
+    57.0682;                 !- Interval Count
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1, !- Key Value
+    Thing 2,                 !- Variable Name
+    ,                        !- Interval Start
+    0.75,                    !- Interval Size
+    3,                       !- Interval Count
+    " is not in the "new" IDD.;  !- Schedule Name
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 2, !- Key Value
+    Name 1,                  !- Variable Name
+    1.0,                     !- Interval Start
+    0.75,                    !- Interval Size
+    ;                        !- Interval Count
+
+! comment RoomAir:Node
+
+  RoomAir:Node,
+    RoomAir:Node 0,          !- Name
+    Control,                 !- Node Type
+    ,                        !- Zone Name
+    -1,                      !- Height of Nodal Control Volume Center {m}
+    Thing 5,                 !- Surface 1 Name
+    HAMT-Profile Construction 1 Cell 1 Water,  !- Surface 2 Name
+    Refrigeration System Total Heat Rejection Energy,  !- Surface 3 Name
+    REFRIGERATION:SECONDARYSYSTEM,  !- Surface 4 Name
+    ... will be listed as comments on the new output file.,  !- Surface 5 Name
+    copy ",                  !- Surface 6 Name
+    Refrigeration System Total Heat Rejection Energy,  !- Surface 7 Name
+    Name 11,                 !- Surface 8 Name
+    OUTPUT:METER:CUMULATIVE, !- Surface 9 Name
+    Name 13,                 !- Surface 10 Name
+    copy ",                  !- Surface 11 Name
+    Name 15,                 !- Surface 12 Name
+    Thing 2,                 !- Surface 13 Name
+    ,                        !- Surface 14 Name
+    HAMT-Surface Ext RH,     !- Surface 15 Name
+    Thing 5;                 !- Surface 16 Name
+
+! comment RoomAir:Node
+
+  RoomAir:Node,
+    Thing 2,                 !- Name
+    MundtRoom,               !- Node Type
+    Thing 2,                 !- Zone Name
+    5,                       !- Height of Nodal Control Volume Center {m}
+    ,                        !- Surface 1 Name
+    Thing 5,                 !- Surface 2 Name
+    Name 6;                  !- Surface 3 Name
+
+  RoomAir:Node,
+    RoomAir:Node 2,          !- Name
+    Control,                 !- Node Type
+    Thing 1,                 !- Zone Name
+    ,                        !- Height of Nodal Control Volume Center {m}
+    EarthTube-Volume,        !- Surface 1 Name
+    Name 5,                  !- Surface 2 Name
+    EarthTube-Mass,          !- Surface 3 Name
+    HAMT-Surface Int Vapor Pressure,  !- Surface 4 Name
+    Thing 3,                 !- Surface 5 Name
+    Thing 0,                 !- Surface 6 Name
+    EarthTube-Inlet Air Temperature,  !- Surface 7 Name
+    Name 11;                 !- Surface 8 Name
+
+  CoilPerformance:DX:Cooling,
+    CoilPerformance:DX:Coolin 0,  !- Name
+    ,                        !- Rated Total Cooling Capacity {W}
+    ,                        !- Rated Sensible Heat Ratio
+    3.0,                     !- Rated COP
+    1.0,                     !- Rated Air Flow Rate {m3/s}
+    1.0e+05,                 !- Fraction of Air Flow Bypassed Around Coil
+    EarthTube-Volume Flow Rate,  !- Total Cooling Capacity Function of Temperature Curve Name
+    EarthTube-Inlet Air Temperature,  !- Total Cooling Capacity Function of Flow Fraction Curve Name
+    EarthTube-Fan Electric Consumption,  !- Energy Input Ratio Function of Temperature Curve Name
+    Thing 5,                 !- Energy Input Ratio Function of Flow Fraction Curve Name
+    Thing 2,                 !- Part Load Fraction Correlation Curve Name
+    0.057,                   !- Nominal Time for Condensate Removal to Begin {s}
+    1.911,                   !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity {dimensionless}
+    1,                       !- Maximum Cycling Rate {cycles/hr}
+    ,                        !- Latent Capacity Time Constant {s}
+    Name 15,                 !- Condenser Air Inlet Node Name
+    EvaporativelyCooled,     !- Condenser Type
+    3,                       !- Evaporative Condenser Effectiveness {dimensionless}
+    0,                       !- Evaporative Condenser Air Flow Rate {m3/s}
+    302.3618;                !- Evaporative Condenser Pump Rated Power Consumption {W}
+
+  PlantEquipmentOperation:OutdoorDewpointDifference,
+    Thing 3,                 !- Name
+    Name 1,                  !- Reference Temperature Node Name
+    ,                        !- Dewpoint Temperature Difference Range 1 Lower Limit {C}
+    1.0,                     !- Dewpoint Temperature Difference Range 1 Upper Limit {C}
+    ,                        !- Switch 1 Type
+    Name 5,                  !- Priority Control 1 Equipment List Name
+    1.0,                     !- Dewpoint Temperature Difference Range 2 Lower Limit {C}
+    0.75,                    !- Dewpoint Temperature Difference Range 2 Upper Limit {C}
+    on,                      !- Switch 2 Type
+    Thing 1,                 !- Priority Control 2 Equipment List Name
+    795.2472,                !- Dewpoint Temperature Difference Range 3 Lower Limit {C}
+    0.75,                    !- Dewpoint Temperature Difference Range 3 Upper Limit {C}
+    Off,                     !- Switch 3 Type
+    Thing 3,                 !- Priority Control 3 Equipment List Name
+    0.079,                   !- Dewpoint Temperature Difference Range 4 Lower Limit {C}
+    ,                        !- Dewpoint Temperature Difference Range 4 Upper Limit {C}
+    On,                      !- Switch 4 Type
+    Name 17,                 !- Priority Control 4 Equipment List Name
+    1.366,                   !- Dewpoint Temperature Difference Range 5 Lower Limit {C}
+    -1,                      !- Dewpoint Temperature Difference Range 5 Upper Limit {C}
+    On,                      !- Switch 5 Type
+    HAMT-Profile Construction 1 Cell 1 RH,  !- Priority Control 5 Equipment List Name
+    0.0,                     !- Dewpoint Temperature Difference Range 6 Lower Limit {C}
+    1.562,                   !- Dewpoint Temperature Difference Range 6 Upper Limit {C}
+    ,                        !- Switch 6 Type
+    ZoneHVAC:PackagedTerminalAirConditioner,  !- Priority Control 6 Equipment List Name
+    1.171,                   !- Dewpoint Temperature Difference Range 7 Lower Limit {C}
+    1.593,                   !- Dewpoint Temperature Difference Range 7 Upper Limit {C}
+    On,                      !- Switch 7 Type
+    Glare,                   !- Priority Control 7 Equipment List Name
+    ,                        !- Dewpoint Temperature Difference Range 8 Lower Limit {C}
+    635.4012,                !- Dewpoint Temperature Difference Range 8 Upper Limit {C}
+    Off,                     !- Switch 8 Type
+    ComfortViewFactorAngles, !- Priority Control 8 Equipment List Name
+    530.6195,                !- Dewpoint Temperature Difference Range 9 Lower Limit {C}
+    3,                       !- Dewpoint Temperature Difference Range 9 Upper Limit {C}
+    OFF,                     !- Switch 9 Type
+    Thing 2,                 !- Priority Control 9 Equipment List Name
+    2,                       !- Dewpoint Temperature Difference Range 10 Lower Limit {C}
+    593.0630,                !- Dewpoint Temperature Difference Range 10 Upper Limit {C}
+    On,                      !- Switch 10 Type
+    Name 41;                 !- Priority Control 10 Equipment List Name
+
+  COIL:COOLING:DX:SINGLESPEED,
+    Coil:Cooling:DX:SingleSpe 0,  !- Name
+    Thing 3,                 !- Availability Schedule Name
+    0.0,                     !- Rated Total Cooling Capacity {W}
+    1.5E-3,                  !- Rated Sensible Heat Ratio
+    3.0,                     !- Rated COP
+    -1,                      !- Rated Air Flow Rate {m3/s}
+    ,                        !- Rated Evaporator Fan Power Per Volume Flow Rate {W/(m3/s)}
+    Thing 0,                 !- Air Inlet Node Name
+    Thing 5,                 !- Air Outlet Node Name
+    HAMT-Surface Int RH,     !- Total Cooling Capacity Function of Temperature Curve Name
+    HAMT-Surface Int Vapor Pressure,  !- Total Cooling Capacity Function of Flow Fraction Curve Name
+    ZoneCooling,             !- Energy Input Ratio Function of Temperature Curve Name
+    mvi,                     !- Energy Input Ratio Function of Flow Fraction Curve Name
+    ,                        !- Part Load Fraction Correlation Curve Name
+    ,                        !- Nominal Time for Condensate Removal to Begin {s}
+    0.75,                    !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity {dimensionless}
+    8,                       !- Maximum Cycling Rate {cycles/hr}
+    3,                       !- Latent Capacity Time Constant {s}
+    Name 17,                 !- Condenser Air Inlet Node Name
+    AIRCOOLED,               !- Condenser Type
+    4,                       !- Evaporative Condenser Effectiveness {dimensionless}
+    546.7068,                !- Evaporative Condenser Air Flow Rate {m3/s}
+    1.740,                   !- Evaporative Condenser Pump Rated Power Consumption {W}
+    1.266,                   !- Crankcase Heater Capacity {W}
+    ,                        !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+    Refrigeration System Total Heat Rejection Energy,  !- Supply Water Storage Tank Name
+    Report Variable Dictionary;  !- Condensate Collection Water Storage Tank Name
+
+! comment Coil:Cooling:DX:SingleSpeed
+
+  Coil:Cooling:DX:SingleSpeed,
+    Thing 4,                 !- Name
+    Thing 1,                 !- Availability Schedule Name
+    1.0,                     !- Rated Total Cooling Capacity {W}
+    6,                       !- Rated Sensible Heat Ratio
+    1.5E-3,                  !- Rated COP
+    1.744,                   !- Rated Air Flow Rate {m3/s}
+    ,                        !- Rated Evaporator Fan Power Per Volume Flow Rate {W/(m3/s)}
+    Name 6,                  !- Air Inlet Node Name
+    .rviold",                !- Air Outlet Node Name
+    Name 8,                  !- Total Cooling Capacity Function of Temperature Curve Name
+    Thing 1,                 !- Total Cooling Capacity Function of Flow Fraction Curve Name
+    Name 10,                 !- Energy Input Ratio Function of Temperature Curve Name
+    Name 11,                 !- Energy Input Ratio Function of Flow Fraction Curve Name
+    Generator:MicroCHP,      !- Part Load Fraction Correlation Curve Name
+    3,                       !- Nominal Time for Condensate Removal to Begin {s}
+    205.8799,                !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity {dimensionless}
+    0.0,                     !- Maximum Cycling Rate {cycles/hr}
+    1.097,                   !- Latent Capacity Time Constant {s}
+    ,                        !- Condenser Air Inlet Node Name
+    AirCooled,               !- Condenser Type
+    0.9,                     !- Evaporative Condenser Effectiveness {dimensionless}
+    autosize,                !- Evaporative Condenser Air Flow Rate {m3/s}
+    0.103,                   !- Evaporative Condenser Pump Rated Power Consumption {W}
+    1.0,                     !- Crankcase Heater Capacity {W}
+    2,                       !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+    Boiler:Steam;            !- Supply Water Storage Tank Name
+
+  COOLINGTOWER:TWOSPEED,
+    CoolingTower:TwoSpeed 0, !- Name
+    Thing 0,                 !- Water Inlet Node Name
+    Thing 3,                 !- Water Outlet Node Name
+    0.0,                     !- Design Water Flow Rate {m3/s}
+    0.75,                    !- Air Flow Rate at High Fan Speed {m3/s}
+    0,                       !- Fan Power at High Fan Speed {W}
+    ,                        !- U-Factor Times Area Value at High Fan Speed {W/K}
+    2,                       !- Air Flow Rate at Low Fan Speed {m3/s}
+    0.775,                   !- Fan Power at Low Fan Speed {W}
+    1.090,                   !- U-Factor Times Area Value at Low Fan Speed {W/K}
+    1.5E-3,                  !- Air Flow Rate in Free Convection Regime {m3/s}
+    1.0;                     !- U-Factor Times Area Value at Free Convection Air Flow Rate {W/K}
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+
+  Output:Meter:Cumulative:MeterFileOnly,Thing 4;
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 1,HOURLY;
+
+  Refrigeration:SecondarySystem,
+    Refrigeration:SecondarySy 1,  !- Name
+    ENERGYMANAGEMENTSYSTEM:SENSOR,  !- Refrigerated Case or Walkin or CaseAndWalkInList Name
+    ,                        !- Circulating Fluid Type
+    Name 3,                  !- Circulating Fluid Name
+    3,                       !- Evaporator Capacity {W}
+    155.1078,                !- Evaporator Flow Rate for Secondary Fluid {M3/s}
+    1.883,                   !- Evaporator Evaporating Temperature {C}
+    ,                        !- Evaporator Approach Temperature Difference {DeltaC}
+    493.6556,                !- Evaporator Range Temperature Difference {DeltaC}
+    1.0,                     !- Number of Pumps in Loop
+    12.,                     !- Total Pump Flow Rate {M3/s}
+    1.117,                   !- Total Pump Power {W}
+    2,                       !- Total Pump Head {Pa}
+    ,                        !- PhaseChange Circulating Rate {dimensionless}
+    ,                        !- Pump Drive Type
+    ,                        !- Variable Speed Pump Cubic Curve Name
+    ,                        !- Pump Motor Heat to Fluid {dimensionless}
+    88.5214,                 !- Sum UA Distribution Piping {W/K}
+    Thing 0,                 !- Distribution Piping Zone Name
+    ,                        !- Sum UA Receiver/Separator Shell {W/K}
+    ,                        !- Receiver/Separator Zone Name
+    11,                      !- Evaporator Refrigerant Inventory {kg}
+    ;                        !- End-Use Subcategory
+
+  OUTPUT:METER:METERFILEONLY,Thing 2;
+
+! comment EnergyManagementSystem:Sensor
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- Name
+    Name 1,                  !- Output:Variable or Output:Meter Index Key Name
+    Name 2;                  !- Output:Variable or Output:Meter Name
+
+  Output:Meter,Output:Meter 0,hourly;
+
+  SetpointManager:OutdoorAirReset,
+    Thing 2,                 !- Name
+    Temperature,             !- Control Variable
+    949.9984,                !- Setpoint at Outdoor Low Temperature {C}
+    -1,                      !- Outdoor Low Temperature {C}
+    1,                       !- Setpoint at Outdoor High Temperature {C}
+    autosize,                !- Outdoor High Temperature {C}
+    HAMT-Surface Ext Temperature,  !- Setpoint Node or NodeList Name
+    Refrigeration System Total Heat Rejection Rate,  !- Schedule Name
+    1.332,                   !- Setpoint at Outdoor Low Temperature 2 {C}
+    1.0,                     !- Outdoor Low Temperature 2 {C}
+    0.358,                   !- Setpoint at Outdoor High Temperature 2 {C}
+    6;                       !- Outdoor High Temperature 2 {C}
+
+  SURFACEPROPERTY:OTHERSIDECOEFFICIENTS,
+    Thing 2,                 !- Name
+    .5,                      !- Combined Convective/Radiative Film Coefficient {W/m2-K}
+    74.7945,                 !- Constant Temperature {C}
+    853.2629,                !- Constant Temperature Coefficient
+    1,                       !- External Dry-Bulb Temperature Coefficient
+    0,                       !- Ground Temperature Coefficient
+    ,                        !- Wind Speed Coefficient
+    .5;                      !- Zone Air Temperature Coefficient
+
+  GroundHeatExchanger:Vertical,
+    Thing 4,                 !- Name
+    MaterialProperty:PhaseChange,  !- Inlet Node Name
+    AirLoopHVAC:UnitaryCoolOnly,  !- Outlet Node Name
+    1.313,                   !- Maximum Flow Rate {m3/s}
+    0.958,                   !- Number of Bore Holes
+    1.607,                   !- Bore Hole Length {m}
+    1.0,                     !- Bore Hole Radius {m}
+    1,                       !- Ground Thermal Conductivity {W/m-K}
+    0,                       !- Ground Thermal Heat Capacity {J/m3-K}
+    395.9999,                !- Fluid Specific Heat {J/kg-K}
+    0.974,                   !- Ground Temperature {C}
+    100000,                  !- Design Flow Rate {m3/s}
+    ,                        !- Grout Thermal Conductivity {W/m-K}
+    737.2551,                !- Pipe Thermal Conductivity {W/m-K}
+    1.0,                     !- Fluid Thermal Conductivity {W/m-K}
+    ,                        !- Fluid Density {kg/m3}
+    2,                       !- Fluid Viscosity {N-s/m2}
+    325.8214,                !- Pipe Out Diameter {m}
+    12,                      !- U-Tube Distance {m}
+    2,                       !- Pipe Thickness {m}
+    1.0e+05,                 !- Maximum Length of Simulation
+    ,                        !- G-Function Reference Ratio {dimensionless}
+    ,                        !- Number of Data Pairs of the G Function
+    1.0;                     !- G-Function Ln(T/Ts) Value 1
+
+  GroundHeatExchanger:Vertical,
+    GroundHeatExchanger:Verti 1,  !- Name
+    OutsideAirTemp,          !- Inlet Node Name
+    REFRIGERATION:SECONDARYSYSTEM,  !- Outlet Node Name
+    926.9841,                !- Maximum Flow Rate {m3/s}
+    1,                       !- Number of Bore Holes
+    1.0,                     !- Bore Hole Length {m}
+    ,                        !- Bore Hole Radius {m}
+    886.4364,                !- Ground Thermal Conductivity {W/m-K}
+    361.2340,                !- Ground Thermal Heat Capacity {J/m3-K}
+    autosize,                !- Fluid Specific Heat {J/kg-K}
+    1.0,                     !- Ground Temperature {C}
+    12,                      !- Design Flow Rate {m3/s}
+    ,                        !- Grout Thermal Conductivity {W/m-K}
+    ,                        !- Pipe Thermal Conductivity {W/m-K}
+    1.5E-3,                  !- Fluid Thermal Conductivity {W/m-K}
+    0.0,                     !- Fluid Density {kg/m3}
+    ,                        !- Fluid Viscosity {N-s/m2}
+    ,                        !- Pipe Out Diameter {m}
+    2,                       !- U-Tube Distance {m}
+    0.865,                   !- Pipe Thickness {m}
+    701.9881,                !- Maximum Length of Simulation
+    ,                        !- G-Function Reference Ratio {dimensionless}
+    1.474,                   !- Number of Data Pairs of the G Function
+    1.0,                     !- G-Function Ln(T/Ts) Value 1
+    522.8238,                !- G-Function G Value 1
+    1.0,                     !- G-Function Ln(T/Ts) Value 2
+    ,                        !- G-Function G Value 2
+    .5,                      !- G-Function Ln(T/Ts) Value 3
+    100000,                  !- G-Function G Value 3
+    422.5814,                !- G-Function Ln(T/Ts) Value 4
+    1.673,                   !- G-Function G Value 4
+    829.8228,                !- G-Function Ln(T/Ts) Value 5
+    ,                        !- G-Function G Value 5
+    1.0,                     !- G-Function Ln(T/Ts) Value 6
+    12.,                     !- G-Function G Value 6
+    8,                       !- G-Function Ln(T/Ts) Value 7
+    1.154,                   !- G-Function G Value 7
+    ,                        !- G-Function Ln(T/Ts) Value 8
+    12.,                     !- G-Function G Value 8
+    0.720,                   !- G-Function Ln(T/Ts) Value 9
+    6,                       !- G-Function G Value 9
+    0.358,                   !- G-Function Ln(T/Ts) Value 10
+    1.0,                     !- G-Function G Value 10
+    1.5E-3,                  !- G-Function Ln(T/Ts) Value 11
+    ,                        !- G-Function G Value 11
+    ,                        !- G-Function Ln(T/Ts) Value 12
+    .5,                      !- G-Function G Value 12
+    ,                        !- G-Function Ln(T/Ts) Value 13
+    0.0,                     !- G-Function G Value 13
+    542.5436,                !- G-Function Ln(T/Ts) Value 14
+    724.6413,                !- G-Function G Value 14
+    1.0,                     !- G-Function Ln(T/Ts) Value 15
+    2,                       !- G-Function G Value 15
+    ,                        !- G-Function Ln(T/Ts) Value 16
+    0.75,                    !- G-Function G Value 16
+    .5,                      !- G-Function Ln(T/Ts) Value 17
+    12.,                     !- G-Function G Value 17
+    12.,                     !- G-Function Ln(T/Ts) Value 18
+    1.0,                     !- G-Function G Value 18
+    437.3302;                !- G-Function Ln(T/Ts) Value 19
+
+  METER:CUSTOMDECREMENT,
+    Thing 0,                 !- Name
+    Electricity,             !- Fuel Type
+    Thing 4,                 !- Source Meter Name
+    Thing 3,                 !- Key Name 1
+    HVACTemplate:Plant:Tower,!- Report Variable or Meter Name 1
+    Secondary Side Common Pipe Flow Direction,  !- Key Name 2
+    Thing 1,                 !- Report Variable or Meter Name 2
+    WindowMaterial:Gas,      !- Key Name 3
+    Thing 5,                 !- Report Variable or Meter Name 3
+    Name 9;                  !- Key Name 4
+
+  Output:Variable,Thing 1,Earth Tube Zone Sensible Heating,hourly;
+
+  Output:Variable,abc,HAMT Profile Construction Cell x Water Content,RunPeriod;
+
+  Output:Variable,*,Earth Tube Air Mass Flow Rate,timestep;
+
+ Output:PreprocessorMessage,Conversion 4.0 => 5.0,Warning,
+Output:Variable (old)="Refrigeration System Total Heat Rejection Energy",
+ conversion to Output:Variable (new)="Refrigeration System Total Heat Rejected Energy",
+ has the following caution "Refrigeration System Total Heat Rejected Energy".;
+
+  Output:Variable,abc,Refrigeration System Total Heat Rejected Energy,hourly;
+
+ Output:PreprocessorMessage,Conversion 4.0 => 5.0,Warning,
+Output:Variable (old)="Refrigeration System Total Heat Rejection Rate",
+ conversion to Output:Variable (new)="Refrigeration System Total Heat Rejected Rate",
+ has the following caution "Refrigeration System Total Heat Rejected Rate".;
+
+  Output:Variable,abc,Refrigeration System Total Heat Rejected Rate,RunPeriod;
+
+  Output:Variable,*,HAMT Surface Interior Vapor Pressure,RunPeriod;
+
+  Output:Variable,*,HAMT Surface Interior Relative Humidity,RunPeriod;
+
+  Output:Variable,*,HAMT Surface Exterior Temperature,RunPeriod;
+
+  Output:Variable,Thing 1,HAMT Surface Interior Temperature,timestep;
+
+  Output:Variable,abc,HAMT Profile Construction Cell x Relative Humidity,RunPeriod;
+
+  Output:Variable,abc,HAMT Profile Construction Cell x Temperature,timestep;
+
+  Output:Variable,Thing 1,Earth Tube Fan Electric Consumption,hourly;
+
+  Output:Variable,*,Earth Tube Air Mass Flow,hourly;
+
+  Output:Variable,*,HAMT Surface Exterior Relative Humidity,hourly;
+
+  Output:Variable,*,Earth Tube Zone Inlet Air Temperature,hourly;
+
+  Output:Variable,*,Earth Tube Air Volume Flow,RunPeriod;
+
+  Output:Variable,*,Earth Tube Zone Sensible Cooling,timestep;
+
+  Output:Variable,Thing 1,old variable name,hourly;
+
+  Output:Variable,*,Earth Tube Air Volume Flow Rate,timestep;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

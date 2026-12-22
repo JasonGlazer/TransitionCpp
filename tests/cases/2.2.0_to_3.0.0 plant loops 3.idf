@@ -1,0 +1,675 @@
+  CONNECTION COMPONENT:PLANTLOOP:CONTROLLED,
+    Conn,
+    PriIn,
+    PriOut,
+    SecIn,
+    SecOut,
+    1.0,
+    1.0,
+    yy;
+
+  Version,2.2;
+
+  BRANCH,
+    Pri Conn Branch,
+    0,
+    CONNECTION COMPONENT:PLANTLOOP:CONTROLLED,
+    Conn,
+    PriIn,
+    PriOut,
+    Active;
+
+  BRANCH,
+    Sec Conn Branch,
+    0,
+    CONNECTION COMPONENT:PLANTLOOP:CONTROLLED,
+    Conn,
+    SecIn,
+    SecOut,
+    Active;
+
+  BRANCH,
+    Pri Dem In,
+    0,
+    PUMP:CONSTANT SPEED,
+    PDpump,
+    PD0,
+    PD1,
+    Active;
+
+  BRANCH,
+    Pri Sup In,
+    0,
+    PUMP:CONSTANT SPEED,
+    PSpump,
+    PS0,
+    PS1,
+    Active;
+
+  BRANCH,
+    Pri Sup Boil,
+    0,
+    BOILER:SIMPLE,
+    PBoil,
+    PS1,
+    PS2,
+    Active;
+
+  BRANCH,
+    Sec Sup In,
+    0,
+    PUMP:CONSTANT SPEED,
+    SSpump,
+    SS0,
+    SS1,
+    Active;
+
+  BRANCH,
+    Sec Sup Out,
+    0,
+    PIPE,
+    SSout,
+    SS3,
+    SS4,
+    Active;
+
+  BRANCH,
+    Sec Dem In,
+    0,
+    PIPE,
+    SDin,
+    SD0,
+    SD1,
+    Active;
+
+  BRANCH,
+    Sec Dem Out,
+    0,
+    PIPE,
+    SDout,
+    SD2,
+    SD3,
+    Active;
+
+  PUMP:CONSTANT SPEED,
+    PSpump,
+    PS0,
+    PS1,
+    1.0,
+    179352,
+    1.0,
+    0.9,
+    0.0,
+    CONTINUOUS,
+    yy;
+
+  PIPE,
+    SSpipe,
+    SS1,
+    SS2;
+
+  PIPE,
+    SSout,
+    SS3,
+    SS4;
+
+  PIPE,
+    SDin,
+    SD0,
+    SD1;
+
+  PIPE,
+    SDout,
+    SD2,
+    SD3;
+
+  PUMP:CONSTANT SPEED,
+    PDpump,
+    PD0,
+    PD1,
+    1.0,
+    179352,
+    1.0,
+    0.9,
+    0.0,
+    CONTINUOUS,
+    yy;
+
+  PUMP:CONSTANT SPEED,
+    SSpump,
+    SS0,
+    SS1,
+    1.0,
+    179352,
+    1.0,
+    0.9,
+    0.0,
+    CONTINUOUS,
+    yy;
+
+  BRANCH LIST,
+    Pri Dem BL,
+    Pri Dem In,
+    Pri Conn Branch;
+
+  BRANCH LIST,
+    Pri Sup BL,
+    Pri Sup In,
+    Pri Sup Boil;
+
+  BRANCH LIST,
+    Sec Sup BL,
+    Sec Sup In,
+    SEC CONN BRANCH,
+    Sec Sup Out;
+
+  BRANCH LIST,
+    Sec Dem BL,
+    Sec Dem In,
+    Sec Dem Out;
+
+  CONNECTOR LIST,
+    Sec Sup CL,
+    SPLITTER,
+    Sec Sup Sp,
+    MIXER,
+    Sec Sup Mx;
+
+  SPLITTER,
+    Sec Sup Sp,
+    a,
+    b;
+
+  MIXER,
+    Sec Sup Mx,
+    a,
+    b;
+
+  CONNECTOR LIST,
+    Pri Dem CL,
+    SPLITTER,
+    Pri Dem Sp,
+    MIXER,
+    Pri Dem Mx;
+
+  SPLITTER,
+    Pri Dem Sp,
+    a,
+    b;
+
+  MIXER,
+    Pri Dem Mx,
+    a,
+    b;
+
+  CONNECTOR LIST,
+    Sec Dem CL,
+    SPLITTER,
+    Sec Dem Sp,
+    MIXER,
+    Sec Dem Mx;
+
+  SPLITTER,
+    Sec Dem Sp,
+    a,
+    b;
+
+  MIXER,
+    Sec Dem Mx,
+    a,
+    b;
+
+  PLANT LOOP,
+    Primary,
+    Water,
+    Pri Op,
+    PriSet,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    autocalculate,
+    PS0,
+    PS2,
+    Pri Sup BL,
+    ,
+    PD0,
+    PD9,
+    Pri Dem BL,
+    Pri Dem CL,
+    SEQUENTIAL,
+    yy,
+    SingleSetPoint,
+    NONE;
+
+  PLANT LOOP,
+    Secondary,
+    Water,
+    Sec Op,
+    SecSet,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    autocalculate,
+    SS0,
+    SS4,
+    Sec Sup BL,
+    Sec Sup CL,
+    SD0,
+    SD3,
+    Sec Dem BL,
+    Sec Dem CL,
+    SEQUENTIAL,
+    yy,
+    SingleSetPoint,
+    NONE;
+
+  PLANT OPERATION SCHEMES,
+    Pri Op,
+    HEATING LOAD RANGE BASED OPERATION,
+    Pri Ctl,
+    Always,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy;
+
+  PLANT OPERATION SCHEMES,
+    Sec Op,
+    HEATING LOAD RANGE BASED OPERATION,
+    Sec Ctl,
+    Always,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy,
+    Cooling Load Range Based Operation,
+    yy,
+    yy;
+
+  HEATING LOAD RANGE BASED OPERATION,
+    Pri Ctl,
+    1.0,
+    1.0,
+    Pri EL;
+
+  HEATING LOAD RANGE BASED OPERATION,
+    Sec Ctl,
+    1.0,
+    1.0,
+    Sec EL;
+
+  PLANT EQUIPMENT LIST,
+    Pri EL,
+    BOILER:SIMPLE,
+    PBoil,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy;
+
+  PLANT EQUIPMENT LIST,
+    Sec EL,
+    CONNECTION COMPONENT:PLANTLOOP:CONTROLLED,
+    Conn,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy;
+
+  NODE LIST,
+    Sec Set List,
+    SecSet,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy,
+    yy;
+
+  SET POINT MANAGER:SCHEDULED,
+    SPM 4 0,
+    zz,
+    zz,
+    Sec Set List;
+
+  SET POINT MANAGER:SCHEDULED,
+    SPM 4 1,
+    zz,
+    zz,
+    Sec Set List;
+
+  SET POINT MANAGER:SCHEDULED:DUALSETPOINT,
+    SPM 5 0,
+    zz,
+    zz,
+    zz,
+    other;
+
+  SET POINT MANAGER:SCHEDULED:DUALSETPOINT,
+    SPM 5 1,
+    zz,
+    zz,
+    zz,
+    other;
+
+  SET POINT MANAGER:OUTSIDE AIR,
+    SPM 3 0,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    other,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0;
+
+  SET POINT MANAGER:OUTSIDE AIR,
+    SPM 3 1,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    Sec Set List,
+    zz,
+    1.0,
+    1.0,
+    1.0,
+    1.0;
+
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    SPM 6 0,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    Sec Set List;
+
+  SET POINT MANAGER:SINGLE ZONE REHEAT,
+    SPM 6 1,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    Sec Set List;
+
+  SET POINT MANAGER:SINGLE ZONE HEATING,
+    SPM 6 0,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    other;
+
+  SET POINT MANAGER:SINGLE ZONE HEATING,
+    SPM 6 1,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SET POINT MANAGER:SINGLE ZONE COOLING,
+    SPM 6 0,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SET POINT MANAGER:SINGLE ZONE COOLING,
+    SPM 6 1,
+    zz,
+    -99,
+    99,
+    zz,
+    zz,
+    zz,
+    Sec Set List;
+
+  SET POINT MANAGER:MIXED AIR,
+    SPM 6 0,
+    zz,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SET POINT MANAGER:MIXED AIR,
+    SPM 6 1,
+    zz,
+    zz,
+    zz,
+    zz,
+    PriSet;
+
+  SET POINT MANAGER:SINGLE ZONE MIN HUM,
+    SPM 5 0,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SET POINT MANAGER:SINGLE ZONE MIN HUM,
+    SPM 5 1,
+    zz,
+    zz,
+    zz,
+    PriSet;
+
+  SET POINT MANAGER:WARMEST,
+    SPM 5 0,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    other;
+
+  SET POINT MANAGER:WARMEST,
+    SPM 5 1,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    other;
+
+  SET POINT MANAGER:COLDEST,
+    SPM 5 0,
+    zz,
+    zz,
+    20.,
+    50.,
+    zz,
+    other;
+
+  SET POINT MANAGER:COLDEST,
+    SPM 5 1,
+    zz,
+    zz,
+    20.,
+    50.,
+    zz,
+    other;
+
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    SPM 4 0,
+    zz,
+    zz,
+    other,
+    zz;
+
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    SPM 4 1,
+    zz,
+    zz,
+    Sec Set List,
+    zz;
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    SPM 7 0,
+    zz,
+    -99,
+    99,
+    0.00001,
+    1.0,
+    zz,
+    zz,
+    zz,
+    zz,
+    PriSet;
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    SPM 7 1,
+    zz,
+    -99,
+    99,
+    0.00001,
+    1.0,
+    zz,
+    zz,
+    zz,
+    zz,
+    SecSet;
+
+  SET POINT MANAGER:WARMEST TEMP FLOW,
+    SPM 5 0,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    SecSet,
+    1.;
+
+  SET POINT MANAGER:WARMEST TEMP FLOW,
+    SPM 5 1,
+    zz,
+    zz,
+    12.,
+    18.,
+    zz,
+    Sec Set List,
+    1.;
+
+  SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT,
+    AM DIFFERENTIAL THERMOSTAT,
+    PD9,
+    SS4,
+    1.0,
+    1.0;
+
+  SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN OFF,
+    AM HIGH TEMPERATURE TURN OFF,
+    PD0,
+    1.0;
+
+  SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN ON,
+    AM HIGH TEMPERATURE TURN ON,
+    PD9,
+    1.0;
+
+  SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN OFF,
+    AM LOW TEMPERATURE TURN OFF,
+    PD0,
+    1.0,
+    PD9;
+
+  SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN ON,
+    AM LOW TEMPERATURE TURN ON,
+    QQ,
+    1.0;
+

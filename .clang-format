@@ -1,0 +1,25 @@
+Language: Cpp
+Standard: c++17
+IndentWidth: 4
+ColumnLimit: 150
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Always
+AllowAllParametersOfDeclarationOnNextLine: false
+AlwaysBreakTemplateDeclarations: MultiLine
+BinPackArguments: true
+BinPackParameters: true
+BreakBeforeBraces: Custom
+BraceWrapping: {AfterClass: true, AfterFunction: true, AfterStruct: true, AfterEnum: false, AfterControlStatement: Never, AfterNamespace: false, BeforeCatch: false, BeforeElse: false, SplitEmptyFunction: false, SplitEmptyRecord: false}
+BreakBeforeBinaryOperators: None
+BreakConstructorInitializers: BeforeColon
+Cpp11BracedListStyle: true
+IndentCaseLabels: false
+KeepEmptyLinesAtTheStartOfBlocks: false
+PointerAlignment: Right
+QualifierAlignment: Leave
+ReflowComments: false
+SortIncludes: Never
+SpaceAfterTemplateKeyword: true

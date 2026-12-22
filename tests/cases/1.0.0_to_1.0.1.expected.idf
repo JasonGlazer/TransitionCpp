@@ -1,0 +1,721 @@
+! fuzz 1-0-1 1
+
+  Version,
+    1.0.1;                   !- Version Identifier
+
+  CHILLER:ENGINEDRIVEN,
+    Thing 0,                 !- Chiller Name
+    AIR COOLED,              !- Condenser Type
+    0,                       !- Nominal Capacity {W}
+    417.0920,                !- COP
+    Thing 2,                 !- Plant_Side_Inlet_Node
+    ,                        !- Plant_Side_Outlet_Node
+    ,                        !- Condenser_Side_Inlet_Node
+    Thing 1,                 !- Condenser_Side_Outlet_Node
+    16.1780,                 !- Minimum Part Load Ratio
+    12.,                     !- Maximum Part Load Ratio
+    1.0e+05,                 !- Opt Part Load Ratio
+    982.4030,                !- Temp Design Condenser Inlet {C}
+    1.357,                   !- Temp Rise Coefficient
+    ,                        !- Temp Design Evaporator Outlet {C}
+    .5,                      !- Design Evaporator Volumetric Water Flow Rate {m3/s}
+    .5,                      !- Design Condenser Volumetric Water Flow Rate {m3/s}
+    1,                       !- Coefficient1 of the capacity ratio curve
+    1.0,                     !- Coefficient2 of the capacity ratio curve
+    3,                       !- Coefficient3 of the capacity ratio curve
+    1,                       !- Coefficient1 of the power ratio curve
+    195.7872,                !- Coefficient2 of the power ratio curve
+    834.2517,                !- Coefficient3 of the power ratio curve
+    1.0,                     !- Coefficient1 of the full load ratio curve
+    autosize,                !- Coefficient2 of the full load ratio curve
+    2,                       !- Coefficient3 of the full load ratio curve
+    ,                        !- Temp Lower Limit Evaporator Outlet {C}
+    Thing 0,                 !- the Fuel Use Curve
+    Thing 5,                 !- the Recovery Jacket Heat curve
+    Coil:DX:CoolingBypassFactorEmpirical,  !- the Recovery Lube Heat curve
+    Thing 5,                 !- the Total Exhaust Energy curve
+    HEAT RECOVERY LOOP,      !- the Exhaust Temperature curve
+    9,                       !- Coefficient1 of UA curve
+    12,                      !- Coefficient2 of UA curve
+    104.1670,                !- Maximum Exhaust Flow per W of Power Output {(kg/s)/W}
+    1.5E-3,                  !- Design Minimum Exhaust temp. (Steam Saturation Temperature) {C}
+    GASOLINE,                !- fuel Type
+    ,                        !- Fuel Heating Value {KJ/Kg}
+    900.3151,                !- Design heat recovery water flow rate {m3/s}
+    FluidPropertyConcentration,  !- Heat_Recovery_Side_Inlet_Node
+    ;                        !- Heat_Recovery_Side_Outlet_Node
+
+  CONTROLLER:SIMPLE,
+    CONTROLLER:SIMPLE 0;     !- Name
+
+  BOILER:SIMPLE,
+    Thing 0,                 !- Boiler Name
+    Name 1,                  !- Fuel Type
+    1.072,                   !- Nominal Capacity {W}
+    1.0e+05,                 !- Theoretical Boiler Efficiency
+    1.0,                     !- Design Boiler Water Outlet Temp {C}
+    0.,                      !- Max Design Boiler Water Flow Rate {m3/s}
+    2,                       !- Minimum Part Load Ratio
+    0.0;                     !- Maximum Part Load Ratio
+
+  ZONE SUPPLY AIR PATH,
+    ZONE SUPPLY AIR PATH 0,  !- Supply Air Path Name
+    ,                        !- Supply Air Path Inlet Node
+    ,                        !- KEY--System Component Type
+    ;                        !- Component Name
+
+! comment ZONE SUPPLY AIR PATH
+
+  ZONE SUPPLY AIR PATH,
+    ZONE SUPPLY AIR PATH 1,  !- Supply Air Path Name
+    Thing 4,                 !- Supply Air Path Inlet Node
+    ,                        !- KEY--System Component Type
+    ;                        !- Component Name
+
+  ZONE SUPPLY AIR PATH,
+    Thing 5,                 !- Supply Air Path Name
+    ,                        !- Supply Air Path Inlet Node
+    ,                        !- KEY--System Component Type
+    ;                        !- Component Name
+
+! comment SYSTEM SIZING
+
+  SYSTEM SIZING,
+    Thing 5,                 !- name of an AIR PRIMARY LOOP object
+    ,                        !- type of load to size on
+    ,                        !- Design (minimum) outside air volumetric flow rate {m3/s}
+    ,                        !- minimum system air flow ratio
+    ,                        !- Preheat design set temperature {C}
+    ,                        !- Central cooling design supply air temperature {C}
+    ,                        !- Central heating design supply air temperature {C}
+    noncoincident,           !- Sizing Option
+    no,                      !- Cooling 100% Outside Air
+    no,                      !- Heating 100% Outside Air
+    0.008,                   !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    0.008;                   !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+
+  SYSTEM SIZING,
+    SYSTEM SIZING 1,         !- name of an AIR PRIMARY LOOP object
+    TOTAL,                   !- type of load to size on
+    117.3246,                !- Design (minimum) outside air volumetric flow rate {m3/s}
+    1.0,                     !- minimum system air flow ratio
+    ,                        !- Preheat design set temperature {C}
+    12,                      !- Central cooling design supply air temperature {C}
+    ,                        !- Central heating design supply air temperature {C}
+    noncoincident,           !- Sizing Option
+    no,                      !- Cooling 100% Outside Air
+    no,                      !- Heating 100% Outside Air
+    0.008,                   !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    0.008;                   !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+
+! comment SYSTEM SIZING
+
+  SYSTEM SIZING,
+    Thing 0,                 !- name of an AIR PRIMARY LOOP object
+    sensible,                !- type of load to size on
+    337.7513,                !- Design (minimum) outside air volumetric flow rate {m3/s}
+    93.2815,                 !- minimum system air flow ratio
+    ,                        !- Preheat design set temperature {C}
+    ,                        !- Central cooling design supply air temperature {C}
+    ,                        !- Central heating design supply air temperature {C}
+    noncoincident,           !- Sizing Option
+    no,                      !- Cooling 100% Outside Air
+    no,                      !- Heating 100% Outside Air
+    0.008,                   !- Central cooling design supply air humidity ratio {kg-H2O/kg-air}
+    0.008;                   !- Central heating design supply air humidity ratio {kg-H2O/kg-air}
+
+  LOW TEMP RADIANT SYSTEM:HYDRONIC,
+    Thing 0;                 !- name of hydronic low temperature radiant system
+
+  DXSystem:AirLoop,
+    Thing 0,                 !- Name of DX Cooling Coil System
+    Thing 1,                 !- Availability schedule
+    Name 2,                  !- DX Cooling Coil System inlet node name
+    'Diesel Gen. Jacket Energy Recovery Available',  !- DX Cooling Coil System outlet node name
+    SYSTEM SIZING,           !- DX Cooling Coil System Control Node
+    Thing 2,                 !- Cooling coil type
+    Thing 0;                 !- Cooling coil name
+
+! comment CHILLER:CONST COP
+
+  CHILLER:CONST COP,
+    Thing 1,                 !- Chiller Name
+    1.0,                     !- Nominal Capacity {W}
+    7,                       !- COP
+    1.0,                     !- Design Evaporator Volumetric Water Flow Rate {m3/s}
+    1.0,                     !- Design Condenser Volumetric Water Flow Rate {m3/s}
+    ,                        !- Plant_Side_Inlet_Node
+    ,                        !- Plant_Side_Outlet_Node
+    ,                        !- Condenser_Side_Inlet_Node
+    ,                        !- Condenser_Side_Outlet_Node
+    Water Cooled,            !- Condenser Type
+    VariableFlow;            !- Chiller Flow Mode
+
+  CONDENSER LOOP,
+    Thing 1,                 !- Condenser Loop Name
+    Water,                   !- Fluid Type
+    'Gas Turbine Chiller Heat Recovery Inlet Temp',  !- Condenser Operation Scheme List Name
+    COIL:Water:SimpleCooling,!- Condenser Loop Temperature Setpoint schedule or reference
+    10,                      !- Maximum Loop Temperature {C}
+    10.0,                    !- Minimum Loop Temperature {C}
+    1.0,                     !- Maximum Loop Volumetric Flow Rate {m3/s}
+    1.0,                     !- Minimum Loop Volumetric Flow Rate {m3/s}
+    autosize,                !- volume of the plant loop {m3}
+    Thing 0,                 !- Condenser Side Inlet Node Name
+    Name 10,                 !- Condenser Side Outlet Node Name
+    Thing 5,                 !- Condenser Side Branch List Name
+    Thing 1,                 !- Condenser Side Connector List Name
+    Name 13,                 !- Demand Side Inlet Node Name
+    Name 14,                 !- Demand Side Outlet Nodes Name
+    Thing 1,                 !- Condenser Demand Side Branch List Name
+    Name 16,                 !- Condenser Demand Side Connector List Name
+    Sequential;              !- Load Distribution Scheme
+
+  COMIS SURFACE DATA,
+    Thing 3,                 !- Surface Name (points to surface)
+    Thing 2,                 !- Air Flow Crack or Opening Type
+    ,                        !- External Node Name
+    1;                       !- Crack Actual Value or Window Open Factor for Ventilation {dimensionless}
+
+! comment RunPeriod
+
+  RunPeriod,
+    12,                      !- Begin Month
+    478.6362;                !- Begin Day Of Month
+
+  RunPeriod,
+    ;                        !- Begin Month
+
+  SURFACE:HEATTRANSFER:SUB,
+    Surface:HeatTransfer:Sub 0,  !- User Supplied Surface Name
+    ,                        !- Surface Type
+    ,                        !- Construction Name of the Surface
+    ,                        !- Base Surface Name
+    ,                        !- OutsideFaceEnvironment Object
+    0,                       !- View Factor to Ground
+    ,                        !- Name of shading control
+    ,                        !- WindowFrameAndDivider Name
+    1.0,                     !- Multiplier
+    ,                        !- Number of Surface Vertice Groups -- Number of (X,Y,Z) groups in this surface
+    ,,,  !- X,Y,Z ==> Vertex 1 {m}
+    ,,,  !- X,Y,Z ==> Vertex 2 {m}
+    ,,;  !- X,Y,Z ==> Vertex 3 {m}
+
+  Surface:HeatTransfer:Sub,
+    Thing 1,                 !- User Supplied Surface Name
+    Name 1,                  !- Surface Type
+    Thing 5,                 !- Construction Name of the Surface
+    ,                        !- Base Surface Name
+    Thing 1,                 !- OutsideFaceEnvironment Object
+    1.0,                     !- View Factor to Ground
+    ,                        !- Name of shading control
+    ,                        !- WindowFrameAndDivider Name
+    1.0,                     !- Multiplier
+    ,                        !- Number of Surface Vertice Groups -- Number of (X,Y,Z) groups in this surface
+    ,,,  !- X,Y,Z ==> Vertex 1 {m}
+    ,,,  !- X,Y,Z ==> Vertex 2 {m}
+    ,,;  !- X,Y,Z ==> Vertex 3 {m}
+
+  Surface:HeatTransfer:Sub,
+    Surface:HeatTransfer:Sub 2,  !- User Supplied Surface Name
+    ,                        !- Surface Type
+    ,                        !- Construction Name of the Surface
+    ,                        !- Base Surface Name
+    ,                        !- OutsideFaceEnvironment Object
+    0,                       !- View Factor to Ground
+    ,                        !- Name of shading control
+    ,                        !- WindowFrameAndDivider Name
+    1.0,                     !- Multiplier
+    ,                        !- Number of Surface Vertice Groups -- Number of (X,Y,Z) groups in this surface
+    ,,,  !- X,Y,Z ==> Vertex 1 {m}
+    ,,,  !- X,Y,Z ==> Vertex 2 {m}
+    ,,;  !- X,Y,Z ==> Vertex 3 {m}
+
+  Daylighting:Detailed,
+    DAYLIGHTING 0,           !- Zone Name
+    100000,                  !- Total Daylighting Reference Points
+    ,                        !- X-coordinate of first reference point {m}
+    10,                      !- Y-coordinate of first reference point {m}
+    1.0,                     !- Z-coordinate of first reference point {m}
+    -1,                      !- X-coordinate of second reference point {m}
+    262.9351,                !- Y-coordinate of second reference point {m}
+    1.847;                   !- Z-coordinate of second reference point {m}
+
+! comment PLANT LOOP
+
+  ! Overloading no longer allowed, changed to Sequential
+  PLANT LOOP,
+    PLANT LOOP 0,            !- Plant Loop Name
+    Water,                   !- Fluid Type
+    Name 2,                  !- Plant Operation Scheme List Name
+    ,                        !- Loop Temperature Setpoint Schedule Name
+    116.1095,                !- Maximum Loop Temperature {C}
+    1.353,                   !- Minimum Loop Temperature {C}
+    410.1410,                !- Maximum Loop Volumetric Flow Rate {m3/s}
+    ,                        !- Minimum Loop Volumetric Flow Rate {m3/s}
+    autosize,                !- volume of the plant loop {m3}
+    Name 9,                  !- Plant Side Inlet Node Name
+    ,                        !- Plant Side Outlet Node Name
+    Name 11,                 !- Plant Side Branch List Name
+    Name 12,                 !- Plant Side Connector List Name
+    Name 13,                 !- Demand Side Inlet Node Name
+    HUMIDIFIER:STEAM:ELECTRICAL,  !- Demand Side Outlet Nodes Name
+    Name 15,                 !- Demand Side Branch List Name
+    ,                        !- Demand Side Connector List Name
+    Sequential;              !- Load Distribution Scheme
+
+  CHILLER:ABSORPTION,
+    CHILLER:ABSORPTION 0,    !- Chiller Name
+    1.022,                   !- Nominal Capacity {W}
+    3,                       !- Nominal Pumping Power {W}
+    ,                        !- Plant_Side_Inlet_Node
+    ,                        !- Plant_Side_Outlet_Node
+    ,                        !- Condenser_Side_Inlet_Node
+    ,                        !- Condenser_Side_Outlet_Node
+    ,                        !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Opt Part Load Ratio
+    ,                        !- Temp Design Condenser Inlet {C}
+    ,                        !- Design Evaporator Volumetric Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Volumetric Water Flow Rate {m3/s}
+    ,                        !- Coefficient1 of the steam use part load ratio curve
+    ,                        !- Coefficient2 of the steam use part load ratio curve
+    ,                        !- Coefficient3 of the steam use part load ratio curve
+    ,                        !- Coefficient1 of the pump electric use part load ratio curve
+    ,                        !- Coefficient2 of the pump electric part load ratio curve
+    ,                        !- Coefficient3 of the pump electric use part load ratio curve
+    ,                        !- Temp Lower Limit Evaporator Outlet {C}
+    ,                        !- Absorber Steam Inlet Node
+    ,                        !- Absorber Steam Outlet Node
+    VariableFlow;            !- Chiller Flow Mode
+
+  OtherSideCoefficients,
+    Thing 0,  !- OtherSideCoeff Name
+    5,  !- Combined convective/radiative film coefficient
+    11,  !- User selected Constant Temperature {C}
+    0.262973338,  !- Coefficient modifying the user selected constant temperature
+    3.57643738E-02,  !- Coefficient modifying the external dry bulb temperature
+    0.701262295;  !- Coefficient modifying the ground temperature
+! comment WATERHEATER:SIMPLE
+
+  WATERHEATER:SIMPLE,
+    Thing 3,                 !- Water Heater Name
+    ,                        !- Fuel Type
+    202.5499,                !- Nominal Capacity {W}
+    0.,                      !- Tank Volume {m3}
+    400.9601,                !- Theoretical Water Heater Efficiency
+    0.645,                   !- Loss Coefficient (UA) Tank Losses to Ambient Air {J/K}
+    540.8543,                !- Cold Water Supply Temp {C}
+    0.783653677;             !- Peak Scheduled Demand Flow Rate {m3/s}
+
+! comment CHILLER:BLAST
+
+  CHILLER:ELECTRIC,
+    Thing 3,                 !- Chiller Name
+    Water Cooled,            !- Condenser Type
+    100000,                  !- Nominal Capacity {W}
+    0.75,                    !- COP
+    Name 3,                  !- Plant_Side_Inlet_Node
+    Thing 0,                 !- Plant_Side_Outlet_Node
+    Name 5,                  !- Condenser_Side_Inlet_Node
+    DXSYSTEM:AIRLOOP,        !- Condenser_Side_Outlet_Node
+    .5,                      !- Minimum Part Load Ratio
+    1.0,                     !- Maximum Part Load Ratio
+    ,                        !- Opt Part Load Ratio
+    ,                        !- Temp Design Condenser Inlet {C}
+    ,                        !- Temp Rise Coefficient
+    ,                        !- Temp Design Evaporator Outlet {C}
+    ,                        !- Design Evaporator Volumetric Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Volumetric Water Flow Rate {m3/s}
+    ,                        !- Coefficient1 of the capacity ratio curve
+    ,                        !- Coefficient2 of the capacity ratio curve
+    ,                        !- Coefficient3 of the capacity ratio curve
+    ,                        !- Coefficient1 of the power ratio curve
+    ,                        !- Coefficient2 of the power ratio curve
+    ,                        !- Coefficient3 of the power ratio curve
+    ,                        !- Coefficient1 of the full load ratio curve
+    ,                        !- Coefficient2 of the full load ratio curve
+    ,                        !- Coefficient3 of the full load ratio curve
+    ,                        !- Temp Lower Limit Evaporator Outlet {C}
+    VariableFlow;            !- Chiller Flow Mode
+
+! comment CHILLER:BLAST
+
+  CHILLER:ELECTRIC,
+    Thing 4,                 !- Chiller Name
+    Water Cooled,            !- Condenser Type
+    ,                        !- Nominal Capacity {W}
+    ,                        !- COP
+    ,                        !- Plant_Side_Inlet_Node
+    ,                        !- Plant_Side_Outlet_Node
+    ,                        !- Condenser_Side_Inlet_Node
+    ,                        !- Condenser_Side_Outlet_Node
+    ,                        !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Opt Part Load Ratio
+    ,                        !- Temp Design Condenser Inlet {C}
+    ,                        !- Temp Rise Coefficient
+    ,                        !- Temp Design Evaporator Outlet {C}
+    ,                        !- Design Evaporator Volumetric Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Volumetric Water Flow Rate {m3/s}
+    ,                        !- Coefficient1 of the capacity ratio curve
+    ,                        !- Coefficient2 of the capacity ratio curve
+    ,                        !- Coefficient3 of the capacity ratio curve
+    ,                        !- Coefficient1 of the power ratio curve
+    ,                        !- Coefficient2 of the power ratio curve
+    ,                        !- Coefficient3 of the power ratio curve
+    ,                        !- Coefficient1 of the full load ratio curve
+    ,                        !- Coefficient2 of the full load ratio curve
+    ,                        !- Coefficient3 of the full load ratio curve
+    ,                        !- Temp Lower Limit Evaporator Outlet {C}
+    VariableFlow;            !- Chiller Flow Mode
+
+  Report Variable,Report Variable 0,,Name 2;
+
+  Report Variable,Thing 1,Thing 4,hourly,'Two-Speed Tower Water Mass Flow Rate';
+
+! comment FURNACE:BLOWTHRU:HEATCOOL
+
+ ! Need field 16 {Heating coil inlet node} below
+  FURNACE:BLOWTHRU:HEATCOOL,
+    Thing 1,                 !- Name of furnace
+    RunPeriod,               !- Availability schedule
+    'Const COP Chiller Cond Water mass flow rate',  !- Furnace inlet node name
+    ,                        !- Furnace outlet node name
+    contfancyccoil,          !- Operating Mode
+    ,                        !- Furnace heating capacity {W}
+    0.0,                     !- Maximum supply air temperature from furnace heater {C}
+    3,                       !- Design air flow rate through the furnace {m3/s}
+    PLANT LOOP,              !- Controlling zone or thermostat location
+    1.0,                     !- Fraction of the total or design volume flow that goes through the controlling zone
+    Thing 2,                 !- Supply fan type
+    'DX Coil Electric Power',!- Supply fan name
+    Thing 3,                 !- Fan outlet node
+    'Fuel Consumption',      !- Heating coil type
+    BASEBOARD HEATER:WATER:CONVECTIVE,  !- Heating coil name
+    Need Entry Here,         !- Heating coil inlet node
+    Name 15,                 !- Cooling coil type
+    ,                        !- Cooling coil name
+    Name 17,                 !- Cooling coil inlet node
+    0.001,                   !- Cooling convergence tolerance
+    No,                      !- High humidity control
+    ,                        !- Reheat coil type
+    ,                        !- Reheat coil name
+    ;                        !- Reheat coil inlet node
+
+! comment FURNACE:BLOWTHRU:HEATCOOL
+
+ ! Need field 16 {Heating coil inlet node} below
+  FURNACE:BLOWTHRU:HEATCOOL,
+    Thing 1,                 !- Name of furnace
+    'BLAST Chiller Cond Water Mass Flow Rate',  !- Availability schedule
+    Name 2,                  !- Furnace inlet node name
+    Name 3,                  !- Furnace outlet node name
+    CycFanCycCoil,           !- Operating Mode
+    -1,                      !- Furnace heating capacity {W}
+    1.0,                     !- Maximum supply air temperature from furnace heater {C}
+    ,                        !- Design air flow rate through the furnace {m3/s}
+    ,                        !- Controlling zone or thermostat location
+    ,                        !- Fraction of the total or design volume flow that goes through the controlling zone
+    ,                        !- Supply fan type
+    ,                        !- Supply fan name
+    ,                        !- Fan outlet node
+    ,                        !- Heating coil type
+    ,                        !- Heating coil name
+    Need Entry Here,         !- Heating coil inlet node
+    ,                        !- Cooling coil type
+    ,                        !- Cooling coil name
+    ,                        !- Cooling coil inlet node
+    0.001,                   !- Cooling convergence tolerance
+    No,                      !- High humidity control
+    ,                        !- Reheat coil type
+    ,                        !- Reheat coil name
+    ;                        !- Reheat coil inlet node
+
+! comment FURNACE:BLOWTHRU:HEATCOOL
+
+ ! Need field 16 {Heating coil inlet node} below
+  FURNACE:BLOWTHRU:HEATCOOL,
+    Thing 4,                 !- Name of furnace
+    Thing 4,                 !- Availability schedule
+    ,                        !- Furnace inlet node name
+    ,                        !- Furnace outlet node name
+    contfancyccoil,          !- Operating Mode
+    1.0,                     !- Furnace heating capacity {W}
+    1,                       !- Maximum supply air temperature from furnace heater {C}
+    ,                        !- Design air flow rate through the furnace {m3/s}
+    ,                        !- Controlling zone or thermostat location
+    ,                        !- Fraction of the total or design volume flow that goes through the controlling zone
+    ,                        !- Supply fan type
+    ,                        !- Supply fan name
+    ,                        !- Fan outlet node
+    ,                        !- Heating coil type
+    ,                        !- Heating coil name
+    Need Entry Here,         !- Heating coil inlet node
+    ,                        !- Cooling coil type
+    ,                        !- Cooling coil name
+    ,                        !- Cooling coil inlet node
+    0.001,                   !- Cooling convergence tolerance
+    No,                      !- High humidity control
+    ,                        !- Reheat coil type
+    ,                        !- Reheat coil name
+    ;                        !- Reheat coil inlet node
+
+  COIL:DX:CoolingBypassFactorEmpirical,
+    COIL:DX:BF-Empirical 0,  !- Coil Name
+    Name 1,                  !- Availability Schedule
+    0.370,                   !- Rated Total Cooling Capacity (gross) {W}
+    ,                        !- Rated SHR
+    2,                       !- Rated COP
+    1.5E-3;                  !- Rated Air Volume Flow Rate {m3/s}
+
+  COIL:DX:CoolingBypassFactorEmpirical,
+    COIL:DX:BF-Empirical 1;  !- Coil Name
+
+  SINGLE DUCT:SERIES PIU:REHEAT,
+    SINGLE DUCT:SERIES PIU:RE 0,  !- terminal box name
+    'EngineDriven Chiller Jacket Heat Recovery Available',  !- unit availability schedule
+    1.0,                     !- maximum total air volume flow rate {m3/s}
+    1.0,                     !- maximum primary air volume flow rate {m3/s}
+    -49.2621,                !- minimum primary air flow fraction
+    AIR LOOP EQUIPMENT LIST, !- terminal box supply air inlet node
+    .mvinew" ",              !- terminal box secondary air inlet node
+    'EngineDriven Chiller Jacket Energy Recovery Available',  !- terminal box outlet node
+    Name 8,                  !- Reheat coil air inlet node (fan outlet node)
+    ;                        !- Zone Mixer component name
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 0;                 !- terminal box name
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 2,                 !- terminal box name
+    'Gas Absorption Chiller Hot Water Flow Rate',  !- unit availability schedule
+    autosize,                !- maximum primary air volume flow rate {m3/s}
+    0.375;                   !- maximum secondary air volume flow rate {m3/s}
+
+! comment SINGLE DUCT:PARALLEL PIU:REHEAT
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    SINGLE DUCT:PARALLEL PIU: 2,  !- terminal box name
+    .mvi",                   !- unit availability schedule
+    1.035,                   !- maximum primary air volume flow rate {m3/s}
+    1.0,                     !- maximum secondary air volume flow rate {m3/s}
+    1.0,                     !- minimum primary air flow fraction
+    1.869,                   !- fan on flow fraction
+    Thing 0,                 !- terminal box supply air inlet node
+    Thing 5,                 !- terminal box secondary air inlet node
+    Thing 0;                 !- terminal box outlet node
+
+! comment HUMIDIFIER:STEAM:ELECTRICAL
+
+  HUMIDIFIER:STEAM:ELECTRICAL,
+    Thing 1,                 !- Name
+    COIL:WATER:SIMPLEHEATING,!- Available Schedule
+    100.000008,              !- rated capacity {m3/s}
+    1.0,                     !- rated power {watts}
+    -1,                      !- rated fan power {watts}
+    0.826,                   !- Standby power {watts}
+    Thing 5;                 !- air inlet node
+
+  HUMIDIFIER:STEAM:ELECTRICAL,
+    Thing 3,                 !- Name
+    OnIfScheduleAllows,      !- Available Schedule
+    9.00000054E-03;          !- rated capacity {m3/s}
+
+  CURVE:BIQUADRATIC,
+    CURVE:BIQUADRATIC 0,     !- Name
+    837.8333,                !- Coeff1 Constant
+    1.0e+05,                 !- Coeff2 x
+    0.0,                     !- Coeff3 x**2
+    100000,                  !- Coeff4 y
+    1.0,                     !- Coeff5 y**2
+    1.0,                     !- Coeff6 x*y
+    -99999,                  !- minimum value of x
+    99999,                   !- maximum value of x
+    -99999,                  !- minimum value of y
+    99999;                   !- maximum value of y
+
+! comment CURVE:BIQUADRATIC
+
+  CURVE:BIQUADRATIC,
+    Thing 5,                 !- Name
+    1,                       !- Coeff1 Constant
+    0.726,                   !- Coeff2 x
+    1.225,                   !- Coeff3 x**2
+    1.877,                   !- Coeff4 y
+    ,                        !- Coeff5 y**2
+    ,                        !- Coeff6 x*y
+    -99999,                  !- minimum value of x
+    99999,                   !- maximum value of x
+    -99999,                  !- minimum value of y
+    99999;                   !- maximum value of y
+
+! comment COIL:Water:DetailedFlatCooling
+
+  COIL:Water:DetailedFlatCooling,
+    Thing 3,                 !- Coil Name
+    'Gas Absorption Chiller Chilled Water Supply Temperature',  !- Available Schedule
+    0.571684837,             !- Max Water Flow Rate of Coil {m3/s}
+    0.75,                    !- Tube Outside Surf Area {m2}
+    5,                       !- Total Tube Inside Area {m2}
+    667.4608,                !- Fin Surface Area {m2}
+    10,                      !- Minimum Air Flow Area {m2}
+    ,                        !- Coil Depth {m}
+    306.9576,                !- Fin Diameter {m}
+    1.855,                   !- Fin Thickness {m}
+    700.6038,                !- Tube Inside Diameter {m}
+    5,                       !- Tube Outside Diameter {m}
+    1.448,                   !- Tube Thermal Conductivity {W/m-K}
+    1.699,                   !- Fin Thermal Conductivity {W/m-K}
+    0.851,                   !- Fin Spacing {m}
+    255.2822,                !- Tube Depth Spacing {m}
+    ,                        !- Number of Tube Rows
+    662.5837,                !- Number of Tubes per Row
+    Name 18,                 !- Coil_Water_Inlet_Node
+    ,                        !- Coil_Water_Outlet_Node
+    GAS EQUIPMENT,           !- Coil_Air_Inlet_Node
+    Thing 4;                 !- Coil_Air_Outlet_Node
+
+  COIL:Water:SimpleHeating,
+    COIL:Water:SimpleHeating 0,  !- Coil Name
+    REPORT:TABLE:MONTHLY;    !- Available Schedule
+
+! comment COIL:Water:SimpleHeating
+
+  COIL:Water:SimpleHeating,
+    Thing 0,                 !- Coil Name
+    SINGLE DUCT:VAV:REHEAT,  !- Available Schedule
+    798.7271,                !- UA of the Coil {W/K}
+    6.00000005E-03,          !- Max Water Flow Rate of Coil {m3/s}
+    Name 4,                  !- Coil_Water_Inlet_Node
+    'Electric Chiller Evap Water Mass Flow Rate',  !- Coil_Water_Outlet_Node
+    'Gas Turbine Chiller Fuel Consumption Rate',  !- Coil_Air_Inlet_Node
+    ;                        !- Coil_Air_Outlet_Node
+
+  CURVE:QUADRATIC,
+    CURVE:QUADRATIC 0,       !- Name
+    585.5360,                !- Coeff1 Constant
+    291.4014,                !- Coeff2 x
+    ,                        !- Coeff3 x**2
+    1.0e+05,                 !- minimum value of x
+    663.0949;                !- maximum value of x
+
+  CURVE:QUADRATIC,
+    CURVE:QUADRATIC 1,       !- Name
+    ,                        !- Coeff1 Constant
+    ,                        !- Coeff2 x
+    ,                        !- Coeff3 x**2
+    -99999,                  !- minimum value of x
+    99999;                   !- maximum value of x
+
+! comment CURVE:QUADRATIC
+
+  CURVE:QUADRATIC,
+    Thing 2,                 !- Name
+    .5,                      !- Coeff1 Constant
+    1.0,                     !- Coeff2 x
+    ,                        !- Coeff3 x**2
+    0,                       !- minimum value of x
+    99999;                   !- maximum value of x
+
+  GENERATOR:DIESEL,
+    GENERATOR:DIESEL 0,      !- Generator Name
+    1.0,                     !- Rated Power Output {W}
+    Name 2,                  !- Electric Circuit Node
+    1.208,                   !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    7,                       !- Opt Part Load Ratio
+    DaylightSavingPeriod,    !- the Shaft Power curve
+    Thing 4,                 !- the Recovery Jacket Heat curve
+    ,                        !- the Recovery Lube Heat curve
+    DAYLIGHTING,             !- the Total Exhaust Energy curve
+    Thing 3,                 !- the Exhaust Temperature curve
+    0.0,                     !- Coefficient1 of UA curve
+    0.558;                   !- Coefficient2 of UA curve
+
+  Report Variable,*,'Gas Absorption Chiller Chilled Water Return Temperature',timestep;
+
+  Report Variable,*,'Gas Absorption Chiller Cooling Energy',hourly;
+
+  Report Variable,abc,'Electric Chiller Cond Heat Trans Rate',RunPeriod;
+
+  Report Variable,*,'Absorption Chiller Evap Energy',hourly;
+
+  Report Variable,*,'Gas Absorption Chiller Condenser Energy' [W],RunPeriod;
+
+  Report Variable,abc,'Gas Turbine Chiller Evap Heat Trans',timestep;
+
+  Report Variable,*,'Gas Turbine Chiller Evap Water Mass Flow Rate' [W],hourly;
+
+  Report Variable,*,'Variable Speed Pump Outlet Temp',timestep;
+
+  Report Variable,Thing 1,'Const COP Chiller Electric Consumption',RunPeriod;
+
+  Report Variable,*,'Gas Turbine Chiller Heat Recovered Lubricant Energy',timestep;
+
+  Report Variable,abc,'Two-Speed Tower Water Outlet Temp',RunPeriod;
+
+  Report Variable,*,'Gas Turbine Chiller Heat Recovery Mass Flow Rate',RunPeriod;
+
+  Report Variable,*,'Two-Speed Tower Fan Electric Consumption',hourly;
+
+  Report Variable,Thing 1,'EngineDriven Chiller Cond Water Mass Flow Rate',RunPeriod;
+
+  Report Variable,*,'Boiler Outlet Temp',RunPeriod;
+
+  Report Variable,abc,'Diesel Gen. Power',hourly;
+
+  Report Variable,*,'Gas Turbine Chiller Evap Water Inlet Temp',timestep;
+
+  Report Variable,abc,'Diesel Gen. Fuel Energy Use Rate',RunPeriod;
+
+  Report Variable,abc,'Boiler Mass Flow Rate',timestep;
+
+  Report Variable,*,'Diesel Gen. Heat Rec. Mass Flow',hourly;
+
+  Report Variable,*,'Const COP Chiller Evap Water mass flow rate',RunPeriod;
+
+  Report Variable,abc,'EngineDriven Chiller Evap Water Mass Flow Rate' [W],RunPeriod;
+
+  Report Variable,Thing 1,'GT Gen. Exhaust Energy Recovered' [W],hourly;
+
+  Report Variable,*,'Absorption Chiller Evap Water Mass Flow Rate',hourly;
+
+  Report Variable,Thing 1,'Gas Turbine Chiller Cond Water Mass Flow Rate',hourly;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

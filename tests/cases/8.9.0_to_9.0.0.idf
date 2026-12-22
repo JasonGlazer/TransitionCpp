@@ -1,0 +1,699 @@
+! fuzz 9-0-0 1
+  Version,8.9;
+! comment GroundHeatTransfer:Slab:BoundConds
+  GroundHeatTransfer:Slab:BoundConds,
+    FALSE;
+
+! comment GroundHeatTransfer:Slab:BoundConds
+  GROUNDHEATTRANSFER:SLAB:BOUNDCONDS,
+    ,  !- c
+    Name 1,  !- c
+    0.0,
+    ,
+    1.0;
+
+  Output:Table:TimeBins,
+    Thing 1,
+    Thing 5,
+    ,
+    990.6618,
+    0.75,
+    Name 5,  !- c
+    Name 6;
+
+! comment Output:Table:TimeBins
+  Output:Table:TimeBins,
+    Thing 3,
+    Thing 5,
+    ,
+    ,
+    100000,  !- c
+    Thing 4,  !- c
+    volumetricflow;  !- c
+
+! comment AirflowNetwork:ZoneControl:PressureController
+  AirflowNetwork:ZoneControl:PressureController,
+    AirflowNetwork:ZoneContro 0;
+
+  Curve:Functional:PressureDrop,
+    Thing 2,
+    11,
+    56.8084,
+    0.406,
+    0.077;
+
+! comment Curve:Functional:PressureDrop
+  Curve:Functional:PressureDrop,
+    Curve:Functional:Pressure 1,
+    167.4108,
+    ,
+    179.5411,
+    375.8512;  !- c
+
+  Curve:Functional:PressureDrop,
+    Curve:Functional:Pressure 2,  !- c
+    9,  !- c
+    81.3344,
+    12,
+    204.8498;  !- c
+
+! comment AirflowNetwork:Distribution:Component:OutdoorAirFlow
+  AirflowNetwork:Distribution:Component:OutdoorAirFlow,
+    AirflowNetwork:Distributi 0,
+    707.9378,
+    1.0;
+
+! comment AirflowNetwork:Distribution:Component:OutdoorAirFlow
+  AirflowNetwork:Distribution:Component:OutdoorAirFlow,
+    Thing 1,  !- c
+    396.1651,
+    0.65,
+    Thing 1;
+
+! comment AirflowNetwork:Distribution:Component:OutdoorAirFlow
+  AirflowNetwork:Distribution:Component:OutdoorAirFlow,
+    Thing 5,
+    930.1673,  !- c
+    0.390,
+    Thing 0;
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 1,  !- c
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Name 2,
+    Thing 2,
+    old variable name;
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    ExternalInterface:Functio 1,
+    Thing 0,
+    ,
+    ,
+    WindowMaterial:Drape:EquivalentLayer;
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 4,  !- c
+    old variable name,  !- c
+    TABLE:ONEINDEPENDENTVARIABLE,
+    Thing 1,  !- c
+    old variable name;
+
+! comment SurfaceConvectionAlgorithm:Outside:AdaptiveModelSelections
+  SurfaceConvectionAlgorithm:Outside:AdaptiveModelSelections,
+    SurfaceConvectionAlgorith 0,
+    DOE2Windward,
+    OUTPUT:METER:METERFILEONLY,
+    mitchell,  !- c
+    ,
+    Mitchell,
+    Name 6,
+    ,
+    FENESTRATIONSURFACE:DETAILED,
+    WaltonStableHorizontalOrTilt,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    UserCurve;
+
+  SurfaceConvectionAlgorithm:Outside:AdaptiveModelSelections,
+    SurfaceConvectionAlgorith 1,
+    ,
+    Name 2,
+    mitchell,
+    Thing 1,  !- c
+    ClearRoof,
+    Name 6,
+    ASHRAEVerticalWall,
+    ,
+    None,  !- c
+    Thing 4,
+    WaltonUnstableHorizontalOrTilt,  !- c
+    ;
+
+  AvailabilityManager:OptimumStart,
+    Thing 0,
+    Thing 3,  !- c
+    Thing 5,
+    StayOff;
+
+  AvailabilityManager:OptimumStart,
+    Thing 4,
+    Thing 1,
+    Name 2,  !- c
+    MaximumofZoneList,
+    Name 4,
+    Thing 0,
+    ;
+
+  AvailabilityManager:OptimumStart,
+    AvailabilityManager:Optim 2,
+    Thing 4,  !- c
+    Thing 1,
+    ControlZone,
+    old variable name,  !- c
+    old variable name,
+    1.0,
+    ,
+    100000,
+    ,
+    1.097,  !- c
+    0.75,
+    1.0,  !- c
+    0.0;
+
+  WindowProperty:FrameAndDivider,
+    WindowProperty:FrameAndDi 0,
+    0,  !- c
+    1.0,
+    1.0,
+    278.0480,  !- c
+    1.0,
+    0.0,
+    ,
+    3,
+    ,
+    1.0,
+    4,
+    0.943;
+
+! comment WindowProperty:FrameAndDivider
+  WindowProperty:FrameAndDivider,
+    WindowProperty:FrameAndDi 1,
+    179.1712,
+    0,
+    0.001,
+    602.4134,
+    ,
+    1.0,  !- c
+    1.0,
+    0.9,
+    DividedLite,
+    1.0,
+    0.908,
+    1.0,
+    0.200,
+    1.0,
+    0.020,
+    6,
+    1.0e+05,
+    0.0,
+    0,
+    ;
+
+  WINDOWPROPERTY:FRAMEANDDIVIDER,
+    WindowProperty:FrameAndDi 2,
+    ,
+    0.0,
+    43.2566,
+    ,
+    1.0,  !- c
+    1.869,
+    547.5644,
+    1.644,
+    DIVIDEDLITE,
+    1.0,  !- c
+    -14.6639,  !- c
+    1.0,  !- c
+    ,
+    ,
+    6,
+    ,
+    0.0,  !- c
+    1.0,
+    ,  !- c
+    0.274,
+    1.0,
+    227.0851,
+    387.5783,
+    ;
+
+  Chiller:Electric:EIR,
+    Thing 3,
+    2,
+    ,
+    -58.0712,
+    29.4,  !- c
+    1.0,
+    12,  !- c
+    Reallocate,  !- c
+    Thing 2,
+    SwitchableGlazing,
+    0.1,  !- c
+    1.0,
+    0.116,
+    0.399,
+    old variable name,  !- c
+    ZoneHVAC:OutdoorAirUnit:EquipmentList,
+    ,
+    Thing 3,  !- c
+    ,
+    672.7706,
+    ,
+    3,
+    LeavingSetpointModulated;
+
+! comment Chiller:Electric:EIR
+  Chiller:Electric:EIR,
+    Thing 1,
+    688.7708,  !- c
+    9,
+    ,
+    0.222,
+    631.9139,  !- c
+    1.0e+05,
+    ,  !- c
+    SetpointManager:CondenserEnteringReset,
+    Coil:Heating:DX:VariableSpeed,
+    6,
+    905.9302,
+    9,  !- c
+    0.430,
+    Name 14,  !- c
+    Thing 2;
+
+! comment Chiller:Electric:EIR
+  Chiller:Electric:EIR,
+    Chiller:Electric:EIR 2,
+    519.0448,  !- c
+    11,
+    884.0245,  !- c
+    29.4,
+    0.0,  !- c
+    1.5E-3,  !- c
+    Thing 4,  !- c
+    old variable name,
+    Thing 1,
+    0.1,
+    1.0,
+    3,
+    0.307,
+    ,
+    ,
+    OUTPUT:METER:CUMULATIVE,
+    ThermostatSetpoint:SingleHeating,
+    ,
+    ,  !- c
+    1.0,
+    790.6060,
+    LeavingSetpointModulated;
+
+  OUTPUT:VARIABLE,
+    Output:Variable 0,  !- c
+    RUNPERIOD:CUSTOMRANGE,
+    Hourly,
+    old variable name;  !- c
+
+  Output:Variable,
+    Output:Variable 1,
+    Thing 0;
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 3,
+    Thing 0;
+
+  FaultModel:PressureSensorOffset:OutdoorAir,
+    Thing 2,
+    old variable name,
+    Thing 1,
+    Controller:OutdoorAir,
+    ,
+    8;
+
+! comment FaultModel:PressureSensorOffset:OutdoorAir
+  FaultModel:PressureSensorOffset:OutdoorAir,
+    FaultModel:PressureSensor 1,
+    ,
+    Name 2,
+    ,  !- c
+    Thing 2,
+    ;
+
+! comment FaultModel:PressureSensorOffset:OutdoorAir
+  FaultModel:PressureSensorOffset:OutdoorAir,
+    FaultModel:PressureSensor 2,
+    Thing 1,
+    Thing 1,
+    Name 3,  !- c
+    Name 4,
+    1.0;
+
+  FAULTMODEL:FOULING:EVAPORATIVECOOLER,
+    Thing 4,
+    Thing 0,
+    Thing 1;
+
+  FaultModel:Fouling:EvaporativeCooler,
+    Thing 2,
+    Name 1,
+    Coil:Cooling:DX:MultiSpeed,
+    EvaporativeCooler:Indirect:WetCoil,
+    Name 4,
+    1;
+
+  FaultModel:Fouling:EvaporativeCooler,
+    FaultModel:Fouling:Evapor 2,
+    Name 1,
+    Thing 3,
+    ,
+    Name 4;
+
+  Boiler:HotWater,
+    Thing 3,
+    ELECTRICITY,  !- c
+    1.128,
+    1.0,
+    LeavingBoiler,
+    ,  !- c
+    1.0,
+    2,
+    304.3918,
+    1.0,
+    ,
+    ,
+    WINDOWPROPERTY:SHADINGCONTROL;  !- c
+
+! comment AvailabilityManager:LowTemperatureTurnOn
+  AvailabilityManager:LowTemperatureTurnOn,
+    AvailabilityManager:LowTe 0,
+    Forkeq,  !- c
+    100000;
+
+  SetpointManager:SingleZone:OneStageCooling,
+    Thing 4,
+    1.0,
+    0.229,
+    Forkeq,
+    old variable name;
+
+! comment SetpointManager:SingleZone:OneStageCooling
+  SETPOINTMANAGER:SINGLEZONE:ONESTAGECOOLING,
+    SetpointManager:SingleZon 1,
+    1.0,  !- c
+    -71.0619,
+    ;  !- c
+
+  SetpointManager:SingleZone:OneStageCooling,
+    Thing 0,  !- c
+    -99,
+    1.0,
+    RunPeriod,
+    <DELETE>;
+
+  GlazedDoor,
+    GlazedDoor 0,
+    Name 1,
+    Name 2,
+    Thing 3,
+    Name 4,
+    -4.4230,
+    1.0;  !- c
+
+  GlazedDoor,
+    Thing 3,
+    ,
+    Name 2,
+    Name 3,
+    Thing 4,  !- c
+    ,
+    4,
+    306.8798,
+    12.,
+    100000;
+
+  GlazedDoor,
+    GlazedDoor 2,
+    Thing 0,
+    Thing 4,
+    RunPeriod,
+    Thing 5;  !- c
+
+  DesignSpecification:OutdoorAir,
+    Thing 5;
+
+! comment DesignSpecification:OutdoorAir
+  DESIGNSPECIFICATION:OUTDOORAIR,
+    DesignSpecification:Outdo 1,  !- c
+    Flow/Zone,  !- c
+    2,  !- c
+    141.3077,  !- c
+    0.0,
+    7,
+    Thing 1,
+    OUTDOORAIR:MIXER;
+
+  DESIGNSPECIFICATION:OUTDOORAIR,
+    DesignSpecification:Outdo 2,
+    proportionalcontrolbasedonoccupancyschedule;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 0;
+
+  RunPeriod,
+    RunPeriod 0,
+    1.0,
+    168.3934,
+    12.,
+    842.3843,
+    UseWeatherFile,
+    No,
+    Yes,
+    No,
+    YES,
+    No,
+    1.195;  !- c
+
+  RunPeriod,
+    RunPeriod 1,  !- c
+    1.0,
+    autosize,  !- c
+    ,
+    -53.6637,
+    UseWeatherFile,
+    No,
+    Yes,  !- c
+    Yes,
+    Yes,
+    Yes;
+
+! comment RunPeriod
+  RunPeriod,
+    RunPeriod 2,
+    autosize,
+    1.235,
+    0.0,  !- c
+    10,
+    saturday,
+    Yes,  !- c
+    No,
+    No,  !- c
+    No,
+    Yes,
+    938.9267,
+    No,
+    1.0;
+
+  MaterialProperty:HeatAndMoistureTransfer:SorptionIsotherm,
+    Thing 4;
+
+  MaterialProperty:HeatAndMoistureTransfer:SorptionIsotherm,
+    Thing 5,  !- c
+    4,
+    1.0,
+    ,
+    859.2973,
+    1.0,  !- c
+    890.7113,
+    427.7964,
+    1,  !- c
+    1.0;
+
+  Table:OneIndependentVariable,
+    Thing 0,
+    ,
+    ,
+    0.006,
+    ,
+    1.854,  !- c
+    12.,
+    Power,
+    Dimensionless,
+    1.0,  !- c
+    1,
+    198.2400,
+    ,
+    1.178;
+
+  Table:OneIndependentVariable,
+    Table:OneIndependentVaria 1,
+    Name 1,
+    evaluatecurvetolimits,
+    925.5557,
+    11,
+    ,
+    5,
+    Temperature,
+    Dimensionless,
+    -1,
+    ,  !- c
+    0.75,
+    1.260,  !- c
+    176.3128;
+
+! comment Window
+  Window,
+    Thing 5,
+    Thing 4,
+    Output:VariableDictionary,
+    Thing 4,
+    Thing 2,
+    246.8968,
+    100000,
+    1.076,
+    1.0,  !- c
+    213.1183;
+
+! comment Coil:Heating:Gas:MultiStage
+  Coil:Heating:Gas:MultiStage,
+    Thing 0,
+    ,
+    ,
+    old variable name,  !- c
+    old variable name,
+    Name 5,
+    1.716,
+    ,
+    263.1038,
+    autosize,
+    911.0252,
+    2,  !- c
+    981.4927,
+    9,
+    635.0048,  !- c
+    1.0,
+    1.768,
+    1,  !- c
+    3,
+    1.804;
+
+  AirLoopHVAC:SupplyPlenum,
+    AirLoopHVAC:SupplyPlenum 0;  !- c
+
+! comment FenestrationSurface:Detailed
+  FenestrationSurface:Detailed,
+    FenestrationSurface:Detai 0,
+    TubularDaylightDome,
+    Thing 3,
+    Name 3,
+    Name 4,
+    0.175,
+    Thing 5,  !- c
+    Name 7,
+    ,  !- c
+    0.75,
+    360.0574,
+    ,
+    1.770,
+    autosize,
+    8,
+    12.,  !- c
+    1.0,
+    12.,
+    1.0,
+    0.856,  !- c
+    0.630,
+    7;
+
+  OUTPUT:TABLE:MONTHLY,
+    Output:Table:Monthly 0,  !- c
+    2,
+    Name 2,
+    hoursnegative,
+    Thing 3,
+    HoursPositive,
+    RoomAir:Node:AirflowNetwork:HVACEquipment,
+    HoursPositive,
+    HeatExchanger:Desiccant:BalancedFlow,
+    ,
+    Name 10,
+    Name 11,
+    ,
+    HoursNonNegative,
+    WindowShadingControl,
+    SumOrAverage,  !- c
+    Thing 3,  !- c
+    HoursPositive,
+    old variable name,
+    HoursNonNegative,
+    BOILER:HOTWATER,
+    SumOrAverageDuringHoursShown,
+    Thing 5,  !- c
+    Name 23,
+    Regular,
+    minimumduringhoursshown,
+    DaylightingDevice:LightWell,
+    HOURSNONPOSITIVE,
+    Name 28,
+    ,
+    Report Variable Dictionary,
+    HoursNonNegative,
+    Name 32,
+    SumOrAverage,
+    Thing 2,
+    HoursPositive,
+    old variable name,  !- c
+    HoursNonNegative,
+    Name 38,  !- c
+    SumOrAverageDuringHoursShown,
+    Name 40,
+    MinimumDuringHoursShown,
+    Thing 3,
+    SUMORAVERAGEDURINGHOURSSHOWN,
+    Thing 2,
+    valuewhenmaximumorminimum,
+    Thing 0,
+    ,  !- c
+    " has the following caution ",  !- c
+    ,
+    ,  !- c
+    HOURSZERO;  !- c
+
+  OUTPUT:TABLE:MONTHLY,
+    Output:Table:Monthly 1,
+    ,
+    Thing 0,
+    Name 3,
+    ,
+    ,
+    BOILER:HOTWATER,
+    hoursnegative,  !- c
+    ,
+    ,  !- c
+    ;
+
+  Output:Variable,abc,old variable name,hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

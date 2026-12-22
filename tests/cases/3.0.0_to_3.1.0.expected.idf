@@ -1,0 +1,839 @@
+! fuzz 3-1-0 1
+
+  Version,3.1;
+
+  SetpointManager:Scheduled:DualSetpoint,
+    Thing 1,                 !- Name
+    Temperature,             !- Control Variable
+    Thing 2,                 !- High Setpoint Schedule Name
+    Name 3,                  !- Low Setpoint Schedule Name
+    NODELIST;                !- Setpoint Node or NodeList Name
+
+  SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,
+    SetpointManager:Scheduled 1,  !- Name
+    Temperature,             !- Control Variable
+    Name 2,                  !- High Setpoint Schedule Name
+    Thing 3,                 !- Low Setpoint Schedule Name
+    SETPOINTMANAGER:OUTDOORAIRRESET;  !- Setpoint Node or NodeList Name
+
+  SetpointManager:Scheduled:DualSetpoint,
+    SetpointManager:Scheduled 2,  !- Name
+    Temperature,             !- Control Variable
+    Thing 0,                 !- High Setpoint Schedule Name
+    Name 3,                  !- Low Setpoint Schedule Name
+    Name 4;                  !- Setpoint Node or NodeList Name
+
+! comment ElectricLoadCenter:Inverter:Simple
+
+  ElectricLoadCenter:Inverter:Simple,
+    ElectricLoadCenter:Invert 0;  !- Name
+
+! comment AirflowNetwork:MultiZone:ExternalNode
+
+  AirflowNetwork:MultiZone:ExternalNode,
+    Thing 2,                 !- Name
+    9,                       !- External Node Height {m}
+    Thing 2_WPCValue;        !- Wind Pressure Coefficient Values Object Name
+
+! comment AirflowNetwork:MultiZone:ExternalNode
+
+  AirflowNetwork:MultiZone:ExternalNode,
+    AirflowNetwork:MultiZone: 1,  !- Name
+    ,                        !- External Node Height {m}
+    AirflowNetwork:MultiZone: 1_WPCValue;  !- Wind Pressure Coefficient Values Object Name
+
+  AirflowNetwork:MultiZone:ExternalNode,
+    AirflowNetwork:MultiZone: 2,  !- Name
+    12.,                     !- External Node Height {m}
+    AirflowNetwork:MultiZone: 2_WPCValue;  !- Wind Pressure Coefficient Values Object Name
+
+! comment Chiller:Electric:SPARK
+
+  Chiller:ConstantCOP,
+    Chiller:Electric:SPARK 0,!- Name
+    2,                       !- Nominal Capacity {W}
+    2.5,                     !- Nominal COP {W/W}
+    ,                        !- Design Chilled Water Flow Rate {m3/s}
+    68.7612,                 !- Design Condenser Water Flow Rate {m3/s}
+    .mviold",                !- Chilled Water Inlet Node Name
+    Name 3,                  !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    Thing 0,                 !- Condenser Outlet Node Name
+    AirCooled,               !- Condenser Type
+    VariableFlow,            !- Chiller Flow Mode
+    1.0;                     !- Sizing Factor
+
+   Output:PreprocessorMessage,Conversion 3.0 => 3.1, Warning,
+   Chiller:Electric:SPARK=>,
+   Chiller:ConstantCOP:"Chiller:Electric:SPARK 0";
+
+  Chiller:ConstantCOP,
+    Thing 1,                 !- Name
+    ,                        !- Nominal Capacity {W}
+    2.5,                     !- Nominal COP {W/W}
+    340.0635,                !- Design Chilled Water Flow Rate {m3/s}
+    1.045,                   !- Design Condenser Water Flow Rate {m3/s}
+    old variable name,       !- Chilled Water Inlet Node Name
+    CHILLER EVAP EFFECTIVENESS,  !- Chilled Water Outlet Node Name
+    Name 4,                  !- Condenser Inlet Node Name
+    SETPOINTMANAGER:OUTDOORAIRPRETREAT,  !- Condenser Outlet Node Name
+    AirCooled,               !- Condenser Type
+    VariableFlow,            !- Chiller Flow Mode
+    1.0;                     !- Sizing Factor
+
+   Output:PreprocessorMessage,Conversion 3.0 => 3.1, Warning,
+   Chiller:Electric:SPARK=>,
+   Chiller:ConstantCOP:"Thing 1";
+
+! comment Chiller:Electric:SPARK
+
+  Chiller:ConstantCOP,
+    Chiller:Electric:SPARK 2,!- Name
+    0.063,                   !- Nominal Capacity {W}
+    2.5,                     !- Nominal COP {W/W}
+    5,                       !- Design Chilled Water Flow Rate {m3/s}
+    1,                       !- Design Condenser Water Flow Rate {m3/s}
+    CHILLER EVAP EFFECTIVENESS,  !- Chilled Water Inlet Node Name
+    ,                        !- Chilled Water Outlet Node Name
+    Name 4,                  !- Condenser Inlet Node Name
+    Thing 1,                 !- Condenser Outlet Node Name
+    AirCooled,               !- Condenser Type
+    ConstantFlow,            !- Chiller Flow Mode
+    1.0;                     !- Sizing Factor
+
+   Output:PreprocessorMessage,Conversion 3.0 => 3.1, Warning,
+   Chiller:Electric:SPARK=>,
+   Chiller:ConstantCOP:"Chiller:Electric:SPARK 2";
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 0;
+
+! comment Construction
+
+  CONSTRUCTION,
+    Construction 0,          !- Name
+    ,                        !- Outside Layer
+    rvi,                     !- Layer 2
+    Name 3,                  !- Layer 3
+    Thing 2,                 !- Layer 4
+    UF UCSD SUPPLY AIR TEMP, !- Layer 5
+    Name 6,                  !- Layer 6
+    Thing 2,                 !- Layer 7
+    Thing 2,                 !- Layer 8
+    Thing 2,                 !- Layer 9
+    Thing 1;                 !- Layer 10
+
+  REFRIGERATION:COMPRESSORRACK,
+    Thing 1,                 !- Name
+    ,                        !- Heat Rejection Location
+    6,                       !- Design Compressor Rack COP {W/W}
+    Thing 3,                 !- Compressor Rack COP Function of Temperature Curve Name
+    1.0,                     !- Design Condenser Fan Power {W}
+    AVAILABILITYMANAGER:LOWTEMPERATURETURNON,  !- Condenser Fan Power Function of Temperature Curve Name
+    ,                        !- Condenser Type
+    ZoneHVAC:FourPipeFanCoil,!- Water-Cooled Condenser Inlet Node Name
+    COSTINFO,                !- Water-Cooled Condenser Outlet Node Name
+    ConstantFlow,            !- Water-Cooled Loop Flow Type
+    OnIfHighZoneCooling,     !- Water-Cooled Condenser Outlet Temperature Schedule Name
+    0,                       !- Water-Cooled Condenser Design Flow Rate {m3/s}
+    8,                       !- Water-Cooled Condenser Maximum Flow Rate {m3/s}
+    55.0,                    !- Water-Cooled Condenser Maximum Water Outlet Temperature {C}
+    -25.7316,                !- Water-Cooled Condenser Minimum Water Inlet Temperature {C}
+    ,                        !- Evaporative Condenser Availability Schedule Name
+    0,                       !- Evaporative Condenser Effectiveness {dimensionless}
+    1.0e+05,                 !- Evaporative Condenser Air Flow Rate {m3/s}
+    897.7121,                !- Basin Heater Capacity {W/K}
+    547.4145,                !- Basin Heater Setpoint Temperature {C}
+    1000.0,                  !- Design Evaporative Condenser Water Pump Power {W}
+    Thing 2,                 !- Evaporative Water Supply Tank Name
+    Name 22,                 !- Condenser Air Inlet Node Name
+    Thing 0,                 !- End-Use Subcategory
+    Thing 1CaseList;         !- Refrigeration Case Name or Caselist Name
+
+  Refrigeration:CaseList,
+    Thing 1CaseList,         !- Refrigerated Case List Name
+    ;                        !- Case 1 Name
+
+  OUTDOORAIR:NODELIST,
+    OutdoorAir:NodeList 0;   !- Node or NodeList Name 1
+
+! comment WindowMaterial:Glazing:RefractionExtinctionMethod
+
+  WindowMaterial:Glazing:RefractionExtinctionMethod,
+    WindowMaterial:Glazing:Re 0,  !- Name
+    0.247,                   !- Thickness {m}
+    1.464,                   !- Solar Index of Refraction
+    10,                      !- Solar Extinction Coefficient {1/m}
+    8,                       !- Visible Index of Refraction
+    1.0,                     !- Visible Extinction Coefficient {1/m}
+    40.5360,                 !- Infrared Transmittance at Normal Incidence
+    4,                       !- Infrared Hemispherical Emissivity
+    1.0e+05,                 !- Conductivity {W/m-K}
+    ,                        !- Dirt Correction Factor for Solar and Visible Transmittance
+    No;                      !- Solar Diffusing
+
+  AirTerminal:SingleDuct:VAV:Reheat,
+    Thing 2,                 !- Name
+    Thing 2,                 !- Availability Schedule Name
+    ,                        !- Damper Air Outlet Node Name
+    UF UCSD PLUME POWER FROM WINDOWS,  !- Air Inlet Node Name
+    ,                        !- Maximum Air Flow Rate {m3/s}
+    Constant,                !- Zone Minimum Air Flow Input Method
+    1.5E-3,                  !- Constant Minimum Air Flow Fraction
+    ,                        !- Minimum Air Flow Fraction Schedule Name
+    Name 6,                  !- Hot Water or Steam Inlet Node Name
+    Coil:Heating:Electric,   !- Reheat Coil Object Type
+    UF UCSD SYS FLOW RATE,   !- Reheat Coil Name
+    ,                        !- Maximum Hot Water or Steam Flow Rate {m3/s}
+    ,                        !- Minimum Hot Water or Steam Flow Rate {m3/s}
+    ,                        !- Air Outlet Node Name
+    ,                        !- Convergence Tolerance
+    ;                        !- Damper Heating Action
+
+  ROOMAIRSETTINGS:UNDERFLOORAIRDISTRIBUTIONINTERIOR,
+    Thing 1,                 !- Zone Name
+    autocalculate,           !- Number of Diffusers
+    autocalculate,           !- Power per Plume {W}
+    ,                        !- Design Effective Area of Diffuser {m2}
+    174.4622,                !- Diffuser Slot Angle from Vertical {deg}
+    0.496,                   !- Thermostat Height {m}
+    ,                        !- Comfort Height {m}
+    657.8806,                !- Temperature Difference Threshold for Reporting {deltaC}
+    HorizontalSwirl,         !- Floor Diffuser Type
+    3,                       !- Transition Height {m}
+    autocalculate,           !- Coefficient A
+    autocalculate,           !- Coefficient B
+    autocalculate,           !- Coefficient C
+    autocalculate,           !- Coefficient D
+    autocalculate;           !- Coefficient E
+
+! comment Boiler:HotWater:SPARK
+
+  Boiler:HotWater,
+    Boiler:HotWater:SPARK 0, !- Name
+    PropaneGas,              !- Fuel Type
+    6,                       !- Nominal Capacity {W}
+    ,                        !- Nominal Thermal Efficiency
+    Boiler:HotWater:SPARK 0 Efficiency Curve,  !- Normalized Boiler Efficiency Curve Name
+    -43.3172,                !- Design Water Outlet Temperature {C}
+    ,                        !- Design Water Flow Rate {m3/s}
+    3,                       !- Minimum Part Load Ratio
+    5,                       !- Maximum Part Load Ratio
+    0.0,                     !- Optimum Part Load Ratio
+    Name 12,                 !- Boiler Water Inlet Node Name
+    old variable name,       !- Boiler Water Outlet Node Name
+    0.75,                    !- Water Outlet Upper Temperature Limit {C}
+    ,                        !- Boiler Flow Mode
+    0.601,                   !- Parasitic Electric Load {W}
+    1.0;                     !- Sizing Factor
+
+  Curve:Quadratic,
+    Boiler:HotWater:SPARK 0 Efficiency Curve,  !- Name
+    ,                        !- Coefficient1 Constant
+    ,                        !- Coefficient2 x
+    -1,                      !- Coefficient3 x**2
+    0,                       !- Minimum Value of x
+    1;                       !- Maximum Value of x
+
+   Output:PreprocessorMessage,Conversion 3.0 => 3.1, Warning,
+   Boiler:HotWater:SPARK=>,
+   Boiler:HotWater:"Boiler:HotWater:SPARK 0";
+
+  RunPeriodControl:SpecialDays,
+    RunPeriodControl:SpecialD 0,  !- Name
+    Thing 5,                 !- Start Date
+    10,                      !- Duration {days}
+    WinterDesignDay;         !- Special Day Type
+
+! comment RunPeriodControl:SpecialDays
+
+  RunPeriodControl:SpecialDays,
+    RunPeriodControl:SpecialD 1,  !- Name
+    UF UCSD SUPPLY AIR TEMP, !- Start Date
+    1.216,                   !- Duration {days}
+    Holiday;                 !- Special Day Type
+
+! comment RunPeriodControl:SpecialDays
+
+  RunPeriodControl:SpecialDays,
+    Thing 3,                 !- Name
+    Name 1,                  !- Start Date
+    ,                        !- Duration {days}
+    ;                        !- Special Day Type
+
+  Fan:OnOff,
+    Thing 2,                 !- Name
+    Thing 1,                 !- Availability Schedule Name
+    1.0,                     !- Fan Efficiency
+    523.6907,                !- Pressure Rise {Pa}
+    12,                      !- Maximum Flow Rate {m3/s}
+    ,                        !- Motor Efficiency
+    ,                        !- Motor In Airstream Fraction
+    ,                        !- Air Inlet Node Name
+    ,                        !- Air Outlet Node Name
+    ,                        !- Fan Power Ratio Function of Speed Ratio Curve Name
+    ,                        !- Fan Efficiency Ratio Function of Speed Ratio Curve Name
+    ;                        !- End-Use Subcategory
+
+! comment Fan:OnOff
+
+  Fan:OnOff,
+    Thing 1,                 !- Name
+    ,                        !- Availability Schedule Name
+    1,                       !- Fan Efficiency
+    0.200,                   !- Pressure Rise {Pa}
+    .5,                      !- Maximum Flow Rate {m3/s}
+    0.133,                   !- Motor Efficiency
+    .5,                      !- Motor In Airstream Fraction
+    Name 7,                  !- Air Inlet Node Name
+    Thing 0,                 !- Air Outlet Node Name
+    ,                        !- Fan Power Ratio Function of Speed Ratio Curve Name
+    ,                        !- Fan Efficiency Ratio Function of Speed Ratio Curve Name
+    AVAILABILITYMANAGER:LOWTEMPERATURETURNOFF;  !- End-Use Subcategory
+
+  Fan:OnOff,
+    Fan:OnOff 2,             !- Name
+    Thing 5,                 !- Availability Schedule Name
+    1.0e+05,                 !- Fan Efficiency
+    ,                        !- Pressure Rise {Pa}
+    ,                        !- Maximum Flow Rate {m3/s}
+    1.0,                     !- Motor Efficiency
+    1.0,                     !- Motor In Airstream Fraction
+    CHILLER COMP VOLUMETRIC FLOW RATE,  !- Air Inlet Node Name
+    Thing 4,                 !- Air Outlet Node Name
+    ,                        !- Fan Power Ratio Function of Speed Ratio Curve Name
+    ,                        !- Fan Efficiency Ratio Function of Speed Ratio Curve Name
+    CHILLER COMP VOLUMETRIC FLOW RATE;  !- End-Use Subcategory
+
+  AIRFLOWNETWORK:MULTIZONE:WINDPRESSURECOEFFICIENTARRAY,
+    Thing 3,                 !- Name
+    2,                       !- Wind Direction 1 {deg}
+    8,                       !- Wind Direction 2 {deg}
+    504.3942,                !- Wind Direction 3 {deg}
+    0.164,                   !- Wind Direction 4 {deg}
+    1.5E-3,                  !- Wind Direction 5 {deg}
+    ,                        !- Wind Direction 6 {deg}
+    1.0,                     !- Wind Direction 7 {deg}
+    12.,                     !- Wind Direction 8 {deg}
+    1.035,                   !- Wind Direction 9 {deg}
+    220.6290,                !- Wind Direction 10 {deg}
+    ,                        !- Wind Direction 11 {deg}
+    0,                       !- Wind Direction 12 {deg}
+    1.0,                     !- Wind Direction 13 {deg}
+    ,                        !- Wind Direction 14 {deg}
+    .5,                      !- Wind Direction 15 {deg}
+    897.9363,                !- Wind Direction 16 {deg}
+    1.0,                     !- Wind Direction 17 {deg}
+    0.887,                   !- Wind Direction 18 {deg}
+    .5,                      !- Wind Direction 19 {deg}
+    774.2738,                !- Wind Direction 20 {deg}
+    1;                       !- Wind Direction 21 {deg}
+
+  AirflowNetwork:MultiZone:WindPressureCoefficientArray,
+    Thing 0,                 !- Name
+    10,                      !- Wind Direction 1 {deg}
+    0,                       !- Wind Direction 2 {deg}
+    1.0,                     !- Wind Direction 3 {deg}
+    0.75,                    !- Wind Direction 4 {deg}
+    10,                      !- Wind Direction 5 {deg}
+    12.,                     !- Wind Direction 6 {deg}
+    1.837,                   !- Wind Direction 7 {deg}
+    1.0,                     !- Wind Direction 8 {deg}
+    0.148,                   !- Wind Direction 9 {deg}
+    0,                       !- Wind Direction 10 {deg}
+    1.0,                     !- Wind Direction 11 {deg}
+    12,                      !- Wind Direction 12 {deg}
+    2;                       !- Wind Direction 13 {deg}
+
+  AirflowNetwork:MultiZone:WindPressureCoefficientArray,
+    AirflowNetwork:MultiZone: 2,  !- Name
+    1.0,                     !- Wind Direction 1 {deg}
+    1.0,                     !- Wind Direction 2 {deg}
+    1.859,                   !- Wind Direction 3 {deg}
+    .5,                      !- Wind Direction 4 {deg}
+    881.6725,                !- Wind Direction 5 {deg}
+    0.558,                   !- Wind Direction 6 {deg}
+    6,                       !- Wind Direction 7 {deg}
+    12.,                     !- Wind Direction 8 {deg}
+    ,                        !- Wind Direction 9 {deg}
+    8,                       !- Wind Direction 10 {deg}
+    .5,                      !- Wind Direction 11 {deg}
+    1.0,                     !- Wind Direction 12 {deg}
+    1.370,                   !- Wind Direction 13 {deg}
+    12,                      !- Wind Direction 14 {deg}
+    9,                       !- Wind Direction 15 {deg}
+    3,                       !- Wind Direction 16 {deg}
+    ,                        !- Wind Direction 17 {deg}
+    1.561,                   !- Wind Direction 18 {deg}
+    5,                       !- Wind Direction 19 {deg}
+    7,                       !- Wind Direction 20 {deg}
+    autosize,                !- Wind Direction 21 {deg}
+    62.1781,                 !- Wind Direction 22 {deg}
+    9,                       !- Wind Direction 23 {deg}
+    ;                        !- Wind Direction 24 {deg}
+
+! comment Branch
+
+  Branch,
+    Branch 0,                !- Name
+    ,                        !- Maximum Flow Rate {m3/s}
+    HeatPump:WaterToWater:ParameterEstimation:Heating,  !- Component 1 Object Type
+    Thing 5,                 !- Component 1 Name
+    Thing 2,                 !- Component 1 Inlet Node Name
+    ExternalNode,            !- Component 1 Outlet Node Name
+    Active,                  !- Component 1 Branch Control Type
+    Thing 4,                 !- Component 2 Object Type
+    UF UCSD SUPPLY AIR TEMP, !- Component 2 Name
+    Thing 0,                 !- Component 2 Inlet Node Name
+    Thing 3,                 !- Component 2 Outlet Node Name
+    Bypass,                  !- Component 2 Branch Control Type
+    Thing 0,                 !- Component 3 Object Type
+    Thing 1,                 !- Component 3 Name
+    Thing 2,                 !- Component 3 Inlet Node Name
+    old variable name,       !- Component 3 Outlet Node Name
+    Passive,                 !- Component 3 Branch Control Type
+    CHILLER REFRIGERANT MASS FLOW RATE,  !- Component 4 Object Type
+    Name 18,                 !- Component 4 Name
+    Thing 3,                 !- Component 4 Inlet Node Name
+    OnIfHighOutdoorAirTemperature,  !- Component 4 Outlet Node Name
+    ,                        !- Component 4 Branch Control Type
+    CONSTRUCTIONS,           !- Component 5 Object Type
+    Thing 3,                 !- Component 5 Name
+    Thing 4,                 !- Component 5 Inlet Node Name
+    Thing 4,                 !- Component 5 Outlet Node Name
+    Name 26,                 !- Component 5 Branch Control Type
+    Name 27,                 !- Component 6 Object Type
+    UF UCSD SYS FLOW RATE,   !- Component 6 Name
+    ,                        !- Component 6 Inlet Node Name
+    Thing 3,                 !- Component 6 Outlet Node Name
+    Name 31,                 !- Component 6 Branch Control Type
+    Thing 5,                 !- Component 7 Object Type
+    Thing 0,                 !- Component 7 Name
+    Thing 3,                 !- Component 7 Inlet Node Name
+    Output:Surfaces:Drawing, !- Component 7 Outlet Node Name
+    Passive,                 !- Component 7 Branch Control Type
+    Name 37,                 !- Component 8 Object Type
+    Thing 4,                 !- Component 8 Name
+    ,                        !- Component 8 Inlet Node Name
+    Thing 2,                 !- Component 8 Outlet Node Name
+    Bypass,                  !- Component 8 Branch Control Type
+    ,                        !- Component 9 Object Type
+    Name 43,                 !- Component 9 Name
+    Thing 4,                 !- Component 9 Inlet Node Name
+    Thing 1,                 !- Component 9 Outlet Node Name
+    Active,                  !- Component 9 Branch Control Type
+    Thing 0,                 !- Component 10 Object Type
+    AIRFLOWNETWORK:MULTIZONE:EXTERNALNODE,  !- Component 10 Name
+    Name 49,                 !- Component 10 Inlet Node Name
+    CHILLER REFRIGERANT MASS FLOW RATE,  !- Component 10 Outlet Node Name
+    SeriesActive,            !- Component 10 Branch Control Type
+    WATER HEATER:SIMPLE,     !- Component 11 Object Type
+    Thing 3,                 !- Component 11 Name
+    ,                        !- Component 11 Inlet Node Name
+    ,                        !- Component 11 Outlet Node Name
+    Bypass;                  !- Component 11 Branch Control Type
+
+  Chiller:CombustionTurbine,
+    Thing 5,                 !- Name
+    ,                        !- Condenser Type
+    672.9878,                !- Nominal Capacity {W}
+    2,                       !- Nominal COP
+    Thing 4,                 !- Chilled Water Inlet Node Name
+    Thing 2,                 !- Chilled Water Outlet Node Name
+    Thing 4,                 !- Condenser Inlet Node Name
+    Name 7,                  !- Condenser Outlet Node Name
+    ,                        !- Minimum Part Load Ratio
+    742.2049,                !- Maximum Part Load Ratio
+    12.,                     !- Optimum Part Load Ratio
+    0.114,                   !- Design Condenser Inlet Temperature {C}
+    1.0,                     !- Temperature Rise Coefficient
+    ,                        !- Design Chilled Water Outlet Temperature {C}
+    0.75,                    !- Design Chilled Water Flow Rate {m3/s}
+    12,                      !- Design Condenser Water Flow Rate {m3/s}
+    393.4013,                !- Coefficient 1 of Capacity Ratio Curve
+    128.1340,                !- Coefficient 2 of Capacity Ratio Curve
+    100000,                  !- Coefficient 3 of Capacity Ratio Curve
+    0.0,                     !- Coefficient 1 of Power Ratio Curve
+    1.0,                     !- Coefficient 2 of Power Ratio Curve
+    12.,                     !- Coefficient 3 of Power Ratio Curve
+    1.0e+05,                 !- Coefficient 1 of Full Load Ratio Curve
+    1.136,                   !- Coefficient 2 of Full Load Ratio Curve
+    757.0234,                !- Coefficient 3 of Full Load Ratio Curve
+    0.748,                   !- Chilled Water Outlet Temperature Lower Limit {C}
+    1,                       !- Coefficient 1 of Fuel Input Curve
+    107.4011,                !- Coefficient 2 of Fuel Input Curve
+    ,                        !- Coefficient 3 of Fuel Input Curve
+    ,                        !- Coefficient 1 of Temperature Based Fuel Input Curve
+    9,                       !- Coefficient 2 of Temperature Based Fuel Input Curve
+    645.5694,                !- Coefficient 3 of Temperature Based Fuel Input Curve
+    1.0,                     !- Coefficient 1 of Exhaust Flow Curve
+    -96.1736,                !- Coefficient 2 of Exhaust Flow Curve
+    0.114,                   !- Coefficient 3 of Exhaust Flow Curve
+    ,                        !- Coefficient 1 of Exhaust Gas Temperature Curve
+    -30.8398,                !- Coefficient 2 of Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 3 of Exhaust Gas Temperature Curve
+    11,                      !- Coefficient 1 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 2 of Temperature Based Exhaust Gas Temperature Curve
+    .5,                      !- Coefficient 3 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 1 of Recovery Lube Heat Curve
+    0.766,                   !- Coefficient 2 of Recovery Lube Heat Curve
+    0.157,                   !- Coefficient 3 of Recovery Lube Heat Curve
+    1.401,                   !- Coefficient 1 of U-Factor Times Area Curve
+    1.0,                     !- Coefficient 2 of U-Factor Times Area Curve
+    1.0e+05,                 !- Gas Turbine Engine Capacity {W}
+    autosize,                !- Maximum Exhaust Flow per Unit of Power Output {(kg/s)/W}
+    -1,                      !- Design Steam Saturation Temperature {C}
+    992.0708,                !- Fuel Higher Heating Value {kJ/kg}
+    711.8628,                !- Design Heat Recovery Water Flow Rate {m3/s}
+    ,                        !- Heat Recovery Inlet Node Name
+    ZoneAirTemp,             !- Heat Recovery Outlet Node Name
+    ConstantFlow,            !- Chiller Flow Mode
+    PropaneGas,              !- Fuel Type
+    36.3886;                 !- Heat Recovery Maximum Temperature {C}
+
+  Output:Meter,Output:Meter 0;
+
+  Output:Surfaces:Drawing,dxf,ThickPolyline,AIRFLOWNETWORK:MULTIZONE:EXTERNALNODE;
+
+  AirflowNetwork:SimulationControl,
+    Thing 0,                 !- Name
+    NoMultizoneOrDistribution,  !- AirflowNetwork Control
+    input,                   !- Wind Pressure Coefficient Type
+    Thing 1,                 !- AirflowNetwork Wind Pressure Coefficient Array Name
+    ExternalNode,            !- Height Selection for Local Wind Speed Calculation
+    HighRise,                !- Building Type
+    500,                     !- Maximum Number of Iterations {dimensionless}
+    LinearInitializationMethod,  !- Initialization Type
+    1.0,                     !- Relative Airflow Convergence Tolerance {dimensionless}
+    512.6916,                !- Absolute Airflow Convergence Tolerance {kg/s}
+    1.0,                     !- Convergence Acceleration Limit {dimensionless}
+    ,                        !- Azimuth Angle of Long Axis of Building {deg}
+    1.0;                     !- Ratio of Building Width Along Short Axis to Width Along Long Axis
+
+  AIRFLOWNETWORK:SIMULATIONCONTROL,
+    Thing 3,                 !- Name
+    MultizoneWithDistributionOnlyDuringFanOperation,  !- AirflowNetwork Control
+    ,                        !- Wind Pressure Coefficient Type
+    Thing 0,                 !- AirflowNetwork Wind Pressure Coefficient Array Name
+    ExternalNode,            !- Height Selection for Local Wind Speed Calculation
+    LowRise,                 !- Building Type
+    1.0,                     !- Maximum Number of Iterations {dimensionless}
+    ZeroNodePressures,       !- Initialization Type
+    1,                       !- Relative Airflow Convergence Tolerance {dimensionless}
+    202.9466,                !- Absolute Airflow Convergence Tolerance {kg/s}
+    90.3170,                 !- Convergence Acceleration Limit {dimensionless}
+    ,                        !- Azimuth Angle of Long Axis of Building {deg}
+    1.603;                   !- Ratio of Building Width Along Short Axis to Width Along Long Axis
+
+  Output:Table:TimeBins,
+    Thing 2,                 !- Key Value
+    AVAILABILITYMANAGER:LOWTEMPERATURETURNON,  !- Variable Name
+    2,                       !- Interval Start
+    0.041,                   !- Interval Size
+    .5;                      !- Interval Count
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1, !- Key Value
+    NodeList,                !- Variable Name
+    -1,                      !- Interval Start
+    9,                       !- Interval Size
+    519.9054;                !- Interval Count
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Thing 4,                 !- Key Value
+    AIRFLOWNETWORK:MULTIZONE:SITEWINDCONDITIONS,  !- Variable Name
+    ,                        !- Interval Start
+    0.0,                     !- Interval Size
+    0,                       !- Interval Count
+    Thing 5;                 !- Schedule Name
+
+! comment AirflowNetwork:MultiZone:WindPressureCoefficientValues
+
+  AIRFLOWNETWORK:MULTIZONE:WINDPRESSURECOEFFICIENTVALUES,
+    Thing 1_WPCValue,        !- Name
+    AirflowNetwork:MultiZone: 0,  !- AirflowNetwork:MultiZone:WindPressureCoefficientArray Name
+    1.0,                     !- Wind Pressure Coefficient Value 1 {dimensionless}
+    11;                      !- Wind Pressure Coefficient Value 2 {dimensionless}
+
+  AirflowNetwork:MultiZone:WindPressureCoefficientValues,
+    Thing 4_WPCValue,        !- Name
+    AirflowNetwork:MultiZone: 1,  !- AirflowNetwork:MultiZone:WindPressureCoefficientArray Name
+    8,                       !- Wind Pressure Coefficient Value 1 {dimensionless}
+    autosize,                !- Wind Pressure Coefficient Value 2 {dimensionless}
+    1.0,                     !- Wind Pressure Coefficient Value 3 {dimensionless}
+    1.273,                   !- Wind Pressure Coefficient Value 4 {dimensionless}
+    1.664,                   !- Wind Pressure Coefficient Value 5 {dimensionless}
+    2,                       !- Wind Pressure Coefficient Value 6 {dimensionless}
+    100000,                  !- Wind Pressure Coefficient Value 7 {dimensionless}
+    0.424,                   !- Wind Pressure Coefficient Value 8 {dimensionless}
+    3;                       !- Wind Pressure Coefficient Value 9 {dimensionless}
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 0;
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 1,RunPeriod;
+
+  PlantEquipmentList,
+    PlantEquipmentList 0,    !- Name
+    Report Variable Dictionary,  !- Equipment 1 Object Type
+    InteriorShade,           !- Equipment 1 Name
+    Thing 4,                 !- Equipment 2 Object Type
+    Name 4,                  !- Equipment 2 Name
+    ,                        !- Equipment 3 Object Type
+    Name 6,                  !- Equipment 3 Name
+    Name 7,                  !- Equipment 4 Object Type
+    ,                        !- Equipment 4 Name
+    Thing 5,                 !- Equipment 5 Object Type
+    Name 10,                 !- Equipment 5 Name
+    Thing 5,                 !- Equipment 6 Object Type
+    ZoneHVAC:UnitVentilator, !- Equipment 6 Name
+    ,                        !- Equipment 7 Object Type
+    Thing 3,                 !- Equipment 7 Name
+    Thing 1,                 !- Equipment 8 Object Type
+    Thing 3,                 !- Equipment 8 Name
+    UF UCSD PLUME POWER FROM WINDOWS,  !- Equipment 9 Object Type
+    Name 18,                 !- Equipment 9 Name
+    ,                        !- Equipment 10 Object Type
+    UF UCSD PLUME POWER FROM WINDOWS;  !- Equipment 10 Name
+
+  PLANTEQUIPMENTLIST,
+    PlantEquipmentList 1,    !- Name
+    UF UCSD SUPPLY AIR TEMP, !- Equipment 1 Object Type
+    ,                        !- Equipment 1 Name
+    ,                        !- Equipment 2 Object Type
+    CHILLER EVAP EFFECTIVENESS,  !- Equipment 2 Name
+    ,                        !- Equipment 3 Object Type
+    Name 6,                  !- Equipment 3 Name
+    Report Variable Dictionary,  !- Equipment 4 Object Type
+    ,                        !- Equipment 4 Name
+    PlantEquipmentOperation:OutdoorWetBulbDifference,  !- Equipment 5 Object Type
+    ,                        !- Equipment 5 Name
+    Name 11,                 !- Equipment 6 Object Type
+    Thing 1,                 !- Equipment 6 Name
+    Thing 3,                 !- Equipment 7 Object Type
+    PhotovoltaicPerformance:Sandia,  !- Equipment 7 Name
+    Thing 2,                 !- Equipment 8 Object Type
+    Thing 1,                 !- Equipment 8 Name
+    .mvi" ",                 !- Equipment 9 Object Type
+    UF UCSD SYS FLOW RATE,   !- Equipment 9 Name
+    Refrigeration:CaseList,  !- Equipment 10 Object Type
+    Thing 2;                 !- Equipment 10 Name
+
+  Output:Table:Monthly,
+    Thing 5,                 !- Name
+    1.0,                     !- Digits After Decimal
+    Name 2,                  !- Variable or Meter 1 Name
+    MAXIMUM,                 !- Aggregation Type for Variable or Meter 1
+    Thing 1,                 !- Variable or Meter 2 Name
+    ,                        !- Aggregation Type for Variable or Meter 2
+    ,                        !- Variable or Meter 3 Name
+    SumOrAverage,            !- Aggregation Type for Variable or Meter 3
+    Thing 0,                 !- Variable or Meter 4 Name
+    Name 11,                 !- Aggregation Type for Variable or Meter 4
+    Thing 2,                 !- Variable or Meter 5 Name
+    ;                        !- Aggregation Type for Variable or Meter 5
+
+  Output:Table:Monthly,
+    Thing 5,                 !- Name
+    7,                       !- Digits After Decimal
+    ,                        !- Variable or Meter 1 Name
+    ,                        !- Aggregation Type for Variable or Meter 1
+    AirflowNetwork:MultiZone:SiteWindConditions,  !- Variable or Meter 2 Name
+    hoursnegative,           !- Aggregation Type for Variable or Meter 2
+    ,                        !- Variable or Meter 3 Name
+    HoursPositive,           !- Aggregation Type for Variable or Meter 3
+    Thing 3,                 !- Variable or Meter 4 Name
+    MinimumDuringHoursShown, !- Aggregation Type for Variable or Meter 4
+    Thing 0,                 !- Variable or Meter 5 Name
+    HoursNonNegative,        !- Aggregation Type for Variable or Meter 5
+    Name 18,                 !- Variable or Meter 6 Name
+    Name 19,                 !- Aggregation Type for Variable or Meter 6
+    Name 20,                 !- Variable or Meter 7 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 7
+    Thing 0,                 !- Variable or Meter 8 Name
+    hoursnonpositive,        !- Aggregation Type for Variable or Meter 8
+    Name 24,                 !- Variable or Meter 9 Name
+    ,                        !- Aggregation Type for Variable or Meter 9
+    Thing 1,                 !- Variable or Meter 10 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 10
+    Name 28,                 !- Variable or Meter 11 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 11
+    Thing 1,                 !- Variable or Meter 12 Name
+    MinimumDuringHoursShown, !- Aggregation Type for Variable or Meter 12
+    AIRFLOWNETWORK:MULTIZONE:SITEWINDCONDITIONS,  !- Variable or Meter 13 Name
+    HOURSNONNEGATIVE,        !- Aggregation Type for Variable or Meter 13
+    Name 34,                 !- Variable or Meter 14 Name
+    MaximumDuringHoursShown, !- Aggregation Type for Variable or Meter 14
+    Name 36,                 !- Variable or Meter 15 Name
+    ,                        !- Aggregation Type for Variable or Meter 15
+    ,                        !- Variable or Meter 16 Name
+    ,                        !- Aggregation Type for Variable or Meter 16
+    InteriorInsulatingShade, !- Variable or Meter 17 Name
+    MaximumDuringHoursShown, !- Aggregation Type for Variable or Meter 17
+    Thing 4,                 !- Variable or Meter 18 Name
+    HoursNonNegative,        !- Aggregation Type for Variable or Meter 18
+    Name 46,                 !- Variable or Meter 19 Name
+    ,                        !- Aggregation Type for Variable or Meter 19
+    ,                        !- Variable or Meter 20 Name
+    ,                        !- Aggregation Type for Variable or Meter 20
+    Thing 1,                 !- Variable or Meter 21 Name
+    Name 51;                 !- Aggregation Type for Variable or Meter 21
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 2,  !- Name
+    2,                       !- Digits After Decimal
+    Thing 2,                 !- Variable or Meter 1 Name
+    ,                        !- Aggregation Type for Variable or Meter 1
+    ,                        !- Variable or Meter 2 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 2
+    Name 10,                 !- Variable or Meter 3 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 3
+    ,                        !- Variable or Meter 4 Name
+    ,                        !- Aggregation Type for Variable or Meter 4
+    Name 14,                 !- Variable or Meter 5 Name
+    SUMORAVERAGE,            !- Aggregation Type for Variable or Meter 5
+    ,                        !- Variable or Meter 6 Name
+    ValueWhenMaximumOrMinimum,  !- Aggregation Type for Variable or Meter 6
+    Name 18,                 !- Variable or Meter 7 Name
+    ,                        !- Aggregation Type for Variable or Meter 7
+    Thing 4,                 !- Variable or Meter 8 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 8
+    Thing 5,                 !- Variable or Meter 9 Name
+    ,                        !- Aggregation Type for Variable or Meter 9
+    Name 26,                 !- Variable or Meter 10 Name
+    ,                        !- Aggregation Type for Variable or Meter 10
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Variable or Meter 11 Name
+    HoursNonPositive,        !- Aggregation Type for Variable or Meter 11
+    Name 30,                 !- Variable or Meter 12 Name
+    sumoraverageduringhoursshown,  !- Aggregation Type for Variable or Meter 12
+    SETPOINTMANAGER:MIXEDAIR,!- Variable or Meter 13 Name
+    HoursNonPositive,        !- Aggregation Type for Variable or Meter 13
+    ,                        !- Variable or Meter 14 Name
+    ,                        !- Aggregation Type for Variable or Meter 14
+    Thing 1,                 !- Variable or Meter 15 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 15
+    OutsideAirTemp,          !- Variable or Meter 16 Name
+    SumOrAverageDuringHoursShown,  !- Aggregation Type for Variable or Meter 16
+    Thing 5,                 !- Variable or Meter 17 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 17
+    Thing 1,                 !- Variable or Meter 18 Name
+    HoursPositive,           !- Aggregation Type for Variable or Meter 18
+    ,                        !- Variable or Meter 19 Name
+    Name 47,                 !- Aggregation Type for Variable or Meter 19
+    Name 50,                 !- Variable or Meter 20 Name
+    HoursNonZero;            !- Aggregation Type for Variable or Meter 20
+
+  ZoneInfiltration:DesignFlowRate,
+    Thing 1,                 !- Name
+    ,                        !- Zone Name
+    Lights,                  !- Schedule Name
+    FLOW/EXTERIORWALLAREA,   !- Design Flow Rate Calculation Method
+    12.,                     !- Design Flow Rate {m3/s}
+    ,                        !- Flow per Zone Floor Area {m3/s-m2}
+    1.0,                     !- Flow per Exterior Surface Area {m3/s-m2}
+    1.0,                     !- Air Changes per Hour
+    0,                       !- Constant Term Coefficient
+    ,                        !- Temperature Term Coefficient
+    ,                        !- Velocity Term Coefficient
+    ;                        !- Velocity Squared Term Coefficient
+
+  ZoneInfiltration:DesignFlowRate,
+    ZoneInfiltration 1,      !- Name
+    rvi,                     !- Zone Name
+    UtilityCost:Computation, !- Schedule Name
+    flow/exteriorarea,       !- Design Flow Rate Calculation Method
+    0.395,                   !- Design Flow Rate {m3/s}
+    795.6511,                !- Flow per Zone Floor Area {m3/s-m2}
+    ,                        !- Flow per Exterior Surface Area {m3/s-m2}
+    0.0,                     !- Air Changes per Hour
+    0.014,                   !- Constant Term Coefficient
+    ,                        !- Temperature Term Coefficient
+    1.0,                     !- Velocity Term Coefficient
+    0;                       !- Velocity Squared Term Coefficient
+
+! comment ZoneInfiltration
+
+  ZoneInfiltration:DesignFlowRate,
+    Thing 2,                 !- Name
+    Name 1,                  !- Zone Name
+    Name 2,                  !- Schedule Name
+    FLOW/EXTERIORWALLAREA,   !- Design Flow Rate Calculation Method
+    ,                        !- Design Flow Rate {m3/s}
+    ,                        !- Flow per Zone Floor Area {m3/s-m2}
+    ,                        !- Flow per Exterior Surface Area {m3/s-m2}
+    ,                        !- Air Changes per Hour
+    ,                        !- Constant Term Coefficient
+    ,                        !- Temperature Term Coefficient
+    ,                        !- Velocity Term Coefficient
+    ;                        !- Velocity Squared Term Coefficient
+
+  SurfaceProperty:OtherSideConditionsModel,
+    SurfaceProperty:OtherSide 0,  !- Name
+    GapConvectionRadiation;  !- Type of Modeling
+
+  SurfaceProperty:OtherSideConditionsModel,
+    Thing 4,                 !- Name
+    GapConvectionRadiation;  !- Type of Modeling
+
+! comment SurfaceProperty:OtherSideConditionsModel
+
+  SurfaceProperty:OtherSideConditionsModel,
+    SurfaceProperty:OtherSide 2,  !- Name
+    GapConvectionRadiation;  !- Type of Modeling
+
+  Output:Variable,Thing 1,old variable name,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

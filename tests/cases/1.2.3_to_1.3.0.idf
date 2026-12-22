@@ -1,0 +1,437 @@
+! fuzz 1-3-0 1
+  Version,1.2;
+  Report Variable,
+    Report Variable 0,
+    SINGLE DUCT:CONST VOLUME:REHEAT;
+
+  COMIS AIR FLOW:Opening,
+    Thing 1,
+    374.4981,
+    0.75,
+    216.8994,
+    0.75,
+    ,
+    1.0;  !- c
+
+  FluidPropertySuperheated,
+    Thing 4,
+    SPECIFICHEAT,  !- c
+    Thing 2,
+    970.0393,
+    12.,
+    12.,
+    11,  !- c
+    1.0,  !- c
+    10,  !- c
+    10,
+    0,
+    208.8603,
+    ,  !- c
+    0.752,
+    100000,
+    12,  !- c
+    1.706,
+    1.563,
+    9;
+
+  FluidPropertySuperheated,
+    FluidPropertySuperheated 1,  !- c
+    DENSITY;  !- c
+
+  FluidPropertySuperheated,
+    Thing 4,  !- c
+    ENTHALPY,  !- c
+    Name 2,
+    3,
+    585.7781,
+    ,
+    767.0808,
+    3,
+    12.,  !- c
+    0.0,
+    1.0,
+    1.221,  !- c
+    ,
+    3,
+    10,  !- c
+    284.9496,
+    ,
+    1.319,
+    1,
+    0.482,
+    355.4991,
+    0.246,
+    779.0423,  !- c
+    0.230,  !- c
+    674.3799,
+    3,
+    ,
+    autosize,  !- c
+    7,
+    3,
+    4,  !- c
+    .5,  !- c
+    2,  !- c
+    1.5E-3,  !- c
+    1,
+    154.9269,
+    9.7677,
+    0.610,  !- c
+    ,
+    1.0e+05,
+    6,
+    1.718,
+    ,
+    1.0,
+    ,
+    0.958,
+    1,
+    ,
+    1,
+    1.0e+05,
+    ,
+    8,  !- c
+    1.0,
+    0,
+    2.9315,
+    538.6356,  !- c
+    ,  !- c
+    12,  !- c
+    1,
+    1.178;
+
+  BUILDING,
+    Thing 1,
+    1.0,
+    ,  !- c
+    ,
+    .4,
+    MinimalShadowing,
+    1.0;
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 0,  !- c
+    FAN:SIMPLE:ConstVolume;
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 1,  !- c
+    ,
+    ,
+    ,  !- c
+    ,
+    ADS Duct Leak Latent Loss;
+
+! comment COMIS AIR FLOW:Crack
+  COMIS AIR FLOW:Crack,
+    Thing 5;  !- c
+
+! comment LOW TEMP RADIANT SYSTEM:ELECTRIC
+  LOW TEMP RADIANT SYSTEM:ELECTRIC,
+    Thing 1;
+
+! comment COMIS STANDARD CONDITIONS FOR CRACK DATA
+  COMIS STANDARD CONDITIONS FOR CRACK DATA,
+    6,
+    0,
+    82.0156;
+
+  COMIS STANDARD CONDITIONS FOR CRACK DATA,
+    3,
+    796.3319;
+
+  COMIS STANDARD CONDITIONS FOR CRACK DATA,
+    12.;
+
+  Report Meter,
+    Report Meter 0;
+
+  Report Meter,
+    Thing 3,
+    hourly;
+
+! comment Report Meter
+  Report Meter,
+    Thing 5;
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 0;  !- c
+
+  Report MeterFileOnly,
+    Thing 0;
+
+! comment ADS Linkage Data
+  ADS Linkage Data,
+    Thing 3,
+    Name 1,
+    6,
+    Name 3,
+    ,
+    DELETE,
+    Thing 2;
+
+  COMIS CP VALUES,
+    COMIS CP VALUES 0;
+
+  COIL:WaterToAirHP:Heating,
+    Thing 4,
+    Rotary;
+
+  CONSTRUCTION WITH INTERNAL SOURCE,
+    CONSTRUCTION WITH INTERNA 0;
+
+! comment CONSTRUCTION WITH INTERNAL SOURCE
+  CONSTRUCTION WITH INTERNAL SOURCE,
+    CONSTRUCTION WITH INTERNA 1,
+    ,  !- c
+    ,  !- c
+    4,
+    ,
+    Name 5,
+    Name 6,  !- c
+    GENERATOR:FC:EXHAUST GAS TO WATER HEAT EXCHANGER,
+    ExteriorShade,
+    Name 9,
+    AIRFLOWNETWORK:MULTIZONE:REFERENCE CRACK CONDITIONS,
+    ,  !- c
+    Coil:WaterToAirHP:ParameterEstimation:Cooling,  !- c
+    ,
+    ;
+
+! comment COMIS Surface Data
+  COMIS Surface Data,
+    COMIS Surface Data 0,
+    COMPACT HVAC:ZONE:VAV,
+    Thing 0,
+    546.6782,
+    Cat09_ZoneSource:*,
+    ZONELEVEL,
+    ,  !- c
+    583.8526,
+    2,  !- c
+    9,  !- c
+    71.3364,
+    Thing 2;
+
+  WEEKSCHEDULE:COMPACT,
+    Thing 3,
+    ,
+    EvapCooler:Direct:CelDekPad;
+
+! comment DEMAND MANAGER:THERMOSTATS
+  DEMAND MANAGER:THERMOSTATS,
+    Thing 3,
+    Name 1,
+    off,
+    0.75,
+    100000,
+    1.660,
+    1,
+    ROTATE ONE,  !- c
+    10,
+    HEAT EXCHANGER:PLATE:FREE COOLING,  !- c
+    Thing 5,
+    Name 11,
+    100.0,
+    Thing 1,
+    ,  !- c
+    Name 15,
+    Name 16,
+    OUTDOOR WETBULB TEMPERATURE DIFFERENCE BASED OPERATION,
+    Cat00_ZoneSource:*;
+
+! comment DEMAND MANAGER:THERMOSTATS
+  DEMAND MANAGER:THERMOSTATS,
+    Thing 5,
+    Name 1,
+    ,
+    1.5E-3;
+
+! comment LIGHTS
+  LIGHTS,
+    LIGHTS 0,
+    ADS MultiZone Flow Sensible Gain,
+    Thing 2,
+    878.5676,
+    1.5E-3,
+    0.698,
+    808.8235,
+    0,
+    GeneralLights,
+    No;
+
+! comment SINGLE DUCT:PARALLEL PIU:REHEAT
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 0;
+
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    SINGLE DUCT:PARALLEL PIU: 1,
+    Name 1,
+    -1,  !- c
+    ,
+    100000,
+    814.5933,
+    Name 6,
+    Thing 1,
+    Thing 2,
+    Name 9,
+    ,
+    Name 11,
+    COIL:Water:SimpleHeating,
+    ,
+    3,
+    0.0,  !- c
+    Thing 0,
+    ;  !- c
+
+! comment SINGLE DUCT:PARALLEL PIU:REHEAT
+  SINGLE DUCT:PARALLEL PIU:REHEAT,
+    Thing 2,
+    ,  !- c
+    ,
+    ,
+    550.0145,  !- c
+    ,  !- c
+    AirflowNetwork 1,
+    Thing 3,
+    ,  !- c
+    ADS Duct Conduction Sensible Gain,
+    Name 10,
+    LOW TEMP RADIANT SYSTEM:ELECTRIC,
+    COIL:Gas:Heating,
+    ,
+    218.6839,
+    ,
+    ,
+    1.0;
+
+  COIL:WATERTOAIRHP:COOLING,
+    Thing 4,
+    Name 1,
+    Thing 2,
+    Thing 0,
+    217.8549,
+    100000,
+    1.326,
+    3,
+    12.,
+    ,  !- c
+    ADS Duct Conduction Sensible Loss Rate,
+    Thing 2,
+    ,
+    DUAL DUCT:CONST VOLUME,
+    12,
+    688.2754,  !- c
+    1.0,
+    588.5886,
+    0.0,
+    ,
+    ,
+    1.0,
+    9,  !- c
+    ;  !- c
+
+  ADS SIMULATION,
+    Thing 0;
+
+  ADS SIMULATION,
+    ADS SIMULATION 1,  !- c
+    NO ADS,
+    6,
+    ,  !- c
+    150.2695,  !- c
+    1.682;
+
+! comment ADS SIMULATION
+  ADS SIMULATION,
+    Thing 3,
+    ADS,
+    ,
+    ,  !- c
+    1,
+    596.9217,  !- c
+    1.162,
+    1.0,  !- c
+    4,  !- c
+    1.0,
+    autosize,
+    ,  !- c
+    0;
+
+  WindowShadingControl,
+    WindowShadingControl 0,  !- c
+    ,
+    Name 2,
+    OnIfHighZoneAirTemp,
+    ,
+    9,
+    No,
+    Yes,
+    Coil:WaterToAirHP:ParameterEstimation:Cooling,
+    FIXEDSLATANGLE,
+    Zone Electric Equipment Cat22*,  !- c
+    -1;
+
+  UNITARYSYSTEM:HEATPUMP:WATERTOAIR,
+    Thing 4,
+    FAN,
+    Thing 4,
+    Name 3,  !- c
+    1.0;
+
+  CURVE:BIQUADRATIC,
+    CURVE:BIQUADRATIC 0,
+    385.9869,  !- c
+    12,  !- c
+    1,  !- c
+    6,  !- c
+    12;  !- c
+
+  PLANT LOOP,
+    PLANT LOOP 0;
+
+! comment COMIS Zone Data
+  COMIS Zone Data,
+    COMIS Zone Data 0,
+    UNIT VENTILATOR,  !- c
+    TEMPERATURE,
+    0.812;
+
+  ExteriorLights,
+    Thing 5,
+    Thing 5,
+    133.6567;
+
+  Report Variable,*,ADS MultiZone Flow Latent Gain,timestep;
+  Report Variable,,ADS Duct Diffusion Latent Loss Rate,RunPeriod;
+  Report Variable,Thing 1,ADS Duct Leak Sensible Loss,RunPeriod;
+  Report Variable,,ADS Total Latent Loss,timestep;
+  Report Variable,Thing 1,ADS Duct Diffusion Latent Gain Rate,timestep;
+  Report Variable,Thing 1,Cat07_ZoneSource:*,hourly;
+  Report Variable,,ADS Total Sensible Gain,RunPeriod;
+  Report Variable,Thing 1,Cat11_ZoneSource:*,hourly;
+  Report Variable,*,ADS Total Latent Gain [W],timestep;
+  Report Variable,abc,ADS MultiZone Flow Latent Loss Rate,RunPeriod;
+  Report Variable,abc,Zone Electric Equipment Cat17* [W],timestep;
+  Report Variable,*,Cat13_ZoneSource:* [W],RunPeriod;
+  Report Variable,Thing 1,Inside Temp Setpoint for COMIS Venting [W],hourly;
+  Report Variable,*,Cat09_ZoneSource:*,hourly;
+  Report Variable,Thing 1,Zone Electric Equipment Cat12* [W],RunPeriod;
+  Report Variable,*,Miscellaneous:Gas,timestep;
+  Report Variable,*,Zone Electric Equipment Cat04*,RunPeriod;
+  Report Variable,*,Zone Electric Equipment Cat16*,RunPeriod;
+  Report Variable,,Air Flow from FromZone to ToZone through COMIS Link [W],RunPeriod;
+  Report Variable,,ADS Total Latent Loss Rate,timestep;
+  Report Variable,abc,Zone Electric Equipment Cat08* [W],RunPeriod;
+  Report Variable,,GeneralLights:Electricity*,RunPeriod;
+  Report Variable,,ADS Node Humidity Ratio [W],hourly;
+  Report Variable,abc,old variable name [W],RunPeriod;
+  Report Variable,*,ADS MultiZone Flow Latent Loss Rate,timestep;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

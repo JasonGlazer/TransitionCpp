@@ -1,0 +1,304 @@
+! fuzz 1-2-1 2
+  Version,1.2;
+  BUILDING,
+    BUILDING 0,
+    1.0,
+    Suburbs,
+    0.449,
+    3,  !- c
+    FullExterior,
+    0.879;  !- c
+
+! comment BUILDING
+  BUILDING,
+    Thing 3,
+    0.0,
+    Ocean,
+    1.0e+05,
+    .4,
+    MinimalShadowing;
+
+  BUILDING,
+    Thing 5,
+    0.0,
+    Suburbs,
+    1.0,
+    1.944,
+    MinimalShadowing,  !- c
+    1.628;  !- c
+
+! comment COMIS STANDARD CONDITIONS FOR CRACK DATA
+  COMIS STANDARD CONDITIONS FOR CRACK DATA,
+    0.562,  !- c
+    1.0,
+    1.330;
+
+  COMIS STANDARD CONDITIONS FOR CRACK DATA,
+    ,
+    ;
+
+! comment ExteriorFuelEquipment
+  ExteriorFuelEquipment,
+    ExteriorFuelEquipment 0,
+    Name 1;  !- c
+
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    SET POINT MANAGER:SINGLE  0,
+    humrat,  !- c
+    Thing 0,
+    Name 3,
+    Name 4;  !- c
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 0;
+
+  Report MeterFileOnly,
+    Report MeterFileOnly 1,  !- c
+    TIMESTEP;  !- c
+
+  HEATPUMP:WATERTOWATER COOLING,
+    Thing 3,
+    Name 1,  !- c
+    ,
+    GENERATOR:COMBUSTION TURBINE,
+    ,
+    1.5E-3,
+    217.6941,
+    ,
+    0,
+    0.489,
+    1,
+    ,
+    1.0,  !- c
+    917.7496,
+    0,
+    0,
+    .5,
+    9,
+    ,
+    ,
+    1.0,
+    -60.8416,  !- c
+    0.75;  !- c
+
+! comment CONTROLLER:SIMPLE
+  CONTROLLER:SIMPLE,
+    Thing 1,
+    ,
+    REVERSE,
+    FLOW,
+    Thing 0,
+    Thing 5,
+    3,
+    12,  !- c
+    0;  !- c
+
+  CONTROLLER:SIMPLE,
+    Thing 1,
+    ,
+    NORMAL,
+    FLOW,
+    Name 4,
+    ,
+    1.0,
+    1.0,
+    1.998;
+
+  CONTROLLER:SIMPLE,
+    CONTROLLER:SIMPLE 2;
+
+  ZONE SPLITTER,
+    ZONE SPLITTER 0,
+    Thing 4,
+    ,
+    Name 3,
+    ,
+    ,  !- c
+    Thing 5,
+    WATER,  !- c
+    ,
+    //TRIM(ArgIDFExtension)//,
+    Thing 5,
+    Thing 0,
+    .rviold",  !- c
+    Thing 4,
+    COIL:DX:MultiSpeed:CoolingEmpirical,
+    AIR PRIMARY LOOP,
+    Thing 1,
+    Thing 4,  !- c
+    old variable name,  !- c
+    ;  !- c
+
+  ZONE SPLITTER,
+    ZONE SPLITTER 1;  !- c
+
+! comment DESICCANT DEHUMIDIFIER:SOLID
+  DESICCANT DEHUMIDIFIER:SOLID,
+    Thing 4,
+    DAYLIGHTING:DElight:Complex Fenestration,
+    YES,
+    old variable name,
+    ,
+    Thing 5,
+    leaving humrat:bypass,
+    1.0,  !- c
+    1.0,
+    11,
+    -1,
+    Name 11,
+    ,
+    Name 13,
+    " may need manual change to work.,  !- c
+    default,
+    Thing 4,
+    ,
+    ,
+    Name 19,
+    CONTROLLED ZONE EQUIP CONFIGURATION,
+    Thing 3,
+    old variable name,
+    Thing 0,
+    1.0;  !- c
+
+  Report:Table:Monthly,
+    Report:Table:Monthly 0,  !- c
+    1.934,
+    old variable name,
+    HoursZero,  !- c
+    Thing 5,
+    Name 5,
+    Thing 5,
+    HoursNegative,  !- c
+    mvi,
+    HOURSPOSITIVE,
+    Name 10,
+    ,
+    old variable name,
+    ValueWhenMaxMin,
+    Thing 2,
+    SumOrAverage,
+    ,
+    SumOrAverage,
+    Thing 5,
+    Name 19,
+    CONNECTION COMPONENT:PLANTLOOP,
+    ValueWhenMaxMin,  !- c
+    Name 22,
+    ,
+    Name 24,
+    hourszero,
+    Name 26,  !- c
+    SumOrAverage,
+    Thing 1,
+    MINIMUM;
+
+  Report:Table:Monthly,
+    Thing 1;  !- c
+
+  SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN OFF,
+    SYSTEM AVAILABILITY MANAG 0,
+    ,
+    455.5331;
+
+  HEAT EXCHANGER:HYDRONIC:FREE COOLING,
+    HEAT EXCHANGER:HYDRONIC:F 0,  !- c
+    Name 1,
+    old variable name,  !- c
+    COOLING LOAD RANGE BASED OPERATION,
+    ,
+    Name 5,  !- c
+    Glare,
+    old variable name,
+    old variable name,
+    Thing 2,  !- c
+    WETBULB,
+    ExteriorInsulatingShade,
+    UA-EFFECTIVENESS,
+    1.0;
+
+  HEAT EXCHANGER:HYDRONIC:FREE COOLING,
+    Thing 5,
+    Thing 2,  !- c
+    old variable name,
+    Name 3;
+
+! comment HEAT EXCHANGER:HYDRONIC:FREE COOLING
+  HEAT EXCHANGER:HYDRONIC:FREE COOLING,
+    HEAT EXCHANGER:HYDRONIC:F 2,
+    GROUND HEAT EXCHANGER:SURFACE,
+    Thing 2,
+    old variable name,
+    ,
+    old variable name,
+    ZoneCooling,
+    Name 7;
+
+  GROUND HEAT EXCHANGER:POND,
+    GROUND HEAT EXCHANGER:PON 0,
+    " may need manual change to work.,
+    SET POINT MANAGER:SINGLE ZONE MAX HUM;
+
+  GROUND HEAT EXCHANGER:POND,
+    GROUND HEAT EXCHANGER:PON 1,
+    ZoneAirTemp,
+    Name 2,
+    water,
+    1,
+    10,
+    1.0,  !- c
+    1.541,
+    1,
+    1,
+    0,
+    0.580;
+
+  WindowShadingControl,
+    Thing 4,
+    SwitchableGlazing,
+    Name 2,
+    GlareOrHorizontalSolar,
+    Name 4,
+    0.822,
+    No,
+    NO,  !- c
+    COMIS Zone Data,
+    ScheduledSlatAngle,  !- c
+    Thing 0;
+
+  WindowShadingControl,
+    Thing 0,
+    BetweenGlassShade,
+    Thing 4,
+    onnight/ondayifcoolingandhighsolaronwindow,
+    Name 4,
+    ,  !- c
+    No,
+    No,
+    Thing 2,
+    BlockBeamSolar,
+    GROUND HEAT EXCHANGER:SURFACE,
+    autosize;
+
+  LIGHTS,
+    Thing 5,
+    Thing 0,
+    ,
+    0,
+    ,
+    46.9321,  !- c
+    57.8971,
+    GeneralLights,
+    ,
+    217.0574,
+    6;
+
+  Report Variable,*,old variable name [W],RunPeriod;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

@@ -1,0 +1,598 @@
+! fuzz 24-2-0 1
+  Version,24.1;
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 2,  !- c
+    Thing 0,
+    Name 2,
+    ,
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow;
+
+  Fan:VariableVolume,
+    Fan:VariableVolume 0,
+    " has the following caution ",  !- c
+    49.8997,
+    6,
+    382.8309,
+    FRACTION,  !- c
+    0.25,
+    0.303,
+    718.0007,
+    1.449,
+    1,
+    ,
+    12,
+    0,
+    0.812,
+    Thing 0,
+    " has the following caution ";
+
+  Fan:VariableVolume,
+    Thing 0,
+    HVACTemplate:Plant:Tower,
+    ,
+    ,  !- c
+    3,  !- c
+    ,
+    ,  !- c
+    342.6845,
+    9,
+    0,
+    0.889,
+    3,
+    1.0,
+    ,  !- c
+    1.0,  !- c
+    Thing 1,  !- c
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy,
+    ;
+
+  GroundHeatTransfer:Slab:BoundConds,
+    FALSE,
+    TRUE,  !- c
+    ,
+    Name 3,
+    1.5E-3;
+
+  DEMANDMANAGERASSIGNMENTLIST,
+    DemandManagerAssignmentLi 0,
+    ... will be listed as comments on the new output file.;
+
+! comment DemandManagerAssignmentList
+  DemandManagerAssignmentList,
+    Thing 5,
+    Thing 0,
+    .rvinew,
+    ,  !- c
+    Zone Windows Total Transmitted Solar Radiation Rate,
+    Thing 1,
+    3,
+    All,  !- c
+    demandmanager:thermostats,
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,  !- c
+    ,
+    Thing 2;
+
+! comment Coil:Cooling:DX:TwoSpeed
+  COIL:COOLING:DX:TWOSPEED,
+    Coil:Cooling:DX:TwoSpeed 0,
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Rate,
+    0.765,
+    1.5E-3,
+    1.181,
+    234.0471,
+    11,
+    934.4,
+    -1,
+    Thing 5,  !- c
+    AirTerminal:SingleDuct:Mixer,  !- c
+    ,  !- c
+    Thing 5,
+    Name 13,
+    Continuous,
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Rate,  !- c
+    9,  !- c
+    1.0,
+    ,
+    0.015;
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,
+    2,
+    ZoneHVAC:OutdoorAirUnit,  !- c
+    Maximum,
+    Reallocate,
+    maximum,
+    Zone Windows Total Transmitted Solar Radiation Rate,  !- c
+    Name 7,
+    Name 8,  !- c
+    MaximumDuringHoursShown,
+    Name 10,
+    sumoraverage,
+    Thing 0;
+
+  Pipe:Underground,
+    Pipe:Underground 0;
+
+  PIPE:UNDERGROUND,
+    Thing 1,
+    Name 1,
+    Thing 4;
+
+  WindowProperty:StormWindow,
+    WindowProperty:StormWindo 0,  !- c
+    Name 1,
+    ,  !- c
+    716.7660,
+    1.773,
+    2,
+    1.0e+05;
+
+  WindowProperty:StormWindow,
+    WindowProperty:StormWindo 1,
+    Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Rate,  !- c
+    8,
+    0.635,
+    0.970,  !- c
+    ,
+    1.0;
+
+! comment ShadowCalculation
+  SHADOWCALCULATION,
+    PolygonClipping,
+    Periodic,
+    20,  !- c
+    9,  !- c
+    sutherlandhodgman,
+    512,
+    SimpleSkyDiffuseModeling,  !- c
+    No,
+    No,
+    YES,  !- c
+    ,
+    ,
+    Thing 4,
+    .mviold,
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,
+    Thing 1;
+
+  ShadowCalculation,
+    Imported,
+    ,  !- c
+    ,  !- c
+    1.0,
+    ConvexWeilerAtherton,
+    548.2021,
+    DetailedSkyDiffuseModeling;
+
+  ShadowCalculation,
+    PolygonClipping,  !- c
+    Timestep,
+    20,  !- c
+    ;
+
+  Meter:Custom,
+    Meter:Custom 0,
+    Coal,
+    RoomAir:TemperaturePattern:TwoGradient,
+    (F15.5),  !- c
+    Name 4,
+    Thing 5,
+    Thing 1,
+    Name 7,  !- c
+    ,
+    Thing 3,
+    Indoor Living Wall Energy Required For Evapotranspiration Per Unit Area,
+    Thing 1,
+    Thing 5,  !- c
+    Thing 3,  !- c
+    Thing 0,
+    Thing 1,
+    ,
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate;
+
+! comment Meter:Custom
+  Meter:Custom,
+    Thing 1,
+    FuelOilNo1,
+    Thing 3,
+    ,
+    Name 4,
+    Thing 3,  !- c
+    ZoneList,
+    ,
+    ,
+    Thing 5,
+    ,
+    SolarCollector:UnglazedTranspired:Multisystem,
+    Name 12,
+    Thing 0,
+    Thing 1,
+    Thing 3,
+    Thing 2,
+    Name 17,  !- c
+    Forkeq,
+    Thing 3,
+    Thing 4,
+    Name 21,
+    Thing 3,
+    OBJECTNAMEHERE,
+    .rviold,
+    Thing 1,
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Energy,
+    LifeCycleCost:UseAdjustment,  !- c
+    Thing 0,  !- c
+    Dimensionless,
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,
+    METER:CUSTOMDECREMENT,
+    DistrictHeating:Steam,  !- c
+    ,
+    Thing 4,
+    ,
+    Name 36,
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,
+    Indoor Living Wall Energy Required For Evapotranspiration Per Unit Area,
+    Thing 4,
+    Thing 3,
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Energy,
+    Name 42,
+    Name 43,
+    Thing 5,
+    OUTPUT:METER:METERFILEONLY,
+    Name 46,
+    ,  !- c
+    ,  !- c
+    Name 49,
+    Thing 0,
+    Thing 5,
+    Thing 5,
+    Name 53,
+    Name 54,
+    Thing 4,
+    Thing 0,
+    Dimensionless,
+    Processing IDF -- Processing idf objects . . .,
+    Name 59;
+
+  Meter:Custom,
+    Thing 4,
+    OtherFuel1,
+    Thing 0,
+    ,
+    ,
+    Zone Windows Total Transmitted Solar Radiation Energy,
+    ,
+    Name 7,
+    old variable name,
+    ,
+    Thing 4,
+    Thing 2,
+    Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,
+    Thing 2,
+    EnvironmentalImpactFactors,
+    Thing 1,
+    Indoor Living Wall Energy Required For Evapotranspiration Per Unit Area,  !- c
+    ,  !- c
+    Name 18,
+    ,  !- c
+    Thing 3,  !- c
+    Name 21,
+    Thing 1,
+    Name 23,
+    Thing 1,
+    Output:EnvironmentalImpactFactors,
+    Thing 2,
+    Name 27,
+    rvi,
+    Name 29,
+    SurfaceProperty:ConvectionCoefficients,
+    Thing 4,  !- c
+    DELETE,  !- c
+    Forkeq,  !- c
+    Thing 2,
+    Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Energy,
+    Thing 2,
+    Thing 2,
+    Name 38,
+    Thing 5,
+    ,
+    Thing 5,
+    Thing 1,
+    ,
+    Name 44,
+    Name 45,
+    Name 46,
+    ,
+    //TRIM(ArgIDFExtension)//,  !- c
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy,
+    ,
+    Curve:Quartic,  !- c
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy,  !- c
+    Name 53,
+    Name 54,
+    Name 55,
+    ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,  !- c
+    ElectricLoadCenter:Storage:LiIonNMCBattery,
+    old variable name,
+    Thing 3;
+
+  Output:Meter:Cumulative,
+    Output:Meter:Cumulative 0,
+    RunPeriod;
+
+  Output:Meter:Cumulative,
+    Output:Meter:Cumulative 1;
+
+  Output:Meter:Cumulative,
+    Thing 4,  !- c
+    ;
+
+  SHADING:FIN,
+    Thing 1,
+    Coil:WaterHeating:AirToWaterHeatPump:VariableSpeed,
+    851.2200,  !- c
+    1.321,
+    ;
+
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0,  !- c
+    ,
+    ;
+
+  OUTPUT:METER,
+    Thing 1,
+    Annual;  !- c
+
+  Output:Meter,
+    Thing 3;
+
+  ElectricLoadCenter:Distribution,
+    ElectricLoadCenter:Distri 0;
+
+  ZoneHVAC:LowTemperatureRadiant:SurfaceGroup,
+    Thing 2,
+    Thing 3,
+    1,
+    Name 3,  !- c
+    1.910,
+    Zone Windows Total Transmitted Solar Radiation Rate,  !- c
+    1;
+
+  Coil:WaterHeating:AirToWaterHeatPump:Wrapped,
+    Coil:WaterHeating:AirToWa 0,
+    -1,
+    2,
+    0.85,
+    8,
+    12.,
+    57.5,
+    ,
+    ,
+    Name 9,
+    Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Rate,
+    0,
+    Thing 3,
+    10,
+    DryBulbTemperature,
+    Thing 0,  !- c
+    old variable name,
+    Processing IDF -- Processing idf objects . . .,
+    MaterialProperty:MoisturePenetrationDepth:Settings,  !- c
+    FAN:VARIABLEVOLUME;
+
+! comment Coil:WaterHeating:AirToWaterHeatPump:Wrapped
+  Coil:WaterHeating:AirToWaterHeatPump:Wrapped,
+    Thing 5,
+    0.75,
+    ,
+    1.739,
+    1.850,
+    12,  !- c
+    57.5,  !- c
+    1.583,  !- c
+    ,  !- c
+    FluidProperties:Name,
+    Reallocate,  !- c
+    ,  !- c
+    Thing 3,
+    1.446,
+    DryBulbTemperature,
+    Name 15,
+    (F15.5),
+    Thing 4;  !- c
+
+! comment Coil:WaterHeating:AirToWaterHeatPump:Wrapped
+  COIL:WATERHEATING:AIRTOWATERHEATPUMP:WRAPPED,
+    Thing 2,
+    0,  !- c
+    5,
+    1.128,
+    643.0549,
+    2,
+    6,
+    11,
+    Yes,
+    Thing 5,
+    Name 10,
+    1.0,
+    PROGRAMCONTROL,
+    1.022,
+    WetBulbTemperature,
+    old variable name,  !- c
+    Thing 5,
+    Zone Windows Total Transmitted Solar Radiation Energy,
+    ,
+    Name 19;
+
+  CentralHeatPumpSystem,
+    CentralHeatPumpSystem 0,
+    SmartMixing,
+    Name 2,
+    Curve:Quartic,
+    Name 4,
+    Thing 4,
+    old variable name,
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,
+    0.0,  !- c
+    ,
+    Name 10,
+    Name 11,  !- c
+    Name 12,
+    6,
+    ;
+
+  EvaporativeCooler:Direct:CelDekPad,
+    Thing 2,  !- c
+    Thing 1,
+    1.0e+05,
+    10,  !- c
+    1.5E-3,
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Rate,
+    Name 6,
+    OBJECTNAMEHERE,  !- c
+    ;
+
+  EVAPORATIVECOOLER:DIRECT:CELDEKPAD,
+    EvaporativeCooler:Direct: 1,
+    Name 1,
+    6,  !- c
+    5,
+    1,  !- c
+    Continuous,  !- c
+    Thing 2;
+
+  AirflowNetwork:Distribution:DuctViewFactors,
+    AirflowNetwork:Distributi 0;
+
+  AIRFLOWNETWORK:DISTRIBUTION:DUCTVIEWFACTORS,
+    AirflowNetwork:Distributi 1,
+    68.1485,  !- c
+    0.687,  !- c
+    ,
+    9,  !- c
+    Thing 5,
+    autosize,
+    Thing 2,
+    0.630,
+    Warning,
+    100000,
+    Thing 2,
+    ,
+    Name 13,
+    1.0,  !- c
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,
+    1,  !- c
+    Name 17,
+    -32.7437,
+    Thing 5,
+    1.0,
+    Warning,
+    76.4113,
+    Thing 3,
+    1.0,
+    ,  !- c
+    11,
+    ;  !- c
+
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    HeatPump:WaterToWater:Equ 0,
+    Name 1,
+    Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,
+    Name 3,
+    Thing 0,
+    1.0,
+    ,
+    ,
+    1.0,
+    FAN:VARIABLEVOLUME,
+    Thing 4,
+    3,  !- c
+    ,
+    Zone Exterior Windows Total Transmitted Beam Solar Radiation Rate;
+
+  ZoneHVAC:TerminalUnit:VariableRefrigerantFlow,
+    Thing 0,
+    Name 1,
+    rvi,
+    Name 3,
+    1.0,  !- c
+    ,
+    ,
+    .5,
+    6,
+    2,
+    1.845,
+    Thing 1,
+    DrawThrough,
+    Fan:SystemModel,
+    Thing 0,  !- c
+    ,
+    AirLoopHVAC:UnitaryHeatPump:WaterToAir,
+    Coil:Cooling:DX:VariableRefrigerantFlow:FluidTemperatureControl,  !- c
+    ,
+    Coil:Heating:DX:VariableRefrigerantFlow,
+    ,
+    100000,
+    9,
+    1,
+    Name 24,
+    Continuous,
+    ,
+    Name 27,
+    3,  !- c
+    21.0;
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 5,  !- c
+    Thing 4,
+    timestep;
+
+! comment Output:Variable
+  Output:Variable,
+    Output:Variable 1,
+    Thing 4,
+    Daily;
+
+  Output:Variable,
+    Thing 2;
+
+  Output:Variable,*,Indoor Living Wall Energy Required For Evapotranspiration Per Unit Area [W],hourly;
+  Output:Variable,,Zone Windows Total Transmitted Solar Radiation Rate,RunPeriod;
+  Output:Variable,*,Zone Exterior Windows Total Transmitted Beam Solar Radiation Energy,hourly;
+  Output:Variable,abc,Zone Interior Windows Total Transmitted Beam Solar Radiation Energy,hourly;
+  Output:Variable,,Zone Interior Windows Total Transmitted Diffuse Solar Radiation Rate [W],hourly;
+  Output:Variable,,Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Rate,RunPeriod;
+  Output:Variable,Thing 1,Zone Exterior Windows Total Transmitted Diffuse Solar Radiation Energy [W],timestep;
+  Output:Variable,abc,old variable name,hourly;
+  Output:Variable,,Zone Exterior Windows Total Transmitted Beam Solar Radiation Rate,timestep;
+  Output:Variable,abc,Zone Interior Windows Total Transmitted Beam Solar Radiation Rate,RunPeriod;
+  Output:Variable,Thing 1,Zone Windows Total Transmitted Solar Radiation Energy,hourly;
+  Output:Variable,abc,Zone Interior Windows Total Transmitted Diffuse Solar Radiation Energy,hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

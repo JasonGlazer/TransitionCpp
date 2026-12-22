@@ -1,0 +1,483 @@
+! fuzz 22-1-0 1
+
+  Version,22.1;
+
+  Curve:RectangularHyperbola2,
+    Thing 5,                 !- Name
+    -4.4469,                 !- Coefficient1 C1
+    .5,                      !- Coefficient2 C2
+    .5,                      !- Coefficient3 C3
+    0.190,                   !- Minimum Value of x
+    1.666,                   !- Maximum Value of x
+    1.0,                     !- Minimum Curve Output
+    1.709,                   !- Maximum Curve Output
+    Dimensionless,           !- Input Unit Type for x
+    ;                        !- Output Unit Type
+
+  ElectricLoadCenter:Distribution,
+    ElectricLoadCenter:Distri 0,  !- Name
+    Thing 0,                 !- Generator List Name
+    ,                        !- Generator Operation Scheme Type
+    0.75;                    !- Generator Demand Limit Scheme Purchased Electric Demand Limit {W}
+
+! comment Output:Meter:Cumulative
+
+  Output:Meter:Cumulative,Output:Meter:Cumulative 0;
+
+! comment Site:VariableLocation
+
+  Site:VariableLocation,
+    Site:VariableLocation 0, !- Name
+    Name 1,                  !- Building Location Latitude Schedule
+    Name 2,                  !- Building Location Longitude Schedule
+    ElectricEmissions:Pb;    !- Building Location Orientation Schedule
+
+  Site:VariableLocation,
+    Thing 4;                 !- Name
+
+  Schedule:Compact,
+    Schedule:Compact 0,      !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    Name 2,                  !- Field 1
+    ,                        !- Field 2
+    ;                        !- Field 3
+
+  Schedule:Compact,
+    Thing 4,                 !- Name
+    ,                        !- Schedule Type Limits Name
+    Name 2,                  !- Field 1
+    Name 3,                  !- Field 2
+    ;                        !- Field 3
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0, !- Key Value
+    ,                        !- Variable Name
+    autosize,                !- Interval Start
+    1.0,                     !- Interval Size
+    1.245;                   !- Interval Count
+
+! comment RoofCeiling:Detailed
+
+  RoofCeiling:Detailed,
+    Thing 0,                 !- Name
+    Environmental Impact OtherFuel1 CO2 Water Consumption Volume,  !- Construction Name
+    SetpointManager:Scheduled,  !- Zone Name
+    ,                        !- Space Name
+    GroundBasementPreprocessorLowerWall,  !- Outside Boundary Condition
+    Thing 0,                 !- Outside Boundary Condition Object
+    ,                        !- Sun Exposure
+    nowind,                  !- Wind Exposure
+    12,                      !- View Factor to Ground
+    0,                       !- Number of Vertices
+
+  ZoneInfiltration:EffectiveLeakageArea,
+    Thing 4,                 !- Name
+    Thing 0,                 !- Zone Name
+    ,                        !- Schedule Name
+    474.3529,                !- Effective Air Leakage Area {cm2}
+    1.472,                   !- Stack Coefficient
+    0;                       !- Wind Coefficient
+
+  ZONEINFILTRATION:EFFECTIVELEAKAGEAREA,
+    Thing 3,                 !- Name
+    ,                        !- Zone Name
+    Warning,                 !- Schedule Name
+    ,                        !- Effective Air Leakage Area {cm2}
+    463.4154,                !- Stack Coefficient
+    autosize;                !- Wind Coefficient
+
+  HotWaterEquipment,
+    HotWaterEquipment 0,     !- Name
+    ,                        !- Zone or ZoneList or Space or SpaceList Name
+    PYTHONPLUGIN:SEARCHPATHS,!- Schedule Name
+    EquipmentLevel,          !- Design Level Calculation Method
+    1.212,                   !- Design Level {W}
+    1.932,                   !- Power per Zone Floor Area {W/m2}
+    895.1601,                !- Power per Person {W/person}
+    7,                       !- Fraction Latent
+    0.210,                   !- Fraction Radiant
+    0;                       !- Fraction Lost
+
+  DemandManagerAssignmentList,
+    DemandManagerAssignmentLi 1,  !- Name
+    Name 1,                  !- Meter Name
+    Name 2,                  !- Demand Limit Schedule Name
+    2,                       !- Demand Limit Safety Fraction
+    Thing 3,                 !- Billing Period Schedule Name
+    Name 5,                  !- Peak Period Schedule Name
+    1.0,                     !- Demand Window Length {minutes}
+    Name 7,                  !- Demand Manager Priority
+    DemandManager:ExteriorLights,  !- DemandManager 1 Object Type
+    Thing 1,                 !- DemandManager 1 Name
+    DemandManager:ExteriorLights,  !- DemandManager 2 Object Type
+    OUTPUT:TABLE:TIMEBINS,   !- DemandManager 2 Name
+    DemandManager:ElectricEquipment,  !- DemandManager 3 Object Type
+    <DELETE>,                !- DemandManager 3 Name
+    Name 14,                 !- DemandManager 4 Object Type
+    .rviold,                 !- DemandManager 4 Name
+    DemandManager:Thermostats,  !- DemandManager 5 Object Type
+    Name 17,                 !- DemandManager 5 Name
+    DemandManager:Lights,    !- DemandManager 6 Object Type
+    ,                        !- DemandManager 6 Name
+    DemandManager:Thermostats,  !- DemandManager 7 Object Type
+    Thing 3,                 !- DemandManager 7 Name
+    ;                        !- DemandManager 8 Object Type
+
+  WindowProperty:StormWindow,
+    WindowProperty:StormWindo 0,  !- Window Name
+    Thing 3,                 !- Storm Glass Layer Name
+    autosize,                !- Distance Between Storm Glass Layer and Adjacent Glass {m}
+    ,                        !- Month that Storm Glass Layer is Put On
+    6,                       !- Day of Month that Storm Glass Layer is Put On
+    1.0,                     !- Month that Storm Glass Layer is Taken Off
+    138.7247;                !- Day of Month that Storm Glass Layer is Taken Off
+
+! comment WindowProperty:StormWindow
+
+  WindowProperty:StormWindow,
+    Thing 5,                 !- Window Name
+    ,                        !- Storm Glass Layer Name
+    1.0,                     !- Distance Between Storm Glass Layer and Adjacent Glass {m}
+    ,                        !- Month that Storm Glass Layer is Put On
+    12,                      !- Day of Month that Storm Glass Layer is Put On
+    1.0,                     !- Month that Storm Glass Layer is Taken Off
+    11;                      !- Day of Month that Storm Glass Layer is Taken Off
+
+  Pipe:Adiabatic:Steam,
+    Pipe:Adiabatic:Steam 0,  !- Name
+    Environmental Impact OtherFuel1 CO2 Water Consumption Volume,  !- Inlet Node Name
+    Thing 1;                 !- Outlet Node Name
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 0,  !- Output:Variable Index Key Name
+    Thing 4,                 !- Output:Variable Name
+    Thing 2,                 !- FMU File Name
+    Name 3,                  !- FMU Instance Name
+    HVACTemplate:Plant:Tower:ObjectReference;  !- FMU Variable Name
+
+! comment AirTerminal:SingleDuct:ConstantVolume:CooledBeam
+
+  AirTerminal:SingleDuct:ConstantVolume:CooledBeam,
+    Thing 5,                 !- Name
+    Name 1,                  !- Availability Schedule Name
+    Passive,                 !- Cooled Beam Type
+    Thing 0,                 !- Supply Air Inlet Node Name
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- Supply Air Outlet Node Name
+    Name 5,                  !- Chilled Water Inlet Node Name
+    METER:CUSTOM,            !- Chilled Water Outlet Node Name
+    204.4508,                !- Supply Air Volumetric Flow Rate {m3/s}
+    -1,                      !- Maximum Total Chilled Water Volumetric Flow Rate {m3/s}
+    1.5E-3,                  !- Number of Beams
+    4,                       !- Beam Length {m}
+    8,                       !- Design Inlet Water Temperature {C}
+    ,                        !- Design Outlet Water Temperature {C}
+    2,                       !- Coil Surface Area per Coil Length {m2/m}
+    1.0,                     !- Model Parameter a
+    ,                        !- Model Parameter n1
+    0,                       !- Model Parameter n2
+    0.12,                    !- Model Parameter n3
+    1.227,                   !- Model Parameter a0 {m2/m}
+    4,                       !- Model Parameter K1
+    6,                       !- Model Parameter n
+    ,                        !- Coefficient of Induction Kin
+    0.0145;                  !- Leaving Pipe Inside Diameter {m}
+
+  AIRTERMINAL:SINGLEDUCT:CONSTANTVOLUME:COOLEDBEAM,
+    Thing 4,                 !- Name
+    Thing 1,                 !- Availability Schedule Name
+    Passive,                 !- Cooled Beam Type
+    ElectricEmissions:PM10,  !- Supply Air Inlet Node Name
+    Thing 2,                 !- Supply Air Outlet Node Name
+    OUTPUT:VARIABLE,         !- Chilled Water Inlet Node Name
+    AirflowNetwork:Distribution:DuctViewFactors,  !- Chilled Water Outlet Node Name
+    100000,                  !- Supply Air Volumetric Flow Rate {m3/s}
+    12,                      !- Maximum Total Chilled Water Volumetric Flow Rate {m3/s}
+    100000,                  !- Number of Beams
+    1.0,                     !- Beam Length {m}
+    ,                        !- Design Inlet Water Temperature {C}
+    12,                      !- Design Outlet Water Temperature {C}
+    1.0,                     !- Coil Surface Area per Coil Length {m2/m}
+    1.0,                     !- Model Parameter a
+    519.5888,                !- Model Parameter n1
+    894.5423,                !- Model Parameter n2
+    9,                       !- Model Parameter n3
+    0.0,                     !- Model Parameter a0 {m2/m}
+    0.0057,                  !- Model Parameter K1
+    -76.6257,                !- Model Parameter n
+    1.0,                     !- Coefficient of Induction Kin
+    1.0;                     !- Leaving Pipe Inside Diameter {m}
+
+! comment AirTerminal:SingleDuct:ConstantVolume:CooledBeam
+
+  AirTerminal:SingleDuct:ConstantVolume:CooledBeam,
+    AirTerminal:SingleDuct:Co 2,  !- Name
+    ElectricEmissions:PM,    !- Availability Schedule Name
+    ACTIVE,                  !- Cooled Beam Type
+    ElectricEmissions:Pb,    !- Supply Air Inlet Node Name
+    Name 4,                  !- Supply Air Outlet Node Name
+    Thing 3,                 !- Chilled Water Inlet Node Name
+    Thing 5,                 !- Chilled Water Outlet Node Name
+    0,                       !- Supply Air Volumetric Flow Rate {m3/s}
+    1.0,                     !- Maximum Total Chilled Water Volumetric Flow Rate {m3/s}
+    836.8207,                !- Number of Beams
+    204.6053,                !- Beam Length {m}
+    15.0,                    !- Design Inlet Water Temperature {C}
+    1.0,                     !- Design Outlet Water Temperature {C}
+    5.422,                   !- Coil Surface Area per Coil Length {m2/m}
+    15.3,                    !- Model Parameter a
+    ,                        !- Model Parameter n1
+    ,                        !- Model Parameter n2
+    12.,                     !- Model Parameter n3
+    1.0,                     !- Model Parameter a0 {m2/m}
+    5,                       !- Model Parameter K1
+    ,                        !- Model Parameter n
+    1.676,                   !- Coefficient of Induction Kin
+    1.0;                     !- Leaving Pipe Inside Diameter {m}
+
+! comment HeaderedPumps:ConstantSpeed
+
+  HeaderedPumps:ConstantSpeed,
+    Thing 3,                 !- Name
+    ElectricEmissions:N2O,   !- Inlet Node Name
+    Thing 0,                 !- Outlet Node Name
+    -18.8403,                !- Total Design Flow Rate {m3/s}
+    ,                        !- Number of Pumps in Bank
+    Sequential,              !- Flow Sequencing Control Scheme
+    1.0,                     !- Design Pump Head {Pa}
+    0.694,                   !- Design Power Consumption {W}
+    1.0,                     !- Motor Efficiency
+    ,                        !- Fraction of Motor Inefficiencies to Fluid Stream
+    continuous,              !- Pump Control Type
+    Thing 5,                 !- Pump Flow Rate Schedule Name
+    Thing 5,                 !- Zone Name
+    1.667,                   !- Skin Loss Radiative Fraction
+    POWERPERFLOWPERPRESSURE, !- Design Power Sizing Method
+    1.0,                     !- Design Electric Power per Unit Flow Rate {W/(m3/s)}
+    1;                       !- Design Shaft Power per Unit Flow Rate per Unit Head {W/((m3/s)-Pa)}
+
+! comment Output:Table:Monthly
+
+  Output:Table:Monthly,
+    Thing 5,                 !- Name
+    2,                       !- Digits After Decimal
+    ElectricityEmissions:Hg, !- Variable or Meter 1 Name
+    ;                        !- Aggregation Type for Variable or Meter 1
+
+  ThermalStorage:Ice:Simple,
+    ThermalStorage:Ice:Simple 0,  !- Name
+    IceOnCoilExternal,       !- Ice Storage Type
+    1.365,                   !- Capacity {GJ}
+    Thing 4,                 !- Inlet Node Name
+    Name 4;                  !- Outlet Node Name
+
+  EvaporativeCooler:Direct:ResearchSpecial,
+    EvaporativeCooler:Direct: 1,  !- Name
+    " has the following caution ",  !- Availability Schedule Name
+    351.1972,                !- Cooler Design Effectiveness
+    Thing 3,                 !- Effectiveness Flow Ratio Modifier Curve Name
+    10,                      !- Primary Air Design Flow Rate {m3/s}
+    1.596,                   !- Recirculating Water Pump Design Power {W}
+    0.941,                   !- Water Pump Power Sizing Factor {W/(m3/s)}
+    Thing 5,                 !- Water Pump Power Modifier Curve Name
+    ,                        !- Air Inlet Node Name
+    Name 9,                  !- Air Outlet Node Name
+    .mvi,                    !- Sensor Node Name
+    DELETE,                  !- Water Supply Storage Tank Name
+    1.0;                     !- Drift Loss Fraction
+
+  ZoneBaseboard:OutdoorTemperatureControlled,
+    Thing 4,                 !- Name
+    ,                        !- Zone or ZoneList or Space or SpaceList Name
+    ,                        !- Schedule Name
+    0.578,                   !- Capacity at Low Temperature {W}
+    0.0,                     !- Low Temperature {C}
+    481.9704,                !- Capacity at High Temperature {W}
+    0.016,                   !- High Temperature {C}
+    0;                       !- Fraction Radiant
+
+  OUTPUT:DEBUGGINGDATA,
+    Yes,                     !- Report Debugging Data
+    No;                      !- Report During Warmup
+
+! comment Output:DebuggingData
+
+  Output:DebuggingData,
+    No,                      !- Report Debugging Data
+    Yes;                     !- Report During Warmup
+
+  Meter:Custom,
+    Thing 2,                 !- Name
+    ,                        !- Resource Type
+    Material:AirGap,         !- Key Name 1
+    Name 3,                  !- Output Variable or Meter Name 1
+    Name 4;                  !- Key Name 2
+
+! comment Meter:Custom
+
+  Meter:Custom,
+    Thing 4,                 !- Name
+    Gasoline,                !- Resource Type
+    Thing 0,                 !- Key Name 1
+    Reallocate,              !- Output Variable or Meter Name 1
+    ,                        !- Key Name 2
+    ElectricityEmissions:WaterEnvironmentalFactors,  !- Output Variable or Meter Name 2
+    AirflowNetwork:Distribution:Component:ConstantPressureDrop;  !- Key Name 3
+
+  Meter:Custom,
+    Meter:Custom 2,          !- Name
+    Coal,                    !- Resource Type
+    Name 2,                  !- Key Name 1
+    Name 3,                  !- Output Variable or Meter Name 1
+    Thing 2,                 !- Key Name 2
+    <DELETE>,                !- Output Variable or Meter Name 2
+    Thing 1,                 !- Key Name 3
+    Name 7,                  !- Output Variable or Meter Name 3
+    Environmental Impact OtherFuel1 CO2 Water Consumption Volume,  !- Key Name 4
+    Thing 3,                 !- Output Variable or Meter Name 4
+    Thing 4,                 !- Key Name 5
+    ,                        !- Output Variable or Meter Name 5
+    Name 12,                 !- Key Name 6
+    Thing 4,                 !- Output Variable or Meter Name 6
+    Thing 1,                 !- Key Name 7
+    Thing 3,                 !- Output Variable or Meter Name 7
+    ElectricEmissions:WaterEnvironmentalFactors,  !- Key Name 8
+    Thing 2,                 !- Output Variable or Meter Name 8
+    Name 18,                 !- Key Name 9
+    Thing 1,                 !- Output Variable or Meter Name 9
+    Thing 3,                 !- Key Name 10
+    SoldElectricityEmissions:Source,  !- Output Variable or Meter Name 10
+    ,                        !- Key Name 11
+    OUTPUT:METER,            !- Output Variable or Meter Name 11
+    Thing 3,                 !- Key Name 12
+    Name 25,                 !- Output Variable or Meter Name 12
+    Thing 3,                 !- Key Name 13
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,  !- Output Variable or Meter Name 13
+    Thing 3,                 !- Key Name 14
+    Yes,                     !- Output Variable or Meter Name 14
+    Thing 3,                 !- Key Name 15
+    ,                        !- Output Variable or Meter Name 15
+    Chiller:CombustionTurbine,  !- Key Name 16
+    RoomAir:Node:AirflowNetwork:HVACEquipment,  !- Output Variable or Meter Name 16
+    Thing 0,                 !- Key Name 17
+    Name 35,                 !- Output Variable or Meter Name 17
+    Name 36,                 !- Key Name 18
+    Forkeq,                  !- Output Variable or Meter Name 18
+    CoilSystem:IntegratedHeatPump:AirSource,  !- Key Name 19
+    " has the following caution ",  !- Output Variable or Meter Name 19
+    Thing 3,                 !- Key Name 20
+    Name 41,                 !- Output Variable or Meter Name 20
+    Thing 1,                 !- Key Name 21
+    Name 43,                 !- Output Variable or Meter Name 21
+    ,                        !- Key Name 22
+    Thing 2,                 !- Output Variable or Meter Name 22
+    Generator:MicroCHP:NonNormalizedParameters,  !- Key Name 23
+    Thing 4,                 !- Output Variable or Meter Name 23
+    Thing 5,                 !- Key Name 24
+    Name 49,                 !- Output Variable or Meter Name 24
+    ,                        !- Key Name 25
+    Thing 5,                 !- Output Variable or Meter Name 25
+    Thing 0,                 !- Key Name 26
+    Name 53,                 !- Output Variable or Meter Name 26
+    Curve:DoubleExponentialDecay,  !- Key Name 27
+    ,                        !- Output Variable or Meter Name 27
+    OUTPUT:METER,            !- Key Name 28
+    METER:CUSTOMDECREMENT,   !- Output Variable or Meter Name 28
+    ,                        !- Key Name 29
+    Thing 5;                 !- Output Variable or Meter Name 29
+
+  Output:Variable,abc,ElectricityEmissions:Pb,timestep;
+
+  Output:Variable,abc,ElectricityEmissions:CH4,hourly;
+
+  Output:Variable,*,ElectricityEmissions:PM10,RunPeriod;
+
+  Output:Variable,Thing 1,ElectricityEmissions:Nuclear High,timestep;
+
+  Output:Variable,Thing 1,ElectricityEmissions:PM,hourly;
+
+  Output:Variable,abc,ElectricityEmissions:CO2,hourly;
+
+  Output:Variable,*,ElectricityEmissions:SO2,timestep;
+
+  Output:Variable,*,Environmental Impact OtherFuel1 Water Consumption Volume,timestep;
+
+  Output:Variable,Thing 1,SoldElectricityEmissions:Source,timestep;
+
+  Output:Variable,Thing 1,ElectricityEmissions:Nuclear Low,hourly;
+
+  Output:Variable,abc,ElectricityEmissions:NMVOC,timestep;
+
+  Output:Variable,Thing 1,ElectricityEmissions:CO,RunPeriod;
+
+  Output:Variable,abc,PurchasedElectricityEmissions:Source,hourly;
+
+  Output:Variable,abc,ElectricityEmissions:N2O,timestep;
+
+  Output:Variable,Thing 1,ElectricityEmissions:NH3,timestep;
+
+  Output:Variable,Thing 1,ElectricityEmissions:Hg,timestep;
+
+  Output:Variable,*,ElectricityEmissions:NOx,RunPeriod;
+
+  Output:Variable,*,Environmental Impact OtherFuel2 Water Consumption Volume,hourly;
+
+  Output:Variable,*,ElectricityEmissions:WaterEnvironmentalFactors,hourly;
+
+  Output:Variable,*,ElectricityEmissions:PM2.5,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

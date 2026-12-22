@@ -1,0 +1,613 @@
+! fuzz 2-2-0 2
+
+  Version,
+    2.2;                     !- Version Identifier
+
+  CONTROLLER:STAND ALONE ERV,
+    Thing 1,                 !- ERV controller name
+    ,                        !- Temperature high limit {C}
+    11,                      !- Temperature low limit {C}
+    12.,                     !- Enthalpy high limit {J/kg}
+    ,                        !- Dew Point Temperature limit {C}
+    ;                        !- Electronic Enthalpy limit curve name
+
+! comment Report Meter
+
+  Report Meter,
+    Report Meter 0,          !- Meter_Name
+    timestep;                !- Reporting_Frequency
+
+  REPORT CUMULATIVE METERFILEONLY,
+    Thing 0,                 !- Meter_Name
+    Name 1;                  !- Reporting_Frequency
+
+  REPORT CUMULATIVE METERFILEONLY,
+    Report Cumulative MeterFi 1,  !- Meter_Name
+    MONTHLY;                 !- Reporting_Frequency
+
+  PV MODULE:SANDIA PARAMETERS,
+    Thing 1,                 !- module name (mfg production model)
+    ,                        !- Active Area {m2}
+    1.065,                   !- Number of Cells in Series {dimensionless}
+    12.,                     !- Number of cell series in parallel {dimensionless}
+    1.0,                     !- Isc0 {A}
+    0.0,                     !- Voc0 {V}
+    1.294,                   !- Imp0 {A}
+    0.226,                   !- Vmp0 {V}
+    861.0461,                !- aIsc {1/K}
+    794.3894,                !- aImp {1/K}
+    11,                      !- c_0 {dimensionless}
+    264.4537,                !- c_1 {dimensionless}
+    0,                       !- BVoc0 {V/K}
+    1.0;                     !- mBVoc {V/K}
+
+! comment OUTDOOR RHPERCENT RANGE BASED OPERATION
+
+  OUTDOOR RHPERCENT RANGE BASED OPERATION,
+    Thing 2,                 !- Name
+    0,                       !- Relative Humidity (percent) Range Lower Limit 1 {percent}
+    232.3674,                !- Relative Humidity (percent) Range Upper Limit 1 {percent}
+    Name 3,                  !- Priority Control Equip List Name 1
+    ,                        !- Relative Humidity (percent) Range Lower Limit 2 {percent}
+    1.283,                   !- Relative Humidity (percent) Range Upper Limit 2 {percent}
+    Name 6,                  !- Priority Control Equip List Name 2
+    838.0118,                !- Relative Humidity (percent) Range Lower Limit 3 {percent}
+    1.0,                     !- Relative Humidity (percent) Range Upper Limit 3 {percent}
+    Generator Total Heat Recovery Rate,  !- Priority Control Equip List Name 3
+    1.0,                     !- Relative Humidity (percent) Range Lower Limit 4 {percent}
+    2,                       !- Relative Humidity (percent) Range Upper Limit 4 {percent}
+    Name 12,                 !- Priority Control Equip List Name 4
+    ,                        !- Relative Humidity (percent) Range Lower Limit 5 {percent}
+    795.4523,                !- Relative Humidity (percent) Range Upper Limit 5 {percent}
+    Thing 0,                 !- Priority Control Equip List Name 5
+    437.5860,                !- Relative Humidity (percent) Range Lower Limit 6 {percent}
+    1.440,                   !- Relative Humidity (percent) Range Upper Limit 6 {percent}
+    ,                        !- Priority Control Equip List Name 6
+    .5,                      !- Relative Humidity (percent) Range Lower Limit 7 {percent}
+    951.6073,                !- Relative Humidity (percent) Range Upper Limit 7 {percent}
+    Thing 0,                 !- Priority Control Equip List Name 7
+    .5,                      !- Relative Humidity (percent) Range Lower Limit 8 {percent}
+    6,                       !- Relative Humidity (percent) Range Upper Limit 8 {percent}
+    Thing 0,                 !- Priority Control Equip List Name 8
+    ,                        !- Relative Humidity (percent) Range Lower Limit 9 {percent}
+    0.825,                   !- Relative Humidity (percent) Range Upper Limit 9 {percent}
+    Thing 5,                 !- Priority Control Equip List Name 9
+    0.75,                    !- Relative Humidity (percent) Range Lower Limit 10 {percent}
+    745.7939,                !- Relative Humidity (percent) Range Upper Limit 10 {percent}
+    Name 30;                 !- Priority Control Equip List Name 10
+
+! comment OUTDOOR RHPERCENT RANGE BASED OPERATION
+
+  OUTDOOR RHPERCENT RANGE BASED OPERATION,
+    Thing 5,                 !- Name
+    -1,                      !- Relative Humidity (percent) Range Lower Limit 1 {percent}
+    1.0,                     !- Relative Humidity (percent) Range Upper Limit 1 {percent}
+    ExteriorNonInsulatingShade,  !- Priority Control Equip List Name 1
+    0.570,                   !- Relative Humidity (percent) Range Lower Limit 2 {percent}
+    0.0,                     !- Relative Humidity (percent) Range Upper Limit 2 {percent}
+    Thing 1;                 !- Priority Control Equip List Name 2
+
+! comment CONTROLLER:OUTSIDE AIR
+
+  CONTROLLER:OUTSIDE AIR,
+    CONTROLLER:OUTSIDE AIR 0,!- Name
+    BYPASS,                  !- EconomizerChoice
+    no return air temp limit,!- ReturnAirTempLimit
+    RETURN AIR ENTHALPY LIMIT,  !- ReturnAirEnthalpyLimit
+    ,                        !- Lockout
+    FIXED MINIMUM,           !- MinimumLimit
+    PACKAGEDTERMINAL:HEATPUMP:AIRTOAIR,  !- Control_Node
+    Name 7,                  !- Actuated_Node
+    3,                       !- minimum outside air flow rate {m3/s}
+    11,                      !- maximum outside air flow rate {m3/s}
+    928.5017,                !- temperature limit {C}
+    ,                        !- temperature lower limit {C}
+    3,                       !- enthalpy limit {J/kg}
+    ,                        !- dew point temperature limit {C}
+    ,                        !- electronic enthalpy limit curve name
+    CHILLER:ELECTRIC:EIR,    !- Relief_Air_Outlet_Node
+    Thing 3;                 !- Return_Air_Node
+
+! comment EvapCooler:Direct:CelDekPad
+
+  EvapCooler:Direct:CelDekPad,
+    EvapCooler:Direct:CelDekP 0,  !- EvapCooler Name
+    Name 1,                  !- Available Schedule
+    1.0,                     !- Direct Pad Area {m2}
+    1.0e+05,                 !- Direct Pad Depth {m}
+    1.0,                     !- Recirc Water Pump Power Consumption {W}
+    Name 5;                  !- Evap_Air_Inlet_Node
+
+  STEAM EQUIPMENT,
+    STEAM EQUIPMENT 0,       !- Name
+    Name 1,                  !- Zone Name
+    Thing 3,                 !- SCHEDULE Name
+    equipment level,         !- Design Level calculation method
+    1.0e+05,                 !- Design Level {W}
+    ,                        !- Watts per Zone Area {W/m2}
+    ,                        !- Watts per Person {W/person}
+    0;                       !- Fraction Latent
+
+  STEAM EQUIPMENT,
+    STEAM EQUIPMENT 1,       !- Name
+    Thing 4,                 !- Zone Name
+    Name 2,                  !- SCHEDULE Name
+    equipment level,         !- Design Level calculation method
+    81.1401,                 !- Design Level {W}
+    ,                        !- Watts per Zone Area {W/m2}
+    ,                        !- Watts per Person {W/person}
+    0,                       !- Fraction Latent
+    1.924;                   !- Fraction Radiant
+
+  CROSS MIXING,
+    CROSS MIXING 0,          !- Name
+    Name 1,                  !- Zone Name
+    COOLING TOWER:TWO SPEED, !- SCHEDULE Name
+    flow/zone,               !- Design Volume Flow Rate calculation method
+    ,                        !- Design Volume Flow Rate {m3/s}
+    ,                        !- Volume Flow Rate per area {m3/s-m2}
+    ,                        !- Volume Flow Rate per person {m3/s-person}
+    ,                        !- Air Changes Per Hour
+    ,                        !- Source Zone Name
+    4;                       !- Delta Temperature {deltaC}
+
+! comment BRANCH
+
+  BRANCH,
+    Thing 3,                 !- Branch Name
+    1.0,                     !- Maximum Branch Flow Rate {m3/s}
+    Thing 2,                 !- Comp1 Type
+    Debug Free Cooling Heat Exchanger Coupling Status,  !- Comp1 Name
+    Thing 5,                 !- Comp1 Inlet Node Name
+    InteriorInsulatingShade, !- Comp1 Outlet Node Name
+    BYPASS,                  !- Comp1 Branch Control Type
+    .rviold,                 !- Comp2 Type
+    GAS EQUIPMENT,           !- Comp2 Name
+    Thing 4,                 !- Comp2 Inlet Node Name
+    ,                        !- Comp2 Outlet Node Name
+    ,                        !- Comp2 Branch Control Type
+    Thing 0;                 !- Comp3 Type
+
+  REPORT METERFILEONLY,
+    Thing 3,                 !- Meter_Name
+    HOURLY;                  !- Reporting_Frequency
+
+  SYSTEM AVAILABILITY MANAGER:HIGH TEMPERATURE TURN OFF,
+    Thing 0,                 !- Name
+    Name 1,                  !- Sensor Node
+    -3.9396;                 !- Temperature {C}
+
+  REPORT:TABLE:TIMEBINS,
+    Thing 5,                 !- Key_Value
+    Thing 1,                 !- Variable_Name
+    1.0,                     !- IntervalStart
+    0.194,                   !- IntervalSize
+    1.0,                     !- IntervalCount
+    ;                        !- Schedule Name
+
+  Report Variable,Report Variable 0,COMPACT HVAC:SYSTEM:VAV;
+
+! comment GENERATOR:FUEL CELL:POWER MODULE
+
+  GENERATOR:FUEL CELL:POWER MODULE,
+    Thing 3,                 !- Fuel Cell Power Module Name
+    Annex42,                 !- Efficiency Curve Mode
+    UNITARYSYSTEM:HEATPUMP:AIRTOAIR;  !- Efficiency Curve Name
+
+  SET POINT MANAGER:SINGLE ZONE HEATING,
+    Thing 2,                 !- Name
+    TEMP,                    !- Control variable
+    ,                        !- minimum supply air temperature {C}
+    6,                       !- maximum supply air temperature {C}
+    Name 4,                  !- zone name of the control zone
+    Thing 0,                 !- node name of zone node
+    Schedule,                !- node name of zone inlet node
+    Thing 1;                 !- Name of the set point Node or Node List
+
+  GENERATOR:FUEL CELL,
+    Thing 2,                 !- Fuel Cell Name
+    Thing 4,                 !- Power Module Name
+    HIGH TEMP RADIANT SYSTEM,!- Air Supply Module Name
+    Name 3,                  !- Fuel Supply Module Name
+    Name 4,                  !- Water Supply Module Name
+    Thing 3,                 !- Auxiliary Heater Module Name
+    Name 6,                  !- Exhaust HX Module Name
+    Name 7,                  !- Electrical Storage Module Name
+    Glare,                   !- Inverter Module Name
+    Generator Fuel Energy Use LHV;  !- Stack Cooler Module Name
+
+  WindowShadingControl,
+    WindowShadingControl 0,  !- User Supplied Shading Control Name
+    ,                        !- Shading Type
+    DUAL SETPOINT WITH DEADBAND,  !- Name of construction with shading
+    OnIfHighHorizontalSolar, !- Shading Control Type
+    ZONE MIXER,              !- Schedule Name
+    705.8792,                !- SetPoint {W/m2, W or deg C}
+    YES,                     !- Shading Control Is Scheduled
+    No,                      !- Glare Control Is Active
+    Name 8,                  !- Material Name of Shading Device
+    FixedSlatAngle,          !- Type of Slat Angle Control for Blinds
+    Thing 2;                 !- Slat Angle Schedule Name
+
+  WindowShadingControl,
+    Thing 5,                 !- User Supplied Shading Control Name
+    ,                        !- Shading Type
+    WATER HEATER:SIMPLE,     !- Name of construction with shading
+    ,                        !- Shading Control Type
+    CHILLER:COMBUSTION TURBINE,  !- Schedule Name
+    ,                        !- SetPoint {W/m2, W or deg C}
+    Yes,                     !- Shading Control Is Scheduled
+    No,                      !- Glare Control Is Active
+    Thing 2,                 !- Material Name of Shading Device
+    SCHEDULEDSLATANGLE,      !- Type of Slat Angle Control for Blinds
+    FuelCell Fuel Energy Use Rate LHV;  !- Slat Angle Schedule Name
+
+  UnitarySystem:HeatPump:WaterToAir,
+    UnitarySystem:HeatPump:Wa 0,  !- Heat pump Name
+    Name 1,                  !- Availability schedule
+    ,                        !- Heat pump air inlet node name
+    Surface:HeatTransfer:InternalMass,  !- Heat pump air outlet node name
+    3,                       !- Design air flow rate through the heat pump {m3/s}
+    Generator Total Heat Recovery Rate,  !- Controlling zone or thermostat location
+    100000,                  !- Fraction of the total volume flow that goes through the controlling zone
+    FAN:Simple:OnOff,        !- Supply air fan type
+    ZONE VOLUME CAPACITANCE MULTIPLIER,  !- Supply air fan name
+    coil:watertoairhp:parameterestimation:heating,  !- Heating coil type
+    ,                        !- Heating coil name
+    -97.8434,                !- Heating Convergence
+    COIL:WaterToAirHP:EquationFit:Cooling,  !- Cooling coil type
+    ,                        !- Cooling coil name
+    0.001,                   !- Cooling coil convergence
+    2.5,                     !- Maximum ON/OFF Cycling Rate {cycles/hr}
+    1.0,                     !- Heat Pump Time Constant {s}
+    1.0,                     !- Fraction of On-Cycle Power Use
+    1.0,                     !- Heat pump fan delay time {s}
+    ,                        !- Supplemental heating coil type
+    ,                        !- Supplemental heating coil name
+    2,                       !- Maximum supply air temperature from heat pump supplemental heater {C}
+    116.2863,                !- Maximum outdoor dry-bulb temperature for supplemental heater operation {C}
+    DaylightIlluminance,     !- Node name of outdoor dry-bulb temperature sensor
+    draw through,            !- Fan placement
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 0 Cycling Fan Schedule;  !- Supply air fan operating mode schedule name
+
+  SCHEDULETYPE,
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 0 Cycling Fan Schedule Type;  !- ScheduleType Name
+
+  SCHEDULE:COMPACT,
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 0 Cycling Fan Schedule,  !- Name
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 0 Cycling Fan Schedule Type,  !- ScheduleType
+    Through: 12/31,          !- Complex Field #1
+    For: AllDays,            !- Complex Field #2
+    Until: 24:00,            !- Complex Field #3
+    0;                       !- Complex Field #4
+
+  UnitarySystem:HeatPump:WaterToAir,
+    UnitarySystem:HeatPump:Wa 1,  !- Heat pump Name
+    SET POINT MANAGER:SINGLE ZONE MIN HUM,  !- Availability schedule
+    Thing 5,                 !- Heat pump air inlet node name
+    Name 3,                  !- Heat pump air outlet node name
+    0.200,                   !- Design air flow rate through the heat pump {m3/s}
+    ,                        !- Controlling zone or thermostat location
+    473.1748,                !- Fraction of the total volume flow that goes through the controlling zone
+    Name 7,                  !- Supply air fan type
+    Generator Fuel Energy Use Rate HHV,  !- Supply air fan name
+    coil:watertoairhp:parameterestimation:heating,  !- Heating coil type
+    Thing 5,                 !- Heating coil name
+    1.0,                     !- Heating Convergence
+    COIL:WaterToAirHP:ParameterEstimation:Cooling,  !- Cooling coil type
+    Name 13,                 !- Cooling coil name
+    2,                       !- Cooling coil convergence
+    2.5,                     !- Maximum ON/OFF Cycling Rate {cycles/hr}
+    ,                        !- Heat Pump Time Constant {s}
+    1.0,                     !- Fraction of On-Cycle Power Use
+    1.0,                     !- Heat pump fan delay time {s}
+    Name 19,                 !- Supplemental heating coil type
+    Name 20,                 !- Supplemental heating coil name
+    145.3273,                !- Maximum supply air temperature from heat pump supplemental heater {C}
+    0.526,                   !- Maximum outdoor dry-bulb temperature for supplemental heater operation {C}
+    ,                        !- Node name of outdoor dry-bulb temperature sensor
+    draw through,            !- Fan placement
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 1 Continuous Fan Schedule;  !- Supply air fan operating mode schedule name
+
+  SCHEDULETYPE,
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 1 Continuous Fan Schedule Type;  !- ScheduleType Name
+
+  SCHEDULE:COMPACT,
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 1 Continuous Fan Schedule,  !- Name
+    UnitarySystem:HeatPump:WaterToAir UnitarySystem:HeatPump:Wa 1 Continuous Fan Schedule Type,  !- ScheduleType
+    Through: 12/31,          !- Complex Field #1
+    For: AllDays,            !- Complex Field #2
+    Until: 24:00,            !- Complex Field #3
+    1;                       !- Complex Field #4
+
+  AIR CONDITIONER:WINDOW:CYCLING,
+    AIR CONDITIONER:WINDOW:CY 0,  !- name of window AC unit
+    Name 1,                  !- availability schedule
+    1.901,                   !- maximum air flow rate {m3/s}
+    1.0,                     !- maximum outside air flow rate {m3/s}
+    Name 4,                  !- air inlet node
+    Name 5,                  !- air outlet node
+    ,                        !- outside air node
+    Name 7,                  !- air relief node
+    ,                        !- outside air mixer name
+    Name 9,                  !- fan name
+    Thing 4,                 !- DX cooling coil name
+    Air Conditioner:Window AIR CONDITIONER:WINDOW:CY 0 Cycling Fan Schedule,  !- Supply air fan operating mode schedule name
+    DRAW THROUGH,            !- fan placement
+    0.001,                   !- Cooling Convergence Tolerance
+    COIL:DX:CoolingHeatExchangerAssisted;  !- Cooling coil type
+
+  SCHEDULETYPE,
+    Air Conditioner:Window AIR CONDITIONER:WINDOW:CY 0 Cycling Fan Schedule Type;  !- ScheduleType Name
+
+  SCHEDULE:COMPACT,
+    Air Conditioner:Window AIR CONDITIONER:WINDOW:CY 0 Cycling Fan Schedule,  !- Name
+    Air Conditioner:Window AIR CONDITIONER:WINDOW:CY 0 Cycling Fan Schedule Type,  !- ScheduleType
+    Through: 12/31,          !- Complex Field #1
+    For: AllDays,            !- Complex Field #2
+    Until: 24:00,            !- Complex Field #3
+    0;                       !- Complex Field #4
+
+! comment AIR CONDITIONER:WINDOW:CYCLING
+
+  AIR CONDITIONER:WINDOW:CYCLING,
+    Thing 5,                 !- name of window AC unit
+    Name 1,                  !- availability schedule
+    2,                       !- maximum air flow rate {m3/s}
+    11,                      !- maximum outside air flow rate {m3/s}
+    Generator Total Heat Recovery Rate,  !- air inlet node
+    Thing 3,                 !- air outlet node
+    Generator Fuel Energy Use Rate HHV,  !- outside air node
+    Name 7,                  !- air relief node
+    2.2,                     !- outside air mixer name
+    Name 9,                  !- fan name
+    ,                        !- DX cooling coil name
+    Air Conditioner:Window Thing 5 Continuous Fan Schedule,  !- Supply air fan operating mode schedule name
+    blow through,            !- fan placement
+    ,                        !- Cooling Convergence Tolerance
+    COIL:DX:COOLINGHEATEXCHANGERASSISTED;  !- Cooling coil type
+
+  SCHEDULETYPE,
+    Air Conditioner:Window Thing 5 Continuous Fan Schedule Type;  !- ScheduleType Name
+
+  SCHEDULE:COMPACT,
+    Air Conditioner:Window Thing 5 Continuous Fan Schedule,  !- Name
+    Air Conditioner:Window Thing 5 Continuous Fan Schedule Type,  !- ScheduleType
+    Through: 12/31,          !- Complex Field #1
+    For: AllDays,            !- Complex Field #2
+    Until: 24:00,            !- Complex Field #3
+    1;                       !- Complex Field #4
+
+! comment PEOPLE
+
+  PEOPLE,
+    Thing 1,                 !- Name
+    ,                        !- Zone Name
+    Thing 4,                 !- Number of People SCHEDULE Name
+    people,                  !- Number of People calculation method
+    73.2862,                 !- Number of People
+    ,                        !- People per Zone Area {person/m2}
+    ,                        !- Zone area per person {m2/person}
+    100000,                  !- Fraction Radiant
+    399.5071,                !- user specified sensible fraction
+    Thing 1,                 !- Activity level SCHEDULE Name
+    No,                      !- Enable ASHRAE 55 comfort warnings
+    anglefactor,             !- MRT Calculation Type
+    Thing 1,                 !- Surface Name/Angle Factor List Name
+    Name 8,                  !- Work Efficiency SCHEDULE Name
+    ,                        !- Clothing Insulation SCHEDULE Name
+    Thing 0,                 !- Air Velocity SCHEDULE Name
+    Pierce,                  !- Thermal Comfort Report Type #1
+    KSU,                     !- Thermal Comfort Report Type #2
+    FANGER;                  !- Thermal Comfort Report Type #3
+
+  Coil:DX:MultiSpeed:Cooling,
+    Thing 5,                 !- Coil Name
+    ,                        !- Availability Schedule
+    Thing 5,                 !- Coil Air Inlet Node
+    AIRFLOWNETWORK:DISTRIBUTION:NODE,  !- Coil Air Outlet Node
+    ,                        !- Supply Air Fan Operation Mode
+    Thing 2,                 !- Condenser Air Inlet Node Name
+    EVAP COOLED,             !- Condenser Type
+    Until: 24:00,            !- Name of Water Storage Tank for Supply
+    Thing 1,                 !- Name of Water Storage Tank for Condensate Collection
+    no,                      !- Apply Part Load Fraction to Speeds greater than 1
+    Yes,                     !- Apply Latent Degradation to Speeds greater than 1
+    1.0,                     !- Crankcase Heater Capacity {W}
+    ,                        !- Maximum Outdoor Dry-bulb Temperature for Crankcase Heater Operation {C}
+    PROPANEGAS,              !- Fuel Type
+    1.0,                     !- Number of speeds
+    1.0e+05,                 !- Rated Total Cooling Capacity, Speed 1 (gross) {W}
+    2,                       !- Rated SHR, Speed 1
+    autosize,                !- Rated COP, Speed 1
+    1.0e+05,                 !- Rated Air Volume Flow Rate, Speed 1 {m3/s}
+    old variable name,       !- Total Cooling Capacity Modifier Curve Speed 1 (function of temperature)
+    Name 20,                 !- Total Cooling Capacity Modifier Curve Speed 1 (function of flow fraction)
+    Thing 3,                 !- Energy Input Ratio Modifier Curve Speed 1 (function of temperature)
+    Name 22,                 !- Energy Input Ratio Modifier Curve Speed 1 (function of flow fraction)
+    Thing 4,                 !- Part Load Fraction Correlation Speed 1 (function of part load ratio)
+    1.739,                   !- Nominal Time for Condensate Removal to Begin, Speed 1 {s}
+    0.009,                   !- Ratio of Initial Moisture Evaporation Rate and Steady-state Latent Capacity, Speed 1 {dimensionless}
+    autosize,                !- Maximum ON/OFF Cycling Rate, Speed 1 {cycles/hr}
+    1,                       !- Latent Capacity Time Constant, Speed 1 {s}
+    1.0,                     !- Rated waste heat fraction of power input, Speed 1 {dimensionless}
+    Name 29,                 !- Waste heat modifier curve, Speed 1 (function of temperature)
+    451.7094,                !- Evaporative Condenser Effectiveness, Speed 1 {dimensionless}
+    0.471,                   !- Evaporative Condenser Air Volume Flow Rate, Speed 1 {m3/s}
+    1.0,                     !- Evaporative Condenser Pump Rated Power Consumption, Speed 1 {W}
+    ,                        !- Rated Total Cooling Capacity, Speed 2 (gross) {W}
+    410.5750,                !- Rated SHR, Speed 2
+    664.1989,                !- Rated COP, Speed 2
+    ,                        !- Rated Air Volume Flow Rate, Speed 2 {m3/s}
+    SET POINT MANAGER:OUTSIDE AIR PRETREAT,  !- Total Cooling Capacity Modifier Curve Speed 2 (function of temperature)
+    ,                        !- Total Cooling Capacity Modifier Curve Speed 1 (function of flow fraction)
+    Thing 5,                 !- Energy Input Ratio Modifier Curve Speed 2 (function of temperature)
+    FuelCell Fuel Energy Use Rate LHV,  !- Energy Input Ratio Modifier Curve Speed 2 (function of flow fraction)
+    MATERIAL:WINDOWGAS,      !- Part Load Fraction Correlation Speed 2 (function of part load ratio)
+    0,                       !- Nominal Time for Condensate Removal to Begin, Speed 2 {s}
+    0,                       !- Ratio of Initial Moisture Evaporation Rate and Steady-state Latent Capacity, Speed 2 {dimensionless}
+    491.2654,                !- Maximum ON/OFF Cycling Rate, Speed 2 {cycles/hr}
+    1.0,                     !- Latent Capacity Time Constant, Speed 2 {s}
+    6,                       !- Rated waste heat fraction of power input, Speed 2 {dimensionless}
+    FuelCell Heat Recovery Energy,  !- Waste heat modifier curve, Speed 2 (function of temperature)
+    0.9,                     !- Evaporative Condenser Effectiveness, Speed 2 {dimensionless}
+    ,                        !- Evaporative Condenser Air Volume Flow Rate, Speed 2 {m3/s}
+    1.0,                     !- Evaporative Condenser Pump Rated Power Consumption, Speed 2 {W}
+    12.,                     !- Rated Total Cooling Capacity, Speed 3 (gross) {W}
+    .5,                      !- Rated SHR, Speed 3
+    ,                        !- Rated COP, Speed 3
+    1.0,                     !- Rated Air Volume Flow Rate, Speed 3 {m3/s}
+    1.E+6,                   !- Total Cooling Capacity Modifier Curve Speed 3 (function of temperature)
+    CONTFANCYCCOMP,          !- Total Cooling Capacity Modifier Curve Speed 3 (function of flow fraction)
+    SYSTEM AVAILABILITY MANAGER:LOW TEMPERATURE TURN ON,  !- Energy Input Ratio Modifier Curve Speed 3 (function of temperature)
+    GENERATOR:PV:SIMPLE,     !- Energy Input Ratio Modifier Curve Speed 3 (function of flow fraction)
+    Thing 1;                 !- Part Load Fraction Correlation Speed 3 (function of part load ratio)
+
+  HOT WATER EQUIPMENT,
+    Thing 0,                 !- Name
+    Generator Fuel Energy Use Rate LHV,  !- Zone Name
+    SolarOnWindow,           !- SCHEDULE Name
+    equipment level,         !- Design Level calculation method
+    1.0,                     !- Design Level {W}
+    ,                        !- Watts per Zone Area {W/m2}
+    ,                        !- Watts per Person {W/person}
+    1.209,                   !- Fraction Latent
+    1.917,                   !- Fraction Radiant
+    0.650,                   !- Fraction Lost
+    General;                 !- End-Use Subcategory
+
+  COMPACT HVAC:SYSTEM:VAV,
+    COMPACT HVAC:SYSTEM:VAV 0,  !- Air Handling System Name
+    ,                        !- System Availability Schedule
+    1.489,                   !- Supply Fan Max Flow Rate {m3/s}
+    1.0,                     !- Supply Fan Min Flow Rate {m3/s}
+    1.551,                   !- Supply Fan Total Efficiency
+    0.262,                   !- Supply Fan Delta Pressure {Pa}
+    ,                        !- Supply Fan Motor Efficiency
+    1.0,                     !- Supply Fan Motor in Air Stream Fraction
+    Chilled Water,           !- Cooling Coil Type
+    Thing 0,                 !- Cooling Coil Availability Schedule
+    Name 10,                 !- Cooling Coil Setpoint Schedule
+    845.6389,                !- Cooling Coil Design Setpoint {C}
+    Electric,                !- Heating Coil Type
+    SET POINT MANAGER:OUTSIDE AIR,  !- Heating Coil Availability Schedule
+    Thing 0,                 !- Heating Coil Setpoint Schedule
+    ,                        !- Heating Coil Design Setpoint {C}
+    0.925,                   !- Gas Heating Coil Efficiency
+    0.160,                   !- Gas Heating Coil Parasitic Electric Load {W}
+    NONE,                    !- Preheat Coil Type
+    Thing 1,                 !- Preheat Coil Availability Schedule
+    ,                        !- Preheat Coil Setpoint Schedule
+    ,                        !- Preheat Coil Design Setpoint {C}
+    922.2417,                !- Gas Preheat Coil Efficiency
+    1.0,                     !- Gas Preheat Coil Parasitic Electric Load {W}
+    ,                        !- Maximum Outside Air Flow Rate {m3/s}
+    1.0e+05,                 !- Minimum Outside Air Flow Rate {m3/s}
+    FIXED MINIMUM,           !- Minimum Outside Air Control Type
+    .rvinew,                 !- Minimum Outside Air Schedule Name
+    Return air enthalpy,     !- Economizer Type
+    NO LOCKOUT,              !- Economizer Lockout
+    3,                       !- Economizer Upper Temperature Limit {C}
+    1.133,                   !- Economizer Lower Temperature Limit {C}
+    9,                       !- Economizer Upper Enthalpy Limit {J/kg}
+    Thing 4,                 !- Supply Plenum Name
+    Thing 0,                 !- Return Plenum Name
+    ,                        !- Supply Fan Placement
+    Variable Speed Motor,    !- Supply Fan Part-Load Power Coefficients
+    Stay Off,                !- Night Cycle Control
+    Thing 3,                 !- Night Cycle Control Zone Name
+    ,                        !- Heat Recovery Type
+    1.134,                   !- Sensible Heat Recovery Effectiveness
+    0.65,                    !- Latent Heat Recovery Effectiveness
+    ,                        !- Cooling Coil Setpoint Reset Type
+    None,                    !- Heating Coil Setpoint Reset Type
+    none,                    !- Dehumidification Control Type
+    ,                        !- Dehumidification Control Zone Name
+    11,                      !- Dehumidification Setpoint {percent}
+    ,                        !- Humidifier Type
+    PUMP:VARIABLE SPEED,     !- Humidifier Availability Schedule
+    4,                       !- Humidifier Rated Capacity {m3/s}
+    ,                        !- Humidifier Rated Electric Power {W}
+    Generator Total Heat Recovery Rate,  !- Humidifier Control Zone Name
+    ;                        !- Humidifier Setpoint {percent}
+
+  Report Variable,abc,Generator Thermal Power Produced,RunPeriod;
+
+Preprocessor Message,Conversion 2.1 => 2.2,Warning,
+Report Variable (old)="FuelCell Fuel Energy Use LHV",
+ conversion to Report Variable (new)="Generator Fuel Consumption LHV Basis",
+ has the following caution "Generator Fuel Consumption LHV Basis".;
+
+  Report Variable,*,Generator Fuel Consumption LHV Basis,hourly;
+
+  Report Variable,Thing 1,Generator Thermal Power Produced,RunPeriod;
+
+  Report Variable,*,Generator Fuel Consumption Rate HHV Basis,timestep;
+
+  Report Variable,*,Generator Fuel Consumption LHV Basis,RunPeriod;
+
+  Report Variable,*,Generator Thermal Power Produced,RunPeriod;
+
+  Report Variable,*,Generator Thermal Energy Produced,hourly;
+
+  Report Variable,abc,Free Cooling Heat Exchanger Operation Status,hourly;
+
+  Report Variable,abc,Generator Thermal Power Produced,hourly;
+
+Preprocessor Message,Conversion 2.1 => 2.2,Warning,
+Report Variable (old)="FuelCell Fuel Energy Use Rate LHV",
+ conversion to Report Variable (new)="Generator Fuel Consumption Rate LHV Basis",
+ has the following caution "Generator Fuel Consumption Rate LHV Basis".;
+
+  Report Variable,Thing 1,Generator Fuel Consumption Rate LHV Basis,timestep;
+
+  Report Variable,*,PV Array Electric Energy Generated,timestep;
+
+  Report Variable,*,Generator Fuel Consumption Rate LHV Basis,hourly;
+
+  Report Variable,Thing 1,PV Array Electric Power Generated,timestep;
+
+  Report Variable,*,old variable name,timestep;
+
+  Report Variable,Thing 1,Generator Fuel Consumption HHV Basis,timestep;
+
+  Report Variable,abc,Generator Fuel Consumption HHV Basis,RunPeriod;
+
+  Report Variable,Thing 1,Generator Fuel Consumption Rate HHV Basis,timestep;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

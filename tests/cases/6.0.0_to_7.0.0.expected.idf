@@ -1,0 +1,733 @@
+! fuzz 7-0-0 1
+
+  Version,7.0;
+
+  Refrigeration:TransferLoadList,
+    Refrigeration:TransferLoa 0,  !- Name
+    Name 1,                  !- Cascade Condenser Name or Secondary System 1 Name
+    Name 2,                  !- Cascade Condenser Name or Secondary System 2 Name
+    Thing 2;                 !- Cascade Condenser Name or Secondary System 3 Name
+
+  REFRIGERATION:TRANSFERLOADLIST,
+    Refrigeration:TransferLoa 1,  !- Name
+    Thing 2,                 !- Cascade Condenser Name or Secondary System 1 Name
+    Thing 1,                 !- Cascade Condenser Name or Secondary System 2 Name
+    Name 3,                  !- Cascade Condenser Name or Secondary System 3 Name
+    ,                        !- Cascade Condenser Name or Secondary System 4 Name
+    RoomAir:TemperaturePattern:TwoGradient,  !- Cascade Condenser Name or Secondary System 5 Name
+    Outdoor Air Unit Heating Rate,  !- Cascade Condenser Name or Secondary System 6 Name
+    Thing 0,                 !- Cascade Condenser Name or Secondary System 7 Name
+    " has the following caution ",  !- Cascade Condenser Name or Secondary System 8 Name
+    //TRIM(ArgIDFExtension)//;  !- Cascade Condenser Name or Secondary System 9 Name
+
+! The Plant Fluid Type may have changed.
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Fluid Name is not Water.  Check the loop fluid type for GroundHeatExchanger:Pond -  Name="G,
+roundHeatExchanger:Pond 0": Fluid="Thing 3";
+  GroundHeatExchanger:Pond,
+    GroundHeatExchanger:Pond 0,  !- Name
+    Thing 2,                 !- Fluid Inlet Node Name
+    Thing 0,                 !- Fluid Outlet Node Name
+    11,                      !- Pond Depth {m}
+    685.8462,                !- Pond Area {m2}
+    12,                      !- Hydronic Tubing Inside Diameter {m}
+    1.0,                     !- Hydronic Tubing Outside Diameter {m}
+    ,                        !- Hydronic Tubing Thermal Conductivity {W/m-K}
+    3,                       !- Ground Thermal Conductivity {W/m2-K}
+    1.0e+05,                 !- Number of Tubing Circuits
+    3;                       !- Length of Each Tubing Circuit {m}
+
+  SolarCollector:FlatPlate:PhotovoltaicThermal,
+    SolarCollector:FlatPlate: 0,  !- Name
+    Name 1,                  !- Surface Name
+    Thing 4,                 !- Photovoltaic-Thermal Model Performance Name
+    Thing 5,                 !- Photovoltaic Name
+    water,                   !- Thermal Working Fluid Type
+    Name 5,                  !- Water Inlet Node Name
+    Name 6,                  !- Water Outlet Node Name
+    Schedule:Day:Hourly,     !- Air Inlet Node Name
+    Ideal Loads Air Sensible Cooling Energy,  !- Air Outlet Node Name
+    716.1000;                !- Design Flow Rate {m3/s}
+
+  HVACTemplate:System:UnitaryHeatPump:AirToAir,
+    Thing 4,                 !- Name
+    Name 1,                  !- System Availability Schedule Name
+    ,                        !- Control Zone or Thermostat Location Name
+    .5,                      !- Cooling Supply Air Flow Rate {m3/s}
+    ,                        !- Heating Supply Air Flow Rate {m3/s}
+    1.5E-3,                  !- No Load Supply Air Flow Rate {m3/s}
+    OUTPUT:VARIABLE,         !- Supply Fan Operating Mode Schedule Name
+    BlowThrough,             !- Supply Fan Placement
+    0,                       !- Supply Fan Total Efficiency
+    0.648,                   !- Supply Fan Delta Pressure {Pa}
+    1.0,                     !- Supply Fan Motor Efficiency
+    1.0,                     !- Supply Fan Motor in Air Stream Fraction
+    SINGLESPEEDDX,           !- Cooling Coil Type
+    old variable name,       !- Cooling Coil Availability Schedule Name
+    ,                        !- Cooling Design Supply Air Temperature
+    6,                       !- Cooling Coil Capacity {W}
+    0.670,                   !- Cooling Coil Rated Sensible Heat Ratio
+    53.4459,                 !- Cooling Coil Rated COP {W/W}
+    SingleSpeedDXHeatPump,   !- Heat Pump Heating Coil Type
+    Thing 0,                 !- Heat Pump Heating Coil Availability Schedule Name
+    ,                        !- Heating Design Supply Air Temperature
+    0.695,                   !- Heat Pump Heating Coil Rated Capacity {W}
+    ,                        !- Heat Pump Heating Coil Rated COP {W/W}
+    1.0,                     !- Heat Pump Heating Minimum Outdoor Dry-Bulb Temperature {C}
+    1.0,                     !- Heat Pump Defrost Maximum Outdoor Dry-Bulb Temperature {C}
+    Resistive,               !- Heat Pump Defrost Strategy
+    OnDemand,                !- Heat Pump Defrost Control
+    0.058333,                !- Heat Pump Defrost Time Period Fraction
+    Gas,                     !- Supplemental Heating Coil Type
+    Ideal Loads Air Sensible Cooling Rate,  !- Supplemental Heating Coil Availability Schedule Name
+    ,                        !- Supplemental Heating Coil Capacity {W}
+    ,                        !- Supplemental Heating Coil Maximum Outdoor Dry-Bulb Temperature {C}
+    1.150,                   !- Supplemental Gas Heating Coil Efficiency
+    0.0,                     !- Supplemental Gas Heating Coil Parasitic Electric Load {W}
+    1.122,                   !- Maximum Outdoor Air Flow Rate {m3/s}
+    -11.1044,                !- Minimum Outdoor Air Flow Rate {m3/s}
+    Version,                 !- Minimum Outdoor Air Schedule Name
+    fixeddewpointanddrybulb, !- Economizer Type
+    nolockout,               !- Economizer Lockout
+    0.329,                   !- Economizer Maximum Limit Dry-Bulb Temperature {C}
+    1.0,                     !- Economizer Maximum Limit Enthalpy {J/kg}
+    .5,                      !- Economizer Maximum Limit Dewpoint Temperature {C}
+    ,                        !- Economizer Minimum Limit Dry-Bulb Temperature {C}
+    Name 41,                 !- Supply Plenum Name
+    RunPeriodControl:SpecialDays,  !- Return Plenum Name
+    CycleOnAny,              !- Night Cycle Control
+    Thing 4,                 !- Night Cycle Control Zone Name
+    None,                    !- Heat Recovery Type
+    1,                       !- Sensible Heat Recovery Effectiveness
+    519.2638,                !- Latent Heat Recovery Effectiveness
+    ElectricSteam,           !- Humidifier Type
+    Outdoor Air Unit Heating Rate,  !- Humidifier Availability Schedule Name
+    ,                        !- Humidifier Rated Capacity {m3/s}
+    1.210,                   !- Humidifier Rated Electric Power {W}
+    Name 52,                 !- Humidifier Control Zone Name
+    1.0;                     !- Humidifier Setpoint {percent}
+
+! comment Output:Table:TimeBins
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0, !- Key Value
+    EvaporativeCooler:Indirect:WetCoil,  !- Variable Name
+    1,                       !- Interval Start
+    1.0e+05,                 !- Interval Size
+    ,                        !- Interval Count
+    SetpointManager:FollowGroundTemperature;  !- Schedule Name
+
+  FluidProperties:GlycolConcentration,
+    FluidProperties:GlycolCon 0,  !- Name
+    PropyleneGlycol,         !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    1;                       !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    Name 3,                  !- Name
+    PropyleneGlycol,         !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    0;                       !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    Thing 5,                 !- Name
+    propyleneglycol,         !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    ;                        !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    Site:GroundTemperature:Shallow,  !- Name
+    UserDefinedGlycolType,   !- Glycol Type
+    Name 10,                 !- User Defined Glycol Name
+    ;                        !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    Outdoor Air Unit Heating Rate,  !- Name
+    UserDefinedGlycolType,   !- Glycol Type
+    Name 13,                 !- User Defined Glycol Name
+    735.3164;                !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    SIZING:ZONE,             !- Name
+    UserDefinedGlycolType,   !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    1.0;                     !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    SolarCollector:FlatPlate:Water,  !- Name
+    propyleneglycol,         !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    1;                       !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    Thing 3,                 !- Name
+    EthyleneGlycol,          !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    100000;                  !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    Thing 3,                 !- Name
+    PROPYLENEGLYCOL,         !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    511.1956;                !- Glycol Concentration
+
+  FluidProperties:GlycolConcentration,
+    Name 27,                 !- Name
+    EthyleneGlycol,          !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    1.5E-3;                  !- Glycol Concentration
+
+! comment FluidProperties:GlycolConcentrations
+
+  FluidProperties:GlycolConcentration,
+    Thing 4,                 !- Name
+    UserDefinedGlycolType,   !- Glycol Type
+    ,                        !- User Defined Glycol Name
+    ;                        !- Glycol Concentration
+
+! comment Output:Meter:Cumulative
+
+  Output:Meter:Cumulative,Thing 1,runperiod;
+
+  Generator:FuelCell,
+    Generator:FuelCell 0,    !- Name
+    Thing 2,                 !- Power Module Name
+    HeaderedPumps:ConstantSpeed,  !- Air Supply Name
+    Refrigeration:Case,      !- Fuel Supply Name
+    Thing 5,                 !- Water Supply Name
+    Name 5,                  !- Auxiliary Heater Name
+    Ideal Loads Air Sensible Cooling Energy,  !- Heat Exchanger Name
+    Thing 0,                 !- Electrical Storage Name
+    Thing 4,                 !- Inverter Name
+    Name 9;                  !- Stack Cooler Name
+
+  GroundHeatExchanger:Vertical,
+    GroundHeatExchanger:Verti 0,  !- Name
+    ZONEHVAC:PACKAGEDTERMINALHEATPUMP,  !- Inlet Node Name
+    Name 2,                  !- Outlet Node Name
+    0.740,                   !- Maximum Flow Rate {m3/s}
+    6,                       !- Number of Bore Holes
+    0.654,                   !- Bore Hole Length {m}
+    ,                        !- Bore Hole Radius {m}
+    12.,                     !- Ground Thermal Conductivity {W/m-K}
+    1.0,                     !- Ground Thermal Heat Capacity {J/m3-K}
+    1.0,                     !- Ground Temperature {C}
+    ,                        !- Design Flow Rate {m3/s}
+    1.962,                   !- Grout Thermal Conductivity {W/m-K}
+    2,                       !- Pipe Thermal Conductivity {W/m-K}
+    ,                        !- Pipe Out Diameter {m}
+    ,                        !- U-Tube Distance {m}
+    ,                        !- Pipe Thickness {m}
+    ,                        !- Maximum Length of Simulation
+    ,                        !- G-Function Reference Ratio {dimensionless}
+    ,                        !- Number of Data Pairs of the G Function
+    ,                        !- G-Function Ln(T/Ts) Value 1
+    ;                        !- G-Function G Value 1
+
+! comment Controller:MechanicalVentilation
+
+  Controller:MechanicalVentilation,
+    Controller:MechanicalVent 0,  !- Name
+    Thing 5,                 !- Availability Schedule Name
+    No,                      !- Demand Controlled Ventilation
+    INDOORAIRQUALITYPROCEDURE,  !- System Outdoor Air Method
+    HVACTEMPLATE:SYSTEM:VAV, !- Zone 1 Name
+    CM DSOA HVACTEMPLATE:SYSTEM:VAV,  !- Design Specification Outdoor Air Object Name 1
+    1.0,                     !- Zone Air Distribution Effectiveness in Cooling Mode 1 {dimensionless}
+    1.0,                     !- Zone Air Distribution Effectiveness in Heating Mode 1 {dimensionless}
+    Name 9;                  !- Zone Air Distribution Effectiveness Schedule Name 1
+
+  DesignSpecification:OutdoorAir,
+    CM DSOA HVACTEMPLATE:SYSTEM:VAV,  !- Name
+    ,                        !- Outdoor Air Method
+    12,                      !- Outdoor Air Flow per Person {m3/s-person}
+    100000;                  !- Outdoor Air Flow per Zone Floor Area {m3/s-m2}
+
+! comment ZoneHVAC:WaterToAirHeatPump
+
+  ZoneHVAC:WaterToAirHeatPump,
+    Thing 2,                 !- Name
+    Ideal Loads Air Heating Rate,  !- Availability Schedule Name
+    Thing 1,                 !- Air Inlet Node Name
+    Thing 3,                 !- Air Outlet Node Name
+    OutdoorAir:Mixer,        !- Outdoor Air Mixer Object Type
+    Output:Diagnostics,      !- Outdoor Air Mixer Name
+    ,                        !- Supply Air Flow Rate During Cooling Operation {m3/s}
+    -1,                      !- Supply Air Flow Rate During Heating Operation {m3/s}
+    0.75,                    !- Supply Air Flow Rate When No Cooling or Heating is Needed {m3/s}
+    1.5E-3,                  !- Outdoor Air Flow Rate During Cooling Operation {m3/s}
+    ,                        !- Outdoor Air Flow Rate During Heating Operation {m3/s}
+    0.0,                     !- Outdoor Air Flow Rate When No Cooling or Heating is Needed {m3/s}
+    Fan:OnOff,               !- Supply Air Fan Object Type
+    Name 12,                 !- Supply Air Fan Name
+    ,                        !- Heating Coil Object Type
+    Name 14,                 !- Heating Coil Name
+    Name 15,                 !- Cooling Coil Object Type
+    Chiller:EngineDriven,    !- Cooling Coil Name
+    0.912,                   !- Maximum Cycling Rate {cycles/hr}
+    1.0,                     !- Heat Pump Time Constant {s}
+    1.571,                   !- Fraction of On-Cycle Power Use
+    9,                       !- Heat Pump Fan Delay Time {s}
+    ,                        !- Supplemental Heating Coil Object Type
+    Water,                   !- Supplemental Heating Coil Name
+    12.,                     !- Maximum Supply Air Temperature from Supplemental Heater {C}
+    1,                       !- Maximum Outdoor Dry-Bulb Temperature for Supplemental Heater Operation {C}
+    CHILLER:ABSORPTION:INDIRECT,  !- Outdoor Dry-Bulb Temperature Sensor Node Name
+    BlowThrough;             !- Fan Placement
+
+  Chiller:Absorption,
+    Thing 1,                 !- Name
+    ,                        !- Nominal Capacity {W}
+    1,                       !- Nominal Pumping Power {W}
+    Thing 5,                 !- Chilled Water Inlet Node Name
+    Thing 3,                 !- Chilled Water Outlet Node Name
+    Thing 0,                 !- Condenser Inlet Node Name
+    ZONEHVAC:UNITVENTILATOR, !- Condenser Outlet Node Name
+    12.,                     !- Minimum Part Load Ratio
+    11,                      !- Maximum Part Load Ratio
+    258.1487,                !- Optimum Part Load Ratio
+    ,                        !- Design Condenser Inlet Temperature {C}
+    ,                        !- Design Chilled Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Water Flow Rate {m3/s}
+    ,                        !- Coefficient 1 of the Hot Water or Steam Use Part Load Ratio Curve
+    ,                        !- Coefficient 2 of the Hot Water or Steam Use Part Load Ratio Curve
+    ,                        !- Coefficient 3 of the Hot Water or Steam Use Part Load Ratio Curve
+    ,                        !- Coefficient 1 of the Pump Electric Use Part Load Ratio Curve
+    ,                        !- Coefficient 2 of the Pump Electric Use Part Load Ratio Curve
+    ,                        !- Coefficient 3 of the Pump Electric Use Part Load Ratio Curve
+    ,                        !- Chilled Water Outlet Temperature Lower Limit {C}
+    ,                        !- Generator Inlet Node Name
+    ,                        !- Generator Outlet Node Name
+    ;                        !- Chiller Flow Mode
+
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Could not create setpoint manager for VariableFlow Chiller:Absorption="Thing 1";
+! comment Chiller:Absorption
+
+  Chiller:Absorption,
+    Thing 1,                 !- Name
+    autosize,                !- Nominal Capacity {W}
+    1.0e+05,                 !- Nominal Pumping Power {W}
+    ,                        !- Chilled Water Inlet Node Name
+    Thing 5,                 !- Chilled Water Outlet Node Name
+    Name 5,                  !- Condenser Inlet Node Name
+    Thing 2,                 !- Condenser Outlet Node Name
+    1.0,                     !- Minimum Part Load Ratio
+    496.0431,                !- Maximum Part Load Ratio
+    1.0,                     !- Optimum Part Load Ratio
+    0.0,                     !- Design Condenser Inlet Temperature {C}
+    0.0,                     !- Design Chilled Water Flow Rate {m3/s}
+    .5,                      !- Design Condenser Water Flow Rate {m3/s}
+    1.960,                   !- Coefficient 1 of the Hot Water or Steam Use Part Load Ratio Curve
+    0.025,                   !- Coefficient 2 of the Hot Water or Steam Use Part Load Ratio Curve
+    753.4107,                !- Coefficient 3 of the Hot Water or Steam Use Part Load Ratio Curve
+    ,                        !- Coefficient 1 of the Pump Electric Use Part Load Ratio Curve
+    100000,                  !- Coefficient 2 of the Pump Electric Use Part Load Ratio Curve
+    -51.1089,                !- Coefficient 3 of the Pump Electric Use Part Load Ratio Curve
+    1.0,                     !- Chilled Water Outlet Temperature Lower Limit {C}
+    ,                        !- Generator Inlet Node Name
+    Name 21,                 !- Generator Outlet Node Name
+    VariableFlow,            !- Chiller Flow Mode
+    HotWater,                !- Generator Heat Source Type
+    .5,                      !- Design Generator Fluid Flow Rate {m3/s}
+    1.0,                     !- Degree of Subcooling in Steam Generator {C}
+    0;                       !- Sizing Factor
+
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Could not create setpoint manager for VariableFlow Chiller:Absorption="Thing 1";
+! comment AirflowNetwork:Distribution:Component:Coil
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT:COIL,
+    Thing 2,                 !- Coil Name
+    Coil:Heating:Electric,   !- Coil Object Type
+    1.144,                   !- Air Path Length {m}
+    1.0;                     !- Air Path Hydraulic Diameter {m}
+
+  Output:EnergyManagementSystem,
+    Verbose,                 !- Actuator Availability Dictionary Reporting
+    NotByUniqueKeyNames,     !- Internal Variable Availability Dictionary Reporting
+    ;                        !- EMS Runtime Language Debug Output Level
+
+  OUTPUT:ENERGYMANAGEMENTSYSTEM,
+    Verbose,                 !- Actuator Availability Dictionary Reporting
+    NotByUniqueKeyNames,     !- Internal Variable Availability Dictionary Reporting
+    ErrorsOnly;              !- EMS Runtime Language Debug Output Level
+
+! comment Output:EnergyManagementSystem
+
+  OUTPUT:ENERGYMANAGEMENTSYSTEM,
+    notbyuniquekeynames;     !- Actuator Availability Dictionary Reporting
+
+  HVACTemplate:Zone:IdealLoadsAirSystem,
+    HVACTemplate:Zone:IdealLo 0,  !- Zone Name
+    ;                        !- Template Thermostat Name
+
+  HVACTemplate:Zone:IdealLoadsAirSystem,
+    HVACTemplate:Zone:IdealLo 1,  !- Zone Name
+    ;                        !- Template Thermostat Name
+
+  AirLoopHVAC:UnitaryHeatCool:VAVChangeoverBypass,
+    AirLoopHVAC:UnitaryHeatCo 1,  !- Name
+    Thing 0,                 !- Availability Schedule Name
+    337.8690,                !- System Air Flow Rate During Cooling Operation {m3/s}
+    0.0,                     !- System Air Flow Rate During Heating Operation {m3/s}
+    7,                       !- System Air Flow Rate When No Cooling or Heating is Needed {m3/s}
+    12.,                     !- Outdoor Air Flow Rate During Cooling Operation {m3/s}
+    ,                        !- Outdoor Air Flow Rate During Heating Operation {m3/s}
+    1.0,                     !- Outdoor Air Flow Rate When No Cooling or Heating is Needed {m3/s}
+    Name 8,                  !- Outdoor Air Flow Rate Multiplier Schedule Name
+    HVACTemplate:Zone:VAV,   !- Air Inlet Node Name
+    ZONEHVAC:WATERTOAIRHEATPUMP,  !- Bypass Duct Mixer Node Name
+    Version,                 !- Bypass Duct Splitter Node Name
+    Building,                !- Air Outlet Node Name
+    OutdoorAir:Mixer,        !- Outdoor Air Mixer Object Type
+    AirflowNetwork:Distribution:Component:LeakageRatio,  !- Outdoor Air Mixer Name
+    Fan:ConstantVolume,      !- Supply Air Fan Object Type
+    Thing 3,                 !- Supply Air Fan Name
+    BLOWTHROUGH,             !- Supply Air Fan Placement
+    Name 17,                 !- Supply Air Fan Operating Mode Schedule Name
+    coil:cooling:dx:twostagewithhumiditycontrolmode,  !- Cooling Coil Object Type
+    Name 19,                 !- Cooling Coil Name
+    coil:heating:gas,        !- Heating Coil Object Type
+    Thing 5;                 !- Heating Coil Name
+
+  SETPOINTMANAGER:SINGLEZONE:REHEAT,
+    SetpointManager:SingleZon 0,  !- Name
+    temperature,             !- Control Variable
+    ,                        !- Minimum Supply Air Temperature {C}
+    11,                      !- Maximum Supply Air Temperature {C}
+    CHILLER:CONSTANTCOP,     !- Control Zone Name
+    OUTPUT:TABLE:TIMEBINS,   !- Zone Node Name
+    Thing 3,                 !- Zone Inlet Node Name
+    Thing 4;                 !- Setpoint Node or NodeList Name
+
+! comment ZoneHVAC:IdealLoadsAirSystem
+
+  ZONEHVAC:IDEALLOADSAIRSYSTEM,
+    Thing 1,                 !- Name
+    ,                        !- Availability Schedule Name
+    Chiller:Absorption:Indirect,  !- Zone Supply Air Node Name
+    ,                        !- Zone Exhaust Air Node Name
+    1.873,                   !- Maximum Heating Supply Air Temperature {C}
+    8,                       !- Minimum Cooling Supply Air Temperature {C}
+    ,                        !- Maximum Heating Supply Air Humidity Ratio {kg-H2O/kg-air}
+    810.0426,                !- Minimum Cooling Supply Air Humidity Ratio {kg-H2O/kg-air}
+    NoLimit,                 !- Heating Limit
+    1.823,                   !- Maximum Heating Air Flow Rate {m3/s}
+    ,                        !- Maximum Sensible Heating Capacity {W}
+    LimitFlowRate,           !- Cooling Limit
+    0.0,                     !- Maximum Cooling Air Flow Rate {m3/s}
+    ,                        !- Maximum Total Cooling Capacity {W}
+    ,                        !- Heating Availability Schedule Name
+    ,                        !- Cooling Availability Schedule Name
+    ConstantSupplyHumidityRatio,  !- Dehumidification Control Type
+    ,                        !- Cooling Sensible Heat Ratio {dimensionless}
+    ConstantSupplyHumidityRatio,  !- Humidification Control Type
+    Thing 1 DSOA,            !- Design Specification Outdoor Air Object Name
+    Thing 1 Outdoor Air Inlet Node,  !- Outdoor Air Inlet Node Name
+    ,                        !- Demand Controlled Ventilation Type
+    ,                        !- Outdoor Air Economizer Type
+    ,                        !- Heat Recovery Type
+    ,                        !- Sensible Heat Recovery Effectiveness {dimensionless}
+    ;                        !- Latent Heat Recovery Effectiveness {dimensionless}
+
+  DesignSpecification:OutdoorAir,
+    Thing 1 DSOA,            !- Name
+    Flow/Zone,               !- Outdoor Air Method
+    ,                        !- Outdoor Air Flow per Person {m3/s-person}
+    ,                        !- Outdoor Air Flow per Zone Floor Area {m3/s-m2}
+    814.1427,                !- Outdoor Air Flow per Zone {m3/s}
+    ,                        !- Outdoor Air Flow Air Changes per Hour
+    ;                        !- Outdoor Air Flow Rate Fraction Schedule Name
+
+  OutdoorAir:Node,
+    Thing 1 Outdoor Air Inlet Node,  !- Name
+    -1;                      !- Height Above Ground {m}
+
+  SetpointManager:Warmest,
+    SetpointManager:Warmest 0,  !- Name
+    Temperature,             !- Control Variable
+    PLANTLOOP,               !- HVAC Air Loop Name
+    6,                       !- Minimum Setpoint Temperature {C}
+    1.0,                     !- Maximum Setpoint Temperature {C}
+    MaximumTemperature,      !- Strategy
+    Name 6;                  !- Setpoint Node or NodeList Name
+
+! comment Chiller:Electric:ReformulatedEIR
+
+  CHILLER:ELECTRIC:REFORMULATEDEIR,
+    Thing 4,                 !- Name
+    ,                        !- Reference Capacity {W}
+    1,                       !- Reference COP {W/W}
+    6.67,                    !- Reference Leaving Chilled Water Temperature {C}
+    10,                      !- Reference Leaving Condenser Water Temperature {C}
+    1.0,                     !- Reference Chilled Water Flow Rate {m3/s}
+    119.7144,                !- Reference Condenser Water Flow Rate {m3/s}
+    ,                        !- Cooling Capacity Function of Temperature Curve Name
+    LeavingBoiler,           !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Name 9,                  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    4,                       !- Minimum Part Load Ratio
+    1.0,                     !- Maximum Part Load Ratio
+    6,                       !- Optimum Part Load Ratio
+    1.934,                   !- Minimum Unloading Ratio
+    Thing 1,                 !- Chilled Water Inlet Node Name
+    ,                        !- Chilled Water Outlet Node Name
+    Name 16,                 !- Condenser Inlet Node Name
+    Name 17,                 !- Condenser Outlet Node Name
+    ,                        !- Compressor Motor Efficiency
+    ,                        !- Leaving Chilled Water Lower Temperature Limit {C}
+    ;                        !- Chiller Flow Mode Type
+
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Could not create setpoint manager for VariableFlow CHILLER:ELECTRIC:REFORMULATEDEIR="Thing 4";
+  Chiller:Electric:ReformulatedEIR,
+    Chiller:Electric:Reformul 1,  !- Name
+    0.75,                    !- Reference Capacity {W}
+    .5,                      !- Reference COP {W/W}
+    3,                       !- Reference Leaving Chilled Water Temperature {C}
+    1.0,                     !- Reference Leaving Condenser Water Temperature {C}
+    590.0010,                !- Reference Chilled Water Flow Rate {m3/s}
+    534.0429,                !- Reference Condenser Water Flow Rate {m3/s}
+    Name 7,                  !- Cooling Capacity Function of Temperature Curve Name
+    Thing 3,                 !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Name 9,                  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    0.1,                     !- Minimum Part Load Ratio
+    1.0,                     !- Maximum Part Load Ratio
+    1.5E-3,                  !- Optimum Part Load Ratio
+    1.5E-3,                  !- Minimum Unloading Ratio
+    Thing 1,                 !- Chilled Water Inlet Node Name
+    Name 15,                 !- Chilled Water Outlet Node Name
+    Thing 0,                 !- Condenser Inlet Node Name
+    Thing 2,                 !- Condenser Outlet Node Name
+    884.4905,                !- Compressor Motor Efficiency
+    ,                        !- Leaving Chilled Water Lower Temperature Limit {C}
+    ;                        !- Chiller Flow Mode Type
+
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Could not create setpoint manager for VariableFlow Chiller:Electric:ReformulatedEIR="C,
+hiller:Electric:Reformul 1";
+  OUTPUT:VARIABLE,Thing 2,,Hourly,Name 3;
+
+  Output:Variable,Output:Variable 1,Chiller:EngineDriven,Daily,Thing 4;
+
+  SetpointManager:OutdoorAirReset,
+    Thing 5,                 !- Name
+    temperature,             !- Control Variable
+    1.964,                   !- Setpoint at Outdoor Low Temperature {C}
+    322.9318,                !- Outdoor Low Temperature {C}
+    1.0,                     !- Setpoint at Outdoor High Temperature {C}
+    1.0,                     !- Outdoor High Temperature {C}
+    Thing 2,                 !- Setpoint Node or NodeList Name
+    Ideal Loads Air Sensible Cooling Rate,  !- Schedule Name
+    ;                        !- Setpoint at Outdoor Low Temperature 2 {C}
+
+  SetpointManager:OutdoorAirReset,
+    SetpointManager:OutdoorAi 1,  !- Name
+    Temperature,             !- Control Variable
+    ,                        !- Setpoint at Outdoor Low Temperature {C}
+    3,                       !- Outdoor Low Temperature {C}
+    10,                      !- Setpoint at Outdoor High Temperature {C}
+    1.0,                     !- Outdoor High Temperature {C}
+    Thing 4,                 !- Setpoint Node or NodeList Name
+    Thing 3,                 !- Schedule Name
+    0,                       !- Setpoint at Outdoor Low Temperature 2 {C}
+    3;                       !- Outdoor Low Temperature 2 {C}
+
+  ThermalStorage:Ice:Simple,
+    Thing 0,                 !- Name
+    ,                        !- Ice Storage Type
+    246.3391,                !- Capacity {GJ}
+    Chiller:Absorption,      !- Inlet Node Name
+    Thing 3;                 !- Outlet Node Name
+
+  Floor:Adiabatic,
+    Floor:Adiabatic 0,       !- Name
+    HVACTEMPLATE:SYSTEM:UNITARY,  !- Construction Name
+    PlantEquipmentOperationSchemes,  !- Zone Name
+    9,                       !- Azimuth Angle {deg}
+    757.8055,                !- Tilt Angle {deg}
+    10,                      !- Starting X Coordinate {m}
+    3,                       !- Starting Y Coordinate {m}
+    .5,                      !- Starting Z Coordinate {m}
+    128.5837,                !- Length {m}
+    1;                       !- Width {m}
+
+  SetpointManager:SingleZone:Heating,
+    Thing 5,                 !- Name
+    Temperature,             !- Control Variable
+    autosize,                !- Minimum Supply Air Temperature {C}
+    5,                       !- Maximum Supply Air Temperature {C}
+    ,                        !- Control Zone Name
+    .mviold,                 !- Zone Node Name
+    Thing 1,                 !- Zone Inlet Node Name
+    Ideal Loads Air Total Cooling Energy;  !- Setpoint Node or NodeList Name
+
+  CHILLER:ELECTRIC:EIR,
+    Thing 5,                 !- Name
+    1.0,                     !- Reference Capacity {W}
+    3,                       !- Reference COP {W/W}
+    805.3622,                !- Reference Leaving Chilled Water Temperature {C}
+    29.4,                    !- Reference Entering Condenser Fluid Temperature {C}
+    ,                        !- Reference Chilled Water Flow Rate {m3/s}
+    ,                        !- Reference Condenser Fluid Flow Rate {m3/s}
+    Thing 2,                 !- Cooling Capacity Function of Temperature Curve Name
+    Meter:Custom,            !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    PIPE:UNDERGROUND,        !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    0.1,                     !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    -87.4990,                !- Minimum Unloading Ratio
+    Thing 2,                 !- Chilled Water Inlet Node Name
+    SETPOINTMANAGER:WARMEST, !- Chilled Water Outlet Node Name
+    Thing 1,                 !- Condenser Inlet Node Name
+    ,                        !- Condenser Outlet Node Name
+    AirCooled,               !- Condenser Type
+    0.0,                     !- Condenser Fan Power Ratio {W/W}
+    637.9244,                !- Compressor Motor Efficiency
+    7,                       !- Leaving Chilled Water Lower Temperature Limit {C}
+    VariableFlow,            !- Chiller Flow Mode
+    1.0,                     !- Design Heat Recovery Water Flow Rate {m3/s}
+    Thing 5,                 !- Heat Recovery Inlet Node Name
+    Cooled Beam  Chilled Water Consumption,  !- Heat Recovery Outlet Node Name
+    1.982;                   !- Sizing Factor
+
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Could not create setpoint manager for VariableFlow CHILLER:ELECTRIC:EIR="Thing 5";
+  Chiller:Electric:EIR,
+    Chiller:Electric:EIR 1,  !- Name
+    12.,                     !- Reference Capacity {W}
+    1.167,                   !- Reference COP {W/W}
+    10,                      !- Reference Leaving Chilled Water Temperature {C}
+    29.4,                    !- Reference Entering Condenser Fluid Temperature {C}
+    1.0,                     !- Reference Chilled Water Flow Rate {m3/s}
+    0.704,                   !- Reference Condenser Fluid Flow Rate {m3/s}
+    Thing 3,                 !- Cooling Capacity Function of Temperature Curve Name
+    Thing 2,                 !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Name 9,                  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    0.1,                     !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    12,                      !- Optimum Part Load Ratio
+    2,                       !- Minimum Unloading Ratio
+    7.0,                     !- Chilled Water Inlet Node Name
+    old variable name,       !- Chilled Water Outlet Node Name
+    Thing 4,                 !- Condenser Inlet Node Name
+    Site:GroundTemperature:Deep,  !- Condenser Outlet Node Name
+    AirCooled,               !- Condenser Type
+    0.0,                     !- Condenser Fan Power Ratio {W/W}
+    12,                      !- Compressor Motor Efficiency
+    1.385,                   !- Leaving Chilled Water Lower Temperature Limit {C}
+    variableflow,            !- Chiller Flow Mode
+    0.685,                   !- Design Heat Recovery Water Flow Rate {m3/s}
+    Ideal Loads Air Heating Rate,  !- Heat Recovery Inlet Node Name
+    SETPOINTMANAGER:SINGLEZONE:HEATING,  !- Heat Recovery Outlet Node Name
+    1.0,                     !- Sizing Factor
+    0.0,                     !- Basin Heater Capacity {W/K}
+    2.0,                     !- Basin Heater Setpoint Temperature {C}
+    CHILLER:ELECTRIC;        !- Basin Heater Operating Schedule Name
+
+ Output:PreprocessorMessage,Conversion 6.0 => 7.0,Warning,
+Could not create setpoint manager for VariableFlow Chiller:Electric:EIR=,
+"Chiller:Electric:EIR 1";
+  SetpointManager:OutdoorAirPretreat,
+    Thing 2,                 !- Name
+    Temperature,             !- Control Variable
+    ,                        !- Minimum Setpoint Temperature {C}
+    1.0,                     !- Maximum Setpoint Temperature {C}
+    9,                       !- Minimum Setpoint Humidity Ratio {kg/kg}
+    1.0,                     !- Maximum Setpoint Humidity Ratio {kg/kg}
+    Cooled Beam  Chilled Water Consumption,  !- Reference Setpoint Node Name
+    ,                        !- Mixed Air Stream Node Name
+    Generator:FuelCell:Inverter,  !- Outdoor Air Stream Node Name
+    ZoneControl:Thermostat,  !- Return Air Stream Node Name
+    Thing 1;                 !- Setpoint Node or NodeList Name
+
+! comment SetpointManager:OutdoorAirPretreat
+
+  SetpointManager:OutdoorAirPretreat,
+    Thing 5,                 !- Name
+    Name 1,                  !- Control Variable
+    0.135,                   !- Minimum Setpoint Temperature {C}
+    -1,                      !- Maximum Setpoint Temperature {C}
+    1.828,                   !- Minimum Setpoint Humidity Ratio {kg/kg}
+    1.0,                     !- Maximum Setpoint Humidity Ratio {kg/kg}
+    EthyleneGlycol,          !- Reference Setpoint Node Name
+    Name 7,                  !- Mixed Air Stream Node Name
+    Thing 5,                 !- Outdoor Air Stream Node Name
+    SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,  !- Return Air Stream Node Name
+    ElectricLoadCenter:Inverter:Simple;  !- Setpoint Node or NodeList Name
+
+  GROUNDHEATTRANSFER:BASEMENT:SIMPARAMETERS,
+    0.582;                   !- F: Multiplier for the ADI solution
+
+  Output:Variable,Thing 1,Outdoor Air Unit Total Heating Rate,timestep;
+
+  Output:Variable,*,Ideal Loads Sensible Cooling Rate,RunPeriod;
+
+  Output:Variable,*,Ideal Loads Sensible Cooling Energy,RunPeriod;
+
+  Output:Variable,abc,Ideal Loads Sensible Heating Rate,RunPeriod;
+
+  Output:Variable,abc,Ideal Loads Sensible Heating Energy,hourly;
+
+  Output:Variable,*,Cooled Beam Chilled Water Consumption,timestep;
+
+  Output:Variable,*,old variable name,hourly;
+
+  Output:Variable,*,Ideal Loads Total Cooling Rate,hourly;
+
+  Output:Variable,Thing 1,Ideal Loads Total Cooling Energy,timestep;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

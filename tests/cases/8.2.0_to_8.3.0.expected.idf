@@ -1,0 +1,461 @@
+! fuzz 8-3-0 1
+
+  Version,8.3;
+
+  Output:Table:Monthly,
+    Thing 4,                 !- Name
+    ,                        !- Digits After Decimal
+    Thing 0,                 !- Variable or Meter 1 Name
+    SumOrAverage,            !- Aggregation Type for Variable or Meter 1
+    AirflowNetwork:MultiZone:WindPressureCoefficientValues,  !- Variable or Meter 2 Name
+    HoursNegative,           !- Aggregation Type for Variable or Meter 2
+    Thing 0,                 !- Variable or Meter 3 Name
+    SumOrAverageDuringHoursShown,  !- Aggregation Type for Variable or Meter 3
+    Thing 5,                 !- Variable or Meter 4 Name
+    Minimum,                 !- Aggregation Type for Variable or Meter 4
+    .mvinew" ",              !- Variable or Meter 5 Name
+    ;                        !- Aggregation Type for Variable or Meter 5
+
+  OUTPUT:TABLE:MONTHLY,
+    Output:Table:Monthly 1,  !- Name
+    1.0,                     !- Digits After Decimal
+    old variable name,       !- Variable or Meter 1 Name
+    Name 3,                  !- Aggregation Type for Variable or Meter 1
+    ,                        !- Variable or Meter 2 Name
+    HoursNonNegative,        !- Aggregation Type for Variable or Meter 2
+    Thing 5,                 !- Variable or Meter 3 Name
+    HoursZero,               !- Aggregation Type for Variable or Meter 3
+    Thing 3,                 !- Variable or Meter 4 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 4
+    old variable name,       !- Variable or Meter 5 Name
+    maximum,                 !- Aggregation Type for Variable or Meter 5
+    ,                        !- Variable or Meter 6 Name
+    ,                        !- Aggregation Type for Variable or Meter 6
+    Chiller:CombustionTurbine,  !- Variable or Meter 7 Name
+    maximum,                 !- Aggregation Type for Variable or Meter 7
+    SurfaceProperty:HeatTransferAlgorithm:MultipleSurface,  !- Variable or Meter 8 Name
+    Maximum,                 !- Aggregation Type for Variable or Meter 8
+    old variable name,       !- Variable or Meter 9 Name
+    Name 19,                 !- Aggregation Type for Variable or Meter 9
+    ,                        !- Variable or Meter 10 Name
+    HoursNonZero,            !- Aggregation Type for Variable or Meter 10
+    Name 22,                 !- Variable or Meter 11 Name
+    HoursNonZero,            !- Aggregation Type for Variable or Meter 11
+    ZoneHVAC:OutdoorAirUnit:EquipmentList,  !- Variable or Meter 12 Name
+    HoursNonZero,            !- Aggregation Type for Variable or Meter 12
+    Thing 4,                 !- Variable or Meter 13 Name
+    Name 27,                 !- Aggregation Type for Variable or Meter 13
+    Name 28,                 !- Variable or Meter 14 Name
+    hoursnonpositive,        !- Aggregation Type for Variable or Meter 14
+    Name 30,                 !- Variable or Meter 15 Name
+    VALUEWHENMAXIMUMORMINIMUM,  !- Aggregation Type for Variable or Meter 15
+    Reallocate,              !- Variable or Meter 16 Name
+    Name 33,                 !- Aggregation Type for Variable or Meter 16
+    OUTPUT:METER:CUMULATIVE, !- Variable or Meter 17 Name
+    ,                        !- Aggregation Type for Variable or Meter 17
+    Thing 1,                 !- Variable or Meter 18 Name
+    HoursNonZero,            !- Aggregation Type for Variable or Meter 18
+    ,                        !- Variable or Meter 19 Name
+    SumOrAverageDuringHoursShown,  !- Aggregation Type for Variable or Meter 19
+    ,                        !- Variable or Meter 20 Name
+    Name 41,                 !- Aggregation Type for Variable or Meter 20
+    Thing 2,                 !- Variable or Meter 21 Name
+    SumOrAverageDuringHoursShown,  !- Aggregation Type for Variable or Meter 21
+    VERSION,                 !- Variable or Meter 22 Name
+    Name 45,                 !- Aggregation Type for Variable or Meter 22
+    UtilityCost:Qualify,     !- Variable or Meter 23 Name
+    sumoraverageduringhoursshown,  !- Aggregation Type for Variable or Meter 23
+    Name 48,                 !- Variable or Meter 24 Name
+    maximumduringhoursshown, !- Aggregation Type for Variable or Meter 24
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,  !- Variable or Meter 25 Name
+    MaximumDuringHoursShown; !- Aggregation Type for Variable or Meter 25
+
+! comment ExternalInterface:FunctionalMockupUnitExport:From:Variable
+
+  ExternalInterface:FunctionalMockupUnitExport:From:Variable,
+    ExternalInterface:Functio 0,  !- Output:Variable Index Key Name
+    Name 1,                  !- Output:Variable Name
+    Thing 4;                 !- FMU Variable Name
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- Name
+    old variable name,       !- Output:Variable or Output:Meter Index Key Name
+    ;                        !- Output:Variable or Output:Meter Name
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Thing 0,                 !- Name
+    old variable name,       !- Output:Variable or Output:Meter Index Key Name
+    HVACTemplate:Zone:VAV;   !- Output:Variable or Output:Meter Name
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    EnergyManagementSystem:Se 2,  !- Name
+    AvailabilityManagerAssignmentList,  !- Output:Variable or Output:Meter Index Key Name
+    Thing 3;                 !- Output:Variable or Output:Meter Name
+
+  Generator:FuelCell:ElectricalStorage,
+    Thing 3,                 !- Name
+    SIMPLEEFFICIENCYWITHCONSTRAINTS,  !- Choice of Model
+    100000,                  !- Nominal Charging Energetic Efficiency
+    ;                        !- Nominal Discharging Energetic Efficiency
+
+! comment Generator:FuelCell:ElectricalStorage
+
+  Generator:FuelCell:ElectricalStorage,
+    Thing 4,                 !- Name
+    SimpleEfficiencyWithConstraints,  !- Choice of Model
+    326.3107,                !- Nominal Charging Energetic Efficiency
+    131.6202,                !- Nominal Discharging Energetic Efficiency
+    ,                        !- Simple Maximum Capacity {J}
+    -1,                      !- Simple Maximum Power Draw {W}
+    0.387,                   !- Simple Maximum Power Store {W}
+    0.244;                   !- Initial Charge State {J}
+
+  Generator:FuelCell:ElectricalStorage,
+    Generator:FuelCell:Electr 2,  !- Name
+    SimpleEfficiencyWithConstraints,  !- Choice of Model
+    ,                        !- Nominal Charging Energetic Efficiency
+    100000;                  !- Nominal Discharging Energetic Efficiency
+
+! comment Coil:Cooling:WaterToAirHeatPump:ParameterEstimation
+
+  COIL:COOLING:WATERTOAIRHEATPUMP:PARAMETERESTIMATION,
+    Coil:Cooling:WaterToAirHe 0,  !- Name
+    RECIPROCATING,           !- Compressor Type
+    (F10.5),                 !- Refrigerant Type
+    1.661,                   !- Design Source Side Flow Rate {m3/s}
+    10,                      !- Nominal Cooling Coil Capacity {W}
+    10,                      !- Nominal Time for Condensate Removal to Begin {s}
+    3,                       !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity {dimensionless}
+    1.0,                     !- High Pressure Cutoff {Pa}
+    624.5610,                !- Low Pressure Cutoff {Pa}
+    SITE:GROUNDDOMAIN,       !- Water Inlet Node Name
+    Name 10,                 !- Water Outlet Node Name
+    EVAPORATIVECOOLER:DIRECT:RESEARCHSPECIAL,  !- Air Inlet Node Name
+    Name 12,                 !- Air Outlet Node Name
+    0.343,                   !- Load Side Total Heat Transfer Coefficient {W/K}
+    1.334,                   !- Load Side Outside Surface Heat Transfer Coefficient {W/K}
+    ,                        !- Superheat Temperature at the Evaporator Outlet {C}
+    248.7479,                !- Compressor Power Losses {W}
+    5,                       !- Compressor Efficiency
+    0.090,                   !- Compressor Piston Displacement {m3/s}
+    0.75,                    !- Compressor Suction/Discharge Pressure Drop {Pa}
+    ,                        !- Compressor Clearance Factor {dimensionless}
+    -1,                      !- Refrigerant Volume Flow Rate {m3/s}
+    753.8765,                !- Volume Ratio {dimensionless}
+    .5,                      !- Leak Rate Coefficient
+    0.137,                   !- Source Side Heat Transfer Coefficient {W/K}
+    1.0,                     !- Source Side Heat Transfer Resistance1 {dimensionless}
+    ;                        !- Source Side Heat Transfer Resistance2 {W/K}
+
+  Refrigeration:TransferLoadList,
+    Thing 2,                 !- Name
+    ,                        !- Cascade Condenser Name or Secondary System 1 Name
+    Thing 5,                 !- Cascade Condenser Name or Secondary System 2 Name
+    old variable name,       !- Cascade Condenser Name or Secondary System 3 Name
+    Warning,                 !- Cascade Condenser Name or Secondary System 4 Name
+    Thing 3,                 !- Cascade Condenser Name or Secondary System 5 Name
+    RoomAir:TemperaturePattern:TwoGradient,  !- Cascade Condenser Name or Secondary System 6 Name
+    Name 7,                  !- Cascade Condenser Name or Secondary System 7 Name
+    old variable name,       !- Cascade Condenser Name or Secondary System 8 Name
+    OtherEquipment;          !- Cascade Condenser Name or Secondary System 9 Name
+
+  OUTPUT:VARIABLE,Thing 1,Thing 4,Environment,Name 3;
+
+  Output:Variable,Output:Variable 1,Autosize,Timestep,old variable name;
+
+  Wall:Exterior,
+    Thing 3,                 !- Name
+    old variable name,       !- Construction Name
+    .mviold",                !- Zone Name
+    1.0;                     !- Azimuth Angle {deg}
+
+  FluidProperties:Concentration,
+    Thing 1,                 !- Fluid Name
+    ,                        !- Fluid Property Type
+    ,                        !- Temperature Values Name
+    ,                        !- Concentration {dimensionless}
+
+  Output:Meter:Cumulative:MeterFileOnly,Thing 3;
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0, !- Key Value
+    old variable name,       !- Variable Name
+    0.928,                   !- Interval Start
+    0.75,                    !- Interval Size
+    ;                        !- Interval Count
+
+  Construction:WindowEquivalentLayer,
+    Construction:WindowEquiva 0,  !- Name
+    Thing 1;                 !- Outside Layer
+
+! comment Construction:WindowEquivalentLayer
+
+  Construction:WindowEquivalentLayer,
+    Construction:WindowEquiva 1,  !- Name
+    ,                        !- Outside Layer
+    ,                        !- Layer 2
+    Name 3,                  !- Layer 3
+    Coil:Heating:Desuperheater;  !- Layer 4
+
+  ZoneHVAC:LowTemperatureRadiant:SurfaceGroup,
+    ZoneHVAC:LowTemperatureRa 0,  !- Name
+    ,                        !- Surface 1 Name
+    1.0,                     !- Flow Fraction for Surface 1
+    LeavingCondenserWaterTemperature,  !- Surface 2 Name
+    1,                       !- Flow Fraction for Surface 2
+    HVACTemplate:Zone:VAV:FanPowered,  !- Surface 3 Name
+    10,                      !- Flow Fraction for Surface 3
+    .mvi",                   !- Surface 4 Name
+    1.0,                     !- Flow Fraction for Surface 4
+    Thing 0,                 !- Surface 5 Name
+    10,                      !- Flow Fraction for Surface 5
+    old variable name,       !- Surface 6 Name
+    11;                      !- Flow Fraction for Surface 6
+
+  ZONEHVAC:LOWTEMPERATURERADIANT:SURFACEGROUP,
+    Thing 2,                 !- Name
+    old variable name,       !- Surface 1 Name
+    autosize,                !- Flow Fraction for Surface 1
+    DELETE,                  !- Surface 2 Name
+    595.3337,                !- Flow Fraction for Surface 2
+    Report Variable Dictionary,  !- Surface 3 Name
+    748.3868,                !- Flow Fraction for Surface 3
+    Name 7,                  !- Surface 4 Name
+    1.276,                   !- Flow Fraction for Surface 4
+    ,                        !- Surface 5 Name
+    1.0,                     !- Flow Fraction for Surface 5
+    ,                        !- Surface 6 Name
+    936.5320,                !- Flow Fraction for Surface 6
+    Name 13,                 !- Surface 7 Name
+    ,                        !- Flow Fraction for Surface 7
+    GroundHeatTransfer:Basement:EquivSlab,  !- Surface 8 Name
+    0,                       !- Flow Fraction for Surface 8
+    old variable name,       !- Surface 9 Name
+    3,                       !- Flow Fraction for Surface 9
+    .mvinew,                 !- Surface 10 Name
+    1.396,                   !- Flow Fraction for Surface 10
+    ,                        !- Surface 11 Name
+    1.0,                     !- Flow Fraction for Surface 11
+    Thing 2,                 !- Surface 12 Name
+    1.0,                     !- Flow Fraction for Surface 12
+    Thing 1,                 !- Surface 13 Name
+    0,                       !- Flow Fraction for Surface 13
+    old variable name,       !- Surface 14 Name
+    1.5E-3,                  !- Flow Fraction for Surface 14
+    Name 29,                 !- Surface 15 Name
+    3,                       !- Flow Fraction for Surface 15
+    old variable name,       !- Surface 16 Name
+    -1,                      !- Flow Fraction for Surface 16
+    " has the following caution ",  !- Surface 17 Name
+    605.2837,                !- Flow Fraction for Surface 17
+    Thing 3,                 !- Surface 18 Name
+    1.0e+05,                 !- Flow Fraction for Surface 18
+    ,                        !- Surface 19 Name
+    0.451,                   !- Flow Fraction for Surface 19
+    old variable name,       !- Surface 20 Name
+    494.3569,                !- Flow Fraction for Surface 20
+    Name 41,                 !- Surface 21 Name
+    ,                        !- Flow Fraction for Surface 21
+    Name 43,                 !- Surface 22 Name
+    12,                      !- Flow Fraction for Surface 22
+    CHILLER:ELECTRIC:REFORMULATEDEIR,  !- Surface 23 Name
+    ,                        !- Flow Fraction for Surface 23
+    Thing 5,                 !- Surface 24 Name
+    ,                        !- Flow Fraction for Surface 24
+    Thing 5,                 !- Surface 25 Name
+    1.0e+05,                 !- Flow Fraction for Surface 25
+    ,                        !- Surface 26 Name
+    1.0,                     !- Flow Fraction for Surface 26
+    Name 53,                 !- Surface 27 Name
+    0.0,                     !- Flow Fraction for Surface 27
+    Thing 2,                 !- Surface 28 Name
+    0.962,                   !- Flow Fraction for Surface 28
+    AirConditioner:VariableRefrigerantFlow,  !- Surface 29 Name
+    1.0,                     !- Flow Fraction for Surface 29
+    ;                        !- Surface 30 Name
+
+! comment Chiller:Electric:ReformulatedEIR
+
+  Chiller:Electric:ReformulatedEIR,
+    Chiller:Electric:Reformul 0,  !- Name
+    0.0,                     !- Reference Capacity {W}
+    11,                      !- Reference COP {W/W}
+    ,                        !- Reference Leaving Chilled Water Temperature {C}
+    autosize,                !- Reference Leaving Condenser Water Temperature {C}
+    1.0,                     !- Reference Chilled Water Flow Rate {m3/s}
+    11,                      !- Reference Condenser Water Flow Rate {m3/s}
+    Thing 2,                 !- Cooling Capacity Function of Temperature Curve Name
+    Thing 4,                 !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    LeavingCondenserWaterTemperature,  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Type
+    old variable name,       !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    1.0,                     !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    0,                       !- Minimum Unloading Ratio
+    <DELETE>,                !- Chilled Water Inlet Node Name
+    Chiller:ConstantCOP,     !- Chilled Water Outlet Node Name
+    Thing 4,                 !- Condenser Inlet Node Name
+    old variable name,       !- Condenser Outlet Node Name
+    1,                       !- Fraction of Compressor Electric Consumption Rejected by Condenser
+    ,                        !- Leaving Chilled Water Lower Temperature Limit {C}
+    CONSTANTFLOW;            !- Chiller Flow Mode Type
+
+  Controller:WaterCoil,
+    Thing 2,                 !- Name
+    HumidityRatio,           !- Control Variable
+    ,                        !- Action
+    Flow,                    !- Actuator Variable
+    Thing 4,                 !- Sensor Node Name
+    Name 5,                  !- Actuator Node Name
+    12.,                     !- Controller Convergence Tolerance {deltaC}
+    11,                      !- Maximum Actuated Flow {m3/s}
+    0.0000001;               !- Minimum Actuated Flow {m3/s}
+
+  Controller:WaterCoil,
+    Controller:WaterCoil 1,  !- Name
+    ,                        !- Control Variable
+    Name 2,                  !- Action
+    Flow,                    !- Actuator Variable
+    OUTPUT:TABLE:TIMEBINS,   !- Sensor Node Name
+    ,                        !- Actuator Node Name
+    ,                        !- Controller Convergence Tolerance {deltaC}
+    ,                        !- Maximum Actuated Flow {m3/s}
+    0.0000001;               !- Minimum Actuated Flow {m3/s}
+
+  Controller:WaterCoil,
+    Controller:WaterCoil 2,  !- Name
+    TemperatureAndHumidityRatio,  !- Control Variable
+    Name 2,                  !- Action
+    Name 3,                  !- Actuator Variable
+    Thing 1,                 !- Sensor Node Name
+    Name 5,                  !- Actuator Node Name
+    ,                        !- Controller Convergence Tolerance {deltaC}
+    ,                        !- Maximum Actuated Flow {m3/s}
+    1.5E-3;                  !- Minimum Actuated Flow {m3/s}
+
+  Output:Meter:MeterFileOnly,Output:Meter:MeterFileOnl 0,TIMESTEP;
+
+  Output:Meter:MeterFileOnly,Thing 2,Hourly;
+
+  Output:Meter:MeterFileOnly,Thing 3,Annual;
+
+! comment EvaporativeCooler:Direct:ResearchSpecial
+
+  EvaporativeCooler:Direct:ResearchSpecial,
+    Thing 1,                 !- Name
+    Thing 3,                 !- Availability Schedule Name
+    665.0686,                !- Cooler Design Effectiveness
+    ,                        !- Effectiveness Flow Ratio Modifier Curve Name
+    ,                        !- Recirculating Water Pump Design Power {W}
+    ,                        !- Water Pump Power Sizing Factor {W/(m3/s)}
+    ,                        !- Water Pump Power Modifier Curve Name
+    Coil:Heating:Gas:MultiStage,  !- Air Inlet Node Name
+    Thing 5,                 !- Air Outlet Node Name
+    ;                        !- Sensor Node Name
+
+! comment LifeCycleCost:UseAdjustment
+
+  LifeCycleCost:UseAdjustment,
+    LifeCycleCost:UseAdjustme 0,  !- Name
+    ElectricityPurchased,    !- Resource
+    1,                       !- Year 1 Multiplier
+    ,                        !- Year 2 Multiplier
+    1.5E-3,                  !- Year 3 Multiplier
+    1.165,                   !- Year 4 Multiplier
+    956.6294,                !- Year 5 Multiplier
+    1.0,                     !- Year 6 Multiplier
+    0,                       !- Year 7 Multiplier
+    151.7364,                !- Year 8 Multiplier
+    1.228,                   !- Year 9 Multiplier
+    1.008,                   !- Year 10 Multiplier
+    1.0e+05,                 !- Year 11 Multiplier
+    -1,                      !- Year 12 Multiplier
+    12,                      !- Year 13 Multiplier
+    ,                        !- Year 14 Multiplier
+    994.2158,                !- Year 15 Multiplier
+    1,                       !- Year 16 Multiplier
+    1.0,                     !- Year 17 Multiplier
+    2,                       !- Year 18 Multiplier
+    0.583,                   !- Year 19 Multiplier
+    287.6205,                !- Year 20 Multiplier
+    165.8854,                !- Year 21 Multiplier
+    0.394,                   !- Year 22 Multiplier
+    5,                       !- Year 23 Multiplier
+    1.0,                     !- Year 24 Multiplier
+    877.3074,                !- Year 25 Multiplier
+    0.561,                   !- Year 26 Multiplier
+    0,                       !- Year 27 Multiplier
+    autosize,                !- Year 28 Multiplier
+    3,                       !- Year 29 Multiplier
+    1.0;                     !- Year 30 Multiplier
+
+  LifeCycleCost:UseAdjustment,
+    Thing 1,                 !- Name
+    ElectricitySurplusSold,  !- Resource
+    1.5E-3,                  !- Year 1 Multiplier
+    ,                        !- Year 2 Multiplier
+    1.0,                     !- Year 3 Multiplier
+    1.848,                   !- Year 4 Multiplier
+    100000,                  !- Year 5 Multiplier
+    -38.2762,                !- Year 6 Multiplier
+    0,                       !- Year 7 Multiplier
+    .5;                      !- Year 8 Multiplier
+
+  Output:Meter,Output:Meter 0;
+
+  Output:Variable,*,old variable name,timestep;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

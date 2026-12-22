@@ -1,0 +1,652 @@
+! fuzz 5-0-0 1
+  Version,4.0;
+! comment ElectricLoadCenter:Inverter:LookUpTable
+  ElectricLoadCenter:Inverter:LookUpTable,
+    Thing 2,
+    Thing 0,
+    Thing 0,
+    1.0,
+    0.0,
+    1,
+    12,
+    ,
+    0.639,  !- c
+    2;
+
+  ZoneHVAC:LowTemperatureRadiant:VariableFlow,
+    Thing 4,
+    Thing 3,
+    ,
+    Thing 0,
+    0.013,
+    ,
+    ,
+    219.2797,
+    Thing 3,  !- c
+    copy ";
+
+  UTILITYCOST:VARIABLE,
+    Thing 0,
+    Thing 2,
+    11,
+    12,
+    ,
+    577.5730,  !- c
+    100000,
+    1.0,  !- c
+    -91.9426,
+    3;
+
+! comment UtilityCost:Variable
+  UtilityCost:Variable,
+    UtilityCost:Variable 1;
+
+! comment UtilityCost:Variable
+  UtilityCost:Variable,
+    Thing 5,
+    METER:CUSTOM,
+    100000,
+    394.8994,
+    ,
+    ,
+    ,
+    7,
+    948.0002,
+    12.,
+    1.0,
+    ,
+    0.0,
+    ;
+
+! comment SizingPeriod:DesignDay
+  SizingPeriod:DesignDay,
+    SizingPeriod:DesignDay 0,  !- c
+    651.3789,  !- c
+    0,  !- c
+    1,
+    1.489,
+    autosize,
+    1.0,
+    41.3056,  !- c
+    1.0,
+    1.661,
+    11,
+    1.803,
+    SUMMERDESIGNDAY,
+    ,
+    WetBulb;  !- c
+
+  WeatherProperty:SkyTemperature,
+    Thing 1,
+    DifferenceScheduleDryBulbValue,
+    Name 2;
+
+! comment WeatherProperty:SkyTemperature
+  WeatherProperty:SkyTemperature,
+    Thing 4,
+    differencescheduledewpointvalue,
+    Name 2;
+
+  WeatherProperty:SkyTemperature,
+    WeatherProperty:SkyTemper 2,
+    ScheduleValue,
+    Name 2;
+
+  AirTerminal:SingleDuct:VAV:Reheat,
+    Thing 2,
+    Thing 5;
+
+! comment ZoneVentilation
+  ZONEVENTILATION,
+    ZoneVentilation 0,
+    Name 1,
+    Name 2,
+    ,
+    0.820,
+    1,
+    0.0,
+    11,
+    Intake,
+    1.0,
+    ,
+    0,
+    1.735,
+    3,
+    718.4721,
+    -100,
+    Thing 2,
+    148.9606,
+    Name 18,
+    ,
+    Thing 4,  !- c
+    763.1317,  !- c
+    Thing 3,
+    ,
+    Thing 0,
+    1.0;
+
+  ZoneVentilation,
+    ZoneVentilation 1,
+    Thing 5,
+    ,
+    FLOW/PERSON,
+    0.584,
+    -1,
+    0.0,
+    3,  !- c
+    Intake,
+    2,
+    1.0,
+    1.0,
+    0,
+    1.0,
+    0;
+
+  WindowProperty:ShadingControl,
+    Thing 5,
+    BetweenGlassShade,  !- c
+    Thing 1,
+    OnNightIfLowOutdoorTempAndOffDay,
+    ,
+    7,
+    No,
+    No,
+    ,  !- c
+    BlockBeamSolar,
+    Thing 2,
+    0;
+
+  Coil:Heating:WaterToAirHeatPump:ParameterEstimation,
+    Thing 5,  !- c
+    Rotary,  !- c
+    EarthTube-Volume Flow Rate,
+    ,
+    ,
+    ,
+    1,
+    1.0e+05,
+    Thing 5,
+    Thing 4,
+    Name 10,  !- c
+    HAMT-Surface Int RH,
+    292.8700;
+
+! comment Output:Meter:Cumulative
+  OUTPUT:METER:CUMULATIVE,
+    Output:Meter:Cumulative 0,
+    ;
+
+  Output:Meter:Cumulative,
+    Output:Meter:Cumulative 1,
+    Name 1;
+
+  Output:Table:TimeBins,
+    Thing 2,
+    Reallocate,
+    1.0,
+    0,
+    57.0682;
+
+! comment Output:Table:TimeBins
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1,  !- c
+    Thing 2,  !- c
+    ,
+    0.75,
+    3,
+    " is not in the "new" IDD.;
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 2,
+    Name 1,  !- c
+    1.0,  !- c
+    0.75;
+
+! comment RoomAir:Node
+  RoomAir:Node,
+    RoomAir:Node 0,
+    Control,
+    ,
+    -1,
+    Thing 5,
+    HAMT-Profile Construction 1 Cell 1 Water,
+    Refrigeration System Total Heat Rejection Energy,
+    REFRIGERATION:SECONDARYSYSTEM,
+    ... will be listed as comments on the new output file.,
+    copy ",
+    Refrigeration System Total Heat Rejection Energy,
+    Name 11,
+    OUTPUT:METER:CUMULATIVE,
+    Name 13,
+    copy ",
+    Name 15,
+    Thing 2,  !- c
+    ,  !- c
+    HAMT-Surface Ext RH,
+    Thing 5;
+
+! comment RoomAir:Node
+  RoomAir:Node,
+    Thing 2,
+    MundtRoom,  !- c
+    Thing 2,
+    5,  !- c
+    ,
+    Thing 5,
+    Name 6;
+
+  RoomAir:Node,
+    RoomAir:Node 2,
+    Control,
+    Thing 1,
+    ,  !- c
+    EarthTube-Volume,
+    Name 5,
+    EarthTube-Mass,
+    HAMT-Surface Int Vapor Pressure,
+    Thing 3,  !- c
+    Thing 0,
+    EarthTube-Inlet Air Temperature,
+    Name 11;
+
+  CoilPerformance:DX:Cooling,
+    CoilPerformance:DX:Coolin 0,
+    ,
+    ,
+    3.0,
+    1.0,
+    1.0e+05,
+    EarthTube-Volume Flow Rate,
+    EarthTube-Inlet Air Temperature,
+    EarthTube-Fan Electric Consumption,
+    Thing 5,
+    Thing 2,  !- c
+    0.057,
+    1.911,
+    1,
+    ,
+    Name 15,  !- c
+    EvaporativelyCooled,
+    3,
+    0,
+    302.3618;
+
+  PlantEquipmentOperation:OutdoorDewpointDifference,
+    Thing 3,
+    Name 1,
+    ,
+    1.0,  !- c
+    ,
+    Name 5,
+    1.0,
+    0.75,  !- c
+    on,
+    Thing 1,
+    795.2472,
+    0.75,
+    Off,
+    Thing 3,
+    0.079,  !- c
+    ,
+    On,
+    Name 17,
+    1.366,  !- c
+    -1,
+    On,
+    HAMT-Profile Construction 1 Cell 1 RH,
+    0.0,
+    1.562,  !- c
+    ,  !- c
+    ZoneHVAC:PackagedTerminalAirConditioner,
+    1.171,
+    1.593,
+    On,
+    Glare,
+    ,
+    635.4012,
+    Off,
+    ComfortViewFactorAngles,
+    530.6195,  !- c
+    3,
+    OFF,
+    Thing 2,
+    2,
+    593.0630,
+    On,
+    Name 41;
+
+  PlantEquipmentOperation:OutdoorDewpointDifference,
+    PlantEquipmentOperation:O 1,  !- c
+    Name 1,
+    412.1486,
+    1.0;
+
+! comment AirTerminal:SingleDuct:VAV:NoReheat
+  AirTerminal:SingleDuct:VAV:NoReheat,
+    AirTerminal:SingleDuct:VA 0;
+
+  AirTerminal:SingleDuct:VAV:NoReheat,
+    AirTerminal:SingleDuct:VA 1;
+
+  AirTerminal:SingleDuct:VAV:NoReheat,
+    AirTerminal:SingleDuct:VA 2,
+    ,
+    Name 2;
+
+  COIL:COOLING:DX:SINGLESPEED,
+    Coil:Cooling:DX:SingleSpe 0,  !- c
+    Thing 3,
+    0.0,  !- c
+    1.5E-3,  !- c
+    3.0,  !- c
+    -1,
+    Thing 0,
+    Thing 5,  !- c
+    HAMT-Surface Int RH,
+    HAMT-Surface Int Vapor Pressure,
+    ZoneCooling,
+    mvi,
+    ,
+    ,
+    0.75,
+    8,
+    3,  !- c
+    Name 17,
+    AIRCOOLED,
+    4,
+    546.7068,  !- c
+    1.740,
+    1.266,
+    ,
+    Refrigeration System Total Heat Rejection Energy,
+    Report Variable Dictionary;
+
+  COIL:COOLING:DX:SINGLESPEED,
+    Coil:Cooling:DX:SingleSpe 1,
+    Thing 0,
+    ,  !- c
+    ;  !- c
+
+! comment Coil:Cooling:DX:SingleSpeed
+  Coil:Cooling:DX:SingleSpeed,
+    Thing 4,
+    Thing 1,
+    1.0,
+    6,
+    1.5E-3,  !- c
+    1.744,  !- c
+    Name 6,
+    .rviold",
+    Name 8,
+    Thing 1,  !- c
+    Name 10,
+    Name 11,
+    Generator:MicroCHP,
+    3,
+    205.8799,
+    0.0,
+    1.097,  !- c
+    ,
+    AirCooled,
+    0.9,
+    autosize,
+    0.103,
+    1.0,
+    2,
+    Boiler:Steam;  !- c
+
+  COOLINGTOWER:TWOSPEED,
+    CoolingTower:TwoSpeed 0,
+    Thing 0,
+    Thing 3,
+    0.0,
+    0.75,
+    0,
+    ,
+    2,
+    0.775,
+    1.090,  !- c
+    1.5E-3,
+    1.0;
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 4;
+
+! comment Output:Meter:Cumulative:MeterFileOnly
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 1,
+    HOURLY;
+
+  Refrigeration:SecondarySystem,
+    Thing 1,  !- c
+    Thing 3,
+    fluidalwaysliquid,
+    ,
+    643.5196,
+    1.0;
+
+  Refrigeration:SecondarySystem,
+    Refrigeration:SecondarySy 1,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    ,
+    Name 3,
+    3,
+    155.1078,
+    1.883,  !- c
+    ,  !- c
+    493.6556,
+    1.0,
+    12.,
+    1.117,
+    2,  !- c
+    No,
+    88.5214,
+    Thing 0,
+    11;
+
+  OUTPUT:METER:METERFILEONLY,
+    Thing 2;
+
+! comment EnergyManagementSystem:Sensor
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- c
+    Name 1,  !- c
+    Name 2;
+
+  Output:Meter,
+    Output:Meter 0,
+    hourly;
+
+! comment SetpointManager:OutdoorAirReset
+  SetpointManager:OutdoorAirReset,
+    Thing 2,
+    temperature;
+
+! comment SetpointManager:OutdoorAirReset
+  SetpointManager:OutdoorAirReset,
+    SetpointManager:OutdoorAi 1;
+
+  SetpointManager:OutdoorAirReset,
+    Thing 2,  !- c
+    Temperature,  !- c
+    949.9984,  !- c
+    -1,
+    1,  !- c
+    autosize,
+    HAMT-Surface Ext Temperature,  !- c
+    Refrigeration System Total Heat Rejection Rate,
+    1.332,
+    1.0,
+    0.358,
+    6;
+
+  SURFACEPROPERTY:OTHERSIDECOEFFICIENTS,
+    Thing 2,
+    .5,  !- c
+    74.7945,
+    853.2629,
+    1,
+    0,
+    ,
+    .5;
+
+! comment Coil:Cooling:WaterToAirHeatPump:ParameterEstimation
+  COIL:COOLING:WATERTOAIRHEATPUMP:PARAMETERESTIMATION,
+    Thing 4,  !- c
+    Reciprocating,
+    Thing 3,
+    SurfaceProperty:OtherSideCoefficients,  !- c
+    337.3787,
+    autosize,
+    ;  !- c
+
+  GroundHeatExchanger:Vertical,
+    Thing 4,
+    MaterialProperty:PhaseChange,
+    AirLoopHVAC:UnitaryCoolOnly,
+    1.313,
+    0.958,  !- c
+    1.607,
+    1.0,
+    1,  !- c
+    0,
+    395.9999,
+    0.974,
+    100000,
+    ,
+    737.2551,  !- c
+    1.0,  !- c
+    ,
+    2,
+    325.8214,
+    12,
+    2,
+    1.0e+05,
+    ,  !- c
+    1.0,  !- c
+    1.0;
+
+  GroundHeatExchanger:Vertical,
+    GroundHeatExchanger:Verti 1,
+    OutsideAirTemp,
+    REFRIGERATION:SECONDARYSYSTEM,
+    926.9841,
+    1,
+    1.0,
+    ,
+    886.4364,
+    361.2340,
+    autosize,
+    1.0,
+    12,
+    ,
+    ,
+    1.5E-3,
+    0.0,
+    ,
+    ,
+    2,
+    0.865,
+    701.9881,
+    1.474,
+    1.0,
+    522.8238,
+    1.0,
+    ,  !- c
+    .5,
+    100000,
+    422.5814,  !- c
+    1.673,
+    829.8228,
+    ,  !- c
+    1.0,
+    12.,
+    8,
+    1.154,  !- c
+    ,
+    12.,
+    0.720,  !- c
+    6,
+    0.358,  !- c
+    1.0,
+    1.5E-3,
+    ,  !- c
+    ,
+    .5,  !- c
+    ,
+    0.0,
+    542.5436,
+    724.6413,
+    1.0,
+    2,
+    ,
+    0.75,
+    .5,
+    12.,
+    12.,
+    1.0,
+    437.3302,
+    0.921;
+
+  METER:CUSTOMDECREMENT,
+    Thing 0,
+    Electricity,
+    Thing 4,
+    Thing 3,
+    HVACTemplate:Plant:Tower,
+    Secondary Side Common Pipe Flow Direction,
+    Thing 1,  !- c
+    WindowMaterial:Gas,
+    Thing 5,
+    Name 9,
+    Name 10;
+
+  Output:Variable,abc,Secondary Side Common Pipe Flow Direction,timestep;
+  Output:Variable,Thing 1,EarthTube-Sensible Heat Gain,hourly;
+  Output:Variable,abc,HAMT-Profile Construction 1 Cell 1 Water,RunPeriod;
+  Output:Variable,*,EarthTube-Mass Flow Rate,timestep;
+  Output:Variable,abc,Refrigeration System Total Heat Rejection Energy,hourly;
+  Output:Variable,abc,Refrigeration System Total Heat Rejection Rate,RunPeriod;
+  Output:Variable,,HAMT-Surface Int Vapor Pressure,RunPeriod;
+  Output:Variable,*,HAMT-Surface Int RH,RunPeriod;
+  Output:Variable,,HAMT-Surface Ext Temperature,RunPeriod;
+  Output:Variable,Thing 1,HAMT-Surface Int Temperature,timestep;
+  Output:Variable,abc,HAMT-Profile Construction 1 Cell 1 RH,RunPeriod;
+  Output:Variable,abc,HAMT-Profile Construction 1 Cell 1 Temperature,timestep;
+  Output:Variable,Thing 1,EarthTube-Fan Electric Consumption,hourly;
+  Output:Variable,*,EarthTube-Mass,hourly;
+  Output:Variable,Thing 1,Primary Side Common Pipe Flow Direction [W],RunPeriod;
+  Output:Variable,,HAMT-Surface Ext RH [W],hourly;
+  Output:Variable,*,EarthTube-Inlet Air Temperature,hourly;
+  Output:Variable,*,EarthTube-Volume,RunPeriod;
+  Output:Variable,*,EarthTube-Sensible Heat Loss,timestep;
+  Output:Variable,Thing 1,old variable name,hourly;
+  Output:Variable,*,EarthTube-Volume Flow Rate,timestep;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

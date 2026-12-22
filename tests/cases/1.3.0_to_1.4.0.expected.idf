@@ -1,0 +1,450 @@
+! fuzz 1-4-0 1
+
+  Version,
+    1.4;                     !- Version Identifier
+
+  Report:Table:Monthly,
+    Thing 3,                 !- Name
+    2,                       !- DigitsAfterDecimal
+    Thing 3,                 !- VariableOrMeterName01
+    maximum,                 !- AggregationType01
+    ,                        !- VariableOrMeterName02
+    ,                        !- AggregationType02
+    Daylighting:Illuminance Map:Style,  !- VariableOrMeterName03
+    HoursPositive,           !- AggregationType03
+    Thing 5,                 !- VariableOrMeterName04
+    SumOrAverage;            !- AggregationType04
+
+  Report:Table:Monthly,
+    Thing 4,                 !- Name
+    2,                       !- DigitsAfterDecimal
+    old variable name,       !- VariableOrMeterName01
+    MINIMUM,                 !- AggregationType01
+    Name 4,                  !- VariableOrMeterName02
+    ,                        !- AggregationType02
+    Thing 0,                 !- VariableOrMeterName03
+    Name 7,                  !- AggregationType03
+    HorizontalSolar,         !- VariableOrMeterName04
+    SumOrAverageDuringHoursShown,  !- AggregationType04
+    Name 10,                 !- VariableOrMeterName05
+    ,                        !- AggregationType05
+    WaterSystems:Electricity,!- VariableOrMeterName06
+    HoursZero,               !- AggregationType06
+    Name 14,                 !- VariableOrMeterName07
+    hoursnonpositive,        !- AggregationType07
+    Thing 1,                 !- VariableOrMeterName08
+    Minimum,                 !- AggregationType08
+    Thing 1,                 !- VariableOrMeterName09
+    Maximum,                 !- AggregationType09
+    Thing 4,                 !- VariableOrMeterName10
+    Name 21,                 !- AggregationType10
+    DEMAND MANAGER:THERMOSTATS,  !- VariableOrMeterName11
+    HoursPositive,           !- AggregationType11
+    Thing 3,                 !- VariableOrMeterName12
+    ,                        !- AggregationType12
+    Name 26,                 !- VariableOrMeterName13
+    HoursPositive,           !- AggregationType13
+    Thing 5,                 !- VariableOrMeterName14
+    Name 29,                 !- AggregationType14
+    CONDENSER EQUIPMENT LIST,!- VariableOrMeterName15
+    Name 31,                 !- AggregationType15
+    WaterSystems:Gas,        !- VariableOrMeterName16
+    HOURSNONZERO,            !- AggregationType16
+    Name 34,                 !- VariableOrMeterName17
+    SumOrAverageDuringHoursShown,  !- AggregationType17
+    Name 36,                 !- VariableOrMeterName18
+    HoursNonZero,            !- AggregationType18
+    Name 38,                 !- VariableOrMeterName19
+    SumOrAverageDuringHoursShown,  !- AggregationType19
+    Thing 1,                 !- VariableOrMeterName20
+    Maximum,                 !- AggregationType20
+    Thing 5,                 !- VariableOrMeterName21
+    HoursPositive,           !- AggregationType21
+    WaterSystems:PlantLoopHeatingDemand,  !- VariableOrMeterName22
+    Name 45,                 !- AggregationType22
+    //TRIM(ArgIDFExtension)//,  !- VariableOrMeterName23
+    Name 47,                 !- AggregationType23
+    Thing 5,                 !- VariableOrMeterName24
+    ,                        !- AggregationType24
+    Thing 4,                 !- VariableOrMeterName25
+    ;                        !- AggregationType25
+
+  REPORT:TABLE:MONTHLY,
+    Thing 5,                 !- Name
+    ;                        !- DigitsAfterDecimal
+
+! comment SET POINT MANAGER:OUTSIDE AIR PRETREAT
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    Thing 5,                 !- Name
+    TEMP,                    !- Control variable
+    1.0,                     !- Minimum set point temperature {C}
+    ,                        !- Maximum set point temperature {C}
+    9,                       !- Minimum set point humidity ratio {kg/kg}
+    0.408,                   !- Maximum set point humidity ratio {kg/kg}
+    PLANT EQUIPMENT LIST,    !- Reference set point node name
+    Thing 3,                 !- Mixed air stream node name
+    Thing 3,                 !- Outside air stream node name
+    DAYLIGHTING:DElight:Reference Point,  !- Return air stream node name
+    Name 10;                 !- Set point node name or Node List
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    Thing 1,                 !- Name
+    HUMRAT,                  !- Control variable
+    3,                       !- Minimum set point temperature {C}
+    490.6911,                !- Maximum set point temperature {C}
+    988.5130,                !- Minimum set point humidity ratio {kg/kg}
+    1.0,                     !- Maximum set point humidity ratio {kg/kg}
+    ,                        !- Reference set point node name
+    ,                        !- Mixed air stream node name
+    Thing 4,                 !- Outside air stream node name
+    Thing 1,                 !- Return air stream node name
+    Thing 0;                 !- Set point node name or Node List
+
+  System Convergence Limits,
+    ,                        !- Minimum System Time Step {minutes}
+    849.0773;                !- Maximum HVAC Iterations
+
+  System Convergence Limits,
+    ,                        !- Minimum System Time Step {minutes}
+    1.376;                   !- Maximum HVAC Iterations
+
+! comment System Convergence Limits
+
+  System Convergence Limits,
+    1.0,                     !- Minimum System Time Step {minutes}
+    1.0;                     !- Maximum HVAC Iterations
+
+! comment ROOMAIR MODEL
+
+  ROOMAIR MODEL,
+    ROOMAIR MODEL 0,         !- Room-Air Model Name
+    Name 1,                  !- Zone Name
+    ,                        !- Room-Air Modeling Type
+    DIRECT;                  !- Air Temperature Coupling Strategy
+
+! comment CHILLER:ELECTRIC:EIR
+
+  CHILLER:ELECTRIC:EIR,
+    CHILLER:ELECTRIC:EIR 0,  !- Chiller Name
+    1.0,                     !- Reference Capacity {W}
+    100000,                  !- Reference COP {W/W}
+    6.67,                    !- Reference Leaving Chilled Water Temperature {C}
+    ,                        !- Reference Entering Condenser Fluid Temperature {C}
+    1.633,                   !- Reference Evaporator Volumetric Water Flow Rate {m3/s}
+    688.8520,                !- Reference Condenser Volumetric Water Flow Rate {m3/s}
+    Thing 5,                 !- Cooling Capacity Function of Temperature Curve
+    DesignDay,               !- Electric Input to Cooling Output Ratio Function of Temperature Curve
+    DHW:Gas,                 !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve
+    399.2686,                !- Minimum Part Load Ratio
+    979.3793,                !- Maximum Part Load Ratio
+    0.977,                   !- Optimum Part Load Ratio
+    0.284,                   !- Minimum Unloading Ratio
+    Thing 0,                 !- Chilled Water Side Inlet Node
+    DHW:Water,               !- Chilled Water Side Outlet Node
+    Name 16,                 !- Condenser Side Inlet Node
+    DHW:Water,               !- Condenser Side Outlet Node
+    WATER COOLED,            !- Condenser Type
+    1.0,                     !- Condenser Fan Power Ratio {W/W}
+    1.0,                     !- Compressor Motor Efficiency
+    2.0,                     !- Leaving Chilled Water Lower Temperature Limit {C}
+    ConstantFlow;            !- Chiller Flow Mode
+
+  CHILLER:ELECTRIC:EIR,
+    Thing 5,                 !- Chiller Name
+    0.726,                   !- Reference Capacity {W}
+    1,                       !- Reference COP {W/W}
+    7,                       !- Reference Leaving Chilled Water Temperature {C}
+    ,                        !- Reference Entering Condenser Fluid Temperature {C}
+    1.0,                     !- Reference Evaporator Volumetric Water Flow Rate {m3/s}
+    0.75,                    !- Reference Condenser Volumetric Water Flow Rate {m3/s}
+    FluidNames,              !- Cooling Capacity Function of Temperature Curve
+    Thing 4,                 !- Electric Input to Cooling Output Ratio Function of Temperature Curve
+    Name 9,                  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve
+    1.000,                   !- Minimum Part Load Ratio
+    1,                       !- Maximum Part Load Ratio
+    269.8117,                !- Optimum Part Load Ratio
+    0.2,                     !- Minimum Unloading Ratio
+    DHW:Water,               !- Chilled Water Side Inlet Node
+    AIRFLOWNETWORK:MULTIZONE:SURFACE,  !- Chilled Water Side Outlet Node
+    Thing 0,                 !- Condenser Side Inlet Node
+    Surface:Shading:Detached:Fixed,  !- Condenser Side Outlet Node
+    WATER COOLED,            !- Condenser Type
+    100000,                  !- Condenser Fan Power Ratio {W/W}
+    9,                       !- Compressor Motor Efficiency
+    631.5781,                !- Leaving Chilled Water Lower Temperature Limit {C}
+    ConstantFlow,            !- Chiller Flow Mode
+    0.0,                     !- Design Heat Recovery Water Flow Rate {m3/s}
+    Thing 0;                 !- Heat Recovery Inlet Node
+
+  CHILLER:ELECTRIC:EIR,
+    CHILLER:ELECTRIC:EIR 2,  !- Chiller Name
+    74.6170,                 !- Reference Capacity {W}
+    0.017,                   !- Reference COP {W/W}
+    12,                      !- Reference Leaving Chilled Water Temperature {C}
+    ,                        !- Reference Entering Condenser Fluid Temperature {C}
+    2,                       !- Reference Evaporator Volumetric Water Flow Rate {m3/s}
+    11,                      !- Reference Condenser Volumetric Water Flow Rate {m3/s}
+    Thing 1,                 !- Cooling Capacity Function of Temperature Curve
+    SINGLE DUCT:VAV:NOREHEAT,!- Electric Input to Cooling Output Ratio Function of Temperature Curve
+    ,                        !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve
+    1.716,                   !- Minimum Part Load Ratio
+    1.368,                   !- Maximum Part Load Ratio
+    1.0,                     !- Optimum Part Load Ratio
+    0.286,                   !- Minimum Unloading Ratio
+    Reallocate,              !- Chilled Water Side Inlet Node
+    Thing 0,                 !- Chilled Water Side Outlet Node
+    Thing 5,                 !- Condenser Side Inlet Node
+    ,                        !- Condenser Side Outlet Node
+    air cooled,              !- Condenser Type
+    1.0,                     !- Condenser Fan Power Ratio {W/W}
+    ,                        !- Compressor Motor Efficiency
+    ,                        !- Leaving Chilled Water Lower Temperature Limit {C}
+    ;                        !- Chiller Flow Mode
+
+  BUILDING,
+    BUILDING 0,              !- Building Name
+    ,                        !- North Axis {deg}
+    Suburbs,                 !- Terrain
+    ,                        !- Loads Convergence Tolerance Value
+    0.0,                     !- Temperature Convergence Tolerance Value {deltaC}
+    FullExterior,            !- Solar Distribution
+    1.0;                     !- Maximum Number of Warmup Days
+
+  BUILDING,
+    BUILDING 1,              !- Building Name
+    ,                        !- North Axis {deg}
+    ,                        !- Terrain
+    ,                        !- Loads Convergence Tolerance Value
+    ,                        !- Temperature Convergence Tolerance Value {deltaC}
+    ,                        !- Solar Distribution
+    ;                        !- Maximum Number of Warmup Days
+
+  BUILDING,
+    Thing 4,                 !- Building Name
+    674.6366,                !- North Axis {deg}
+    Suburbs,                 !- Terrain
+    2,                       !- Loads Convergence Tolerance Value
+    362.5489,                !- Temperature Convergence Tolerance Value {deltaC}
+    MinimalShadowing,        !- Solar Distribution
+    1.0e+05;                 !- Maximum Number of Warmup Days
+
+  COOLING TOWER:VARIABLE SPEED,
+    Thing 1,                 !- Tower Name
+    DHW:Electricity,         !- Water Inlet Node Name
+    Name 2,                  !- Water Outlet Node Name
+    YORKCALC USER DEFINED,   !- Tower Model Type
+    ,                        !- Tower Model Coefficient Name
+    0,                       !- Design Inlet Air Wet-Bulb Temperature {C}
+    1.0,                     !- Design Approach Temperature {C}
+    ,                        !- Design Range Temperature {C}
+    12.,                     !- Design Water Flow Rate {m3/s}
+    326.1721,                !- Design Air Flow Rate {m3/s}
+    0.537,                   !- Design Fan Power {W}
+    Name 11,                 !- Fan Power Ratio as a function of Air Flow Rate Ratio Curve Name
+    ,                        !- Minimum Air Flow Rate Ratio
+    1.0,                     !- Fraction of Tower Capacity in Free Convection Regime
+    833.6197,                !- Basin Heater Capacity {W/K}
+    707.5532,                !- Basin Heater Set Point Temperature {C}
+    DHW:Gas,                 !- Basin Heater Operating Schedule Name
+    Saturated Exit,          !- Evaporation Loss Mode
+    ,                        !- Evaporation Loss Factor {percent/K}
+    0.0,                     !- Drift Loss Percent {percent}
+    Scheduled Rate,          !- Blowdown Calculation Mode
+    ,                        !- Blowdown Concentration Ratio
+    COMIS STANDARD CONDITIONS FOR CRACK DATA;  !- Schedule Name for Makeup Water Usage due to Blowdown
+
+! comment COOLING TOWER:VARIABLE SPEED
+
+  COOLING TOWER:VARIABLE SPEED,
+    COOLING TOWER:VARIABLE SP 1,  !- Tower Name
+    Thing 4,                 !- Water Inlet Node Name
+    Thing 3,                 !- Water Outlet Node Name
+    COOLTOOLS CROSSFLOW,     !- Tower Model Type
+    Name 4,                  !- Tower Model Coefficient Name
+    1.0,                     !- Design Inlet Air Wet-Bulb Temperature {C}
+    3.9,                     !- Design Approach Temperature {C}
+    5,                       !- Design Range Temperature {C}
+    8,                       !- Design Water Flow Rate {m3/s}
+    0,                       !- Design Air Flow Rate {m3/s}
+    1.0,                     !- Design Fan Power {W}
+    Name 11,                 !- Fan Power Ratio as a function of Air Flow Rate Ratio Curve Name
+    ,                        !- Minimum Air Flow Rate Ratio
+    -95.6233,                !- Fraction of Tower Capacity in Free Convection Regime
+    0.0,                     !- Basin Heater Capacity {W/K}
+    8,                       !- Basin Heater Set Point Temperature {C}
+    Thing 3,                 !- Basin Heater Operating Schedule Name
+    Saturated Exit,          !- Evaporation Loss Mode
+    ,                        !- Evaporation Loss Factor {percent/K}
+    1.904,                   !- Drift Loss Percent {percent}
+    Scheduled Rate,          !- Blowdown Calculation Mode
+    ,                        !- Blowdown Concentration Ratio
+    ;                        !- Schedule Name for Makeup Water Usage due to Blowdown
+
+  COOLING TOWER:VARIABLE SPEED,
+    COOLING TOWER:VARIABLE SP 2,  !- Tower Name
+    OnIfHighZoneCooling,     !- Water Inlet Node Name
+    Thing 2,                 !- Water Outlet Node Name
+    CoolTools User Defined,  !- Tower Model Type
+    DHW:Electricity,         !- Tower Model Coefficient Name
+    .5,                      !- Design Inlet Air Wet-Bulb Temperature {C}
+    -1,                      !- Design Approach Temperature {C}
+    1.199,                   !- Design Range Temperature {C}
+    -1,                      !- Design Water Flow Rate {m3/s}
+    1.0,                     !- Design Air Flow Rate {m3/s}
+    0.269,                   !- Design Fan Power {W}
+    WithReflections,         !- Fan Power Ratio as a function of Air Flow Rate Ratio Curve Name
+    19.0797,                 !- Minimum Air Flow Rate Ratio
+    1.0,                     !- Fraction of Tower Capacity in Free Convection Regime
+    3,                       !- Basin Heater Capacity {W/K}
+    ,                        !- Basin Heater Set Point Temperature {C}
+    ,                        !- Basin Heater Operating Schedule Name
+    Saturated Exit,          !- Evaporation Loss Mode
+    ,                        !- Evaporation Loss Factor {percent/K}
+    ,                        !- Drift Loss Percent {percent}
+    Scheduled Rate,          !- Blowdown Calculation Mode
+    ,                        !- Blowdown Concentration Ratio
+    ;                        !- Schedule Name for Makeup Water Usage due to Blowdown
+
+! comment Economics:Component Cost:Line Item
+
+  Economics:Component Cost:Line Item,
+    Economics:Component Cost: 0,  !- Name of Cost Estimate Line Item
+    DHW:Electricity,         !- Type of Cost Estimate
+    COIL:DX:COOLINGBYPASSFACTOREMPIRICAL,  !- Reference Object Type
+    FluidPropertySaturated,  !- Reference Object Name
+    InteriorInsulatingShade, !- Reference Object end use key
+    0.751,                   !- Cost per Each {$}
+    870.5385,                !- Cost per Area {$/m2}
+    0.75,                    !- Cost per KW of Capacity {$/kW}
+    0,                       !- Cost per KW of Capacity per COP {$/kW}
+    0.344,                   !- Cost per m^3 {$/m3}
+    1.0,                     !- Cost per m^3 per s {$/(m3/s)}
+    2,                       !- Cost per Watt per delta K {$/(W/K)}
+    1.826,                   !- Quantity {dimensionless}
+    ,                        !- Annual operation, maintenance, repair as fraction of first cost {$}
+    12.,                     !- Recurring minor maintenance or repair as fraction of first cost {$}
+    0,                       !- Recurring minor maintenance or repair interval in years {years}
+    1.416,                   !- Recurring major maintenance or repair as fraction of first cost {$}
+    ,                        !- Recurring major maintenance or repair interval in years {years}
+    1.227,                   !- Expected life in years {years}
+    1.001;                   !- Value at time of replacement {$}
+
+  Economics:Component Cost:Line Item,
+    Thing 2,                 !- Name of Cost Estimate Line Item
+    Thing 4,                 !- Type of Cost Estimate
+    COIL:DX:COOLINGBYPASSFACTOREMPIRICAL,  !- Reference Object Type
+    NO,                      !- Reference Object Name
+    Thing 0,                 !- Reference Object end use key
+    ,                        !- Cost per Each {$}
+    249.7712,                !- Cost per Area {$/m2}
+    1.0,                     !- Cost per KW of Capacity {$/kW}
+    3,                       !- Cost per KW of Capacity per COP {$/kW}
+    0.865,                   !- Cost per m^3 {$/m3}
+    ,                        !- Cost per m^3 per s {$/(m3/s)}
+    2,                       !- Cost per Watt per delta K {$/(W/K)}
+    ,                        !- Quantity {dimensionless}
+    1.0;                     !- Annual operation, maintenance, repair as fraction of first cost {$}
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 0, !- Key_Value
+    Name 1,                  !- Variable_Name
+    .5,                      !- IntervalStart
+    1,                       !- IntervalSize
+    3;                       !- IntervalCount
+
+  Report:Table:TimeBins,
+    Thing 4,                 !- Key_Value
+    CHILLER:ELECTRIC:EIR,    !- Variable_Name
+    1.190,                   !- IntervalStart
+    943.4419,                !- IntervalSize
+    autosize,                !- IntervalCount
+    Name 5;                  !- Schedule Name
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 2, !- Key_Value
+    WINDOWSHADINGCONTROL,    !- Variable_Name
+    0.0,                     !- IntervalStart
+    0.602,                   !- IntervalSize
+    1.803,                   !- IntervalCount
+    Thing 0;                 !- Schedule Name
+
+  ExteriorFuelEquipment,
+    Thing 2,                 !- Name
+    PurchasedCooling,        !- FuelUseType
+    DaylightIlluminance,     !- SCHEDULE Name
+    .5,                      !- Design Level {W}
+    Daylighting Device:Shelf;!- End-Use Subcategory
+
+! comment Report MeterFileOnly
+
+  Report MeterFileOnly,
+    Thing 1,                 !- Meter_Name
+    environment;             !- Reporting_Frequency
+
+  Report Variable,abc,old variable name,timestep;
+
+Preprocessor Message,Conversion 1.3 => 1.4,Warning,
+Report Variable (old)="DHW:PlantLoopHeatingDemand",
+ conversion to Report Variable (new)="WaterSystems:PlantLoopHeatingDemand",
+ has the following caution "WaterSystems:PlantLoopHeatingDemand".;
+
+  Report Variable,Thing 1,WaterSystems:PlantLoopHeatingDemand,RunPeriod;
+
+Preprocessor Message,Conversion 1.3 => 1.4,Warning,
+Report Variable (old)="DHW:Gas",
+ conversion to Report Variable (new)="WaterSystems:Gas",
+ has the following caution "WaterSystems:Gas".;
+
+  Report Variable,Thing 1,WaterSystems:Gas,RunPeriod;
+
+Preprocessor Message,Conversion 1.3 => 1.4,Warning,
+Report Variable (old)="DHW:Electricity",
+ conversion to Report Variable (new)="WaterSystems:Electricity",
+ has the following caution "WaterSystems:Electricity".;
+
+  Report Variable,*,WaterSystems:Electricity,timestep;
+
+Preprocessor Message,Conversion 1.3 => 1.4,Warning,
+Report Variable (old)="DHW:Water",
+ conversion to Report Variable (new)="WaterSystems:Water",
+ has the following caution "WaterSystems:Water".;
+
+  Report Variable,*,WaterSystems:Water,hourly;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

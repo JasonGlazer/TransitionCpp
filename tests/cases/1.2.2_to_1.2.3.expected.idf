@@ -1,0 +1,473 @@
+! fuzz 1-2-3 1
+
+  Version,
+    1.2.3;                   !- Version Identifier
+
+  Report Meter,
+    Report Meter 0,          !- Meter_Name
+    runperiod;               !- Reporting_Frequency
+
+  PLANT LOAD PROFILE,
+    Thing 3,                 !- Name
+    Cat18 Electric Eq-Convective Heat Gain,  !- Inlet Node
+    Thing 5,                 !- Outlet Node
+    Name 3,                  !- Load Schedule
+    12.,                     !- Peak Volumetric Flow Rate {m3/s}
+    Thing 2;                 !- Flow Rate Fraction Schedule
+
+  PLANT LOAD PROFILE,
+    Thing 4,                 !- Name
+    .mvinew,                 !- Inlet Node
+    Reallocate,              !- Outlet Node
+    Thing 3,                 !- Load Schedule
+    -1,                      !- Peak Volumetric Flow Rate {m3/s}
+    Thing 0;                 !- Flow Rate Fraction Schedule
+
+  DUAL DUCT:VAV,
+    DUAL DUCT:VAV 0,         !- Name
+    Thing 2,                 !- Availability Schedule
+    CASE:REFRIGERATED,       !- Unit Air Outlet Node
+    Cat09 Electric Eq-Radiant Heat Gain,  !- Unit Hot Air Inlet Node
+    Cat01 Electric Eq-Consumption,  !- Unit Cold Air Inlet Node
+    374.3338,                !- Max Damper Air Flow Rate {m3/s}
+    8;                       !- Zone Minimum Air Flow Fraction
+
+! comment CROSS MIXING
+
+  CROSS MIXING,
+    Thing 1 XMixng 1,        !- Name
+    Thing 1,                 !- Zone Name
+    .mvinew,                 !- SCHEDULE Name
+    450.8018,                !- Design Level {m3/s}
+    Report:Table:Predefined, !- Source Zone Name
+    ;                        !- Delta Temperature {deltaC}
+
+  CROSS MIXING,
+    CROSS MIXING 1 XMixng 1, !- Name
+    CROSS MIXING 1,          !- Zone Name
+    Name 1,                  !- SCHEDULE Name
+    1.0e+05,                 !- Design Level {m3/s}
+    ZoneAirTemp,             !- Source Zone Name
+    1.0;                     !- Delta Temperature {deltaC}
+
+  CROSS MIXING,
+    CROSS MIXING 2 XMixng 1, !- Name
+    CROSS MIXING 2,          !- Zone Name
+    Thing 1,                 !- SCHEDULE Name
+    1,                       !- Design Level {m3/s}
+    Name 3,                  !- Source Zone Name
+    1.0;                     !- Delta Temperature {deltaC}
+
+! comment ZONE EQUIPMENT LIST
+
+  ZONE EQUIPMENT LIST,
+    Thing 2,                 !- Name
+    ,                        !- KEY--Zone Equipment Type 1
+    Name 2,                  !- Type Name 1
+    0,                       !- Cooling Priority 1
+    765.7896,                !- Heating Priority 1
+    low temp radiant system:constant flow,  !- KEY--Zone Equipment Type 2
+    Name 6,                  !- Type Name 2
+    11,                      !- Cooling Priority 2
+    0,                       !- Heating Priority 2
+    AIR CONDITIONER:WINDOW:CYCLING,  !- KEY--Zone Equipment Type 3
+    Name 10,                 !- Type Name 3
+    3,                       !- Cooling Priority 3
+    1.0,                     !- Heating Priority 3
+    HIGH TEMP RADIANT SYSTEM,!- KEY--Zone Equipment Type 4
+    Name 14,                 !- Type Name 4
+    1,                       !- Cooling Priority 4
+    ,                        !- Heating Priority 4
+    BASEBOARD HEATER:WATER:CONVECTIVE,  !- KEY--Zone Equipment Type 5
+    ,                        !- Type Name 5
+    983.4703,                !- Cooling Priority 5
+    ;                        !- Heating Priority 5
+
+  STEAM EQUIPMENT,
+    Thing 5 StmEq 1,         !- Name
+    Thing 5,                 !- Zone Name
+    Cat09 Electric Eq-Latent Heat Gain,  !- SCHEDULE Name
+    1.0,                     !- Design Level {W}
+    0.087,                   !- Fraction Latent
+    1.0,                     !- Fraction Radiant
+    ;                        !- Fraction Lost
+
+! comment Report MeterFileOnly
+
+  Report MeterFileOnly,
+    Thing 0,                 !- Meter_Name
+    runperiod;               !- Reporting_Frequency
+
+! comment WindowShadingControl
+
+  WindowShadingControl,
+    WindowShadingControl 0,  !- User Supplied Shading Control Name
+    InteriorBlind,           !- Shading Type
+    .mvi,                    !- Name of construction with shading
+    ,                        !- Shading Control Type
+    Name 4,                  !- Schedule Name
+    3,                       !- SetPoint {W/m2, W or deg C}
+    NO,                      !- Shading Control Is Scheduled
+    no,                      !- Glare Control Is Active
+    Thing 4,                 !- Material Name of Shading Device
+    ,                        !- Type of Slat Angle Control for Blinds
+    Name 10,                 !- Slat Angle Schedule Name
+    1.0;                     !- SetPoint2 {W/m2 or deg C}
+
+  WindowShadingControl,
+    Thing 5,                 !- User Supplied Shading Control Name
+    INTERIORSHADE,           !- Shading Type
+    Thing 3,                 !- Name of construction with shading
+    GlareOrZoneCooling,      !- Shading Control Type
+    ExteriorEq Misc-FuelOil#1 Consumption,  !- Schedule Name
+    7,                       !- SetPoint {W/m2, W or deg C}
+    No,                      !- Shading Control Is Scheduled
+    YES,                     !- Glare Control Is Active
+    Cat02 Electric Eq-Latent Heat Gain,  !- Material Name of Shading Device
+    FixedSlatAngle,          !- Type of Slat Angle Control for Blinds
+    1.2.3,                   !- Slat Angle Schedule Name
+    363.5244;                !- SetPoint2 {W/m2 or deg C}
+
+  SYSTEM AVAILABILITY MANAGER:DIFFERENTIAL THERMOSTAT,
+    SYSTEM AVAILABILITY MANAG 0,  !- Name
+    HEATPUMP:WATERTOWATER:PARAMETERESTIMATION:HEATING,  !- Hot Node
+    Thing 3,                 !- Cold Node
+    2,                       !- Temperature Difference On Limit {deltaC}
+    ;                        !- Temperature Difference Off Limit {deltaC}
+
+  Report Variable,Thing 4,SYSTEM AVAILABILITY MANAGER:SCHEDULED,HOURLY,Thing 4;
+
+  EvapCooler:Direct:CelDekPad,
+    Thing 0,                 !- EvapCooler Name
+    CONDENSER OPERATION SCHEMES,  !- Available Schedule
+    ,                        !- Direct Pad Area {m2}
+    2,                       !- Direct Pad Depth {m}
+    1.102,                   !- Recirc Water Pump Power Consumption {W}
+    BASEBOARD HEAT,          !- Evap_Air_Inlet_Node
+    Name 6,                  !- Evap_Air_Outlet_Node
+    Cat14 Electric Eq-Latent Heat Gain;  !- Control Type
+
+  EvapCooler:Direct:CelDekPad,
+    Thing 2,                 !- EvapCooler Name
+    DaylightIlluminance,     !- Available Schedule
+    ,                        !- Direct Pad Area {m2}
+    ,                        !- Direct Pad Depth {m}
+    1.0,                     !- Recirc Water Pump Power Consumption {W}
+    ,                        !- Evap_Air_Inlet_Node
+    REPORT:TABLE:MONTHLY;    !- Evap_Air_Outlet_Node
+
+  LIGHTS,
+    Thing 4 Lights 1,        !- Name
+    Thing 4,                 !- Zone Name
+    MATERIALPROPERTY:MOISTURE:EMPD,  !- SCHEDULE Name
+    12.,                     !- Design Level {W}
+    ,                        !- Return Air Fraction
+    ,                        !- Fraction Radiant
+    ,                        !- Fraction Visible
+    ,                        !- Fraction Replaceable
+    ;                        !- LightsEndUseKey
+
+! comment LIGHTS
+
+  LIGHTS,
+    LIGHTS 1 Lights 1,       !- Name
+    LIGHTS 1,                !- Zone Name
+    Name 1,                  !- SCHEDULE Name
+    0.338,                   !- Design Level {W}
+    ,                        !- Return Air Fraction
+    0,                       !- Fraction Radiant
+    -7.6788,                 !- Fraction Visible
+    0,                       !- Fraction Replaceable
+    GeneralLights,           !- LightsEndUseKey
+    No,                      !- Return Air Fraction Is Calculated from Plenum Temperature
+    ,                        !- Coefficient #1 of Equation for Return Air Fraction vs. Plenum Temperature
+    77.7343;                 !- Coefficient #2 of Equation for Return Air Fraction vs. Plenum Temperature {1/K}
+
+! comment CONNECTION COMPONENT:PLANTLOOP
+
+  CONNECTION COMPONENT:PLANTLOOP,
+    CONNECTION COMPONENT:PLAN 0,  !- Connection Component Name
+    ,                        !- Primary_Side_Inlet_Node
+    Infiltration-Mass,       !- Primary_Side_Outlet_Node
+    BaseBoard-Radiant Heat Gain,  !- Secondary_Side_Inlet_Node
+    ,                        !- Secondary_Side_Outlet_Node
+    0.026,                   !- Primary Side Design Max Flow Rate {m3/s}
+    ,                        !- Primary Side Flow Mode
+    1.0,                     !- Secondary Side Design Max Flow Rate {m3/s}
+    VariableFlow;            !- Secondary Side Flow Mode
+
+  ELECTRIC EQUIPMENT,
+    ELECTRIC EQUIPMENT 0 ElecEq 1,  !- Name
+    ELECTRIC EQUIPMENT 0,    !- Zone Name
+    Thing 3,                 !- SCHEDULE Name
+    12.,                     !- Design Level {W}
+    ,                        !- Fraction Latent
+    0,                       !- Fraction Radiant
+    0,                       !- Fraction Lost
+    0.310;                   !- End-Use Category
+
+! comment ELECTRIC EQUIPMENT
+
+  ELECTRIC EQUIPMENT,
+    ELECTRIC EQUIPMENT 1 ElecEq 1,  !- Name
+    ELECTRIC EQUIPMENT 1,    !- Zone Name
+    OUTDOOR DRYBULB RANGE BASED OPERATION,  !- SCHEDULE Name
+    ,                        !- Design Level {W}
+    1.0,                     !- Fraction Latent
+    0,                       !- Fraction Radiant
+    1.0,                     !- Fraction Lost
+    8;                       !- End-Use Category
+
+  MIXING,
+    MIXING 0 Mixng 1,        !- Name
+    MIXING 0,                !- Zone Name
+    VENTILATION,             !- SCHEDULE Name
+    ,                        !- Design Level {m3/s}
+    ExteriorEq Misc-Gas Consumption,  !- Source Zone Name
+    219.0667;                !- Delta Temperature {deltaC}
+
+  BUILDING,
+    Thing 2,                 !- Building Name
+    12,                      !- North Axis {deg}
+    OCEAN,                   !- Terrain
+    1.0,                     !- Loads Convergence Tolerance Value {W}
+    102.1793,                !- Temperature Convergence Tolerance Value {deltaC}
+    ,                        !- Solar Distribution
+    1;                       !- Maximum Number of Warmup Days
+
+  HOT WATER EQUIPMENT,
+    Thing 3 HWEq 1,          !- Name
+    Thing 3,                 !- Zone Name
+    HEATING LOAD RANGE BASED OPERATION,  !- SCHEDULE Name
+    1.0,                     !- Design Level {W}
+    0.640,                   !- Fraction Latent
+    ,                        !- Fraction Radiant
+    ;                        !- Fraction Lost
+
+! comment GAS EQUIPMENT
+
+  GAS EQUIPMENT,
+    GAS EQUIPMENT 0 GasEq 1, !- Name
+    GAS EQUIPMENT 0,         !- Zone Name
+    Thing 3,                 !- SCHEDULE Name
+    1.833,                   !- Design Level {W}
+    7,                       !- Fraction Latent
+    1.059,                   !- Fraction Radiant
+    158.6933;                !- Fraction Lost
+
+! comment INFILTRATION
+
+  INFILTRATION,
+    INFILTRATION 0 Infil 1,  !- Name
+    INFILTRATION 0,          !- Zone Name
+    PLANT LOOP,              !- SCHEDULE Name
+    747.4027,                !- Design Volume Flow Rate {m3/s}
+    1,                       !- Constant Term Coefficient
+    1.314,                   !- Temperature Term Coefficient
+    0,                       !- Velocity Term Coefficient
+    0;                       !- Velocity Squared Term Coefficient
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Water Heater Heat Recovery Loss Rate",
+ conversion to Report Variable (new)="Water Heater Venting Rate",
+ has the following caution "Water Heater Venting Rate".;
+
+  Report Variable,*,Water Heater Venting Rate,hourly;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="VENTILATION CONTRIBUTION TO COOLING LOAD",
+ conversion to Report Variable (new)="Zone Mechanical Ventilation Cooling Load Increase",
+ has the following caution "Zone Mechanical Ventilation Cooling Load Increase".;
+
+  Report Variable,Thing 1,Zone Mechanical Ventilation Cooling Load Increase,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat00 Electric Eq-Radiant Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat00 Radiant Heat Gain",
+ has the following caution "Zone Electric Equipment Cat00 Radiant Heat Gain".;
+
+  Report Variable,Thing 1,Zone Electric Equipment Cat00 Radiant Heat Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat04 Electric Eq-Consumption",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat04 Electric Consumption",
+ has the following caution "Zone Electric Equipment Cat04 Electric Consumption".;
+
+  Report Variable,*,Zone Electric Equipment Cat04 Electric Consumption,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat08 Electric Eq-Consumption",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat08 Electric Consumption",
+ has the following caution "Zone Electric Equipment Cat08 Electric Consumption".;
+
+  Report Variable,Thing 1,Zone Electric Equipment Cat08 Electric Consumption,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat20 Electric Eq-Lost Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat20 Lost Heat Gain",
+ has the following caution "Zone Electric Equipment Cat20 Lost Heat Gain".;
+
+  Report Variable,Thing 1,Zone Electric Equipment Cat20 Lost Heat Gain,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Infiltration-Sensible Heat Gain",
+ conversion to Report Variable (new)="Zone Infiltration Sensible Heat Gain",
+ has the following caution "Zone Infiltration Sensible Heat Gain".;
+
+  Report Variable,*,Zone Infiltration Sensible Heat Gain,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Hot Water Eq-Consumption",
+ conversion to Report Variable (new)="Zone Hot Water Equipment Purchased Heating Consumption",
+ has the following caution "Zone Hot Water Equipment Purchased Heating Consumption".;
+
+  Report Variable,*,Zone Hot Water Equipment Purchased Heating Consumption,hourly;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Zone-Total Internal Visible Heat Gain",
+ conversion to Report Variable (new)="Zone Total Internal Visible Heat Gain",
+ has the following caution "Zone Total Internal Visible Heat Gain".;
+
+  Report Variable,*,Zone Total Internal Visible Heat Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat14 Electric Eq-Convective Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat14 Convective Heat Gain",
+ has the following caution "Zone Electric Equipment Cat14 Convective Heat Gain".;
+
+  Report Variable,*,Zone Electric Equipment Cat14 Convective Heat Gain,hourly;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="ExteriorEq Misc-Gasoline Consumption",
+ conversion to Report Variable (new)="Exterior Equipment Gasoline Consumption",
+ has the following caution "Exterior Equipment Gasoline Consumption".;
+
+  Report Variable,abc,Exterior Equipment Gasoline Consumption,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat21 Electric Eq-Radiant Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat21 Radiant Heat Gain",
+ has the following caution "Zone Electric Equipment Cat21 Radiant Heat Gain".;
+
+  Report Variable,Thing 1,Zone Electric Equipment Cat21 Radiant Heat Gain,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat05 Electric Eq-Lost Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat05 Lost Heat Gain",
+ has the following caution "Zone Electric Equipment Cat05 Lost Heat Gain".;
+
+  Report Variable,*,Zone Electric Equipment Cat05 Lost Heat Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat20 Electric Eq-Latent Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat20 Latent Heat Gain",
+ has the following caution "Zone Electric Equipment Cat20 Latent Heat Gain".;
+
+  Report Variable,*,Zone Electric Equipment Cat20 Latent Heat Gain,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Mixing-Mass",
+ conversion to Report Variable (new)="Zone Mixing Mass",
+ has the following caution "Zone Mixing Mass".;
+
+  Report Variable,*,Zone Mixing Mass,hourly;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat23 Electric Eq-Total Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat23 Total Heat Gain",
+ has the following caution "Zone Electric Equipment Cat23 Total Heat Gain".;
+
+  Report Variable,abc,Zone Electric Equipment Cat23 Total Heat Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Snow On Ground",
+ conversion to Report Variable (new)="Fraction of Time Snow on Ground",
+ has the following caution "Fraction of Time Snow on Ground".;
+
+  Report Variable,*,Fraction of Time Snow on Ground,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat25 Electric Eq-Lost Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat25 Lost Heat Gain",
+ has the following caution "Zone Electric Equipment Cat25 Lost Heat Gain".;
+
+  Report Variable,Thing 1,Zone Electric Equipment Cat25 Lost Heat Gain,hourly;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Infiltration-Volume",
+ conversion to Report Variable (new)="Zone Infiltration Volume",
+ has the following caution "Zone Infiltration Volume".;
+
+  Report Variable,*,Zone Infiltration Volume,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat12 Electric Eq-Lost Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat12 Lost Heat Gain",
+ has the following caution "Zone Electric Equipment Cat12 Lost Heat Gain".;
+
+  Report Variable,abc,Zone Electric Equipment Cat12 Lost Heat Gain,timestep;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Ventilation-Sensible Heat Loss",
+ conversion to Report Variable (new)="Zone Ventilation Sensible Heat Loss",
+ has the following caution "Zone Ventilation Sensible Heat Loss".;
+
+  Report Variable,Thing 1,Zone Ventilation Sensible Heat Loss,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat00 Electric Eq-Consumption",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat00 Electric Consumption",
+ has the following caution "Zone Electric Equipment Cat00 Electric Consumption".;
+
+  Report Variable,abc,Zone Electric Equipment Cat00 Electric Consumption,RunPeriod;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Electric Eq-Convective Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Convective Heat Gain",
+ has the following caution "Zone Electric Equipment Convective Heat Gain".;
+
+  Report Variable,abc,Zone Electric Equipment Convective Heat Gain,hourly;
+
+Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
+Report Variable (old)="Cat00 Electric Eq-Total Heat Gain",
+ conversion to Report Variable (new)="Zone Electric Equipment Cat00 Total Heat Gain",
+ has the following caution "Zone Electric Equipment Cat00 Total Heat Gain".;
+
+  Report Variable,Thing 1,Zone Electric Equipment Cat00 Total Heat Gain,timestep;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

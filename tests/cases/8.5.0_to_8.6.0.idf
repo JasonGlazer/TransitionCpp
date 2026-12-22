@@ -1,0 +1,792 @@
+! fuzz 8-6-0 1
+  Version,8.5;
+  Exterior:FuelEquipment,
+    Thing 1,  !- c
+    Name 1,  !- c
+    ,
+    ,
+    Thing 0;  !- c
+
+  Site:GroundTemperature:Undisturbed:Xing,
+    Site:GroundTemperature:Un 0,
+    1.0,
+    ,
+    1.0,
+    732.7780,
+    1.0,  !- c
+    319.5774,  !- c
+    1.0,
+    12.;
+
+  DAYLIGHTING:DELIGHT:REFERENCEPOINT,
+    Thing 3,
+    Zone Mixing Standard Density Air Volume Flow Rate,
+    1.933,
+    ,
+    0.75,
+    367.4120,
+    0.562;
+
+! comment Daylighting:DELight:ReferencePoint
+  Daylighting:DELight:ReferencePoint,
+    Daylighting:DELight:Refer 1,
+    Branch,
+    0.75,
+    0.540,  !- c
+    1.0,
+    1.154,
+    ;
+
+  Daylighting:DELight:ReferencePoint,
+    Daylighting:DELight:Refer 2,  !- c
+    Name 1,
+    556.0519,
+    .5,
+    2,
+    3,
+    0.534;  !- c
+
+! comment SurfaceConvectionAlgorithm:Outside:AdaptiveModelSelections
+  SurfaceConvectionAlgorithm:Outside:AdaptiveModelSelections,
+    Thing 2,
+    EmmelVertical,
+    Name 2,
+    TARPLeeward,
+    Name 4,  !- c
+    ClearRoof,
+    Thing 2,
+    ASHRAEVerticalWall,
+    Thing 2,  !- c
+    WaltonStableHorizontalOrTilt,
+    Thing 1,
+    ,
+    Name 12;
+
+  EnergyManagementSystem:Sensor,
+    Thing 1,
+    Name 1;  !- c
+
+! comment ElectricEquipment:ITE:AirCooled
+  ELECTRICEQUIPMENT:ITE:AIRCOOLED,
+    ElectricEquipment:ITE:Air 0,
+    DAYLIGHTING:DELIGHT:REFERENCEPOINT,
+    WATTS/AREA,  !- c
+    1.0,
+    1,
+    936.7500,
+    Zone Mixing Standard Density Volumetric Flow Rate,  !- c
+    Thing 5,
+    Name 8,
+    343.6210,
+    1.0,
+    Name 11,
+    Zone Mixing Current Density Volumetric Flow Rate,
+    535.7065,
+    None,
+    zoneairnode,
+    Name 16,
+    ".,  !- c
+    Name 18,
+    0.0,
+    Name 20,  !- c
+    297.7994,
+    Thing 4,
+    11,
+    ITE-CPU,  !- c
+    Thing 1,  !- c
+    ITE-UPS;
+
+  AvailabilityManager:HybridVentilation,
+    Thing 3,  !- c
+    Thing 1,
+    _DaylRefPt1,
+    " is not in the "new" IDD.,  !- c
+    yes,  !- c
+    37.6616,
+    1,
+    autosize,
+    1.0,
+    100000,  !- c
+    1.5E-3,  !- c
+    1.0,  !- c
+    Thing 2;
+
+! comment AvailabilityManager:HybridVentilation
+  AvailabilityManager:HybridVentilation,
+    AvailabilityManager:Hybri 1,
+    Thing 5,
+    DAYLIGHTING:CONTROLS,
+    Thing 2,
+    ,  !- c
+    40.0,
+    1.620,  !- c
+    1.0,  !- c
+    1.0,
+    ,  !- c
+    1.687,
+    1.0,
+    ;
+
+  Meter:Custom,
+    Thing 3,
+    FuelOil#1,
+    DAYLIGHTING:CONTROLS,
+    Name 3,
+    ,
+    Name 5,
+    Zone Mixing Standard Density Air Volume Flow Rate,
+    Coil:Heating:Fuel,
+    Name 8,  !- c
+    Zone Mixing Standard Density Air Volume Flow Rate,
+    ,  !- c
+    <DELETE>,
+    OUTPUT:METER:CUMULATIVE,
+    ... will be listed as comments on the new output file.,  !- c
+    Name 14,
+    Report Variable Dictionary,  !- c
+    EMPD Surface Inside Face Relative Humidity,  !- c
+    ,
+    Thing 0,
+    Thing 5,
+    Name 20,
+    Thing 4,
+    Thing 3,
+    ,
+    Thing 4,
+    ,
+    Thing 0,
+    ,  !- c
+    .rviold,
+    ,
+    Thing 0,
+    Name 31,
+    old variable name,
+    Zone Mixing Standard Density Air Volume Flow Rate,
+    Thing 0,
+    Thing 2,
+    Forkeq,
+    Thing 0,
+    ,
+    Zone Mixing Standard Density Air Volume Flow Rate,
+    Thing 0,
+    Thing 2,
+    Name 42,
+    Schedule:Week:Daily,  !- c
+    Thing 3,  !- c
+    Thing 4;  !- c
+
+  Meter:Custom,
+    Thing 2,  !- c
+    Name 1,
+    Name 2,  !- c
+    ,
+    Name 4;
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0,
+    Name 1,
+    1.0,
+    12.,
+    426.0774;
+
+  WindowMaterial:Gap,
+    WindowMaterial:Gap 0,
+    3,
+    Thing 0;
+
+! comment WindowMaterial:Gap
+  WINDOWMATERIAL:GAP,
+    WindowMaterial:Gap 1;
+
+  WINDOWMATERIAL:GAP,
+    Thing 2;
+
+  Meter:CustomDecrement,
+    Meter:CustomDecrement 0;
+
+  Meter:CustomDecrement,
+    Thing 3,
+    Generic,
+    SplitFlux,
+    old variable name,
+    Thing 3,  !- c
+    Thing 2,  !- c
+    .mvinew,
+    Thing 5,
+    Thing 5,
+    Name 9,
+    Name 10,
+    SplitFlux,
+    ,
+    Coil:Cooling:DX:VariableSpeed,
+    Thing 1,
+    ZoneHVAC:LowTemperatureRadiant:ConstantFlow,  !- c
+    Name 16,
+    Thing 4,
+    Thing 0,
+    Zone Mixing Current Density Air Volume Flow Rate,
+    Thing 1,  !- c
+    Thing 3,
+    Thing 1,  !- c
+    METER:CUSTOMDECREMENT,
+    ,
+    MATERIAL,
+    Thing 3,
+    Name 27,  !- c
+    SetpointManager:SingleZone:Humidity:Minimum,
+    Zone Mixing Standard Density Volumetric Flow Rate,
+    FaultModel:HumidistatOffset,
+    ,
+    Name 32,
+    Thing 3,  !- c
+    Floor:Interzone,
+    Thing 5,
+    ,
+    ,
+    Thing 1,
+    Thing 1,
+    Thing 4,
+    ... will be listed as comments on the new output file.,  !- c
+    SetpointManager:SingleZone:Humidity:Minimum,
+    Thing 2,
+    ,
+    Name 45,
+    Regular;
+
+  SolarCollectorPerformance:IntegralCollectorStorage,
+    Thing 3,
+    RectangularTank,
+    ,
+    0.75,
+    1.0,
+    ,
+    214.3671,  !- c
+    956.5669,
+    1.0e+05,
+    1.0,
+    6,
+    755.4449,
+    ,
+    832.7823,
+    1.0,  !- c
+    5,
+    1.0,
+    1.296;
+
+  SolarCollectorPerformance:IntegralCollectorStorage,
+    SolarCollectorPerformance 1,
+    Name 1,
+    ,
+    1.0e+05,
+    ,
+    1,
+    0.135,
+    1.0,
+    0,  !- c
+    1.0,
+    0.05,
+    1.526,  !- c
+    596.2995,
+    0.007,
+    7,  !- c
+    1.0,
+    100000,
+    0.0,
+    0.361;
+
+! comment AirTerminal:SingleDuct:InletSideMixer
+  AIRTERMINAL:SINGLEDUCT:INLETSIDEMIXER,
+    AirTerminal:SingleDuct:In 0,  !- c
+    ZoneHVAC:WaterToAirHeatPump,
+    NaturalGas,
+    Thing 4,
+    Name 4;
+
+  Branch,
+    Thing 0,
+    7,  !- c
+    Name 2,
+    Zone Mixing Standard Density Air Volume Flow Rate,
+    EvaporativeCooler:Indirect:WetCoil,
+    DAYLIGHTING:DELIGHT:CONTROLS,  !- c
+    EMPD Surface Inside Face Relative Humidity,
+    Thing 2,
+    ,
+    Thing 1,
+    Generator:FuelCell:Inverter,
+    AIRTERMINAL:SINGLEDUCT:INLETSIDEMIXER,
+    Material match issue,
+    VERSION,  !- c
+    Thing 2,
+    Thing 4,
+    Thing 3,
+    Thing 2,
+    Name 18,
+    Name 19,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    Zone Mixing Current Density Volumetric Flow Rate,
+    ,  !- c
+    Thing 4,
+    File is already at latest version.  No new diff file made.,
+    Thing 2,
+    SurfaceProperty:HeatTransferAlgorithm:MultipleSurface,
+    Thing 1,
+    Thing 1;  !- c
+
+  BRANCH,
+    Thing 1;
+
+  THERMOSTATSETPOINT:THERMALCOMFORT:FANGER:SINGLEHEATINGORCOOLING,
+    Thing 4,
+    Name 1;
+
+! comment OtherEquipment
+  OTHEREQUIPMENT,
+    Thing 3,
+    ,  !- c
+    Name 2,
+    EQUIPMENTLEVEL;
+
+  OTHEREQUIPMENT,
+    OtherEquipment 1,  !- c
+    Name 1,  !- c
+    Thing 1,
+    EquipmentLevel,
+    1.0,
+    1,
+    1.0,
+    11,
+    482.5957,  !- c
+    ;  !- c
+
+  CondenserLoop,
+    Thing 1,
+    USERDEFINEDFLUIDTYPE,
+    Zone Mixing Standard Density Air Volume Flow Rate,  !- c
+    old variable name,
+    Name 4,
+    -1,
+    0,
+    1.5E-3,
+    1.0,
+    ,  !- c
+    HVACTEMPLATE:SYSTEM:UNITARYSYSTEM,  !- c
+    old variable name,  !- c
+    Thing 1,
+    Thing 0,
+    Thing 4,
+    FluidCooler:TwoSpeed,
+    Thing 3,
+    Thing 0,  !- c
+    Optimal,
+    LOOPFLOWCORRECTION;
+
+  SetpointManager:SingleZone:Cooling,
+    Thing 2,
+    Temperature,  !- c
+    -94.8068,  !- c
+    1.876,
+    HVACTemplate:Zone:BaseboardHeat,
+    Thing 2,
+    Name 6,  !- c
+    Thing 4;
+
+! comment SetpointManager:SingleZone:Cooling
+  SETPOINTMANAGER:SINGLEZONE:COOLING,
+    Thing 1,  !- c
+    TEMPERATURE,
+    4,
+    878.3109,
+    ,
+    EMPD Surface Inside Face Humidity Ratio,
+    ,
+    Name 7;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 0;
+
+! comment Output:Table:Monthly
+  Output:Table:Monthly,
+    Thing 0,
+    100000,
+    Name 2,
+    ,
+    Name 4,
+    ,
+    Wall:Adiabatic,
+    MINIMUMDURINGHOURSSHOWN,
+    ,  !- c
+    hoursnonnegative,
+    Thing 2,
+    SumOrAverageDuringHoursShown,
+    SplitFlux,  !- c
+    VALUEWHENMAXIMUMORMINIMUM,
+    Thing 0,  !- c
+    hoursnonzero,
+    Thing 5,  !- c
+    MaximumDuringHoursShown,
+    ,
+    HoursNegative,
+    Zone Mixing Current Density Air Volume Flow Rate,
+    ValueWhenMaximumOrMinimum,  !- c
+    Name 22,
+    Name 23,
+    Thing 0,
+    Name 25,
+    Thing 5,
+    hoursnonnegative,
+    HVACTemplate:System:UnitarySystem,
+    Name 29,
+    Zone Mixing Standard Density Volumetric Flow Rate,
+    MAXIMUMDURINGHOURSSHOWN,  !- c
+    ,
+    hoursnonnegative,
+    Name 34,
+    HOURSNEGATIVE,  !- c
+    ,
+    MAXIMUM,  !- c
+    InletSide,
+    ,
+    Zone Mixing Current Density Volumetric Flow Rate,
+    ,
+    Name 42,
+    ,
+    Thing 0,
+    ,
+    .mvinew,
+    ,
+    Thing 4,
+    MinimumDuringHoursShown,  !- c
+    Name 50,
+    HOURSNONZERO;  !- c
+
+  Site:SpectrumData,
+    Thing 4,  !- c
+    Solar,
+    2,  !- c
+    0.175,
+    100000,
+    0.0,
+    704.1719,  !- c
+    2,  !- c
+    ,
+    1.0,
+    9,  !- c
+    1.0,
+    1.5E-3;  !- c
+
+  GroundHeatTransfer:Basement:ManualGrid,
+    3,
+    .5,
+    0.470,  !- c
+    0.473,
+    1,
+    967.1010,
+    ;
+
+! comment Output:Meter:Cumulative
+  Output:Meter:Cumulative,
+    Thing 3;
+
+  Schedule:Year,
+    Thing 3,
+    ,
+    Thing 3,  !- c
+    0.706,
+    1,
+    0.0,  !- c
+    699.6013;
+
+  Schedule:Year,
+    Schedule:Year 1,
+    Zone Mixing Standard Density Air Volume Flow Rate,  !- c
+    Thing 4,
+    348.6781,  !- c
+    1.0,
+    0.253,
+    9,  !- c
+    ,
+    -1,
+    0.0,
+    4,  !- c
+    1.048,  !- c
+    Thing 0,
+    ,
+    ,
+    12.,
+    0.75,
+    Thing 3,
+    -29.5974,  !- c
+    ,
+    2,
+    -1,  !- c
+    Thing 3,
+    0.0,  !- c
+    ,
+    1.0,
+    12,
+    Thing 3,
+    12,
+    1.994,
+    ,
+    1.0,
+    ,  !- c
+    963.4333,  !- c
+    0.0,
+    1.5E-3,
+    0.686,
+    ReverseWithLimits,
+    1.0,
+    1.0,
+    ,
+    1.0,  !- c
+    Name 42,  !- c
+    1.691,
+    1.0,
+    1.066,  !- c
+    2,
+    AvailabilityManager:HighTemperatureTurnOn,  !- c
+    5,
+    1.0,
+    1.0,  !- c
+    1.0,
+    Thing 2,
+    1,  !- c
+    0.049,
+    autosize,
+    -1,
+    ,  !- c
+    0,
+    1.0;
+
+! comment EnergyManagementSystem:Actuator
+  EnergyManagementSystem:Actuator,
+    EnergyManagementSystem:Ac 0,
+    ReverseWithLimits,
+    Name 2,
+    Thing 2;  !- c
+
+  EnergyManagementSystem:Actuator,
+    Thing 2,
+    PlantEquipmentOperation:OutdoorWetBulbDifference,
+    ,
+    Thing 0;
+
+  DesignSpecification:ZoneHVAC:Sizing,
+    Thing 0,
+    FlowPerFloorArea,
+    ,  !- c
+    949.0929,  !- c
+    306.7511,
+    0.095,
+    ,
+    0,
+    1.0,
+    11,
+    373.0678,  !- c
+    SupplyAirFlowRate,  !- c
+    ,  !- c
+    1.938,
+    436.6808,  !- c
+    ,
+    FractionOfAutosizedCoolingCapacity,  !- c
+    1.0;
+
+  DesignSpecification:ZoneHVAC:Sizing,
+    Thing 1;  !- c
+
+  WindowThermalModel:Params,
+    WindowThermalModel:Params 0;
+
+  WINDOWTHERMALMODEL:PARAMS,
+    WindowThermalModel:Params 1;
+
+  HVACTemplate:System:Unitary,
+    HVACTemplate:System:Unita 0,
+    Zone Mixing Current Density Air Volume Flow Rate,  !- c
+    old variable name,
+    2,  !- c
+    Thing 4,
+    1.0,  !- c
+    597.1698,
+    -26.1451,
+    100000,
+    None,
+    ,
+    12.8,
+    ,
+    6,
+    1,
+    Gas,
+    EMPD Surface Inside Face Relative Humidity,
+    1,
+    4,
+    ,
+    0,
+    0.239,
+    .5,
+    Name 23,
+    ,
+    NoLockout,
+    543.9652,
+    1.0,
+    615.0257,
+    .5,  !- c
+    Thing 0,
+    Name 31,
+    BlowThrough,  !- c
+    StayOff,
+    HVACTEMPLATE:SYSTEM:UNITARYSYSTEM,
+    Sensible,
+    ,  !- c
+    0.65,
+    COOLREHEATHEATINGCOIL,  !- c
+    Thing 1,  !- c
+    0.437,  !- c
+    ELECTRICSTEAM,
+    Material match issue,
+    1.0,
+    ,
+    ThermostatSetpoint:DualSetpoint,
+    30.0,
+    yes,
+    5,
+    1.0e+05,
+    1.649,  !- c
+    0.662;  !- c
+
+  HVACTEMPLATE:SYSTEM:UNITARY,
+    HVACTemplate:System:Unita 1,
+    Thing 1,
+    MaterialProperty:HeatAndMoistureTransfer:SorptionIsotherm,
+    1.821,  !- c
+    Name 4,
+    0.7,
+    10,
+    1.641,
+    1.0,
+    ,
+    Thing 3,
+    12.,
+    autosize,
+    -1,
+    919.0032,
+    ,
+    ,
+    0.75,
+    1.5E-3,
+    -1,  !- c
+    1.760,  !- c
+    0.75,
+    0.731,
+    Thing 0,
+    ,
+    ,
+    1.5E-3,
+    0.75,
+    1.034,
+    426.5436,
+    old variable name,
+    ,
+    BlowThrough,
+    CycleOnAny,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,  !- c
+    None,
+    1.0,
+    2,
+    None,
+    Name 39,
+    1.869,
+    ,  !- c
+    Thing 1,
+    1.0,
+    2,
+    ".,  !- c
+    926.6766,
+    no,
+    1.0,  !- c
+    0.573,
+    1.5E-3,
+    .5;
+
+  Daylighting:Controls,
+    Daylighting:Controls 0,
+    496.6958,
+    1.0,  !- c
+    ,  !- c
+    888.2218,
+    ,
+    100000,
+    autosize,
+    8,  !- c
+    1.0,
+    500,
+    ,
+    6,
+    8,  !- c
+    22,  !- c
+    7,
+    1.400,
+    0.446,
+    1.0;
+
+  HeatExchanger:FluidToFluid,
+    HeatExchanger:FluidToFlui 0,
+    Name 1,
+    old variable name,
+    ,
+    1.0,  !- c
+    WindowMaterial:GlazingGroup:Thermochromic,
+    Thing 1,
+    1.0,  !- c
+    CrossFlowBothUnMixed,
+    autosize,  !- c
+    CoolingDifferentialOnOff,
+    Thing 0,
+    .5,
+    HeatRecoveryForCooling,
+    EMPD Surface Inside Face Relative Humidity,
+    EMPD Surface Inside Face Humidity Ratio,
+    WETBULBTEMPERATURE;
+
+  AirTerminal:SingleDuct:VAV:Reheat,
+    AirTerminal:SingleDuct:VA 0;
+
+! comment AirTerminal:SingleDuct:VAV:Reheat
+  AirTerminal:SingleDuct:VAV:Reheat,
+    AirTerminal:SingleDuct:VA 1;
+
+  Output:Variable,Thing 1,Zone Mixing Current Density Volumetric Flow Rate,RunPeriod;
+  Output:Variable,*,EMPD Surface Inside Face Humidity Ratio,RunPeriod;
+  Output:Variable,Thing 1,Zone Mixing Standard Density Volumetric Flow Rate [W],RunPeriod;
+  Output:Variable,,EMPD Surface Inside Face Relative Humidity,RunPeriod;
+  Output:Variable,*,Zone Mixing Current Density Air Volume Flow Rate,timestep;
+  Output:Variable,*,Zone Mixing Standard Density Air Volume Flow Rate [W],RunPeriod;
+  Output:Variable,abc,old variable name,RunPeriod;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

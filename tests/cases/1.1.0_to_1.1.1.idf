@@ -1,0 +1,305 @@
+! fuzz 1-1-1 1
+  Version,1.1;
+  REPORT VARIABLE,
+    Thing 1,
+    Total Heat Recovery Energy;
+
+  CONDENSER OPERATION SCHEMES,
+    Thing 2,
+    Name 1,
+    Ventilation-Heat Gain,  !- c
+    Total Heat Recovery Energy,
+    Load Range Based Operation,
+    Thing 0,
+    Sensible Heat Recovery Rate,
+    ,
+    Name 8,
+    Name 9,
+    UNCONTROLLED LOOP OPERATION,
+    ... will be listed as comments on the new output file.,
+    ,  !- c
+    Uncontrolled Loop Operation,
+    Name 14,
+    Thing 0,  !- c
+    Uncontrolled Loop Operation,
+    Name 17,
+    CHILLER:COMBUSTION TURBINE,  !- c
+    Name 19;
+
+  CHILLER:COMBUSTION TURBINE,
+    Thing 0,
+    AIR COOLED;
+
+  CHILLER:COMBUSTION TURBINE,
+    Thing 3,
+    WATER COOLED,
+    ,
+    3,
+    ,
+    Ventilation-Heat Loss,
+    Total Heat Recovery Energy,
+    ,
+    0,  !- c
+    ,  !- c
+    0.75,
+    2,  !- c
+    autosize,
+    1.648,
+    1.0e+05,
+    9,
+    76.4931,
+    1.0,
+    1.954,
+    12,
+    1.103,
+    3,  !- c
+    ,
+    3,
+    1.5E-3,
+    ,
+    ,
+    1.0,
+    3,
+    9,
+    0.262,  !- c
+    9,
+    1.0e+05,
+    529.3194,
+    ,
+    1.701,  !- c
+    ,
+    -1,  !- c
+    2,
+    -1,
+    536.1931,
+    ,  !- c
+    250.5744,
+    3,
+    0.062,
+    853.1046,
+    0.151,
+    92.6665,
+    ,  !- c
+    615.8813,
+    1.0,  !- c
+    Name 51,
+    .rvinew" ",
+    ,
+    ;
+
+  PURCHASED AIR,
+    PURCHASED AIR 0,  !- c
+    Daylighting:Detailed,  !- c
+    7,  !- c
+    384.1666,
+    1.0;
+
+! comment GroundReflectances
+  GroundReflectances,
+    70.2254,
+    1.0e+05,  !- c
+    1.0,
+    ,
+    848.3975,
+    0.2,  !- c
+    727.9076,
+    8,
+    976.5849,
+    1,
+    0.2,  !- c
+    0.2;
+
+  GroundReflectances,
+    0.2,
+    35.5826,  !- c
+    ,
+    0.2,
+    0.75,
+    0.2,
+    3,  !- c
+    0.2,
+    1.330,
+    ,
+    1.0,
+    -64.4274;  !- c
+
+  COOLING TOWER:SINGLE SPEED,
+    Thing 2,
+    Thing 3,
+    Name 2,
+    988.5714,
+    0.695,  !- c
+    836.8218,
+    -56.1864,
+    789.0689,
+    8,
+    Nominal Capacity,  !- c
+    0.224,
+    autosize;
+
+  COOLING TOWER:SINGLE SPEED,
+    COOLING TOWER:SINGLE SPEE 1,
+    Name 1,  !- c
+    Latent Heat Recovery Rate,  !- c
+    747.5047,  !- c
+    -1,
+    .5,
+    ,
+    0.558,
+    ;
+
+  COOLING TOWER:SINGLE SPEED,
+    Thing 0,
+    Sensible Heat Recovery Rate,
+    Thing 1,
+    1.0,
+    2,
+    0.75,
+    1.204,
+    1,
+    0.75;
+
+  SCHEDULE:COMPACT,
+    Thing 1;  !- c
+
+! comment COIL:Water:SimpleCooling
+  COIL:Water:SimpleCooling,
+    COIL:Water:SimpleCooling 0,  !- c
+    Thing 5,  !- c
+    2,  !- c
+    ,
+    ;
+
+  COIL:Water:SimpleCooling,
+    COIL:Water:SimpleCooling 1,  !- c
+    Name 1,
+    2,
+    1.0e+05,  !- c
+    12.,
+    ZoneSource:Electricity,
+    ,  !- c
+    ZONE SUPPLY PLENUM,  !- c
+    Thing 1;
+
+! comment COIL:Water:SimpleCooling
+  COIL:Water:SimpleCooling,
+    COIL:Water:SimpleCooling 2,
+    Name 1,
+    1.0,
+    ,  !- c
+    9,
+    Name 5,
+    ,
+    ,
+    <DELETE>;
+
+  DESIGNDAY,
+    Thing 4,
+    957.3393,
+    .5,
+    206.9872,
+    100000,
+    1.0,
+    587.3504,
+    0.0,
+    735.3146,
+    235.9188,
+    ,
+    1.5E-3,
+    thursday,
+    0.004;
+
+  PLANT OPERATION SCHEMES,
+    PLANT OPERATION SCHEMES 0,
+    Name 1,
+    Name 2,
+    Name 3,  !- c
+    ,  !- c
+    Name 5;
+
+! comment WATERHEATER:SIMPLE
+  WATERHEATER:SIMPLE,
+    WATERHEATER:SIMPLE 0,  !- c
+    propanegas,  !- c
+    11;
+
+! comment WATERHEATER:SIMPLE
+  WATERHEATER:SIMPLE,
+    WATERHEATER:SIMPLE 1;
+
+! comment WATERHEATER:SIMPLE
+  WATERHEATER:SIMPLE,
+    WATERHEATER:SIMPLE 2,
+    Name 1,  !- c
+    2,
+    12.,
+    541.6577,
+    100000,
+    2,
+    11,
+    Thing 0,  !- c
+    Report PollutionCalculation,
+    Thing 3,  !- c
+    Thing 1,
+    Thing 0,
+    463.8874,
+    Name 14,
+    Report Variable;
+
+! comment Report Meter
+  Report Meter,
+    Thing 0,
+    TIMESTEP;  !- c
+
+  Report Meter,
+    Report Meter 1,
+    ;
+
+  COOLING LOAD RANGE BASED OPERATION,
+    Thing 4;
+
+! comment HEAT RECOVERY LOOP
+  HEAT RECOVERY LOOP,
+    HEAT RECOVERY LOOP 0,  !- c
+    Ventilation-Heat Loss,
+    0.382,
+    ,
+    1.5E-3,
+    ,
+    Thing 1,
+    ,
+    AIR DISTRIBUTION UNIT,
+    Name 9,
+    Name 10;
+
+  HEAT RECOVERY LOOP,
+    HEAT RECOVERY LOOP 1,
+    ;
+
+  Report Variable,abc,Latent Heat Recovery Rate,timestep;
+  Report Variable,abc,Total Heat Recovery Energy [W],RunPeriod;
+  Report Variable,abc,Infiltration-Heat Loss,hourly;
+  Report Variable,*,Latent Heat Recovery Energy [W],RunPeriod;
+  Report Variable,abc,Total Heat Recovery Rate,RunPeriod;
+  Report Variable,*,Sensible Heat Recovery Rate,RunPeriod;
+  Report Variable,,Ventilation-Heat Loss,hourly;
+  Report Variable,*,Sensible Heat Recovery Energy,hourly;
+  Report Variable,abc,Sensible Heat Recovery Rate,hourly;
+  Report Variable,Thing 1,Total Heat Recovery Energy,timestep;
+  Report Variable,,ZoneSource:Electricity,RunPeriod;
+  Report Variable,,Ventilation-Heat Gain,RunPeriod;
+  Report Variable,Thing 1,Latent Heat Recovery Rate,timestep;
+  Report Variable,abc,Total Heat Recovery Rate [W],hourly;
+  Report Variable,Thing 1,Latent Heat Recovery Energy,RunPeriod;
+  Report Variable,,Sensible Heat Recovery Energy,hourly;
+  Report Variable,*,Infiltration-Heat Gain,RunPeriod;
+  Report Variable,,'old variable name',RunPeriod;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

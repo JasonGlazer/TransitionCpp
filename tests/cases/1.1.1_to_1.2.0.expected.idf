@@ -1,0 +1,505 @@
+! fuzz 1-2-0 1
+
+  Version,
+    1.2;                     !- Version Identifier
+
+  SurfaceGeometry,
+    ,                        !- SurfaceStartingPosition
+    CCW,                     !- VertexEntry
+    ;                        !- SurfaceGeometryKey
+
+  ELECTRIC LOAD CENTER:GENERATORS,
+    ELECTRIC LOAD CENTER:GENE 0,  !- Generator List Name
+    LOW TEMP RADIANT SYSTEM:ELECTRIC,  !- Generator #1 Name
+    GENERATOR:PV:EQUIVALENT ONE-DIODE,  !- Generator #1 Type
+    0.75,                    !- Generator #1 Rated Electric Power Output
+    WaterHeater Water Consumption,  !- Generator #1 Availability Schedule
+    Thing 3,                 !- Generator #2 Name
+    GENERATOR:COMBUSTION TURBINE;  !- Generator #2 Type
+
+! comment Report:Table:Monthly
+
+  Report:Table:Monthly,
+    Thing 0,                 !- Name
+    1.344,                   !- DigitsAfterDecimal
+    ,                        !- VariableOrMeterName01
+    Maximum,                 !- AggregationType01
+    ExteriorInsulatingShade, !- VariableOrMeterName02
+    Name 5,                  !- AggregationType02
+    ,                        !- VariableOrMeterName03
+    ValueWhenMaxMin,         !- AggregationType03
+    UNITARYSYSTEM:BLOWTHRU:HEATCOOL,  !- VariableOrMeterName04
+    ,                        !- AggregationType04
+    Water Heater Heat Recovery Supply Energy,  !- VariableOrMeterName05
+    HoursNonZero,            !- AggregationType05
+    Thing 0,                 !- VariableOrMeterName06
+    minimum,                 !- AggregationType06
+    Thing 2,                 !- VariableOrMeterName07
+    Name 15,                 !- AggregationType07
+    Thing 4,                 !- VariableOrMeterName08
+    HoursNonZero,            !- AggregationType08
+    Thing 2,                 !- VariableOrMeterName09
+    Maximum,                 !- AggregationType09
+    Thing 5,                 !- VariableOrMeterName10
+    Minimum,                 !- AggregationType10
+    Thing 1,                 !- VariableOrMeterName11
+    ValueWhenMaxMin,         !- AggregationType11
+    OUTSIDE CONVECTION ALGORITHM,  !- VariableOrMeterName12
+    Sum,                     !- AggregationType12
+    Water Heater Burner Heating Rate,  !- VariableOrMeterName13
+    ,                        !- AggregationType13
+    WindowGapAirflowControl, !- VariableOrMeterName14
+    ValueWhenMaxMin,         !- AggregationType14
+    ,                        !- VariableOrMeterName15
+    Sum,                     !- AggregationType15
+    Name 32,                 !- VariableOrMeterName16
+    Maximum,                 !- AggregationType16
+    DELETE,                  !- VariableOrMeterName17
+    ,                        !- AggregationType17
+    ,                        !- VariableOrMeterName18
+    Sum,                     !- AggregationType18
+    Thing 2,                 !- VariableOrMeterName19
+    Sum,                     !- AggregationType19
+    Thing 1,                 !- VariableOrMeterName20
+    HoursNonZero,            !- AggregationType20
+    Thing 5,                 !- VariableOrMeterName21
+    Name 43,                 !- AggregationType21
+    .rvinew,                 !- VariableOrMeterName22
+    HoursNonZero,            !- AggregationType22
+    FAN:SIMPLE:VariableVolume,  !- VariableOrMeterName23
+    HoursNonZero,            !- AggregationType23
+    Thing 1,                 !- VariableOrMeterName24
+    Name 49,                 !- AggregationType24
+    Thing 3,                 !- VariableOrMeterName25
+    SUM;                     !- AggregationType25
+
+  Report:Table:Monthly,
+    Thing 0,                 !- Name
+    1.0,                     !- DigitsAfterDecimal
+    Water Heater Steam Consumption Rate,  !- VariableOrMeterName01
+    MAXIMUM,                 !- AggregationType01
+    ,                        !- VariableOrMeterName02
+    Name 5,                  !- AggregationType02
+    FAN,                     !- VariableOrMeterName03
+    sum,                     !- AggregationType03
+    <DELETE>,                !- VariableOrMeterName04
+    Sum,                     !- AggregationType04
+    Name 10,                 !- VariableOrMeterName05
+    Name 11;                 !- AggregationType05
+
+  REPORT:TABLE:MONTHLY,
+    Thing 4,                 !- Name
+    378.6531,                !- DigitsAfterDecimal
+    Thing 3,                 !- VariableOrMeterName01
+    HoursNonZero,            !- AggregationType01
+    UNITARYSYSTEM:HEATPUMP:AIRTOAIR,  !- VariableOrMeterName02
+    Name 5,                  !- AggregationType02
+    Thing 5,                 !- VariableOrMeterName03
+    Maximum,                 !- AggregationType03
+    Name 8,                  !- VariableOrMeterName04
+    ,                        !- AggregationType04
+    Thing 5,                 !- VariableOrMeterName05
+    Name 11,                 !- AggregationType05
+    PURCHASED AIR,           !- VariableOrMeterName06
+    HOURSNONZERO,            !- AggregationType06
+    Thing 0,                 !- VariableOrMeterName07
+    Name 15,                 !- AggregationType07
+    Name 16,                 !- VariableOrMeterName08
+    Maximum,                 !- AggregationType08
+    Name 18,                 !- VariableOrMeterName09
+    Sum,                     !- AggregationType09
+    OnIfHighZoneCooling,     !- VariableOrMeterName10
+    HoursNonZero,            !- AggregationType10
+    Name 22,                 !- VariableOrMeterName11
+    HoursNonZero,            !- AggregationType11
+    Thing 2,                 !- VariableOrMeterName12
+    HoursNonZero,            !- AggregationType12
+    Thing 4,                 !- VariableOrMeterName13
+    Name 27,                 !- AggregationType13
+    mvi,                     !- VariableOrMeterName14
+    HoursNonZero,            !- AggregationType14
+    Name 30,                 !- VariableOrMeterName15
+    Sum,                     !- AggregationType15
+    MATERIALPROPERTY:MOISTURE:EMPD,  !- VariableOrMeterName16
+    Sum,                     !- AggregationType16
+    Name 34,                 !- VariableOrMeterName17
+    Maximum,                 !- AggregationType17
+    Thing 3,                 !- VariableOrMeterName18
+    MAXIMUM,                 !- AggregationType18
+    Water Heater Burner Heating Demand,  !- VariableOrMeterName19
+    ValueWhenMaxMin,         !- AggregationType19
+    Thing 3,                 !- VariableOrMeterName20
+    Name 41,                 !- AggregationType20
+    Thing 0,                 !- VariableOrMeterName21
+    ,                        !- AggregationType21
+    VARFANVARCOMP,           !- VariableOrMeterName22
+    minimum,                 !- AggregationType22
+    copy ",                  !- VariableOrMeterName23
+    Minimum,                 !- AggregationType23
+    CHILLER:COMBUSTION TURBINE,  !- VariableOrMeterName24
+    Maximum,                 !- AggregationType24
+    Thing 3,                 !- VariableOrMeterName25
+    ;                        !- AggregationType25
+
+! comment COMIS CP VALUES
+
+  COMIS CP VALUES,
+    Thing 5,                 !- COMIS CP ARRAY Name
+    Thing 2,                 !- External Node Name
+    1,                       !- Cp value #1 {dimensionless}
+    1.329,                   !- Cp value #2 {dimensionless}
+    773.7453,                !- Cp value #3 {dimensionless}
+    ,                        !- Cp value #4 {dimensionless}
+    1.664,                   !- Cp value #5 {dimensionless}
+    ,                        !- Cp value #6 {dimensionless}
+    1.5E-3,                  !- Cp value #7 {dimensionless}
+    ,                        !- Cp value #8 {dimensionless}
+    9,                       !- Cp value #9 {dimensionless}
+    1,                       !- Cp value #10 {dimensionless}
+    ,                        !- Cp value #11 {dimensionless}
+    1.0,                     !- Cp value #12 {dimensionless}
+    ,                        !- Cp value #13 {dimensionless}
+    .5,                      !- Cp value #14 {dimensionless}
+    12.,                     !- Cp value #15 {dimensionless}
+    ,                        !- Cp value #16 {dimensionless}
+    7,                       !- Cp value #17 {dimensionless}
+    2,                       !- Cp value #18 {dimensionless}
+    5,                       !- Cp value #19 {dimensionless}
+    ,                        !- Cp value #20 {dimensionless}
+    0.75,                    !- Cp value #21 {dimensionless}
+    7,                       !- Cp value #22 {dimensionless}
+    1.5E-3,                  !- Cp value #23 {dimensionless}
+    0.347,                   !- Cp value #24 {dimensionless}
+    797.1543,                !- Cp value #25 {dimensionless}
+    1.0,                     !- Cp value #26 {dimensionless}
+    0.0,                     !- Cp value #27 {dimensionless}
+    0,                       !- Cp value #28 {dimensionless}
+    2,                       !- Cp value #29 {dimensionless}
+    1.099,                   !- Cp value #30 {dimensionless}
+    0.0,                     !- Cp value #31 {dimensionless}
+    12.,                     !- Cp value #32 {dimensionless}
+    0.711,                   !- Cp value #33 {dimensionless}
+    ,                        !- Cp value #34 {dimensionless}
+    0.75,                    !- Cp value #35 {dimensionless}
+    1.0;                     !- Cp value #36 {dimensionless}
+
+! comment CONDENSER LOOP
+
+  CONDENSER LOOP,
+    CONDENSER LOOP 0,        !- Condenser Loop Name
+    Water,                   !- Fluid Type
+    ,                        !- Condenser Operation Scheme List Name
+    copy ",                  !- Condenser Loop Temperature Setpoint Node or reference
+    555.6218,                !- Maximum Loop Temperature {C}
+    100000,                  !- Minimum Loop Temperature {C}
+    3,                       !- Maximum Loop Volumetric Flow Rate {m3/s}
+    1.0,                     !- Minimum Loop Volumetric Flow Rate {m3/s}
+    2,                       !- volume of the plant loop {m3}
+    Name 9,                  !- Condenser Side Inlet Node Name
+    copy ",                  !- Condenser Side Outlet Node Name
+    Thing 4,                 !- Condenser Side Branch List Name
+    ,                        !- Condenser Side Connector List Name
+    ,                        !- Demand Side Inlet Node Name
+    REPORT:TABLE:TIMEBINS,   !- Demand Side Outlet Nodes Name
+    Thing 2,                 !- Condenser Demand Side Branch List Name
+    SPLITTER,                !- Condenser Demand Side Connector List Name
+    ;                        !- Load Distribution Scheme
+
+  SET POINT MANAGER:SCHEDULED,
+    CONDENSER LOOP 0 Setpoint Manager,  !- Name
+    TEMP,                    !- Control variable
+    Thing 4,                 !- Schedule Name
+    copy ";                  !- Name of the set point Node or Node List
+
+  CONDENSER LOOP,
+    Thing 4,                 !- Condenser Loop Name
+    WATER,                   !- Fluid Type
+    ,                        !- Condenser Operation Scheme List Name
+    ,                        !- Condenser Loop Temperature Setpoint Node or reference
+    1.0,                     !- Maximum Loop Temperature {C}
+    autosize,                !- Minimum Loop Temperature {C}
+    1.775,                   !- Maximum Loop Volumetric Flow Rate {m3/s}
+    1.418,                   !- Minimum Loop Volumetric Flow Rate {m3/s}
+    48.7580,                 !- volume of the plant loop {m3}
+    .mviold,                 !- Condenser Side Inlet Node Name
+    ,                        !- Condenser Side Outlet Node Name
+    Thing 2,                 !- Condenser Side Branch List Name
+    ,                        !- Condenser Side Connector List Name
+    WaterHeater Heat Recovery Supply Energy,  !- Demand Side Inlet Node Name
+    Thing 2,                 !- Demand Side Outlet Nodes Name
+    Name 15,                 !- Condenser Demand Side Branch List Name
+    SET POINT MANAGER:WARMEST,  !- Condenser Demand Side Connector List Name
+    SEQUENTIAL;              !- Load Distribution Scheme
+
+  SET POINT MANAGER:SCHEDULED,
+    Thing 4 Setpoint Manager,!- Name
+    TEMP,                    !- Control variable
+    PLANT SIZING,            !- Schedule Name
+    ;                        !- Name of the set point Node or Node List
+
+! comment CONDENSER LOOP
+
+  CONDENSER LOOP,
+    CONDENSER LOOP 2,        !- Condenser Loop Name
+    WATER,                   !- Fluid Type
+    WaterHeater Loss Demand, !- Condenser Operation Scheme List Name
+    ,                        !- Condenser Loop Temperature Setpoint Node or reference
+    0.160,                   !- Maximum Loop Temperature {C}
+    1.0,                     !- Minimum Loop Temperature {C}
+    1.039,                   !- Maximum Loop Volumetric Flow Rate {m3/s}
+    9;                       !- Minimum Loop Volumetric Flow Rate {m3/s}
+
+  SET POINT MANAGER:SCHEDULED,
+    CONDENSER LOOP 2 Setpoint Manager,  !- Name
+    TEMP,                    !- Control variable
+    Name 3,                  !- Schedule Name
+    ;                        !- Name of the set point Node or Node List
+
+  WATER HEATER:SIMPLE,
+    Thing 0,                 !- Water Heater Name
+    Diesel,                  !- Fuel Type
+    1.107,                   !- Nominal Capacity {W}
+    2,                       !- Tank Volume {m3}
+    -1,                      !- Theoretical Water Heater Efficiency
+    -1,                      !- Loss Coefficient (UA) Tank Losses to Ambient Air {W/K}
+    1.0,                     !- Cold Water Supply Temp {C}
+    1.0,                     !- Peak Scheduled Demand Flow Rate {m3/s}
+    ,                        !- Demand Schedule - Percentage of Peak Scheduled Demand
+    Thing 1,                 !- Water Heater Setpoint Temperature Schedule
+    Name 10,                 !- Water Heater Ambient Temperature Schedule
+    WaterHeater Burner Heating Energy,  !- Water Use Side Heater_Water_Inlet_Node
+    Thing 4,                 !- Water Use Side Heater_Water_Outlet_Node
+    1.0,                     !- Water Use Side Effectiveness
+    ,                        !- Water Source Side Heater_Water_Inlet_Node
+    SET POINT MANAGER:COLDEST,  !- Water Source Side Heater_Water_Outlet_Node
+    -4.8686;                 !- Water Source Side Effectiveness
+
+! comment WATERHEATER:SIMPLE
+
+  WATER HEATER:SIMPLE,
+    Thing 5,                 !- Water Heater Name
+    ELECTRICITY;             !- Fuel Type
+
+  REPORT METER,
+    Report Meter 0;          !- Meter_Name
+
+  DESICCANT DEHUMIDIFIER:SOLID,
+
+  FluidPropertySuperheated,
+    Thing 0,                 !- fluid name (R11, R12, etc.)
+    SPECIFICHEAT,            !- fluid property type
+    ,                        !- temperatures list name
+    1.5E-3,                  !- pressure {Pa}
+    1.0,1.444,483.5525,3,,1.0,1.0,
+    ,-1,5,0.155,100000,4,12.,
+    9,5,0.322,4,,,1.0,
+    1,0,133.6529,570.0532,1.0,9,11,
+    1.0,9,-1,,1.0,autosize,1.396,
+    1.0e+05,7,.5,0.0,1.269,,10,
+    2,475.8354,46.3826,,-14.3479,9,1.0,
+    3,60.9360,.5,102.7887,1.0e+05,,14.4836;
+
+  Daylighting Device:Tubular,
+    Daylighting Device:Tubula 0,  !- Name
+    Thing 0,                 !- Dome Name
+    Thing 3,                 !- Diffuser Name
+    WaterHeater PurchasedHeating Consumption,  !- Construction Name
+    4,                       !- Diameter {m}
+    12.,                     !- Total Length {m}
+    1.725,                   !- Effective Thermal Resistance {m2-K/W}
+    WaterHeater Use Side Inlet Temperature,  !- Transition Zone 1 Name
+    0.799,                   !- Transition Zone 1 Length {m}
+    ;                        !- Transition Zone 2 Name
+
+! comment PIPE
+
+  PIPE,
+    PIPE 0;                  !- PipeName
+
+  PIPE,
+    Thing 1;                 !- PipeName
+
+  COMIS SITE WIND CONDITIONS,
+    855.8804,                !- Wind direction {deg}
+    ,                        !- Plan area density {dimensionless}
+    1.0,                     !- Exponent of Wind velocity profile {dimensionless}
+    1.0;                     !- Surrounding building height {m}
+
+  Report:Table:TimeBins,
+    Thing 4,                 !- Key_Value
+    Name 1,                  !- Variable_Name
+    ,                        !- IntervalStart
+    ,                        !- IntervalSize
+    1.550;                   !- IntervalCount
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Steam Consumption Rate",
+ conversion to Report Variable (new)="Water Heater Steam Consumption Rate",
+ has the following caution "Water Heater Steam Consumption Rate".;
+
+  Report Variable,*,Water Heater Steam Consumption Rate,hourly;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater FuelOil#1 Consumption",
+ conversion to Report Variable (new)="Water Heater FuelOil#1 Consumption",
+ has the following caution "Water Heater FuelOil#1 Consumption".;
+
+  Report Variable,Thing 1,Water Heater FuelOil#1 Consumption,RunPeriod;
+
+  Report Variable,*,Water Heater Burner Heating Demand Energy,RunPeriod;
+
+  Report Variable,Thing 1,Water Heater Tank Demand Energy,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Propane Consumption Rate",
+ conversion to Report Variable (new)="Water Heater Propane Consumption Rate",
+ has the following caution "Water Heater Propane Consumption Rate".;
+
+  Report Variable,abc,Water Heater Propane Consumption Rate,hourly;
+
+  Report Variable,Thing 1,Water Heater Burner Heating Rate,hourly;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Heat Recovery Supply Rate",
+ conversion to Report Variable (new)="Water Heater Heat Recovery Supply Rate",
+ has the following caution "Water Heater Heat Recovery Supply Rate".;
+
+  Report Variable,abc,Water Heater Heat Recovery Supply Rate,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Gasoline Consumption",
+ conversion to Report Variable (new)="Water Heater Gasoline Consumption",
+ has the following caution "Water Heater Gasoline Consumption".;
+
+  Report Variable,*,Water Heater Gasoline Consumption,hourly;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Coal Consumption",
+ conversion to Report Variable (new)="Water Heater Coal Consumption",
+ has the following caution "Water Heater Coal Consumption".;
+
+  Report Variable,Thing 1,Water Heater Coal Consumption,timestep;
+
+  Report Variable,Thing 1,Water Heater Burner Heating Demand,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Steam Consumption",
+ conversion to Report Variable (new)="Water Heater Steam Consumption",
+ has the following caution "Water Heater Steam Consumption".;
+
+  Report Variable,abc,Water Heater Steam Consumption,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Diesel Consumption Rate",
+ conversion to Report Variable (new)="Water Heater Diesel Consumption Rate",
+ has the following caution "Water Heater Diesel Consumption Rate".;
+
+  Report Variable,*,Water Heater Diesel Consumption Rate,timestep;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Source Side Outlet Temperature",
+ conversion to Report Variable (new)="Water Heater Source Outlet Temperature",
+ has the following caution "Water Heater Source Outlet Temperature".;
+
+  Report Variable,*,Water Heater Source Outlet Temperature,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Use Side Outlet Temperature",
+ conversion to Report Variable (new)="Water Heater Use Outlet Temperature",
+ has the following caution "Water Heater Use Outlet Temperature".;
+
+  Report Variable,*,Water Heater Use Outlet Temperature,RunPeriod;
+
+  Report Variable,abc,Water Heater Tank Temperature,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater PurchasedHeating Consumption Rate",
+ conversion to Report Variable (new)="Water Heater PurchasedHeating Consumption Rate",
+ has the following caution "Water Heater PurchasedHeating Consumption Rate".;
+
+  Report Variable,*,Water Heater PurchasedHeating Consumption Rate,RunPeriod;
+
+  Report Variable,*,old variable name,timestep;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Diesel Consumption",
+ conversion to Report Variable (new)="Water Heater Diesel Consumption",
+ has the following caution "Water Heater Diesel Consumption".;
+
+  Report Variable,Thing 1,Water Heater Diesel Consumption,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Use Side Inlet Temperature",
+ conversion to Report Variable (new)="Water Heater Use Inlet Temperature",
+ has the following caution "Water Heater Use Inlet Temperature".;
+
+  Report Variable,*,Water Heater Use Inlet Temperature,timestep;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater PurchasedHeating Consumption",
+ conversion to Report Variable (new)="Water Heater PurchasedHeating Consumption",
+ has the following caution "Water Heater PurchasedHeating Consumption".;
+
+  Report Variable,*,Water Heater PurchasedHeating Consumption,timestep;
+
+  Report Variable,*,Water Heater Tank Demand,timestep;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Source Side Inlet Temperature",
+ conversion to Report Variable (new)="Water Heater Source Inlet Temperature",
+ has the following caution "Water Heater Source Inlet Temperature".;
+
+  Report Variable,Thing 1,Water Heater Source Inlet Temperature,hourly;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Total Demand",
+ conversion to Report Variable (new)="Water Heater Total Demand",
+ has the following caution "Water Heater Total Demand".;
+
+  Report Variable,Thing 1,Water Heater Total Demand,timestep;
+
+  Report Variable,*,Water Heater Use Demand,RunPeriod;
+
+Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
+Report Variable (old)="WaterHeater Propane Consumption",
+ conversion to Report Variable (new)="Water Heater Propane Consumption",
+ has the following caution "Water Heater Propane Consumption".;
+
+  Report Variable,abc,Water Heater Propane Consumption,hourly;
+
+  REPORT METER,
+    Electricity:Facility,    !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Gas:Facility,            !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Electricity,     !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Electric:Building,       !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Heating:Gas,             !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    FuelOil#1:Facility,      !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    DistrictHeating:Facility,!- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    Steam:Facility,          !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+
+  REPORT METER,
+    General:Cooling:Electricity,  !- Meter_Name
+    monthly;                 !- Reporting_Frequency
+

@@ -1,0 +1,1040 @@
+! fuzz 8-9-0 1
+  Version,8.8;
+! comment Sizing:Zone
+  Sizing:Zone,
+    Sizing:Zone 0,
+    SupplyAirTemperature,  !- c
+    -1,
+    1.0e+05,
+    ,
+    1.0,
+    ,
+    4,
+    1.5E-3,  !- c
+    .rvinew,
+    0.817,
+    0.0,
+    Flow/Zone,
+    -25.6783,
+    1.0,
+    9;
+
+  SIZING:ZONE,
+    Sizing:Zone 1,
+    TemperatureDifference,  !- c
+    0.469,
+    ,
+    TemperatureDifference,
+    ,
+    1.0,
+    1.0,
+    1.0e+05,
+    Thing 0,
+    ,
+    ,  !- c
+    DesignDayWithLimit,
+    0,
+    ,
+    1.164,  !- c
+    464.7250,
+    FLOW/ZONE,
+    0,  !- c
+    753.3076,
+    1.0,
+    1.0,
+    Thing 3,
+    YES,
+    NeutralDehumidifiedSupplyAir,
+    -76.5564,
+    3;
+
+! comment AirflowNetwork:Distribution:Component:Leak
+  AirflowNetwork:Distribution:Component:Leak,
+    AirflowNetwork:Distributi 0,
+    475.4899,
+    ;
+
+  AirflowNetwork:Distribution:Component:Leak,
+    AirflowNetwork:Distributi 1,
+    ,
+    0.65;  !- c
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT:LEAK,
+    AirflowNetwork:Distributi 2,
+    6,
+    1.904;
+
+  ElectricEquipment:ITE:AirCooled,
+    ElectricEquipment:ITE:Air 0,
+    ZoneHVAC:PackagedTerminalAirConditioner,
+    watts/area,
+    334.0625,
+    1.0,  !- c
+    ,
+    old variable name,
+    Schedule:Day:List,
+    Con,
+    0.0,  !- c
+    autosize,
+    Thing 2,
+    YES,
+    1.0,
+    A1,
+    RoomAirModel,  !- c
+    Name 16,
+    Thing 4,
+    Materials,
+    1,  !- c
+    Natural Gas,  !- c
+    0.75,
+    Name 22,
+    9,  !- c
+    FSVP,
+    AirLoopHVAC:ZoneMixer,  !- c
+    ;  !- c
+
+! comment Chiller:CombustionTurbine
+  Chiller:CombustionTurbine,
+    Chiller:CombustionTurbine 0,
+    EVAPORATIVELYCOOLED,
+    -1,
+    1,
+    Thing 5,
+    CONDENSEREQUIPMENTLIST,
+    old variable name,  !- c
+    Name 7,  !- c
+    10,
+    ,
+    1.5E-3,
+    2,
+    1.436,
+    1.0,  !- c
+    444.6504,
+    7,
+    1.536,
+    1,
+    1.0;
+
+  Curve:Quadratic,
+    Curve:Quadratic 0,  !- c
+    0.107,
+    5,
+    1.5E-3,
+    .5,  !- c
+    1.0;
+
+! comment Curve:Quadratic
+  Curve:Quadratic,
+    Curve:Quadratic 1,
+    0.036,
+    ,
+    1.0,
+    1.0,
+    11,  !- c
+    0.75,
+    1.5E-3,  !- c
+    massflow,
+    Capacity;  !- c
+
+  Lights,
+    Lights 0,
+    ,
+    Thing 3,  !- c
+    Watts/Area,
+    -1,
+    317.5998,
+    12.,
+    9,
+    0,  !- c
+    323.8454,  !- c
+    1.092;
+
+  SurfaceConvectionAlgorithm:Outside:UserCurve,
+    Thing 4,
+    WEATHERFILE,
+    Name 2;  !- c
+
+  SurfaceConvectionAlgorithm:Outside:UserCurve,
+    SurfaceConvectionAlgorith 1;
+
+  SurfaceConvectionAlgorithm:Outside:UserCurve,
+    SurfaceConvectionAlgorith 2,
+    ParallelComponentHeightAdjust,
+    Name 2,
+    Name 3;
+
+  Schedule:Day:Interval,
+    Schedule:Day:Interval 0,
+    Name 1,
+    Yes,
+    Name 3,  !- c
+    ,
+    Name 5,
+    1.0,  !- c
+    Heating Coil Air Heating Rate,
+    1.0,
+    Thing 1,
+    2,  !- c
+    old variable name,
+    2,  !- c
+    ,
+    .5,
+    GroundHeatExchanger:Pond,
+    1.896,
+    Thing 0,
+    .5,  !- c
+    " is not in the "new" IDD.,
+    1.0,
+    Name 21,
+    157.2840,
+    VariableFlow,  !- c
+    639.3919,
+    Thing 4,  !- c
+    0,
+    Thing 1,
+    autosize,
+    Thing 2,
+    1.0,  !- c
+    Name 31,
+    1.202,  !- c
+    ,  !- c
+    696.7821,
+    Gas,
+    1.0,
+    CombinedHeatAndMoistureFiniteElement,  !- c
+    autosize,
+    .rviold,  !- c
+    0.999,  !- c
+    DISTILLATE OIL,  !- c
+    1.422,
+    Name 43,
+    1.353,
+    METER:CUSTOMDECREMENT,
+    1.0,  !- c
+    Heating Coil Air Heating Rate,
+    728.0348,
+    Name 49,
+    ,
+    ,
+    8,  !- c
+    old variable name,
+    326.9689,
+    ,  !- c
+    1.0,
+    Name 57,
+    0.009,  !- c
+    Heating Coil Air Heating Energy;
+
+  Schedule:Day:Interval,
+    Schedule:Day:Interval 1,
+    Name 1,
+    No,
+    Name 3,
+    1.0,
+    ,
+    1.082,
+    ZoneProperty:LocalEnvironment,
+    ,
+    Name 9,
+    ,  !- c
+    Thing 5,  !- c
+    1.5E-3,  !- c
+    Heating Coil Air Heating Rate,  !- c
+    100000,
+    Heating Coil Total Heating Rate,
+    1.0,
+    Name 17,
+    1.5E-3,
+    Thing 2,
+    ,
+    Heating Coil Total Heating Energy,
+    3,
+    ,
+    1.507,
+    ,  !- c
+    7,
+    Thing 1,
+    ,
+    .rvinew,
+    0,
+    ,
+    ,  !- c
+    ThirdOrderBackwardDifference,  !- c
+    1.0,
+    Heating Coil Total Heating Rate,
+    ,
+    EnergyManagementSystem:OutputVariable,
+    -1,
+    Heating Coil Air Heating Rate,
+    453.5527,  !- c
+    Con,
+    0,
+    Name 43,
+    1.0,
+    Heating Coil Air Heating Rate,
+    1.951,  !- c
+    ,
+    1.0e+05,
+    Thing 1,
+    0.000,  !- c
+    GroundHeatTransfer:Basement:YFACE,  !- c
+    0.0,  !- c
+    Name 53,
+    3,
+    Thing 3,
+    525.3888,
+    Name 57,
+    0,
+    Heating Coil Air Heating Rate;  !- c
+
+  Chiller:Absorption,
+    Chiller:Absorption 0,
+    0.909,
+    0.0,
+    Thing 2,
+    Name 4,  !- c
+    Thing 1,
+    Thing 2,  !- c
+    1.0e+05,
+    ,
+    0.0,  !- c
+    ,
+    1.5E-3,
+    ,
+    3,
+    0.0,  !- c
+    ,
+    694.1386,
+    ,
+    1.0,
+    autosize,
+    Thing 4,
+    FaultModel:TemperatureSensorOffset:CoilSupplyAir,
+    NotModulated;
+
+  WaterHeater:Mixed,
+    Thing 1,
+    1.0,
+    Name 2,  !- c
+    1.0,
+    0,  !- c
+    Cycle,
+    846.8218,
+    9,
+    0.0,
+    894.0776,  !- c
+    NATURALGAS,
+    770.2685,  !- c
+    Thing 5,
+    1.463,  !- c
+    otherfuel1,
+    12,
+    1.842;
+
+  WATERHEATER:MIXED,
+    WaterHeater:Mixed 1,
+    986.8212,
+    Thing 0,
+    ,  !- c
+    1;
+
+! comment WaterHeater:Mixed
+  WaterHeater:Mixed,
+    Thing 0;  !- c
+
+  SetpointManager:CondenserEnteringReset:Ideal,
+    Thing 0,
+    Temperature,
+    1.0,
+    5,
+    Name 4;  !- c
+
+  Boiler:HotWater,
+    Boiler:HotWater 0,
+    OtherFuel1,
+    1,  !- c
+    1.0,  !- c
+    EnteringBoiler,
+    Name 5,  !- c
+    ,
+    0.375,
+    .5,
+    763.8881,
+    ,
+    old variable name,
+    Thing 4;
+
+! comment CondenserEquipmentList
+  CondenserEquipmentList,
+    CondenserEquipmentList 0;
+
+  Chiller:ConstantCOP,
+    Chiller:ConstantCOP 0,  !- c
+    755.4735,
+    .5,
+    5,
+    562.1123,
+    Thing 3,
+    Name 6,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    FaultModel:TemperatureSensorOffset:OutdoorAir,
+    EvaporativelyCooled,  !- c
+    ,  !- c
+    542.1853,
+    0.0,
+    1.0,
+    FuelOil#1;
+
+  Chiller:ConstantCOP,
+    Thing 1,
+    3,
+    467.8580,
+    0.191,
+    ,
+    METER:CUSTOMDECREMENT,
+    ConvergenceLimits,
+    ,
+    Thing 5,
+    WaterCooled,
+    NotModulated,  !- c
+    1.609,  !- c
+    ;  !- c
+
+  Output:SQLite,
+    Simple;
+
+  SURFACECONTROL:MOVABLEINSULATION,
+    Outside,
+    ,
+    Name 2,
+    CHILLER:ABSORPTION:INDIRECT;
+
+! comment SurfaceControl:MovableInsulation
+  SURFACECONTROL:MOVABLEINSULATION,
+    OUTSIDE,
+    Thing 0,
+    Name 2,
+    Thing 5;
+
+  PIPE:ADIABATIC,
+    Pipe:Adiabatic 0,  !- c
+    old variable name,
+    Thing 1;
+
+  OUTPUT:METER:CUMULATIVE,
+    Thing 0,
+    Environment;
+
+! comment Site:GroundTemperature:FCfactorMethod
+  Site:GroundTemperature:FCfactorMethod,
+    ,
+    3,
+    1.0,
+    1.0,
+    13,
+    ,
+    ,
+    1.239,
+    10,
+    ,
+    2,
+    13;  !- c
+
+  SITE:GROUNDTEMPERATURE:FCFACTORMETHOD,
+    0.868,
+    166.3908,
+    782.3626,
+    1.0,  !- c
+    0.606,
+    1.0,
+    819.4911,
+    1.0,  !- c
+    852.2489,
+    2,
+    ,
+    802.2394;
+
+! comment Site:GroundTemperature:FCfactorMethod
+  Site:GroundTemperature:FCfactorMethod,
+    ,
+    13,
+    4;
+
+  Chiller:Electric,
+    Thing 5,
+    ,
+    100000,  !- c
+    4,
+    " is not in the "new" IDD.,  !- c
+    ,
+    ,
+    ZoneHVAC:IdealLoadsAirSystem,
+    2,
+    0.0,
+    3,
+    ,  !- c
+    ,  !- c
+    1.0,
+    7,
+    autosize,
+    35.3750,
+    1.403,
+    0.577,
+    1,  !- c
+    ,
+    0.75,  !- c
+    1.0,
+    0.0,  !- c
+    364.3719,  !- c
+    6,  !- c
+    NotModulated;
+
+! comment Chiller:Electric
+  Chiller:Electric,
+    Chiller:Electric 1,  !- c
+    AirCooled;
+
+! comment CoolingTower:SingleSpeed
+  CoolingTower:SingleSpeed,
+    CoolingTower:SingleSpeed 0,  !- c
+    ,
+    BRANCH,  !- c
+    ,  !- c
+    1.0,
+    0.191,  !- c
+    100000,
+    436.3017,  !- c
+    ,
+    365.6923,
+    1.0,  !- c
+    ,
+    4,
+    ,
+    922.0320,
+    ;
+
+  CHILLER:ELECTRIC:REFORMULATEDEIR,
+    Thing 5,
+    1.0,  !- c
+    0,
+    6.67,  !- c
+    autosize,
+    948.8877,  !- c
+    1.0,  !- c
+    ,
+    ,
+    LeavingCondenserWaterTemperature,
+    GroundHeatExchanger:Vertical:Properties,  !- c
+    ,  !- c
+    1.0,
+    568.1471,
+    ,
+    HorizontalAxisWindTurbine,  !- c
+    .rviold,
+    ,
+    Thing 1,
+    1.0,
+    1.090,
+    NOTMODULATED;
+
+! comment EnergyManagementSystem:Sensor
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Thing 0,  !- c
+    Name 1,
+    ;
+
+  Schedule:Compact,
+    Schedule:Compact 0,
+    Heating Coil Total Heating Energy,
+    AirflowNetwork:Distribution:Linkage,  !- c
+    Thing 3,
+    Thing 1;
+
+  Schedule:Compact,
+    Thing 1,
+    Table:TwoIndependentVariables,  !- c
+    3RDORDERBACKWARDDIFFERENCE,
+    FSFP,
+    Thing 2;
+
+  Generator:CombustionTurbine,
+    Generator:CombustionTurbi 0,
+    131.1186,  !- c
+    Thing 0,
+    ,
+    1.5E-3,
+    706.6844,  !- c
+    Thing 1,  !- c
+    OUTPUT:TABLE:MONTHLY,
+    NaturalGas,
+    Thing 3,
+    ,
+    DISTILLATE OIL,  !- c
+    10,
+    1.0,
+    0,
+    4,
+    ,
+    691.8260,
+    ,
+    ZONE,
+    AirflowNetwork:Distribution:Node,
+    OTHERFUEL2;
+
+  HVACTEMPLATE:PLANT:TOWER:OBJECTREFERENCE,
+    Thing 3,
+    COOLINGTOWER:VARIABLESPEED,
+    Thing 5,
+    autosize;
+
+  HVACTemplate:Plant:Tower:ObjectReference,
+    HVACTemplate:Plant:Tower: 1,
+    coolingtower:singlespeed,
+    Thing 0,
+    1.309,  !- c
+    Name 4;
+
+  ZoneAirHeatBalanceAlgorithm,
+    ThirdOrderBackwardDifference;
+
+! comment ZoneAirHeatBalanceAlgorithm
+  ZoneAirHeatBalanceAlgorithm,
+    EulerMethod;
+
+  ZoneAirHeatBalanceAlgorithm,
+    eulermethod;
+
+  Chiller:Electric:EIR,
+    Chiller:Electric:EIR 0,
+    7,
+    -1,
+    326.8168,  !- c
+    1.0,
+    6,  !- c
+    1.0,
+    Thing 3,
+    OUTPUT:TABLE:TIMEBINS,  !- c
+    .rvinew,
+    12,
+    0,  !- c
+    1.0,  !- c
+    ,
+    ,
+    Thing 5,
+    ,  !- c
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,  !- c
+    ,  !- c
+    1.0,
+    -1,
+    0.311,
+    NotModulated,
+    1.0e+05,
+    Thing 4,  !- c
+    Name 25,
+    autosize,  !- c
+    0.0,
+    -97.1242;  !- c
+
+  Chiller:Electric:EIR,
+    Chiller:Electric:EIR 1,
+    ,
+    1.0,
+    6.67,  !- c
+    1.0,  !- c
+    -8.0219,
+    3,
+    Heating Coil Air Heating Rate,
+    Name 8,
+    Name 9,
+    0.228,
+    0.0,  !- c
+    76.1570,
+    1.603,
+    ,
+    Name 15,
+    ,
+    Name 17,
+    AirCooled,  !- c
+    0.0,
+    2,
+    1.5E-3,
+    constantflow,  !- c
+    0,
+    old variable name,  !- c
+    Name 25,
+    0.150,
+    215.5381,
+    10,
+    Name 29,
+    0.0,
+    Name 31,
+    Thing 3,  !- c
+    ;
+
+  Construction:WindowDataFile,
+    Thing 0,  !- c
+    Thing 0;
+
+  ThermalStorage:Ice:Detailed,
+    ThermalStorage:Ice:Detail 0,
+    old variable name,
+    0.643,
+    ,
+    Heating Coil Air Heating Energy,  !- c
+    QuadraticLinear,
+    Thing 0,
+    ,
+    Name 8,
+    0,  !- c
+    1.0e+05,
+    1.205,
+    11,
+    12,  !- c
+    OUTSIDEMELT;
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 0;
+
+  WindowMaterial:Screen,
+    Thing 2,
+    DONOTMODEL,
+    1.0,
+    1,
+    ,
+    1.0,  !- c
+    3,  !- c
+    1.925,
+    2,  !- c
+    872.6221,  !- c
+    4,
+    26.6917;
+
+  WindowMaterial:Screen,
+    Thing 3,
+    DoNotModel,
+    ,
+    .5,
+    12,
+    -83.0794,  !- c
+    0.75,  !- c
+    ,  !- c
+    0.025;
+
+  WindowMaterial:Screen,
+    WindowMaterial:Screen 2,
+    ModelAsDiffuse,  !- c
+    ,  !- c
+    0.75;
+
+  PlantEquipmentOperation:OutdoorWetBulb,
+    PlantEquipmentOperation:O 0,
+    850.2605,
+    105.5860,
+    Thing 2,
+    0.645,
+    162.1885,
+    GENERATOR:COMBUSTIONTURBINE,
+    588.5929,
+    0.0,
+    Heating Coil Total Heating Energy,
+    1.721,
+    279.9535,  !- c
+    Name 12,
+    1.798,
+    12,  !- c
+    Thing 3,
+    ,  !- c
+    0.090,
+    Thing 0,
+    1.703,
+    2,  !- c
+    Name 21,
+    ,
+    ,
+    Heating Coil Air Heating Energy,
+    1.0,
+    ,
+    Thing 2,
+    1.0,
+    1.5E-3,  !- c
+    LeavingSetpointModulated;
+
+  PlantEquipmentOperation:OutdoorWetBulb,
+    PlantEquipmentOperation:O 1,
+    578.7175,  !- c
+    100000,
+    Thing 4,
+    1.5E-3,
+    ,
+    ,
+    1,
+    1,  !- c
+    Thing 5,
+    1.0e+05,
+    .5,
+    Heating Coil Air Heating Rate,
+    12.,
+    895.7125,
+    Name 15,
+    1.0,
+    6;  !- c
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 0,
+    timestep;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 1;
+
+! comment ChillerHeater:Absorption:DirectFired
+  CHILLERHEATER:ABSORPTION:DIRECTFIRED,
+    ChillerHeater:Absorption: 0,
+    autosize,
+    288.4984,
+    ,
+    0.809,
+    1.0,  !- c
+    8,
+    PlantEquipmentOperation:ComponentSetpoint,
+    Heating Coil Air Heating Rate,
+    ,
+    Thing 4,
+    Heating Coil Air Heating Energy,
+    SurfaceConvectionAlgorithm:Outside,
+    ,
+    3,
+    1.0,
+    0.005,
+    1.0,
+    1.0,  !- c
+    776.3324,
+    235.6952,  !- c
+    Thing 0,
+    Thing 3,  !- c
+    Heating Coil Air Heating Rate,  !- c
+    Name 24,
+    ,
+    Thing 0,
+    Heating Coil Air Heating Energy,
+    EnteringCondenser,
+    AirCooled,
+    1.0,  !- c
+    0,
+    NaturalGas,  !- c
+    1.486;  !- c
+
+! comment Generator:InternalCombustionEngine
+  Generator:InternalCombustionEngine,
+    Generator:InternalCombust 0,  !- c
+    1.0,
+    .rvi,
+    638.7328,
+    8,  !- c
+    autosize,  !- c
+    VAWT,
+    OUTPUT:TABLE:TIMEBINS,
+    Thing 1,
+    Thing 1,
+    Name 10,  !- c
+    21.2134,
+    0.75,
+    0.388,
+    6.5825,
+    2,
+    0.700,
+    Default,
+    Name 18,
+    FuelOil#2,  !- c
+    1;  !- c
+
+  GENERATOR:INTERNALCOMBUSTIONENGINE,
+    Generator:InternalCombust 1,
+    -1,
+    Thing 2,
+    -1,
+    3,  !- c
+    1.252,
+    Thing 5,  !- c
+    Name 7,  !- c
+    Name 8,  !- c
+    Name 9,
+    Thing 2,
+    0.067,
+    1,
+    0.75,
+    ,
+    ,
+    8,
+    Thing 2,
+    ,  !- c
+    FuelOil#1,
+    ;
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0,
+    Thing 1,
+    .5,
+    931.5059,
+    845.0535;  !- c
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1,
+    Thing 2,
+    0,
+    791.1127,
+    1.0,
+    Name 5;
+
+  Output:Constructions,
+    Materials;
+
+  ZoneHVAC:AirDistributionUnit,
+    Thing 3,
+    Name 1,
+    AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat,
+    ,  !- c
+    0.920,
+    24.4315,
+    Thing 3;  !- c
+
+  ZONEHVAC:AIRDISTRIBUTIONUNIT,
+    ZoneHVAC:AirDistributionU 1,
+    Thing 3,
+    AirTerminal:SingleDuct:ConstantVolume:FourPipeInduction,
+    Thing 4;  !- c
+
+! comment ZoneHVAC:AirDistributionUnit
+  ZoneHVAC:AirDistributionUnit,
+    ZoneHVAC:AirDistributionU 2,
+    Thing 5,
+    AirTerminal:SingleDuct:Mixer,
+    Thing 3,
+    0.884,
+    69.8670;
+
+  GROUNDHEATEXCHANGER:VERTICAL,
+    Thing 3,
+    Thing 2,
+    Thing 5,
+    ,
+    1.674,  !- c
+    2,
+    0.796,
+    581.3612,
+    891.3256,
+    11,  !- c
+    autosize,
+    1.0,
+    836.6373,  !- c
+    1.0e+05,
+    1.0,
+    908.1803,
+    ,
+    1.0,  !- c
+    ,  !- c
+    ;
+
+  GroundHeatExchanger:Vertical,
+    Thing 1,
+    Name 1,
+    ,
+    ,  !- c
+    1.0,  !- c
+    1.145,
+    -56.8330;
+
+  Exterior:WaterEquipment,
+    Exterior:WaterEquipment 0;
+
+  Generator:MicroTurbine,
+    Thing 0,
+    -44.9984,
+    0,
+    12.,
+    12.,
+    15.0,
+    0,
+    1.0,
+    OUTPUT:TABLE:MONTHLY,
+    Name 9,
+    Thing 4,
+    NaturalGas,
+    50000,
+    463.9063,
+    8,  !- c
+    1.0;
+
+  GENERATOR:MICROTURBINE,
+    Generator:MicroTurbine 1,  !- c
+    0.756,
+    0.0,
+    ,
+    ,
+    ,
+    1.234,
+    0.276,  !- c
+    Materials,
+    .rvinew,
+    Thing 0,
+    PropaneGas,  !- c
+    1.0,  !- c
+    0.365,  !- c
+    1.420,
+    1.5E-3,
+    Name 16,
+    Thing 4,
+    Thing 3,
+    0.0,
+    ,
+    PLANTCONTROL,
+    .5,
+    Thing 2,
+    ,
+    VerticalAxisWindTurbine,  !- c
+    Name 26,
+    Thing 1,
+    0.128,  !- c
+    ,  !- c
+    1.0,
+    Propane,
+    Name 32,
+    ,
+    ,
+    Heating Coil Air Heating Energy,
+    ,
+    Name 37,  !- c
+    ;
+
+  Output:Variable,Thing 1,Heating Coil Air Heating Rate,timestep;
+  Output:Variable,,Heating Coil Air Heating Energy,RunPeriod;
+  Output:Variable,Thing 1,Heating Coil Total Heating Energy,RunPeriod;
+  Output:Variable,,old variable name,RunPeriod;
+  Output:Variable,,Heating Coil Total Heating Rate,hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

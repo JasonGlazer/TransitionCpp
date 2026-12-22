@@ -1,0 +1,411 @@
+! fuzz 1-4-0 1
+  Version,1.3;
+  Report:Table:Monthly,
+    Thing 3,
+    2,
+    Thing 3,
+    maximum,  !- c
+    ,
+    ,
+    Daylighting:Illuminance Map:Style,
+    HoursPositive,
+    Thing 5,  !- c
+    SumOrAverage;
+
+  Report:Table:Monthly,
+    Thing 4,  !- c
+    2,  !- c
+    old variable name,
+    MINIMUM,
+    Name 4,
+    ,
+    Thing 0,
+    Name 7,
+    HorizontalSolar,
+    SumOrAverageDuringHoursShown,
+    Name 10,
+    ,
+    DHW:Electricity,
+    HoursZero,
+    Name 14,
+    hoursnonpositive,
+    Thing 1,
+    Minimum,
+    Thing 1,  !- c
+    Maximum,
+    Thing 4,
+    Name 21,
+    DEMAND MANAGER:THERMOSTATS,
+    HoursPositive,
+    Thing 3,
+    ,  !- c
+    Name 26,  !- c
+    HoursPositive,
+    Thing 5,
+    Name 29,  !- c
+    CONDENSER EQUIPMENT LIST,
+    Name 31,
+    DHW:Gas,  !- c
+    HOURSNONZERO,  !- c
+    Name 34,  !- c
+    SumOrAverageDuringHoursShown,
+    Name 36,
+    HoursNonZero,
+    Name 38,  !- c
+    SumOrAverageDuringHoursShown,
+    Thing 1,
+    Maximum,
+    Thing 5,
+    HoursPositive,
+    DHW:PlantLoopHeatingDemand,
+    Name 45,  !- c
+    //TRIM(ArgIDFExtension)//,
+    Name 47,
+    Thing 5,
+    ,
+    Thing 4,  !- c
+    ;
+
+  REPORT:TABLE:MONTHLY,
+    Thing 5;
+
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    SET POINT MANAGER:SINGLE  0,
+    Name 1,
+    ExteriorNonInsulatingShade;
+
+! comment SET POINT MANAGER:SINGLE ZONE MAX HUM
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    SET POINT MANAGER:SINGLE  1,
+    InteriorShade,
+    Thing 4;
+
+! comment SET POINT MANAGER:SINGLE ZONE MAX HUM
+  SET POINT MANAGER:SINGLE ZONE MAX HUM,
+    Thing 2;
+
+  Report Variable,
+    Thing 5;
+
+! comment SET POINT MANAGER:OUTSIDE AIR PRETREAT
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    Thing 5,
+    TEMP,
+    1.0,
+    ,
+    9,
+    0.408,
+    PLANT EQUIPMENT LIST,  !- c
+    Thing 3,  !- c
+    Thing 3,  !- c
+    DAYLIGHTING:DElight:Reference Point,  !- c
+    Name 10;
+
+  SET POINT MANAGER:OUTSIDE AIR PRETREAT,
+    Thing 1,  !- c
+    HUMRAT,
+    3,
+    490.6911,
+    988.5130,  !- c
+    1.0,
+    ,
+    ,
+    Thing 4,
+    Thing 1,
+    Thing 0;
+
+  System Convergence Limits,
+    ,
+    849.0773;
+
+  System Convergence Limits,
+    ,
+    1.376;
+
+! comment System Convergence Limits
+  System Convergence Limits,
+    1.0,
+    1.0;  !- c
+
+! comment ROOMAIR MODEL
+  ROOMAIR MODEL,
+    ROOMAIR MODEL 0,
+    Name 1,
+    ,
+    DIRECT;
+
+! comment CHILLER:ELECTRIC:EIR
+  CHILLER:ELECTRIC:EIR,
+    CHILLER:ELECTRIC:EIR 0,
+    1.0,
+    100000,
+    6.67,
+    ,
+    1.633,
+    688.8520,  !- c
+    Thing 5,
+    DesignDay,
+    DHW:Gas,
+    399.2686,
+    979.3793,
+    0.977,
+    0.284,  !- c
+    Thing 0,
+    DHW:Water,
+    Name 16,  !- c
+    DHW:Water,
+    WATER COOLED,
+    ,
+    1.0,
+    1.0,
+    2.0,
+    ConstantFlow;
+
+  CHILLER:ELECTRIC:EIR,
+    Thing 5,
+    0.726,
+    1,
+    7,
+    ,
+    1.0,
+    0.75,
+    FluidNames,
+    Thing 4,
+    Name 9,  !- c
+    1.000,  !- c
+    1,
+    269.8117,
+    0.2,
+    DHW:Water,
+    AIRFLOWNETWORK:MULTIZONE:SURFACE,
+    Thing 0,
+    Surface:Shading:Detached:Fixed,
+    WATER COOLED,  !- c
+    ,
+    100000,  !- c
+    9,
+    631.5781,
+    ConstantFlow,
+    0.0,
+    Thing 0;
+
+  CHILLER:ELECTRIC:EIR,
+    CHILLER:ELECTRIC:EIR 2,
+    74.6170,
+    0.017,  !- c
+    12,
+    ,
+    2,  !- c
+    11,
+    Thing 1,
+    SINGLE DUCT:VAV:NOREHEAT,  !- c
+    ,  !- c
+    1.716,
+    1.368,
+    1.0,
+    0.286,
+    Reallocate,  !- c
+    Thing 0,
+    Thing 5,
+    ,
+    air cooled,  !- c
+    ,
+    1.0;
+
+  PIPE,
+    Thing 1;  !- c
+
+! comment PIPE
+  PIPE,
+    PIPE 1;
+
+  BUILDING,
+    BUILDING 0,
+    ,
+    Suburbs,
+    ,
+    0.0,
+    FullExterior,
+    1.0;
+
+  BUILDING,
+    BUILDING 1;  !- c
+
+  BUILDING,
+    Thing 4,
+    674.6366,
+    Suburbs,
+    2,
+    362.5489,
+    MinimalShadowing,
+    1.0e+05;  !- c
+
+  COOLING TOWER:VARIABLE SPEED,
+    Thing 1,
+    DHW:Electricity,  !- c
+    Name 2,
+    YORKCALC USER DEFINED,
+    ,  !- c
+    0,
+    1.0,
+    ,
+    12.,
+    326.1721,
+    0.537,
+    Name 11,
+    ,
+    1.0,
+    833.6197,
+    707.5532,
+    DHW:Gas,
+    0.0,
+    COMIS STANDARD CONDITIONS FOR CRACK DATA;
+
+! comment COOLING TOWER:VARIABLE SPEED
+  COOLING TOWER:VARIABLE SPEED,
+    COOLING TOWER:VARIABLE SP 1,
+    Thing 4,
+    Thing 3,
+    COOLTOOLS CROSSFLOW,
+    Name 4,
+    1.0,
+    3.9,
+    5,  !- c
+    8,
+    0,
+    1.0,
+    Name 11,
+    ,
+    -95.6233,
+    0.0,  !- c
+    8,
+    Thing 3,
+    1.904;  !- c
+
+  COOLING TOWER:VARIABLE SPEED,
+    COOLING TOWER:VARIABLE SP 2,
+    OnIfHighZoneCooling,
+    Thing 2,
+    CoolTools User Defined,
+    DHW:Electricity,
+    .5,
+    -1,
+    1.199,
+    -1,
+    1.0,  !- c
+    0.269,
+    WithReflections,
+    19.0797,
+    1.0,  !- c
+    3;
+
+! comment Economics:Component Cost:Line Item
+  Economics:Component Cost:Line Item,
+    Economics:Component Cost: 0,
+    DHW:Electricity,
+    COIL:DX:COOLINGBYPASSFACTOREMPIRICAL,
+    FluidPropertySaturated,
+    InteriorInsulatingShade,  !- c
+    0.751,
+    870.5385,
+    0.75,  !- c
+    0,
+    0.344,
+    1.0,
+    2,
+    1.826,
+    ,
+    12.,
+    0,
+    1.416,
+    ,
+    1.227,
+    1.001;  !- c
+
+! comment Economics:Component Cost:Line Item
+  Economics:Component Cost:Line Item,
+    Thing 0,
+    DHW:Water;
+
+  Economics:Component Cost:Line Item,
+    Thing 2,
+    Thing 4,
+    COIL:DX:COOLINGBYPASSFACTOREMPIRICAL,
+    NO,
+    Thing 0,
+    ,  !- c
+    249.7712,
+    1.0,
+    3,
+    0.865,  !- c
+    ,
+    2,
+    ,
+    1.0;
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 0,
+    Name 1,  !- c
+    .5,
+    1,
+    3;
+
+  Report:Table:TimeBins,
+    Thing 4,  !- c
+    CHILLER:ELECTRIC:EIR,
+    1.190,  !- c
+    943.4419,
+    autosize,
+    Name 5;
+
+  Report:Table:TimeBins,
+    Report:Table:TimeBins 2,
+    WINDOWSHADINGCONTROL,
+    0.0,
+    0.602,
+    1.803,
+    Thing 0;
+
+! comment ExteriorFuelEquipment
+  ExteriorFuelEquipment,
+    Thing 3;
+
+  ExteriorFuelEquipment,
+    Thing 2,
+    PurchasedCooling,
+    DaylightIlluminance,
+    .5,
+    Daylighting Device:Shelf;
+
+  ExteriorFuelEquipment,
+    ExteriorFuelEquipment 2;
+
+! comment Report MeterFileOnly
+  Report MeterFileOnly,
+    Thing 1,
+    environment;  !- c
+
+! comment PURCHASED:CHILLED WATER
+  PURCHASED:CHILLED WATER,
+    Thing 0,
+    Name 1,
+    Name 2;  !- c
+
+! comment COIL:Electric:Heating
+  COIL:ELECTRIC:HEATING,
+    COIL:Electric:Heating 0;
+
+  Report Variable,abc,old variable name,timestep;
+  Report Variable,Thing 1,DHW:PlantLoopHeatingDemand [W],RunPeriod;
+  Report Variable,Thing 1,DHW:Gas,RunPeriod;
+  Report Variable,*,DHW:Electricity,timestep;
+  Report Variable,,DHW:Water,hourly;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

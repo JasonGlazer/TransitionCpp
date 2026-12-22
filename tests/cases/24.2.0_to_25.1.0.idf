@@ -1,0 +1,537 @@
+! fuzz 25-1-0 1
+  Version,24.2;
+  AirLoopHVAC:Mixer,
+    AirLoopHVAC:Mixer 0,
+    Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy,
+    Thing 1,
+    Name 3,
+    Name 4,
+    Name 5,
+    Thing 5,
+    Thing 0,
+    Thing 2,
+    Output:VariableDictionary;
+
+! comment AirTerminal:DualDuct:VAV:OutdoorAir
+  AIRTERMINAL:DUALDUCT:VAV:OUTDOORAIR,
+    AirTerminal:DualDuct:VAV: 0,
+    Name 1,
+    Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy,
+    Zone Ventilation Air Change Rate,
+    OBJECTNAMEHERE,
+    ,
+    ,
+    DesignOccupancy;
+
+  AirTerminal:DualDuct:VAV:OutdoorAir,
+    AirTerminal:DualDuct:VAV: 1,
+    Thing 1,
+    DELETE,
+    ,  !- c
+    ,
+    ,
+    Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy;
+
+  Output:Meter,
+    Thing 0;
+
+  SolarCollector:FlatPlate:Water,
+    SolarCollector:FlatPlate: 0;
+
+! comment Output:Table:Monthly
+  OUTPUT:TABLE:MONTHLY,
+    Output:Table:Monthly 0,
+    2,
+    OUTPUT:VARIABLE,
+    ,
+    Thing 5,
+    hoursnonzero,
+    Name 6,
+    ,
+    Thing 0;
+
+  ZoneHVAC:EvaporativeCoolerUnit,
+    ZoneHVAC:EvaporativeCoole 0,
+    Thing 5,  !- c
+    ,  !- c
+    ,  !- c
+    Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy,
+    Thing 3,
+    Name 6,  !- c
+    GroundHeatExchanger:Vertical:Array,
+    12.,
+    BlowThrough,
+    ,
+    1.431,
+    3,
+    EvaporativeCooler:Indirect:WetCoil,
+    Zone Ventilation Air Change Rate,  !- c
+    EvaporativeCooler:Direct:CelDekPad,
+    mvi,
+    Zone Hybrid Unitary HVAC Humidification Load to Humidistat Setpoint Heat Tansfer Energy,
+    ;  !- c
+
+! comment ZoneHVAC:EvaporativeCoolerUnit
+  ZONEHVAC:EVAPORATIVECOOLERUNIT,
+    ZoneHVAC:EvaporativeCoole 1,
+    Infiltration Air Change Rate,
+    DEMANDMANAGERASSIGNMENTLIST,
+    Name 3,
+    Thing 4,
+    //TRIM(ArgIDFExtension)//,
+    Fan:OnOff,
+    Name 7,  !- c
+    1.0e+05,
+    DrawThrough,
+    ZoneTemperatureDeadbandOnOffCycling,
+    11,
+    0.450,  !- c
+    Name 13,
+    Name 14,
+    ,  !- c
+    Thing 2;
+
+! comment ZoneHVAC:EvaporativeCoolerUnit
+  ZONEHVAC:EVAPORATIVECOOLERUNIT,
+    ZoneHVAC:EvaporativeCoole 2,
+    Name 1,
+    ,
+    ,
+    OUTPUT:METER:CUMULATIVE,  !- c
+    METER:CUSTOM,
+    fan:systemmodel,
+    Shading:Fin:Projection,
+    530.3402,
+    DrawThrough,
+    ,
+    ,
+    4,
+    evaporativecooler:indirect:celdekpad,  !- c
+    ;  !- c
+
+! comment Output:Variable
+  Output:Variable,
+    Thing 5,  !- c
+    Boiler:HotWater,  !- c
+    Timestep;
+
+  Site:GroundTemperature:FCfactorMethod,
+    13,
+    1.0,
+    ,
+    1.0,
+    13,
+    0.513,
+    13,  !- c
+    1,
+    ,
+    1.0,
+    ,  !- c
+    0.605;
+
+! comment FaultModel:ThermostatOffset
+  FaultModel:ThermostatOffset,
+    Thing 2,
+    ELECTRICLOADCENTER:DISTRIBUTION,  !- c
+    Thing 0,
+    Name 3,
+    2;
+
+  AirflowNetwork:MultiZone:Surface:Crack,
+    AirflowNetwork:MultiZone: 0,
+    0.0,
+    908.5738,
+    ;
+
+  GroundHeatTransfer:Slab:MatlProps,
+    1.138;
+
+  DemandManagerAssignmentList,
+    DemandManagerAssignmentLi 0,
+    ,
+    Name 2,
+    0.294,
+    Thing 2,  !- c
+    Thing 3,
+    0.0,
+    SEQUENTIAL,
+    DemandManager:ElectricEquipment,  !- c
+    Curve:DoubleExponentialDecay,
+    Name 10,  !- c
+    ,
+    Name 12,
+    Thing 5,  !- c
+    DemandManager:Lights,  !- c
+    .rviold,  !- c
+    DemandManager:Lights;  !- c
+
+! comment ZoneHVAC:OutdoorAirUnit:EquipmentList
+  ZONEHVAC:OUTDOORAIRUNIT:EQUIPMENTLIST,
+    Thing 0,
+    Coil:Heating:Water,
+    Thing 3,  !- c
+    CoilSystem:Cooling:DX,
+    ... will be listed as comments on the new output file.,
+    Name 5,  !- c
+    Thing 5,
+    AirLoopHVAC:UnitarySystem,  !- c
+    Thing 2,
+    ,  !- c
+    Infiltration Air Change Rate,
+    Name 11;
+
+  ZONEHVAC:OUTDOORAIRUNIT:EQUIPMENTLIST,
+    ZoneHVAC:OutdoorAirUnit:E 1,
+    CoilSystem:Cooling:Water:HeatexchangerAssisted,
+    Zone Hybrid Unitary HVAC Humidification Load to Humidistat Setpoint Heat Tansfer Energy,
+    Coil:Heating:Water,
+    Thing 4,
+    COILSYSTEM:COOLING:DX,
+    ,  !- c
+    coil:cooling:water:detailedgeometry,
+    .rvinew,  !- c
+    ,
+    ;
+
+  Meter:CustomDecrement,
+    Thing 5,
+    Gasoline,
+    Thing 3,
+    Zone Ventilation Air Change Rate,
+    ,
+    Name 5,
+    Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy,
+    OUTPUT:METER;
+
+  ZoneAirContaminantBalance,
+    No,
+    Name 1,
+    Yes,
+    Name 3;
+
+! comment AirflowNetwork:Distribution:Linkage
+  AirflowNetwork:Distribution:Linkage,
+    Thing 4,
+    Zone Infiltration Air Change Rate,  !- c
+    Thing 2,
+    Name 3,
+    Name 4;
+
+  ZoneHVAC:Baseboard:RadiantConvective:Electric,
+    ZoneHVAC:Baseboard:Radian 0,
+    Name 1,
+    FractionOfAutosizedHeatingCapacity,
+    11,
+    1.642,  !- c
+    .5,
+    ,
+    1.5E-3,
+    0.75,
+    Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy,
+    1.0,  !- c
+    Name 11,
+    .5,  !- c
+    Name 13,
+    1.667,
+    Thing 1,
+    ,  !- c
+    Name 17,
+    6,
+    Name 19,
+    1,
+    Thing 5,
+    autosize,
+    HVACTemplate:Zone:FanCoil,
+    534.5867,
+    Thing 1,
+    -1,
+    Forkeq,
+    1.5E-3,
+    Name 29,
+    537.3783,
+    ZoneEarthtube,
+    929.6630,
+    Thing 5,
+    0.908,
+    Infiltration Air Change Rate,
+    0.667,
+    ,
+    0.643,
+    Thing 0,
+    0.0,  !- c
+    Name 41,  !- c
+    1.0,  !- c
+    Name 43,
+    1.0,  !- c
+    Name 45,
+    ,
+    Thing 2,
+    ,
+    Output:VariableDictionary,
+    1.0e+05,
+    Name 51,
+    0.629,
+    Thing 2,
+    -1,
+    Name 55,
+    87.2721,
+    ,
+    106.4107,
+    Thing 0;
+
+  ZoneHVAC:Baseboard:RadiantConvective:Electric,
+    ZoneHVAC:Baseboard:Radian 1,
+    Thing 4,
+    ,
+    ,  !- c
+    -86.5902,  !- c
+    0.293,
+    900.4419,
+    1.809,
+    ,
+    Thing 1;
+
+! comment Pump:VariableSpeed
+  PUMP:VARIABLESPEED,
+    Pump:VariableSpeed 0,
+    Name 1,
+    Thing 1,
+    12.,
+    .5,
+    1.5E-3,
+    2,
+    0.0,
+    12,
+    3,  !- c
+    1.0,  !- c
+    0.0,
+    .5,
+    Continuous,
+    HVACTemplate:Zone:ConstantVolume,
+    Thing 0,
+    12,
+    PressureSetpointControl,
+    Thing 2,
+    OUTPUT:METER,
+    ,
+    Thing 0,
+    Thing 5,
+    ,
+    422.2529,
+    PowerPerFlow,
+    0.571,
+    0,  !- c
+    1.394,
+    Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy;
+
+  Pump:VariableSpeed,
+    Pump:VariableSpeed 1,
+    Thing 2,
+    OUTPUT:METER,
+    8,
+    874.3364,
+    autosize,
+    0.345,  !- c
+    1.0,
+    525.0971,
+    0.508,
+    1.0,
+    1.0,
+    4,
+    Continuous,
+    Thing 2,
+    OutputControl:Table:Style,
+    ,  !- c
+    ,
+    Infiltration Air Change Rate,
+    Name 19,
+    Thing 0,
+    .mvinew,  !- c
+    AirTerminal:SingleDuct:VAV:NoReheat;
+
+  ElectricLoadCenter:Distribution,
+    ElectricLoadCenter:Distri 0,  !- c
+    Thing 0,
+    trackmeter,
+    .5,
+    Name 4,
+    Thing 2,
+    AlternatingCurrentWithStorage,
+    RoomAirSettings:UnderFloorAirDistributionExterior,
+    ZoneCapacitanceMultiplier:ResearchSpecial,
+    Name 9,
+    TrackChargeDischargeSchedules;
+
+! comment Site:GroundDomain:Basement
+  SITE:GROUNDDOMAIN:BASEMENT,
+    Site:GroundDomain:Basemen 0,
+    10,
+    ,  !- c
+    4,
+    ,  !- c
+    0.729,
+    1.582,
+    0.642,
+    269.5428,
+    Site:GroundTemperature:Undisturbed:Xing,
+    Zone Ventilation Air Change Rate;
+
+! comment Output:Meter:Cumulative
+  OUTPUT:METER:CUMULATIVE,
+    Output:Meter:Cumulative 0;
+
+  ZoneHVAC:HybridUnitaryHVAC,
+    ZoneHVAC:HybridUnitaryHVA 0,
+    Thing 1,
+    ,
+    Thing 3,
+    Thing 5,
+    Thing 1,  !- c
+    Infiltration Air Change Rate,
+    ,
+    Zone Hybrid Unitary HVAC Humidification Load to Humidistat Setpoint Heat Tansfer Energy,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    GroundHeatTransfer:Basement:ComBldg,
+    Zone Ventilation Air Change Rate,
+    1.0,
+    -1,
+    No,
+    MIXEDAIRSTREAM,
+    1.0,
+    1,
+    0.210,
+    Electricity,
+    DistrictHeatingWater,  !- c
+    None,
+    WATER USE,  !- c
+    Thing 1,
+    OUTPUT:METER:CUMULATIVE,
+    Forkeq,
+    Zone Ventilation Air Change Rate,
+    Name 27,  !- c
+    Zone Ventilation Air Change Rate,
+    Name 29,
+    Thing 4,
+    Thing 1,
+    Thing 4,
+    140.2538,  !- c
+    0.00,
+    Thing 2,
+    Name 36,  !- c
+    AirflowNetwork:Distribution:Component:ReliefAirFlow,
+    .rvi,  !- c
+    Name 39,  !- c
+    Thing 1,
+    ,
+    Thing 3,
+    Thing 4,
+    10,  !- c
+    2,
+    0.304,
+    ,
+    1.0,
+    0.597,  !- c
+    12,
+    ,  !- c
+    ,
+    0.729,
+    648.4580,
+    1.452,
+    3,
+    0.781,
+    1.960,
+    1.00;
+
+  ZoneBaseboard:OutdoorTemperatureControlled,
+    Thing 1;
+
+! comment ZoneBaseboard:OutdoorTemperatureControlled
+  ZoneBaseboard:OutdoorTemperatureControlled,
+    ZoneBaseboard:OutdoorTemp 1,
+    ,
+    Thing 2,
+    145.9197,  !- c
+    620.6770,
+    0.543,
+    1.0,
+    0;
+
+  ZoneBaseboard:OutdoorTemperatureControlled,
+    Thing 5,
+    Thing 0,
+    Name 2,
+    1.0,
+    0,
+    1.0e+05;
+
+  ZoneControl:Thermostat:StagedDualSetpoint,
+    ZoneControl:Thermostat:St 0,  !- c
+    Matrix:TwoDimension,
+    0,  !- c
+    Zone Ventilation Air Change Rate,
+    377.4910,
+    1.880,
+    1.5E-3,
+    0.701,
+    ,  !- c
+    1.684;
+
+  Daylighting:Controls,
+    Daylighting:Controls 0,  !- c
+    Name 1,
+    SplitFlux,
+    ,  !- c
+    Stepped,
+    0.973,  !- c
+    353.4923,  !- c
+    ,
+    1.0,  !- c
+    .mviold,  !- c
+    0,
+    1.0e+05,
+    0.645,  !- c
+    Infiltration Air Change Rate,
+    1.0,
+    5,
+    OUTPUT:METER,
+    ,  !- c
+    ,
+    Infiltration Air Change Rate,  !- c
+    551.3164,
+    500,
+    AirflowNetwork:ZoneControl:PressureController,  !- c
+    ,
+    3;
+
+  Output:Variable,abc,Infiltration Air Change Rate,hourly;
+  Output:Variable,*,Zone Ventilation Air Change Rate [W],RunPeriod;
+  Output:Variable,Thing 1,Zone Hybrid Unitary HVAC DehumidificationLoad to Humidistat Setpoint Heat Tansfer Energy,RunPeriod;
+  Output:Variable,*,Zone Hybrid Unitary HVAC Humidification Load to Humidistat Setpoint Heat Tansfer Energy,timestep;
+  Output:Variable,,Zone Infiltration Air Change Rate,RunPeriod;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

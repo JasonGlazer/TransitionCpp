@@ -1,0 +1,1057 @@
+! fuzz 8-9-0 1
+
+  Version,8.9;
+
+! comment Sizing:Zone
+
+  Sizing:Zone,
+    Sizing:Zone 0,           !- Zone or ZoneList Name
+    SupplyAirTemperature,    !- Zone Cooling Design Supply Air Temperature Input Method
+    -1,                      !- Zone Cooling Design Supply Air Temperature {C}
+    1.0e+05,                 !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    ,                        !- Zone Heating Design Supply Air Temperature Input Method
+    1.0,                     !- Zone Heating Design Supply Air Temperature {C}
+    ,                        !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    4,                       !- Zone Cooling Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    1.5E-3,                  !- Zone Heating Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    .rvinew,                 !- Design Specification Outdoor Air Object Name
+    0.817,                   !- Zone Heating Sizing Factor
+    0.0,                     !- Zone Cooling Sizing Factor
+    Flow/Zone,               !- Cooling Design Air Flow Method
+    -25.6783,                !- Cooling Design Air Flow Rate {m3/s}
+    1.0,                     !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+    9,                       !- Cooling Minimum Air Flow {m3/s}
+    ,                        !- Cooling Minimum Air Flow Fraction
+    ;                        !- Heating Design Air Flow Method
+
+  SIZING:ZONE,
+    Sizing:Zone 1,           !- Zone or ZoneList Name
+    TemperatureDifference,   !- Zone Cooling Design Supply Air Temperature Input Method
+    0.469,                   !- Zone Cooling Design Supply Air Temperature {C}
+    ,                        !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    TemperatureDifference,   !- Zone Heating Design Supply Air Temperature Input Method
+    ,                        !- Zone Heating Design Supply Air Temperature {C}
+    1.0,                     !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    1.0,                     !- Zone Cooling Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    1.0e+05,                 !- Zone Heating Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    Thing 0,                 !- Design Specification Outdoor Air Object Name
+    ,                        !- Zone Heating Sizing Factor
+    ,                        !- Zone Cooling Sizing Factor
+    DesignDayWithLimit,      !- Cooling Design Air Flow Method
+    0,                       !- Cooling Design Air Flow Rate {m3/s}
+    ,                        !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+    1.164,                   !- Cooling Minimum Air Flow {m3/s}
+    464.7250,                !- Cooling Minimum Air Flow Fraction
+    FLOW/ZONE,               !- Heating Design Air Flow Method
+    0,                       !- Heating Design Air Flow Rate {m3/s}
+    753.3076,                !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
+    1.0,                     !- Heating Maximum Air Flow {m3/s}
+    1.0,                     !- Heating Maximum Air Flow Fraction
+    Thing 3,                 !- Design Specification Zone Air Distribution Object Name
+    YES,                     !- Account for Dedicated Outdoor Air System
+    NeutralDehumidifiedSupplyAir,  !- Dedicated Outdoor Air System Control Strategy
+    -76.5564,                !- Dedicated Outdoor Air Low Setpoint Temperature for Design {C}
+    3;                       !- Dedicated Outdoor Air High Setpoint Temperature for Design {C}
+
+! comment AirflowNetwork:Distribution:Component:Leak
+
+  AirflowNetwork:Distribution:Component:Leak,
+    AirflowNetwork:Distributi 0,  !- Name
+    475.4899,                !- Air Mass Flow Coefficient {kg/s}
+    ;                        !- Air Mass Flow Exponent {dimensionless}
+
+  AirflowNetwork:Distribution:Component:Leak,
+    AirflowNetwork:Distributi 1,  !- Name
+    ,                        !- Air Mass Flow Coefficient {kg/s}
+    0.65;                    !- Air Mass Flow Exponent {dimensionless}
+
+  AIRFLOWNETWORK:DISTRIBUTION:COMPONENT:LEAK,
+    AirflowNetwork:Distributi 2,  !- Name
+    6,                       !- Air Mass Flow Coefficient {kg/s}
+    1.904;                   !- Air Mass Flow Exponent {dimensionless}
+
+  ElectricEquipment:ITE:AirCooled,
+    ElectricEquipment:ITE:Air 0,  !- Name
+    ZoneHVAC:PackagedTerminalAirConditioner,  !- Zone Name
+    FlowFromSystem,          !- Air Flow Calculation Method
+    watts/area,              !- Design Power Input Calculation Method
+    334.0625,                !- Watts per Unit {W}
+    1.0,                     !- Number of Units
+    ,                        !- Watts per Zone Floor Area {W/m2}
+    old variable name,       !- Design Power Input Schedule Name
+    Schedule:Day:List,       !- CPU Loading  Schedule Name
+    Con,                     !- CPU Power Input Function of Loading and Air Temperature Curve Name
+    0.0,                     !- Design Fan Power Input Fraction
+    autosize,                !- Design Fan Air Flow Rate per Power Input {m3/s-W}
+    Thing 2,                 !- Air Flow Function of Loading and Air Temperature Curve Name
+    YES,                     !- Fan Power Input Function of Flow Curve Name
+    1.0,                     !- Design Entering Air Temperature {C}
+    A1,                      !- Environmental Class
+    RoomAirModel,            !- Air Inlet Connection Type
+    Name 16,                 !- Air Inlet Room Air Model Node Name
+    Thing 4,                 !- Air Outlet Room Air Model Node Name
+    Materials,               !- Supply Air Node Name
+    1,                       !- Design Recirculation Fraction
+    Natural Gas,             !- Recirculation Function of Loading and Supply Temperature Curve Name
+    0.75,                    !- Design Electric Power Supply Efficiency
+    Name 22,                 !- Electric Power Supply Efficiency Function of Part Load Ratio Curve Name
+    9,                       !- Fraction of Electric Power Supply Losses to Zone
+    FSVP,                    !- CPU End-Use Subcategory
+    AirLoopHVAC:ZoneMixer,   !- Fan End-Use Subcategory
+    ;                        !- Electric Power Supply End-Use Subcategory
+
+! comment Chiller:CombustionTurbine
+
+  Chiller:CombustionTurbine,
+    Chiller:CombustionTurbine 0,  !- Name
+    EVAPORATIVELYCOOLED,     !- Condenser Type
+    -1,                      !- Nominal Capacity {W}
+    1,                       !- Nominal COP {W/W}
+    Thing 5,                 !- Chilled Water Inlet Node Name
+    CONDENSEREQUIPMENTLIST,  !- Chilled Water Outlet Node Name
+    old variable name,       !- Condenser Inlet Node Name
+    Name 7,                  !- Condenser Outlet Node Name
+    10,                      !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    1.5E-3,                  !- Optimum Part Load Ratio
+    2,                       !- Design Condenser Inlet Temperature {C}
+    1.436,                   !- Temperature Rise Coefficient
+    1.0,                     !- Design Chilled Water Outlet Temperature {C}
+    444.6504,                !- Design Chilled Water Flow Rate {m3/s}
+    7,                       !- Design Condenser Water Flow Rate {m3/s}
+    1.536,                   !- Coefficient 1 of Capacity Ratio Curve
+    1,                       !- Coefficient 2 of Capacity Ratio Curve
+    1.0,                     !- Coefficient 3 of Capacity Ratio Curve
+    ,                        !- Coefficient 1 of Power Ratio Curve
+    ,                        !- Coefficient 2 of Power Ratio Curve
+    ,                        !- Coefficient 3 of Power Ratio Curve
+    ,                        !- Coefficient 1 of Full Load Ratio Curve
+    ,                        !- Coefficient 2 of Full Load Ratio Curve
+    ,                        !- Coefficient 3 of Full Load Ratio Curve
+    ,                        !- Chilled Water Outlet Temperature Lower Limit {C}
+    ,                        !- Coefficient 1 of Fuel Input Curve
+    ,                        !- Coefficient 2 of Fuel Input Curve
+    ,                        !- Coefficient 3 of Fuel Input Curve
+    ,                        !- Coefficient 1 of Temperature Based Fuel Input Curve
+    ,                        !- Coefficient 2 of Temperature Based Fuel Input Curve
+    ,                        !- Coefficient 3 of Temperature Based Fuel Input Curve
+    ,                        !- Coefficient 1 of Exhaust Flow Curve
+    ,                        !- Coefficient 2 of Exhaust Flow Curve
+    ,                        !- Coefficient 3 of Exhaust Flow Curve
+    ,                        !- Coefficient 1 of Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 2 of Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 3 of Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 1 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 2 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 3 of Temperature Based Exhaust Gas Temperature Curve
+    ,                        !- Coefficient 1 of Recovery Lube Heat Curve
+    ,                        !- Coefficient 2 of Recovery Lube Heat Curve
+    ,                        !- Coefficient 3 of Recovery Lube Heat Curve
+    ,                        !- Coefficient 1 of U-Factor Times Area Curve
+    ,                        !- Coefficient 2 of U-Factor Times Area Curve
+    ,                        !- Gas Turbine Engine Capacity {W}
+    ,                        !- Maximum Exhaust Flow per Unit of Power Output {(kg/s)/W}
+    ,                        !- Design Steam Saturation Temperature {C}
+    ,                        !- Fuel Higher Heating Value {kJ/kg}
+    ,                        !- Design Heat Recovery Water Flow Rate {m3/s}
+    ,                        !- Heat Recovery Inlet Node Name
+    ,                        !- Heat Recovery Outlet Node Name
+    ,                        !- Chiller Flow Mode
+    ,                        !- Fuel Type
+    ;                        !- Heat Recovery Maximum Temperature {C}
+
+  Curve:Quadratic,
+    Curve:Quadratic 0,       !- Name
+    0.107,                   !- Coefficient1 Constant
+    5,                       !- Coefficient2 x
+    1.5E-3,                  !- Coefficient3 x**2
+    .5,                      !- Minimum Value of x
+    1.0;                     !- Maximum Value of x
+
+! comment Curve:Quadratic
+
+  Curve:Quadratic,
+    Curve:Quadratic 1,       !- Name
+    0.036,                   !- Coefficient1 Constant
+    ,                        !- Coefficient2 x
+    1.0,                     !- Coefficient3 x**2
+    1.0,                     !- Minimum Value of x
+    11,                      !- Maximum Value of x
+    0.75,                    !- Minimum Curve Output
+    1.5E-3,                  !- Maximum Curve Output
+    massflow,                !- Input Unit Type for X
+    Capacity;                !- Output Unit Type
+
+  Lights,
+    Lights 0,                !- Name
+    ,                        !- Zone or ZoneList Name
+    Thing 3,                 !- Schedule Name
+    Watts/Area,              !- Design Level Calculation Method
+    -1,                      !- Lighting Level {W}
+    317.5998,                !- Watts per Zone Floor Area {W/m2}
+    12.,                     !- Watts per Person {W/person}
+    9,                       !- Return Air Fraction
+    0,                       !- Fraction Radiant
+    323.8454,                !- Fraction Visible
+    1.092;                   !- Fraction Replaceable
+
+  SurfaceConvectionAlgorithm:Outside:UserCurve,
+    Thing 4,                 !- Name
+    WEATHERFILE,             !- Wind Speed Type for Curve
+    Name 2;                  !- Hf Function of Wind Speed Curve Name
+
+  SurfaceConvectionAlgorithm:Outside:UserCurve,
+    SurfaceConvectionAlgorith 1;  !- Name
+
+  SurfaceConvectionAlgorithm:Outside:UserCurve,
+    SurfaceConvectionAlgorith 2,  !- Name
+    ParallelComponentHeightAdjust,  !- Wind Speed Type for Curve
+    Name 2,                  !- Hf Function of Wind Speed Curve Name
+    Name 3;                  !- Hn Function of Temperature Difference Curve Name
+
+  Schedule:Day:Interval,
+    Schedule:Day:Interval 0, !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    Average,                 !- Interpolate to Timestep
+    Name 3,                  !- Time 1
+    ,                        !- Value Until Time 1
+    Name 5,                  !- Time 2
+    1.0,                     !- Value Until Time 2
+    Heating Coil Air Heating Rate,  !- Time 3
+    1.0,                     !- Value Until Time 3
+    Thing 1,                 !- Time 4
+    2,                       !- Value Until Time 4
+    old variable name,       !- Time 5
+    2,                       !- Value Until Time 5
+    ,                        !- Time 6
+    .5,                      !- Value Until Time 6
+    GroundHeatExchanger:Pond,!- Time 7
+    1.896,                   !- Value Until Time 7
+    Thing 0,                 !- Time 8
+    .5,                      !- Value Until Time 8
+    " is not in the "new" IDD.,  !- Time 9
+    1.0,                     !- Value Until Time 9
+    Name 21,                 !- Time 10
+    157.2840,                !- Value Until Time 10
+    VariableFlow,            !- Time 11
+    639.3919,                !- Value Until Time 11
+    Thing 4,                 !- Time 12
+    0,                       !- Value Until Time 12
+    Thing 1,                 !- Time 13
+    autosize,                !- Value Until Time 13
+    Thing 2,                 !- Time 14
+    1.0,                     !- Value Until Time 14
+    Name 31,                 !- Time 15
+    1.202,                   !- Value Until Time 15
+    ,                        !- Time 16
+    696.7821,                !- Value Until Time 16
+    Gas,                     !- Time 17
+    1.0,                     !- Value Until Time 17
+    CombinedHeatAndMoistureFiniteElement,  !- Time 18
+    autosize,                !- Value Until Time 18
+    .rviold,                 !- Time 19
+    0.999,                   !- Value Until Time 19
+    DISTILLATE OIL,          !- Time 20
+    1.422,                   !- Value Until Time 20
+    Name 43,                 !- Time 21
+    1.353,                   !- Value Until Time 21
+    METER:CUSTOMDECREMENT,   !- Time 22
+    1.0,                     !- Value Until Time 22
+    Heating Coil Air Heating Rate,  !- Time 23
+    728.0348,                !- Value Until Time 23
+    Name 49,                 !- Time 24
+    ,                        !- Value Until Time 24
+    ,                        !- Time 25
+    8,                       !- Value Until Time 25
+    old variable name,       !- Time 26
+    326.9689,                !- Value Until Time 26
+    ,                        !- Time 27
+    1.0,                     !- Value Until Time 27
+    Name 57,                 !- Time 28
+    0.009,                   !- Value Until Time 28
+    Heating Coil Air Heating Energy;  !- Time 29
+
+  Schedule:Day:Interval,
+    Schedule:Day:Interval 1, !- Name
+    Name 1,                  !- Schedule Type Limits Name
+    No,                      !- Interpolate to Timestep
+    Name 3,                  !- Time 1
+    1.0,                     !- Value Until Time 1
+    ,                        !- Time 2
+    1.082,                   !- Value Until Time 2
+    ZoneProperty:LocalEnvironment,  !- Time 3
+    ,                        !- Value Until Time 3
+    Name 9,                  !- Time 4
+    ,                        !- Value Until Time 4
+    Thing 5,                 !- Time 5
+    1.5E-3,                  !- Value Until Time 5
+    Heating Coil Air Heating Rate,  !- Time 6
+    100000,                  !- Value Until Time 6
+    Heating Coil Total Heating Rate,  !- Time 7
+    1.0,                     !- Value Until Time 7
+    Name 17,                 !- Time 8
+    1.5E-3,                  !- Value Until Time 8
+    Thing 2,                 !- Time 9
+    ,                        !- Value Until Time 9
+    Heating Coil Total Heating Energy,  !- Time 10
+    3,                       !- Value Until Time 10
+    ,                        !- Time 11
+    1.507,                   !- Value Until Time 11
+    ,                        !- Time 12
+    7,                       !- Value Until Time 12
+    Thing 1,                 !- Time 13
+    ,                        !- Value Until Time 13
+    .rvinew,                 !- Time 14
+    0,                       !- Value Until Time 14
+    ,                        !- Time 15
+    ,                        !- Value Until Time 15
+    ThirdOrderBackwardDifference,  !- Time 16
+    1.0,                     !- Value Until Time 16
+    Heating Coil Total Heating Rate,  !- Time 17
+    ,                        !- Value Until Time 17
+    EnergyManagementSystem:OutputVariable,  !- Time 18
+    -1,                      !- Value Until Time 18
+    Heating Coil Air Heating Rate,  !- Time 19
+    453.5527,                !- Value Until Time 19
+    Con,                     !- Time 20
+    0,                       !- Value Until Time 20
+    Name 43,                 !- Time 21
+    1.0,                     !- Value Until Time 21
+    Heating Coil Air Heating Rate,  !- Time 22
+    1.951,                   !- Value Until Time 22
+    ,                        !- Time 23
+    1.0e+05,                 !- Value Until Time 23
+    Thing 1,                 !- Time 24
+    0.000,                   !- Value Until Time 24
+    GroundHeatTransfer:Basement:YFACE,  !- Time 25
+    0.0,                     !- Value Until Time 25
+    Name 53,                 !- Time 26
+    3,                       !- Value Until Time 26
+    Thing 3,                 !- Time 27
+    525.3888,                !- Value Until Time 27
+    Name 57,                 !- Time 28
+    0,                       !- Value Until Time 28
+    Heating Coil Air Heating Rate;  !- Time 29
+
+  Chiller:Absorption,
+    Chiller:Absorption 0,    !- Name
+    0.909,                   !- Nominal Capacity {W}
+    0.0,                     !- Nominal Pumping Power {W}
+    Thing 2,                 !- Chilled Water Inlet Node Name
+    Name 4,                  !- Chilled Water Outlet Node Name
+    Thing 1,                 !- Condenser Inlet Node Name
+    Thing 2,                 !- Condenser Outlet Node Name
+    1.0e+05,                 !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    0.0,                     !- Optimum Part Load Ratio
+    ,                        !- Design Condenser Inlet Temperature {C}
+    1.5E-3,                  !- Design Chilled Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Water Flow Rate {m3/s}
+    3,                       !- Coefficient 1 of the Hot Water or Steam Use Part Load Ratio Curve
+    0.0,                     !- Coefficient 2 of the Hot Water or Steam Use Part Load Ratio Curve
+    ,                        !- Coefficient 3 of the Hot Water or Steam Use Part Load Ratio Curve
+    694.1386,                !- Coefficient 1 of the Pump Electric Use Part Load Ratio Curve
+    ,                        !- Coefficient 2 of the Pump Electric Use Part Load Ratio Curve
+    1.0,                     !- Coefficient 3 of the Pump Electric Use Part Load Ratio Curve
+    autosize,                !- Chilled Water Outlet Temperature Lower Limit {C}
+    Thing 4,                 !- Generator Inlet Node Name
+    FaultModel:TemperatureSensorOffset:CoilSupplyAir,  !- Generator Outlet Node Name
+    NotModulated;            !- Chiller Flow Mode
+
+  SetpointManager:CondenserEnteringReset:Ideal,
+    Thing 0,                 !- Name
+    Temperature,             !- Control Variable
+    1.0,                     !- Minimum Lift {deltaC}
+    5,                       !- Maximum Condenser Entering Water Temperature {C}
+    Name 4;                  !- Setpoint Node or NodeList Name
+
+  Boiler:HotWater,
+    Boiler:HotWater 0,       !- Name
+    OtherFuel1,              !- Fuel Type
+    1,                       !- Nominal Capacity {W}
+    1.0,                     !- Nominal Thermal Efficiency
+    EnteringBoiler,          !- Efficiency Curve Temperature Evaluation Variable
+    Name 5,                  !- Normalized Boiler Efficiency Curve Name
+    ,                        !- Design Water Outlet Temperature {C}
+    0.375,                   !- Design Water Flow Rate {m3/s}
+    .5,                      !- Minimum Part Load Ratio
+    763.8881,                !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    old variable name,       !- Boiler Water Inlet Node Name
+    Thing 4;                 !- Boiler Water Outlet Node Name
+
+! comment CondenserEquipmentList
+
+  CondenserEquipmentList,
+    CondenserEquipmentList 0;!- Name
+
+  Chiller:ConstantCOP,
+    Chiller:ConstantCOP 0,   !- Name
+    755.4735,                !- Nominal Capacity {W}
+    .5,                      !- Nominal COP {W/W}
+    5,                       !- Design Chilled Water Flow Rate {m3/s}
+    562.1123,                !- Design Condenser Water Flow Rate {m3/s}
+    Thing 3,                 !- Chilled Water Inlet Node Name
+    Name 6,                  !- Chilled Water Outlet Node Name
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,  !- Condenser Inlet Node Name
+    FaultModel:TemperatureSensorOffset:OutdoorAir,  !- Condenser Outlet Node Name
+    EvaporativelyCooled,     !- Condenser Type
+    ,                        !- Chiller Flow Mode
+    542.1853,                !- Sizing Factor
+    0.0,                     !- Basin Heater Capacity {W/K}
+    1.0,                     !- Basin Heater Setpoint Temperature {C}
+    FuelOil#1;               !- Basin Heater Operating Schedule Name
+
+  Chiller:ConstantCOP,
+    Thing 1,                 !- Name
+    3,                       !- Nominal Capacity {W}
+    467.8580,                !- Nominal COP {W/W}
+    0.191,                   !- Design Chilled Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Water Flow Rate {m3/s}
+    METER:CUSTOMDECREMENT,   !- Chilled Water Inlet Node Name
+    ConvergenceLimits,       !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    Thing 5,                 !- Condenser Outlet Node Name
+    WaterCooled,             !- Condenser Type
+    NotModulated,            !- Chiller Flow Mode
+    1.609,                   !- Sizing Factor
+    ;                        !- Basin Heater Capacity {W/K}
+
+  Output:SQLite,
+    Simple;                  !- Option Type
+
+  SURFACECONTROL:MOVABLEINSULATION,
+    Outside,                 !- Insulation Type
+    ,                        !- Surface Name
+    Name 2,                  !- Material Name
+    CHILLER:ABSORPTION:INDIRECT;  !- Schedule Name
+
+! comment SurfaceControl:MovableInsulation
+
+  SURFACECONTROL:MOVABLEINSULATION,
+    OUTSIDE,                 !- Insulation Type
+    Thing 0,                 !- Surface Name
+    Name 2,                  !- Material Name
+    Thing 5;                 !- Schedule Name
+
+  PIPE:ADIABATIC,
+    Pipe:Adiabatic 0,        !- Name
+    old variable name,       !- Inlet Node Name
+    Thing 1;                 !- Outlet Node Name
+
+  OUTPUT:METER:CUMULATIVE,Thing 0,Environment;
+
+! comment Site:GroundTemperature:FCfactorMethod
+
+  Site:GroundTemperature:FCfactorMethod,,3,1.0,1.0,13,,,1.239,10,,2,13;
+
+  SITE:GROUNDTEMPERATURE:FCFACTORMETHOD,0.868,166.3908,782.3626,1.0,0.606,1.0,819.4911,1.0,852.2489,2,,802.2394;
+
+! comment Site:GroundTemperature:FCfactorMethod
+
+  Site:GroundTemperature:FCfactorMethod,,13,4,,,,,,,,,;
+
+  Chiller:Electric,
+    Thing 5,                 !- Name
+    ,                        !- Condenser Type
+    100000,                  !- Nominal Capacity {W}
+    4,                       !- Nominal COP {W/W}
+    " is not in the "new" IDD.,  !- Chilled Water Inlet Node Name
+    ,                        !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    ZoneHVAC:IdealLoadsAirSystem,  !- Condenser Outlet Node Name
+    2,                       !- Minimum Part Load Ratio
+    0.0,                     !- Maximum Part Load Ratio
+    3,                       !- Optimum Part Load Ratio
+    ,                        !- Design Condenser Inlet Temperature {C}
+    ,                        !- Temperature Rise Coefficient
+    1.0,                     !- Design Chilled Water Outlet Temperature {C}
+    7,                       !- Design Chilled Water Flow Rate {m3/s}
+    autosize,                !- Design Condenser Fluid Flow Rate {m3/s}
+    35.3750,                 !- Coefficient 1 of Capacity Ratio Curve
+    1.403,                   !- Coefficient 2 of Capacity Ratio Curve
+    0.577,                   !- Coefficient 3 of Capacity Ratio Curve
+    1,                       !- Coefficient 1 of Power Ratio Curve
+    ,                        !- Coefficient 2 of Power Ratio Curve
+    0.75,                    !- Coefficient 3 of Power Ratio Curve
+    1.0,                     !- Coefficient 1 of Full Load Ratio Curve
+    0.0,                     !- Coefficient 2 of Full Load Ratio Curve
+    364.3719,                !- Coefficient 3 of Full Load Ratio Curve
+    6,                       !- Chilled Water Outlet Temperature Lower Limit {C}
+    NotModulated;            !- Chiller Flow Mode
+
+! comment CoolingTower:SingleSpeed
+
+  CoolingTower:SingleSpeed,
+    CoolingTower:SingleSpeed 0,  !- Name
+    ,                        !- Water Inlet Node Name
+    BRANCH,                  !- Water Outlet Node Name
+    ,                        !- Design Water Flow Rate {m3/s}
+    1.0,                     !- Design Air Flow Rate {m3/s}
+    0.191,                   !- Design Fan Power {W}
+    100000,                  !- Design U-Factor Times Area Value {W/K}
+    436.3017,                !- Free Convection Air Flow Rate {m3/s}
+    ,                        !- Free Convection Air Flow Rate Sizing Factor
+    365.6923,                !- Free Convection U-Factor Times Area Value {W/K}
+    1.0,                     !- Free Convection U-Factor Times Area Value Sizing Factor
+    ,                        !- Performance Input Method
+    4,                       !- Heat Rejection Capacity and Nominal Capacity Sizing Ratio
+    ,                        !- Nominal Capacity {W}
+    922.0320,                !- Free Convection Capacity {W}
+    ;                        !- Free Convection Nominal Capacity Sizing Factor
+
+  CHILLER:ELECTRIC:REFORMULATEDEIR,
+    Thing 5,                 !- Name
+    1.0,                     !- Reference Capacity {W}
+    0,                       !- Reference COP {W/W}
+    6.67,                    !- Reference Leaving Chilled Water Temperature {C}
+    autosize,                !- Reference Leaving Condenser Water Temperature {C}
+    948.8877,                !- Reference Chilled Water Flow Rate {m3/s}
+    1.0,                     !- Reference Condenser Water Flow Rate {m3/s}
+    ,                        !- Cooling Capacity Function of Temperature Curve Name
+    ,                        !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    LeavingCondenserWaterTemperature,  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Type
+    GroundHeatExchanger:Vertical:Properties,  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    ,                        !- Minimum Part Load Ratio
+    1.0,                     !- Maximum Part Load Ratio
+    568.1471,                !- Optimum Part Load Ratio
+    ,                        !- Minimum Unloading Ratio
+    HorizontalAxisWindTurbine,  !- Chilled Water Inlet Node Name
+    .rviold,                 !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    Thing 1,                 !- Condenser Outlet Node Name
+    1.0,                     !- Fraction of Compressor Electric Consumption Rejected by Condenser
+    1.090,                   !- Leaving Chilled Water Lower Temperature Limit {C}
+    NOTMODULATED;            !- Chiller Flow Mode Type
+
+! comment EnergyManagementSystem:Sensor
+
+  ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Thing 0,                 !- Name
+    Name 1,                  !- Output:Variable or Output:Meter Index Key Name
+    ;                        !- Output:Variable or Output:Meter Name
+
+  Schedule:Compact,
+    Schedule:Compact 0,      !- Name
+    Heating Coil Total Heating Energy,  !- Schedule Type Limits Name
+    AirflowNetwork:Distribution:Linkage, !- Field 1
+    Thing 3,                 !- Field 2
+    Thing 1;                 !- Field 3
+
+  Schedule:Compact,
+    Thing 1,                 !- Name
+    Table:TwoIndependentVariables,  !- Schedule Type Limits Name
+    3RDORDERBACKWARDDIFFERENCE, !- Field 1
+    FSFP,                    !- Field 2
+    Thing 2;                 !- Field 3
+
+  Generator:CombustionTurbine,
+    Generator:CombustionTurbi 0,  !- Name
+    131.1186,                !- Rated Power Output {W}
+    Thing 0,                 !- Electric Circuit Node Name
+    ,                        !- Minimum Part Load Ratio
+    1.5E-3,                  !- Maximum Part Load Ratio
+    706.6844,                !- Optimum Part Load Ratio
+    Thing 1,                 !- Part Load Based Fuel Input Curve Name
+    OUTPUT:TABLE:MONTHLY,    !- Temperature Based Fuel Input Curve Name
+    NaturalGas,              !- Exhaust Flow Curve Name
+    Thing 3,                 !- Part Load Based Exhaust Temperature Curve Name
+    ,                        !- Temperature Based Exhaust Temperature Curve Name
+    DISTILLATE OIL,          !- Heat Recovery Lube Energy Curve Name
+    10,                      !- Coefficient 1 of U-Factor Times Area Curve
+    1.0,                     !- Coefficient 2 of U-Factor Times Area Curve
+    0,                       !- Maximum Exhaust Flow per Unit of Power Output {(kg/s)/W}
+    4,                       !- Design Minimum Exhaust Temperature {C}
+    ,                        !- Design Air Inlet Temperature {C}
+    691.8260,                !- Fuel Higher Heating Value {kJ/kg}
+    ,                        !- Design Heat Recovery Water Flow Rate {m3/s}
+    ZONE,                    !- Heat Recovery Inlet Node Name
+    AirflowNetwork:Distribution:Node,  !- Heat Recovery Outlet Node Name
+    OTHERFUEL2;              !- Fuel Type
+
+  HVACTEMPLATE:PLANT:TOWER:OBJECTREFERENCE,
+    Thing 3,                 !- Name
+    COOLINGTOWER:VARIABLESPEED,  !- Cooling Tower Object Type
+    Thing 5,                 !- Cooling Tower Name
+    autosize;                !- Priority
+
+  HVACTemplate:Plant:Tower:ObjectReference,
+    HVACTemplate:Plant:Tower: 1,  !- Name
+    coolingtower:singlespeed,!- Cooling Tower Object Type
+    Thing 0,                 !- Cooling Tower Name
+    1.309,                   !- Priority
+    Name 4;                  !- Template Plant Loop Type
+
+  ZoneAirHeatBalanceAlgorithm,
+    ThirdOrderBackwardDifference;  !- Algorithm
+
+! comment ZoneAirHeatBalanceAlgorithm
+
+  ZoneAirHeatBalanceAlgorithm,
+    EulerMethod;             !- Algorithm
+
+  ZoneAirHeatBalanceAlgorithm,
+    eulermethod;             !- Algorithm
+
+  Chiller:Electric:EIR,
+    Chiller:Electric:EIR 0,  !- Name
+    7,                       !- Reference Capacity {W}
+    -1,                      !- Reference COP {W/W}
+    326.8168,                !- Reference Leaving Chilled Water Temperature {C}
+    1.0,                     !- Reference Entering Condenser Fluid Temperature {C}
+    6,                       !- Reference Chilled Water Flow Rate {m3/s}
+    1.0,                     !- Reference Condenser Fluid Flow Rate {m3/s}
+    Thing 3,                 !- Cooling Capacity Function of Temperature Curve Name
+    OUTPUT:TABLE:TIMEBINS,   !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    .rvinew,                 !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    12,                      !- Minimum Part Load Ratio
+    0,                       !- Maximum Part Load Ratio
+    1.0,                     !- Optimum Part Load Ratio
+    ,                        !- Minimum Unloading Ratio
+    ,                        !- Chilled Water Inlet Node Name
+    Thing 5,                 !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,  !- Condenser Outlet Node Name
+    ,                        !- Condenser Type
+    1.0,                     !- Condenser Fan Power Ratio {W/W}
+    -1,                      !- Fraction of Compressor Electric Consumption Rejected by Condenser
+    0.311,                   !- Leaving Chilled Water Lower Temperature Limit {C}
+    NotModulated,            !- Chiller Flow Mode
+    1.0e+05,                 !- Design Heat Recovery Water Flow Rate {m3/s}
+    Thing 4,                 !- Heat Recovery Inlet Node Name
+    Name 25,                 !- Heat Recovery Outlet Node Name
+    autosize,                !- Sizing Factor
+    0.0,                     !- Basin Heater Capacity {W/K}
+    -97.1242;                !- Basin Heater Setpoint Temperature {C}
+
+  Chiller:Electric:EIR,
+    Chiller:Electric:EIR 1,  !- Name
+    ,                        !- Reference Capacity {W}
+    1.0,                     !- Reference COP {W/W}
+    6.67,                    !- Reference Leaving Chilled Water Temperature {C}
+    1.0,                     !- Reference Entering Condenser Fluid Temperature {C}
+    -8.0219,                 !- Reference Chilled Water Flow Rate {m3/s}
+    3,                       !- Reference Condenser Fluid Flow Rate {m3/s}
+    Heating Coil Air Heating Rate,  !- Cooling Capacity Function of Temperature Curve Name
+    Name 8,                  !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Name 9,                  !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    0.228,                   !- Minimum Part Load Ratio
+    0.0,                     !- Maximum Part Load Ratio
+    76.1570,                 !- Optimum Part Load Ratio
+    1.603,                   !- Minimum Unloading Ratio
+    ,                        !- Chilled Water Inlet Node Name
+    Name 15,                 !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    Name 17,                 !- Condenser Outlet Node Name
+    AirCooled,               !- Condenser Type
+    0.0,                     !- Condenser Fan Power Ratio {W/W}
+    2,                       !- Fraction of Compressor Electric Consumption Rejected by Condenser
+    1.5E-3,                  !- Leaving Chilled Water Lower Temperature Limit {C}
+    constantflow,            !- Chiller Flow Mode
+    0,                       !- Design Heat Recovery Water Flow Rate {m3/s}
+    old variable name,       !- Heat Recovery Inlet Node Name
+    Name 25,                 !- Heat Recovery Outlet Node Name
+    0.150,                   !- Sizing Factor
+    215.5381,                !- Basin Heater Capacity {W/K}
+    10,                      !- Basin Heater Setpoint Temperature {C}
+    Name 29,                 !- Basin Heater Operating Schedule Name
+    0.0,                     !- Condenser Heat Recovery Relative Capacity Fraction
+    Name 31,                 !- Heat Recovery Inlet High Temperature Limit Schedule Name
+    Thing 3,                 !- Heat Recovery Leaving Temperature Setpoint Node Name
+    ;                        !- End-Use Subcategory
+
+  Construction:WindowDataFile,
+    Thing 0,                 !- Name
+    Thing 0;                 !- File Name
+
+  ThermalStorage:Ice:Detailed,
+    ThermalStorage:Ice:Detail 0,  !- Name
+    old variable name,       !- Availability Schedule Name
+    0.643,                   !- Capacity {GJ}
+    ,                        !- Inlet Node Name
+    Heating Coil Air Heating Energy,  !- Outlet Node Name
+    QuadraticLinear,         !- Discharging Curve Object Type
+    Thing 0,                 !- Discharging Curve Name
+    ,                        !- Charging Curve Object Type
+    Name 8,                  !- Charging Curve Name
+    0,                       !- Timestep of the Curve Data {hr}
+    1.0e+05,                 !- Parasitic Electric Load During Discharging {dimensionless}
+    1.205,                   !- Parasitic Electric Load During Charging {dimensionless}
+    11,                      !- Tank Loss Coefficient {dimensionless}
+    12,                      !- Freezing Temperature of Storage Medium {C}
+    OUTSIDEMELT;             !- Thaw Process Indicator
+
+  WindowMaterial:Screen,
+    Thing 2,                 !- Name
+    DONOTMODEL,              !- Reflected Beam Transmittance Accounting Method
+    1.0,                     !- Diffuse Solar Reflectance {dimensionless}
+    1,                       !- Diffuse Visible Reflectance {dimensionless}
+    ,                        !- Thermal Hemispherical Emissivity {dimensionless}
+    1.0,                     !- Conductivity {W/m-K}
+    3,                       !- Screen Material Spacing {m}
+    1.925,                   !- Screen Material Diameter {m}
+    2,                       !- Screen to Glass Distance {m}
+    872.6221,                !- Top Opening Multiplier {dimensionless}
+    4,                       !- Bottom Opening Multiplier {dimensionless}
+    26.6917;                 !- Left Side Opening Multiplier {dimensionless}
+
+  WindowMaterial:Screen,
+    Thing 3,                 !- Name
+    DoNotModel,              !- Reflected Beam Transmittance Accounting Method
+    ,                        !- Diffuse Solar Reflectance {dimensionless}
+    .5,                      !- Diffuse Visible Reflectance {dimensionless}
+    12,                      !- Thermal Hemispherical Emissivity {dimensionless}
+    -83.0794,                !- Conductivity {W/m-K}
+    0.75,                    !- Screen Material Spacing {m}
+    ,                        !- Screen Material Diameter {m}
+    0.025;                   !- Screen to Glass Distance {m}
+
+  PlantEquipmentOperation:OutdoorWetBulb,
+    PlantEquipmentOperation:O 0,  !- Name
+    850.2605,                !- Wet-Bulb Temperature Range 1 Lower Limit {C}
+    105.5860,                !- Wet-Bulb Temperature Range 1 Upper Limit {C}
+    Thing 2,                 !- Range 1 Equipment List Name
+    0.645,                   !- Wet-Bulb Temperature Range 2 Lower Limit {C}
+    162.1885,                !- Wet-Bulb Temperature Range 2 Upper Limit {C}
+    GENERATOR:COMBUSTIONTURBINE,  !- Range 2 Equipment List Name
+    588.5929,                !- Wet-Bulb Temperature Range 3 Lower Limit {C}
+    0.0,                     !- Wet-Bulb Temperature Range 3 Upper Limit {C}
+    Heating Coil Total Heating Energy,  !- Range 3 Equipment List Name
+    1.721,                   !- Wet-Bulb Temperature Range 4 Lower Limit {C}
+    279.9535,                !- Wet-Bulb Temperature Range 4 Upper Limit {C}
+    Name 12,                 !- Range 4 Equipment List Name
+    1.798,                   !- Wet-Bulb Temperature Range 5 Lower Limit {C}
+    12,                      !- Wet-Bulb Temperature Range 5 Upper Limit {C}
+    Thing 3,                 !- Range 5 Equipment List Name
+    ,                        !- Wet-Bulb Temperature Range 6 Lower Limit {C}
+    0.090,                   !- Wet-Bulb Temperature Range 6 Upper Limit {C}
+    Thing 0,                 !- Range 6 Equipment List Name
+    1.703,                   !- Wet-Bulb Temperature Range 7 Lower Limit {C}
+    2,                       !- Wet-Bulb Temperature Range 7 Upper Limit {C}
+    Name 21,                 !- Range 7 Equipment List Name
+    ,                        !- Wet-Bulb Temperature Range 8 Lower Limit {C}
+    ,                        !- Wet-Bulb Temperature Range 8 Upper Limit {C}
+    Heating Coil Air Heating Energy,  !- Range 8 Equipment List Name
+    1.0,                     !- Wet-Bulb Temperature Range 9 Lower Limit {C}
+    ,                        !- Wet-Bulb Temperature Range 9 Upper Limit {C}
+    Thing 2,                 !- Range 9 Equipment List Name
+    1.0,                     !- Wet-Bulb Temperature Range 10 Lower Limit {C}
+    1.5E-3,                  !- Wet-Bulb Temperature Range 10 Upper Limit {C}
+    LeavingSetpointModulated;!- Range 10 Equipment List Name
+
+  PlantEquipmentOperation:OutdoorWetBulb,
+    PlantEquipmentOperation:O 1,  !- Name
+    578.7175,                !- Wet-Bulb Temperature Range 1 Lower Limit {C}
+    100000,                  !- Wet-Bulb Temperature Range 1 Upper Limit {C}
+    Thing 4,                 !- Range 1 Equipment List Name
+    1.5E-3,                  !- Wet-Bulb Temperature Range 2 Lower Limit {C}
+    ,                        !- Wet-Bulb Temperature Range 2 Upper Limit {C}
+    ,                        !- Range 2 Equipment List Name
+    1,                       !- Wet-Bulb Temperature Range 3 Lower Limit {C}
+    1,                       !- Wet-Bulb Temperature Range 3 Upper Limit {C}
+    Thing 5,                 !- Range 3 Equipment List Name
+    1.0e+05,                 !- Wet-Bulb Temperature Range 4 Lower Limit {C}
+    .5,                      !- Wet-Bulb Temperature Range 4 Upper Limit {C}
+    Heating Coil Air Heating Rate,  !- Range 4 Equipment List Name
+    12.,                     !- Wet-Bulb Temperature Range 5 Lower Limit {C}
+    895.7125,                !- Wet-Bulb Temperature Range 5 Upper Limit {C}
+    Name 15,                 !- Range 5 Equipment List Name
+    1.0,                     !- Wet-Bulb Temperature Range 6 Lower Limit {C}
+    6;                       !- Wet-Bulb Temperature Range 6 Upper Limit {C}
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 0,timestep;
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 1;
+
+! comment ChillerHeater:Absorption:DirectFired
+
+  CHILLERHEATER:ABSORPTION:DIRECTFIRED,
+    ChillerHeater:Absorption: 0,  !- Name
+    autosize,                !- Nominal Cooling Capacity {W}
+    288.4984,                !- Heating to Cooling Capacity Ratio
+    ,                        !- Fuel Input to Cooling Output Ratio
+    0.809,                   !- Fuel Input to Heating Output Ratio
+    1.0,                     !- Electric Input to Cooling Output Ratio
+    8,                       !- Electric Input to Heating Output Ratio
+    PlantEquipmentOperation:ComponentSetpoint,  !- Chilled Water Inlet Node Name
+    Heating Coil Air Heating Rate,  !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    Thing 4,                 !- Condenser Outlet Node Name
+    Heating Coil Air Heating Energy,  !- Hot Water Inlet Node Name
+    SurfaceConvectionAlgorithm:Outside,  !- Hot Water Outlet Node Name
+    ,                        !- Minimum Part Load Ratio
+    3,                       !- Maximum Part Load Ratio
+    1.0,                     !- Optimum Part Load Ratio
+    0.005,                   !- Design Entering Condenser Water Temperature {C}
+    1.0,                     !- Design Leaving Chilled Water Temperature {C}
+    1.0,                     !- Design Chilled Water Flow Rate {m3/s}
+    776.3324,                !- Design Condenser Water Flow Rate {m3/s}
+    235.6952,                !- Design Hot Water Flow Rate {m3/s}
+    Thing 0,                 !- Cooling Capacity Function of Temperature Curve Name
+    Thing 3,                 !- Fuel Input to Cooling Output Ratio Function of Temperature Curve Name
+    Heating Coil Air Heating Rate,  !- Fuel Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    Name 24,                 !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    ,                        !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    Thing 0,                 !- Heating Capacity Function of Cooling Capacity Curve Name
+    Heating Coil Air Heating Energy,  !- Fuel Input to Heat Output Ratio During Heating Only Operation Curve Name
+    EnteringCondenser,       !- Temperature Curve Input Variable
+    AirCooled,               !- Condenser Type
+    1.0,                     !- Chilled Water Temperature Lower Limit {C}
+    0,                       !- Fuel Higher Heating Value {kJ/kg}
+    NaturalGas,              !- Fuel Type
+    1.486;                   !- Sizing Factor
+
+! comment Generator:InternalCombustionEngine
+
+  Generator:InternalCombustionEngine,
+    Generator:InternalCombust 0,  !- Name
+    1.0,                     !- Rated Power Output {W}
+    .rvi,                    !- Electric Circuit Node Name
+    638.7328,                !- Minimum Part Load Ratio
+    8,                       !- Maximum Part Load Ratio
+    autosize,                !- Optimum Part Load Ratio
+    VAWT,                    !- Shaft Power Curve Name
+    OUTPUT:TABLE:TIMEBINS,   !- Jacket Heat Recovery Curve Name
+    Thing 1,                 !- Lube Heat Recovery Curve Name
+    Thing 1,                 !- Total Exhaust Energy Curve Name
+    Name 10,                 !- Exhaust Temperature Curve Name
+    21.2134,                 !- Coefficient 1 of U-Factor Times Area Curve
+    0.75,                    !- Coefficient 2 of U-Factor Times Area Curve
+    0.388,                   !- Maximum Exhaust Flow per Unit of Power Output {(kg/s)/W}
+    6.5825,                  !- Design Minimum Exhaust Temperature {C}
+    2,                       !- Fuel Higher Heating Value {kJ/kg}
+    0.700,                   !- Design Heat Recovery Water Flow Rate {m3/s}
+    Default,                 !- Heat Recovery Inlet Node Name
+    Name 18,                 !- Heat Recovery Outlet Node Name
+    FuelOil#2,               !- Fuel Type
+    1;                       !- Heat Recovery Maximum Temperature {C}
+
+  GENERATOR:INTERNALCOMBUSTIONENGINE,
+    Generator:InternalCombust 1,  !- Name
+    -1,                      !- Rated Power Output {W}
+    Thing 2,                 !- Electric Circuit Node Name
+    -1,                      !- Minimum Part Load Ratio
+    3,                       !- Maximum Part Load Ratio
+    1.252,                   !- Optimum Part Load Ratio
+    Thing 5,                 !- Shaft Power Curve Name
+    Name 7,                  !- Jacket Heat Recovery Curve Name
+    Name 8,                  !- Lube Heat Recovery Curve Name
+    Name 9,                  !- Total Exhaust Energy Curve Name
+    Thing 2,                 !- Exhaust Temperature Curve Name
+    0.067,                   !- Coefficient 1 of U-Factor Times Area Curve
+    1,                       !- Coefficient 2 of U-Factor Times Area Curve
+    0.75,                    !- Maximum Exhaust Flow per Unit of Power Output {(kg/s)/W}
+    ,                        !- Design Minimum Exhaust Temperature {C}
+    ,                        !- Fuel Higher Heating Value {kJ/kg}
+    8,                       !- Design Heat Recovery Water Flow Rate {m3/s}
+    Thing 2,                 !- Heat Recovery Inlet Node Name
+    ,                        !- Heat Recovery Outlet Node Name
+    FuelOil#1,               !- Fuel Type
+    ;                        !- Heat Recovery Maximum Temperature {C}
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 0, !- Key Value
+    Thing 1,                 !- Variable Name
+    .5,                      !- Interval Start
+    931.5059,                !- Interval Size
+    845.0535;                !- Interval Count
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1, !- Key Value
+    Thing 2,                 !- Variable Name
+    0,                       !- Interval Start
+    791.1127,                !- Interval Size
+    1.0,                     !- Interval Count
+    Name 5;                  !- Schedule Name
+
+  Output:Constructions,Materials;
+
+  ZoneHVAC:AirDistributionUnit,
+    Thing 3,                 !- Name
+    Name 1,                  !- Air Distribution Unit Outlet Node Name
+    AirTerminal:SingleDuct:VAV:HeatAndCool:Reheat,  !- Air Terminal Object Type
+    ,                        !- Air Terminal Name
+    0.920,                   !- Nominal Upstream Leakage Fraction
+    24.4315,                 !- Constant Downstream Leakage Fraction
+    Thing 3;                 !- Design Specification Air Terminal Sizing Object Name
+
+  ZONEHVAC:AIRDISTRIBUTIONUNIT,
+    ZoneHVAC:AirDistributionU 1,  !- Name
+    Thing 3,                 !- Air Distribution Unit Outlet Node Name
+    AirTerminal:SingleDuct:ConstantVolume:FourPipeInduction,  !- Air Terminal Object Type
+    Thing 4;                 !- Air Terminal Name
+
+! comment ZoneHVAC:AirDistributionUnit
+
+  ZoneHVAC:AirDistributionUnit,
+    ZoneHVAC:AirDistributionU 2,  !- Name
+    Thing 5,                 !- Air Distribution Unit Outlet Node Name
+    AirTerminal:SingleDuct:Mixer,  !- Air Terminal Object Type
+    Thing 3,                 !- Air Terminal Name
+    0.884,                   !- Nominal Upstream Leakage Fraction
+    69.8670;                 !- Constant Downstream Leakage Fraction
+
+  GroundHeatExchanger:System,
+    Thing 3,                 !- Name
+    Thing 2,                 !- Inlet Node Name
+    Thing 5,                 !- Outlet Node Name
+    ,                        !- Design Flow Rate {m3/s}
+    Site:GroundTemperature:Undisturbed:KusudaAchenbach,  !- Undisturbed Ground Temperature Model Type
+    Thing 3 Ground Temps,    !- Undisturbed Ground Temperature Model Name
+    581.3612,                !- Ground Thermal Conductivity {W/m-K}
+    891.3256,                !- Ground Thermal Heat Capacity {J/m3-K}
+    Thing 3 Response Factors;!- GHE:Vertical:ResponseFactors Object Name
+
+  GroundHeatExchanger:Vertical:Properties,
+    Thing 3 Properties,      !- Name
+    1,                       !- Depth of Top of Borehole {m}
+    2,                       !- Borehole Length {m}
+       1.59200001,           !- Borehole Diameter {m}
+    autosize,                !- Grout Thermal Conductivity {W/m-K}
+    3.90E+06,                !- Grout Thermal Heat Capacity {J/m3-K}
+    1.0,                     !- Pipe Thermal Conductivity {W/m-K}
+    1.77E+06,                !- Pipe Thermal Heat Capacity {J/m3-K}
+    836.6373,                !- Pipe Outer Diameter {m}
+    1.0,                     !- Pipe Thickness {m}
+    1.0e+05;                 !- U-Tube Distance {m}
+
+  Site:GroundTemperature:Undisturbed:KusudaAchenbach,
+    Thing 3 Ground Temps,    !- Name
+    581.3612,                !- Soil Thermal Conductivity {W/m-K}
+    920,                     !- Soil Density {kg/m3}
+      0.968832195,           !- Soil Specific Heat {J/kg-K}
+    11,                      !- Average Soil Surface Temperature {C}
+    3.2,                     !- Average Amplitude of Surface Temperature {deltaC}
+    8;                       !- Phase Shift of Minimum Surface Temperature {days}
+
+  GroundHeatExchanger:ResponseFactors,
+    Thing 3 Response Factors,!- Name
+    Thing 3 Properties,      !- GHE:Vertical:Properties Object Name
+    1.674,                   !- Number of Boreholes
+    ,                        !- G-Function Reference Ratio {dimensionless}
+    ,                        !- g-Function Ln(T/Ts) Value 1
+    ;                        !- g-Function g Value 1
+
+  Generator:MicroTurbine,
+    Thing 0,                 !- Name
+    -44.9984,                !- Reference Electrical Power Output {W}
+    0,                       !- Minimum Full Load Electrical Power Output {W}
+    12.,                     !- Maximum Full Load Electrical Power Output {W}
+    12.,                     !- Reference Electrical Efficiency Using Lower Heating Value
+    15.0,                    !- Reference Combustion Air Inlet Temperature {C}
+    0,                       !- Reference Combustion Air Inlet Humidity Ratio {kgWater/kgDryAir}
+    1.0,                     !- Reference Elevation {m}
+    OUTPUT:TABLE:MONTHLY,    !- Electrical Power Function of Temperature and Elevation Curve Name
+    Name 9,                  !- Electrical Efficiency Function of Temperature Curve Name
+    Thing 4,                 !- Electrical Efficiency Function of Part Load Ratio Curve Name
+    NaturalGas,              !- Fuel Type
+    50000,                   !- Fuel Higher Heating Value {kJ/kg}
+    463.9063,                !- Fuel Lower Heating Value {kJ/kg}
+    8,                       !- Standby Power {W}
+    1.0;                     !- Ancillary Power {W}
+
+  GENERATOR:MICROTURBINE,
+    Generator:MicroTurbine 1,!- Name
+    0.756,                   !- Reference Electrical Power Output {W}
+    0.0,                     !- Minimum Full Load Electrical Power Output {W}
+    ,                        !- Maximum Full Load Electrical Power Output {W}
+    ,                        !- Reference Electrical Efficiency Using Lower Heating Value
+    ,                        !- Reference Combustion Air Inlet Temperature {C}
+    1.234,                   !- Reference Combustion Air Inlet Humidity Ratio {kgWater/kgDryAir}
+    0.276,                   !- Reference Elevation {m}
+    Materials,               !- Electrical Power Function of Temperature and Elevation Curve Name
+    .rvinew,                 !- Electrical Efficiency Function of Temperature Curve Name
+    Thing 0,                 !- Electrical Efficiency Function of Part Load Ratio Curve Name
+    PropaneGas,              !- Fuel Type
+    1.0,                     !- Fuel Higher Heating Value {kJ/kg}
+    0.365,                   !- Fuel Lower Heating Value {kJ/kg}
+    1.420,                   !- Standby Power {W}
+    1.5E-3,                  !- Ancillary Power {W}
+    Name 16,                 !- Ancillary Power Function of Fuel Input Curve Name
+    Thing 4,                 !- Heat Recovery Water Inlet Node Name
+    Thing 3,                 !- Heat Recovery Water Outlet Node Name
+    0.0,                     !- Reference Thermal Efficiency Using Lower Heat Value
+    ,                        !- Reference Inlet Water Temperature {C}
+    PLANTCONTROL,            !- Heat Recovery Water Flow Operating Mode
+    .5,                      !- Reference Heat Recovery Water Flow Rate {m3/s}
+    Thing 2,                 !- Heat Recovery Water Flow Rate Function of Temperature and Power Curve Name
+    ,                        !- Thermal Efficiency Function of Temperature and Elevation Curve Name
+    VerticalAxisWindTurbine, !- Heat Recovery Rate Function of Part Load Ratio Curve Name
+    Name 26,                 !- Heat Recovery Rate Function of Inlet Water Temperature Curve Name
+    Thing 1,                 !- Heat Recovery Rate Function of Water Flow Rate Curve Name
+    0.128,                   !- Minimum Heat Recovery Water Flow Rate {m3/s}
+    ,                        !- Maximum Heat Recovery Water Flow Rate {m3/s}
+    1.0,                     !- Maximum Heat Recovery Water Temperature {C}
+    Propane,                 !- Combustion Air Inlet Node Name
+    Name 32,                 !- Combustion Air Outlet Node Name
+    ,                        !- Reference Exhaust Air Mass Flow Rate {kg/s}
+    ,                        !- Exhaust Air Flow Rate Function of Temperature Curve Name
+    Heating Coil Air Heating Energy,  !- Exhaust Air Flow Rate Function of Part Load Ratio Curve Name
+    ,                        !- Nominal Exhaust Air Outlet Temperature
+    Name 37,                 !- Exhaust Air Temperature Function of Temperature Curve Name
+    ;                        !- Exhaust Air Temperature Function of Part Load Ratio Curve Name
+
+  Output:Variable,Thing 1,Heating Coil Heating Rate,timestep;
+
+  Output:Variable,*,Heating Coil Heating Energy,RunPeriod;
+
+  Output:Variable,Thing 1,Heating Coil Heating Energy,RunPeriod;
+
+  Output:Variable,*,old variable name,RunPeriod;
+
+  Output:Variable,*,Heating Coil Heating Rate,hourly;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

@@ -1,0 +1,849 @@
+! fuzz 9-6-0 1
+  Version,9.5;
+  ZONEHVAC:UNITHEATER,
+    Thing 1,
+    Thing 5,  !- c
+    Thing 3,
+    Name 3,  !- c
+    FAN:VARIABLEVOLUME,
+    Name 5,
+    0.0,
+    coil:heating:electric,
+    ,
+    ,
+    No,  !- c
+    0.75,
+    0.045,
+    1.0,
+    Thing 0,
+    Thing 1;
+
+  ZONEHVAC:UNITHEATER,
+    ZoneHVAC:UnitHeater 1,
+    Thing 4,
+    Name 2,
+    ,
+    FAN:CONSTANTVOLUME,  !- c
+    old variable name,
+    1.0,
+    Coil:Heating:Steam,  !- c
+    ,
+    ,  !- c
+    No,
+    79.5155,
+    1.355,
+    0.001,
+    Thing 2,
+    Thing 3;  !- c
+
+  Sizing:System,
+    Thing 2,  !- c
+    ,
+    ,
+    12,
+    1.043,
+    1.0,
+    602.7816,
+    12,
+    7,
+    672.3229,
+    Coincident,
+    Yes,
+    ,  !- c
+    1.0,
+    514.2391,
+    ,
+    0.076,
+    ,
+    8,
+    8,
+    FractionOfAutosizedHeatingAirflow,
+    64.6787,
+    1.0,
+    ,  !- c
+    ,  !- c
+    0.75,
+    zonesum,
+    9,
+    CoolingDesignCapacity,
+    1.207,
+    753.9339,
+    0.408,
+    heatingdesigncapacity,  !- c
+    0.869,
+    617.9383,
+    1.0,  !- c
+    OnOff;
+
+  Sizing:System,
+    Sizing:System 1,
+    Sensible,
+    -1,
+    ,
+    1.0,
+    1.0;
+
+  Sizing:System,
+    Sizing:System 2,
+    Sensible,  !- c
+    5,
+    0.0,
+    -1,
+    0.022,
+    1.0,
+    567.1984,
+    637.6318,
+    0.0,
+    ,  !- c
+    YES,
+    ,
+    0.574,
+    2,
+    flow/system,
+    1.0,
+    2,
+    autosize,
+    3,
+    FRACTIONOFAUTOSIZEDHEATINGAIRFLOW,
+    906.3130,
+    2,
+    1.489,
+    717.6617,
+    1.216,
+    ,
+    autosize,
+    NONE,
+    1.0,
+    1.0,
+    0,  !- c
+    none,
+    1,
+    1.5E-3,
+    0,
+    VAV;
+
+! comment AirflowNetwork:MultiZone:WindPressureCoefficientValues
+  AirflowNetwork:MultiZone:WindPressureCoefficientValues,
+    Thing 0,
+    Thing 0,
+    1.0,
+    11,  !- c
+    1.103;  !- c
+
+  DesignSpecification:AirTerminal:Sizing,
+    Thing 4;
+
+  Coil:Heating:WaterToAirHeatPump:EquationFit,
+    Coil:Heating:WaterToAirHe 0;
+
+  WaterHeater:Mixed,
+    Thing 1,
+    100000,
+    Thing 1,
+    1.777,
+    12.,
+    modulate,
+    0.380,
+    -6.0680,
+    11,
+    0.0,
+    Coal,
+    100000,
+    Thing 4,
+    1.0,
+    NaturalGas,
+    1.0,
+    1.733,
+    DistrictHeating,
+    0.75,  !- c
+    Name 19,
+    ,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    Thing 3,
+    790.8430,
+    1.829,
+    0.826,
+    0.427,
+    2,
+    old variable name,  !- c
+    Thing 2,
+    Thing 5,  !- c
+    Thing 5,  !- c
+    ,
+    old variable name,  !- c
+    Thing 0,
+    1.0,
+    autosize,
+    0,
+    1.450,
+    indirectheatalternatesetpoint,
+    Name 40,
+    Thing 5;
+
+! comment WaterHeater:Mixed
+  WaterHeater:Mixed,
+    WaterHeater:Mixed 1;  !- c
+
+  WaterHeater:Mixed,
+    WaterHeater:Mixed 2,
+    439.3686,
+    Thing 5,
+    7,
+    1.0,
+    Cycle;
+
+! comment Wall:Underground
+  WALL:UNDERGROUND,
+    Wall:Underground 0,
+    Thing 0,
+    old variable name,
+    12.,
+    1,
+    2,
+    1,
+    4;
+
+! comment Wall:Underground
+  WALL:UNDERGROUND,
+    Wall:Underground 1;  !- c
+
+  WALL:UNDERGROUND,
+    Thing 0,  !- c
+    old variable name,
+    Name 2,
+    0.359,
+    6,
+    1.859,
+    824.8891,
+    0.929,
+    354.8277,
+    ;  !- c
+
+! comment SurfaceProperty:ConvectionCoefficients:MultipleSurface
+  SURFACEPROPERTY:CONVECTIONCOEFFICIENTS:MULTIPLESURFACE,
+    allexteriorwalls,
+    Outside,
+    UserCurve,
+    1.328,
+    Thing 5,
+    old variable name,  !- c
+    Outside,
+    ,
+    12;
+
+! comment SurfaceProperty:ConvectionCoefficients:MultipleSurface
+  SurfaceProperty:ConvectionCoefficients:MultipleSurface,
+    AllInteriorWalls,
+    ,
+    BeausoleilMorrisonMixedUnstableCeiling,
+    0,
+    Name 4,
+    ,
+    Inside,
+    KhalifaEq3WallAwayFromHeat,
+    7,
+    Thing 1,
+    Thing 2;  !- c
+
+! comment FaultModel:Fouling:Coil
+  FAULTMODEL:FOULING:COIL,
+    Thing 2,
+    Name 1,  !- c
+    .rvinew,  !- c
+    Name 3,  !- c
+    FouledUARated,
+    ,
+    544.2353;
+
+! comment FaultModel:Fouling:Coil
+  FaultModel:Fouling:Coil,
+    Thing 5,
+    Name 1,
+    Name 2,
+    old variable name,
+    FOULINGFACTOR,  !- c
+    1.5E-3;
+
+  FAULTMODEL:FOULING:COIL,
+    Thing 5,
+    Name 1,
+    ROOFCEILING:DETAILED,
+    PERFORMANCEPRECISIONTRADEOFFS,  !- c
+    FouledUARated,  !- c
+    ,
+    1.0,  !- c
+    1.498;
+
+! comment AirflowNetwork:MultiZone:ReferenceCrackConditions
+  AirflowNetwork:MultiZone:ReferenceCrackConditions,
+    Thing 0,  !- c
+    1.805,
+    0.504,
+    189.6732;
+
+! comment AirflowNetwork:MultiZone:ReferenceCrackConditions
+  AIRFLOWNETWORK:MULTIZONE:REFERENCECRACKCONDITIONS,
+    Thing 4,
+    ,
+    101325,
+    1.0;
+
+  HVACTemplate:Zone:Unitary,
+    HVACTemplate:Zone:Unitary 0,
+    ,
+    old variable name,
+    0.75,
+    821.7030,  !- c
+    0.669,
+    Flow/Person,
+    ,
+    100000,  !- c
+    -1,
+    Output:VariableDictionary,
+    ,
+    none,
+    CEILING:ADIABATIC,
+    1,
+    SystemSupplyAirTemperature,
+    686.0143,
+    0.422,
+    SupplyAirTemperature,
+    1.0,
+    978.8174;
+
+  Curve:ChillerPartLoadWithLift,
+    Thing 0,
+    ,
+    8,
+    1.501,
+    ,
+    8,
+    1,
+    543.6266,
+    8,
+    3,
+    1.0,
+    1.094,
+    857.0280;
+
+  CURVE:CHILLERPARTLOADWITHLIFT,
+    Curve:ChillerPartLoadWith 1,
+    582.6838,
+    11,
+    -1,
+    234.4113,
+    autosize,
+    1.0,  !- c
+    3,
+    0.75,
+    1.009,
+    1.068,
+    1.106,
+    577.4859;
+
+  Curve:ChillerPartLoadWithLift,
+    Thing 5,  !- c
+    ,
+    428.2184,  !- c
+    1.680,
+    0,
+    8,
+    3,  !- c
+    3,  !- c
+    1.0,
+    2,
+    0.882,  !- c
+    -1;  !- c
+
+! comment Roof
+  Roof,
+    Roof 0,
+    AirTerminal:SingleDuct:VAV:NoReheat,
+    UTILITYCOST:TARIFF,
+    0.266,
+    -49.6675,
+    1.5E-3;
+
+  Wall:Exterior,
+    Thing 3;
+
+  Wall:Adiabatic,
+    Thing 4;
+
+  Wall:Adiabatic,
+    Wall:Adiabatic 1,
+    Name 1,
+    Name 2,
+    1,
+    242.6484,
+    .5,  !- c
+    1.0,
+    0.0,  !- c
+    1.0,
+    1.0;
+
+! comment Wall:Adiabatic
+  Wall:Adiabatic,
+    Thing 4;
+
+  Output:Meter,
+    Output:Meter 0;
+
+! comment PlantEquipmentOperation:Uncontrolled
+  PlantEquipmentOperation:Uncontrolled,
+    PlantEquipmentOperation:U 0,
+    Thing 1;  !- c
+
+  PlantEquipmentOperation:Uncontrolled,
+    PlantEquipmentOperation:U 1,
+    Thing 2;
+
+  PlantEquipmentOperation:Uncontrolled,
+    PlantEquipmentOperation:U 2;
+
+  Output:Table:TimeBins,
+    Thing 1,
+    Thing 1,
+    ;
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1,
+    Thing 3,  !- c
+    1.885,
+    12.,
+    -1;
+
+  Wall:Detailed,
+    Thing 4,
+    Thing 3,
+    SequentialLoad,
+    Name 3,  !- c
+    Name 4,
+    ,
+    WindExposed,
+    ,
+    .5,
+    10,
+    1,
+    0.430,
+    1.0,
+    117.7126,
+    1.131,  !- c
+    -93.7297,  !- c
+    1.5E-3,  !- c
+    0.869;
+
+! comment Output:Variable
+  Output:Variable,
+    Output:Variable 0,
+    ,
+    daily;
+
+  Ceiling:Interzone,
+    Thing 4;
+
+  Meter:CustomDecrement,
+    Thing 5,  !- c
+    ,
+    INTERNALMASS,
+    old variable name,
+    DELETE,
+    Thing 5,
+    ,
+    Warning,
+    ,
+    Thing 1,
+    Name 10,
+    Thing 4,  !- c
+    old variable name,
+    ,
+    Name 14,
+    old variable name,
+    old variable name,
+    Thing 1,
+    ,  !- c
+    old variable name,
+    Name 20,
+    Thing 2,
+    Refrigeration:Condenser:WaterCooled,
+    old variable name,
+    ,  !- c
+    Thing 4,
+    Name 26,
+    Name 27,
+    Thing 0,
+    old variable name,
+    Thing 3,
+    Thing 1,  !- c
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,
+    Chiller:Electric,  !- c
+    Thing 0,
+    .mvinew,
+    Parametric:FileNameSuffix,
+    Thing 5,
+    Thing 1,
+    CEILING:ADIABATIC,
+    Thing 1,  !- c
+    Thing 0,
+    ... will be listed as comments on the new output file.,
+    old variable name,
+    Thing 5,
+    Thing 5,
+    old variable name;
+
+  Meter:CustomDecrement,
+    Thing 3;
+
+! comment HVACTemplate:System:UnitaryHeatPump:AirToAir
+  HVACTEMPLATE:SYSTEM:UNITARYHEATPUMP:AIRTOAIR,
+    HVACTemplate:System:Unita 0,
+    Thing 2,
+    ThermalStorage:ChilledWater:Mixed,
+    ,
+    916.9247,
+    12,  !- c
+    Thing 2,
+    DrawThrough,
+    0.422,
+    600,
+    0.9,  !- c
+    1.0,  !- c
+    singlespeeddx,
+    Thing 2,
+    0.815,
+    ,
+    575.3154,
+    936.7817,
+    SingleSpeedDXHeatPump,
+    Thing 5,
+    1.0,
+    1.0,  !- c
+    ,
+    0.795,
+    0.423,
+    ReverseCycle,
+    ,  !- c
+    641.7367,
+    Gas,
+    old variable name,
+    -1,  !- c
+    249.2662,
+    1.0,
+    0.0,
+    981.0024,
+    916.2251,
+    Name 36,
+    ,
+    NOLOCKOUT,
+    0.959,
+    1.063,
+    6,
+    6,
+    Thing 5,
+    WALL:EXTERIOR,
+    CycleOnAny,
+    Thing 0,
+    None,
+    7,
+    0.65,
+    ,
+    Name 51,
+    1.0,
+    1.0,  !- c
+    Name 54,
+    11,
+    no,
+    1.868,
+    1.347,
+    1.0,
+    ;
+
+! comment HVACTemplate:System:UnitaryHeatPump:AirToAir
+  HVACTemplate:System:UnitaryHeatPump:AirToAir,
+    HVACTemplate:System:Unita 1,  !- c
+    Thing 4,  !- c
+    Sizing:Parameters,
+    2,  !- c
+    ,
+    10,
+    Name 6,  !- c
+    BlowThrough,
+    1.0,
+    482.9806,
+    0.9,
+    1.0,
+    SINGLESPEEDDX,
+    old variable name,
+    1.0,
+    1.0,
+    414.2946,  !- c
+    autosize,
+    ,  !- c
+    Name 19,
+    0.635,
+    1.216,
+    1.0,
+    9,
+    5.0,
+    ReverseCycle,
+    Timed,  !- c
+    7,
+    Electric,
+    " has the following caution ",  !- c
+    ,
+    1.140,
+    0.8,
+    100000,
+    1.064,
+    768.2960,  !- c
+    ,
+    ,  !- c
+    NoLockout,
+    9,
+    1.0,
+    1.989,
+    ,
+    Name 43,
+    old variable name,
+    StayOff,
+    .mvi,  !- c
+    Enthalpy,
+    903.8963,
+    1.897,
+    ElectricSteam,
+    Name 51,
+    1.0,
+    5,  !- c
+    Name 54,
+    94.7267,  !- c
+    Yes,
+    2,
+    500,
+    324.8293,  !- c
+    1.884;  !- c
+
+  InternalMass,
+    InternalMass 0;  !- c
+
+  InternalMass,
+    Thing 2,
+    WALL:UNDERGROUND,
+    VERSION,
+    3;  !- c
+
+  INTERNALMASS,
+    Thing 2,
+    Name 1,  !- c
+    HVACTemplate:System:VRF,
+    100000;  !- c
+
+! comment PerformancePrecisionTradeoffs
+  PerformancePrecisionTradeoffs,
+    Yes,
+    CARROLLMRT,
+    Advanced,
+    1.398,
+    0.002;
+
+  PerformancePrecisionTradeoffs,
+    Yes,
+    CarrollMRT,  !- c
+    Mode07,
+    ,
+    3;
+
+! comment PerformancePrecisionTradeoffs
+  PerformancePrecisionTradeoffs,
+    Yes,
+    ;
+
+  Output:Table:Monthly,
+    Thing 5,
+    3,
+    Thing 1,
+    maximumduringhoursshown,
+    .mvi,
+    sumoraverage,  !- c
+    Thing 5,  !- c
+    hourszero,
+    Thing 2,
+    Name 9,
+    old variable name,
+    ,
+    OUTPUT:TABLE:MONTHLY;
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 1,  !- c
+    5,
+    Report Variable Dictionary,  !- c
+    HoursPositive,
+    ,
+    Maximum,
+    .rviold,
+    Name 7,
+    ,  !- c
+    HoursPositive,
+    Name 10,
+    ,
+    .mvinew,
+    Maximum,
+    Refrigeration:Condenser:EvaporativeCooled,
+    hoursnegative,
+    Name 16,
+    SumOrAverage,
+    Name 18,  !- c
+    HoursNonZero,
+    Name 20,
+    MAXIMUM,
+    ,
+    MaximumDuringHoursShown,
+    Thing 1,
+    Name 25,  !- c
+    ElectricLoadCenter:Distribution,  !- c
+    ValueWhenMaximumOrMinimum,  !- c
+    Thing 5,
+    ,
+    Thing 2,  !- c
+    Name 31,  !- c
+    ,
+    SumOrAverageDuringHoursShown,  !- c
+    Thing 5,
+    HoursZero,
+    UHFCALC,
+    HOURSNONZERO,
+    Name 38,
+    sumoraverageduringhoursshown,
+    .mvi,  !- c
+    MinimumDuringHoursShown,  !- c
+    Name 42,
+    Name 43,
+    Thing 3,  !- c
+    ValueWhenMaximumOrMinimum,
+    Thing 1,
+    HoursPositive,
+    Name 48,
+    SumOrAverage,  !- c
+    FLOOR:ADIABATIC,  !- c
+    SUMORAVERAGE;
+
+! comment Output:Table:Monthly
+  Output:Table:Monthly,
+    Output:Table:Monthly 2;
+
+  BuildingSurface:Detailed,
+    Thing 2,
+    wall,
+    .rvi,
+    Name 3,
+    GroundSlabPreprocessorAverage,
+    " is not in the "new" IDD.,  !- c
+    ,
+    WindExposed,
+    1.0,
+    -1,
+    1.794,
+    1.0e+05,
+    5,
+    ,
+    0.75,
+    -1,
+    1.953,
+    3,
+    1.0;
+
+! comment EnergyManagementSystem:Sensor
+  EnergyManagementSystem:Sensor,
+    Thing 5,
+    old variable name,
+    Name 2;
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 0,
+    old variable name,
+    Thing 3,
+    Name 3,
+    old variable name;
+
+! comment ExternalInterface:FunctionalMockupUnitImport:From:Variable
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    ExternalInterface:Functio 1,
+    Name 1,
+    Name 2,
+    Pipe:Adiabatic,  !- c
+    old variable name;
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 5,
+    Generator:FuelCell:AuxiliaryHeater,
+    Thing 0,
+    Thing 0,
+    ELECTRICLOADCENTER:DISTRIBUTION;
+
+  RoofCeiling:Detailed,
+    RoofCeiling:Detailed 0,
+    Thing 2,
+    Name 2,
+    ,  !- c
+    Thing 1,
+    SUNEXPOSED,
+    NoWind,
+    1.0e+05,
+    0.196,
+    1.0,
+    4,  !- c
+    0.0,
+    1.0,  !- c
+    3,  !- c
+    0.650,
+    autosize,  !- c
+    7,
+    1.0e+05,
+    100000,
+    0,
+    1.131,
+    4,  !- c
+    1.915,
+    ,
+    0.074,
+    317.6163,
+    1.0;
+
+! comment Output:Meter:Cumulative
+  Output:Meter:Cumulative,
+    Thing 0;
+
+  Meter:Custom,
+    Thing 2,
+    PROPANE,
+    Name 2,  !- c
+    Thing 5,
+    old variable name;
+
+  Output:Variable,*,old variable name,RunPeriod;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

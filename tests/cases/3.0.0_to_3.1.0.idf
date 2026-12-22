@@ -1,0 +1,840 @@
+! fuzz 3-1-0 1
+  Version,3.0;
+  SetpointManager:Scheduled:DualSetpoint,
+    Thing 1,
+    Temperature,
+    Thing 2,
+    Name 3,
+    NODELIST;
+
+  SETPOINTMANAGER:SCHEDULED:DUALSETPOINT,
+    SetpointManager:Scheduled 1,
+    Temperature,  !- c
+    Name 2,
+    Thing 3,
+    SETPOINTMANAGER:OUTDOORAIRRESET;
+
+  SetpointManager:Scheduled:DualSetpoint,
+    SetpointManager:Scheduled 2,
+    Temperature,
+    Thing 0,  !- c
+    Name 3,  !- c
+    Name 4;
+
+! comment ElectricLoadCenter:Inverter:Simple
+  ElectricLoadCenter:Inverter:Simple,
+    ElectricLoadCenter:Invert 0;
+
+! comment AirflowNetwork:MultiZone:ExternalNode
+  AirflowNetwork:MultiZone:ExternalNode,
+    Thing 2,  !- c
+    9;
+
+! comment AirflowNetwork:MultiZone:ExternalNode
+  AirflowNetwork:MultiZone:ExternalNode,
+    AirflowNetwork:MultiZone: 1,
+    ;
+
+  AirflowNetwork:MultiZone:ExternalNode,
+    AirflowNetwork:MultiZone: 2,
+    12.;
+
+! comment Chiller:Electric:SPARK
+  Chiller:Electric:SPARK,
+    Chiller:Electric:SPARK 0,
+    AirCooled,
+    .mviold",
+    Name 3,
+    ,
+    Thing 0,  !- c
+    refrigerant114,
+    VariableFlow,
+    3,  !- c
+    646.2180,
+    2,  !- c
+    ,
+    68.7612,
+    0.718,
+    autosize,
+    0.760,
+    5,
+    1.112,
+    ;
+
+  Chiller:Electric:SPARK,
+    Thing 1,  !- c
+    AirCooled,
+    old variable name,  !- c
+    CHILLER EVAP EFFECTIVENESS,
+    Name 4,
+    SETPOINTMANAGER:OUTDOORAIRPRETREAT,
+    Refrigerant12,  !- c
+    VariableFlow,
+    -1,
+    164.5535,
+    ,
+    340.0635,
+    1.045,
+    12.,  !- c
+    897.2631,
+    6,
+    664.2190,  !- c
+    2,  !- c
+    3;
+
+! comment Chiller:Electric:SPARK
+  Chiller:Electric:SPARK,
+    Chiller:Electric:SPARK 2,
+    AirCooled,
+    CHILLER EVAP EFFECTIVENESS,
+    ,  !- c
+    Name 4,
+    Thing 1,
+    Refrigerant22,
+    ConstantFlow,  !- c
+    1.0,
+    1.0e+05,
+    0.063,
+    5,
+    1,
+    6,
+    26.1803,
+    0.75,
+    9,
+    1.0,  !- c
+    3;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 0;
+
+! comment Construction
+  CONSTRUCTION,
+    Construction 0,  !- c
+    ,  !- c
+    rvi,
+    Name 3,
+    Thing 2,
+    UF UCSD SUPPLY AIR TEMP,
+    Name 6,
+    Thing 2,
+    Thing 2,  !- c
+    Thing 2,
+    Thing 1;
+
+  REFRIGERATION:COMPRESSORRACK,
+    Thing 1,
+    ,
+    6,
+    Thing 3,  !- c
+    1.0,
+    AVAILABILITYMANAGER:LOWTEMPERATURETURNON,
+    ,
+    ZoneHVAC:FourPipeFanCoil,  !- c
+    COSTINFO,
+    ConstantFlow,
+    OnIfHighZoneCooling,
+    0,  !- c
+    8,
+    55.0,  !- c
+    -25.7316,  !- c
+    ,
+    0,
+    1.0e+05,  !- c
+    897.7121,
+    547.4145,
+    1000.0,
+    Thing 2,
+    Name 22,
+    Thing 0,
+    ;  !- c
+
+  OUTDOORAIR:NODELIST,
+    OutdoorAir:NodeList 0;  !- c
+
+! comment WindowMaterial:Glazing:RefractionExtinctionMethod
+  WindowMaterial:Glazing:RefractionExtinctionMethod,
+    WindowMaterial:Glazing:Re 0,
+    0.247,
+    1.464,  !- c
+    10,
+    8,
+    1.0,
+    40.5360,
+    4,  !- c
+    1.0e+05,
+    ,
+    No;
+
+  AirTerminal:SingleDuct:VAV:Reheat,
+    Thing 2,
+    Thing 2,
+    ,
+    UF UCSD PLUME POWER FROM WINDOWS,
+    ,  !- c
+    1.5E-3,
+    Name 6,
+    Coil:Heating:Electric,
+    UF UCSD SYS FLOW RATE;
+
+  ROOMAIRSETTINGS:UNDERFLOORAIRDISTRIBUTIONINTERIOR,
+    Thing 1,
+    Thing 1,
+    0.431,
+    1.979,  !- c
+    ,  !- c
+    174.4622,
+    3,
+    0.496,  !- c
+    ,
+    657.8806,
+    Displacement,  !- c
+    3;  !- c
+
+  SetpointManager:Coldest,
+    SetpointManager:Coldest 0,
+    Temperature,
+    ,
+    1.0,
+    634.7109,
+    MinimumTemperature;  !- c
+
+  SetpointManager:Coldest,
+    SetpointManager:Coldest 1,
+    temperature,
+    ,
+    12,
+    183.6377,  !- c
+    MinimumTemperature;  !- c
+
+! comment Boiler:HotWater:SPARK
+  Boiler:HotWater:SPARK,
+    Boiler:HotWater:SPARK 0,
+    PropaneGas,
+    6,
+    ,  !- c
+    -43.3172,  !- c
+    ,  !- c
+    3,
+    5,
+    0.0,  !- c
+    ,
+    ,  !- c
+    -1,  !- c
+    Name 12,
+    old variable name,
+    0.75,  !- c
+    ,
+    0.601,
+    1.0;
+
+  MaterialProperty:HeatAndMoistureTransfer:Suction,
+    Thing 4;
+
+  RunPeriodControl:SpecialDays,
+    RunPeriodControl:SpecialD 0,
+    Thing 5,
+    10,
+    WinterDesignDay;
+
+! comment RunPeriodControl:SpecialDays
+  RunPeriodControl:SpecialDays,
+    RunPeriodControl:SpecialD 1,
+    UF UCSD SUPPLY AIR TEMP,
+    1.216,
+    Holiday;
+
+! comment RunPeriodControl:SpecialDays
+  RunPeriodControl:SpecialDays,
+    Thing 3,
+    Name 1,
+    ;
+
+  Fan:OnOff,
+    Thing 2,
+    Thing 1,
+    1.0,  !- c
+    523.6907,
+    12;
+
+! comment Fan:OnOff
+  Fan:OnOff,
+    Thing 1,
+    ,
+    1,  !- c
+    0.200,  !- c
+    .5,
+    0.133,
+    .5,
+    Name 7,
+    Thing 0,
+    AVAILABILITYMANAGER:LOWTEMPERATURETURNOFF;  !- c
+
+  Fan:OnOff,
+    Fan:OnOff 2,
+    Thing 5,  !- c
+    1.0e+05,
+    ,
+    ,
+    1.0,  !- c
+    1.0,
+    CHILLER COMP VOLUMETRIC FLOW RATE,  !- c
+    Thing 4,
+    CHILLER COMP VOLUMETRIC FLOW RATE;
+
+  AIRFLOWNETWORK:MULTIZONE:WINDPRESSURECOEFFICIENTARRAY,
+    Thing 3,
+    ,
+    2,
+    8,  !- c
+    504.3942,
+    0.164,
+    1.5E-3,
+    ,
+    1.0,
+    12.,
+    1.035,
+    220.6290,
+    ,
+    0,
+    1.0,
+    ,
+    .5,
+    897.9363,
+    1.0,  !- c
+    0.887,
+    .5,
+    774.2738,
+    1;
+
+  AirflowNetwork:MultiZone:WindPressureCoefficientArray,
+    Thing 0,  !- c
+    1.0,
+    10,  !- c
+    0,
+    1.0,
+    0.75,
+    10,
+    12.,  !- c
+    1.837,
+    1.0,
+    0.148,
+    0,  !- c
+    1.0,
+    12,
+    2;
+
+  AirflowNetwork:MultiZone:WindPressureCoefficientArray,
+    AirflowNetwork:MultiZone: 2,  !- c
+    2,
+    1.0,
+    1.0,  !- c
+    1.859,
+    .5,
+    881.6725,  !- c
+    0.558,  !- c
+    6,
+    12.,  !- c
+    ,
+    8,
+    .5,
+    1.0,
+    1.370,
+    12,
+    9,
+    3,
+    ,
+    1.561,
+    5,
+    7,
+    autosize,
+    62.1781,
+    9,
+    ;
+
+! comment Branch
+  Branch,
+    Branch 0,
+    ,  !- c
+    HeatPump:WaterToWater:ParameterEstimation:Heating,
+    Thing 5,
+    Thing 2,
+    ExternalNode,
+    Active,  !- c
+    Thing 4,
+    UF UCSD SUPPLY AIR TEMP,  !- c
+    Thing 0,
+    Thing 3,
+    Bypass,
+    Thing 0,
+    Thing 1,
+    Thing 2,
+    old variable name,
+    Passive,
+    CHILLER REFRIGERANT MASS FLOW RATE,
+    Name 18,
+    Thing 3,
+    OnIfHighOutdoorAirTemperature,
+    ,
+    CONSTRUCTIONS,
+    Thing 3,
+    Thing 4,
+    Thing 4,  !- c
+    Name 26,
+    Name 27,  !- c
+    UF UCSD SYS FLOW RATE,
+    ,
+    Thing 3,
+    Name 31,  !- c
+    Thing 5,
+    Thing 0,
+    Thing 3,
+    Output:Surfaces:Drawing,
+    Passive,
+    Name 37,
+    Thing 4,
+    ,
+    Thing 2,
+    Bypass,
+    ,
+    Name 43,
+    Thing 4,
+    Thing 1,
+    Active,
+    Thing 0,
+    AIRFLOWNETWORK:MULTIZONE:EXTERNALNODE,
+    Name 49,
+    CHILLER REFRIGERANT MASS FLOW RATE,
+    SeriesActive,
+    WATER HEATER:SIMPLE,
+    Thing 3,
+    ,  !- c
+    ,
+    Bypass;
+
+  Chiller:CombustionTurbine,
+    Thing 5,
+    ,
+    672.9878,
+    2,
+    Thing 4,
+    Thing 2,
+    Thing 4,
+    Name 7,  !- c
+    ,
+    742.2049,
+    12.,
+    0.114,  !- c
+    1.0,
+    ,
+    0.75,
+    12,
+    393.4013,
+    128.1340,
+    100000,
+    0.0,  !- c
+    1.0,  !- c
+    12.,
+    1.0e+05,
+    1.136,
+    757.0234,
+    0.748,
+    1,  !- c
+    107.4011,
+    ,
+    ,  !- c
+    9,
+    645.5694,
+    1.0,
+    -96.1736,
+    0.114,  !- c
+    ,
+    -30.8398,  !- c
+    ,
+    11,
+    ,
+    .5,
+    ,
+    0.766,
+    0.157,  !- c
+    1.401,
+    1.0,
+    1.0e+05,
+    autosize,
+    -1,  !- c
+    992.0708,
+    711.8628,  !- c
+    ,
+    ZoneAirTemp,
+    ConstantFlow,
+    PropaneGas,
+    36.3886;
+
+  CHILLER:COMBUSTIONTURBINE,
+    Chiller:CombustionTurbine 1,
+    EvaporativelyCooled,
+    11,
+    336.2298,
+    Name 4,
+    Thing 2,
+    Name 6,
+    Site:Precipitation;
+
+! comment DemandManager:Thermostats
+  DemandManager:Thermostats,
+    Thing 2;  !- c
+
+  Output:Meter,
+    Output:Meter 0;
+
+  SetpointManager:Warmest,
+    SetpointManager:Warmest 0,
+    Temperature;
+
+  AvailabilityManager:HighTemperatureTurnOff,
+    Thing 5;
+
+  SetpointManager:WarmestTemperatureFlow,
+    SetpointManager:WarmestTe 0;
+
+  SETPOINTMANAGER:WARMESTTEMPERATUREFLOW,
+    Thing 2,  !- c
+    ;  !- c
+
+  Output:Reports,
+    Surfaces,
+    dxf,
+    ThickPolyline,
+    AIRFLOWNETWORK:MULTIZONE:EXTERNALNODE;  !- c
+
+  AirflowNetwork:SimulationControl,
+    Thing 0,
+    NoMultizoneOrDistribution,
+    input,  !- c
+    Thing 1,
+    HighRise,
+    500,
+    LinearInitializationMethod,
+    1.0,
+    512.6916,  !- c
+    7,
+    1.0,
+    1.0,
+    ,
+    1.0;
+
+  AIRFLOWNETWORK:SIMULATIONCONTROL,
+    Thing 3,  !- c
+    MultizoneWithDistributionOnlyDuringFanOperation,
+    ,
+    Thing 0,
+    LowRise,
+    1.0,
+    ZeroNodePressures,
+    1,
+    202.9466,
+    1.096,
+    .5,
+    90.3170,
+    ,  !- c
+    1.603;
+
+  Output:Table:TimeBins,
+    Thing 2,  !- c
+    AVAILABILITYMANAGER:LOWTEMPERATURETURNON,
+    2,
+    0.041,
+    .5;
+
+  Output:Table:TimeBins,
+    Output:Table:TimeBins 1,
+    NodeList,
+    -1,
+    9,
+    519.9054;
+
+! comment Output:Table:TimeBins
+  Output:Table:TimeBins,
+    Thing 4,
+    AIRFLOWNETWORK:MULTIZONE:SITEWINDCONDITIONS,
+    ,
+    0.0,
+    0,  !- c
+    Thing 5;
+
+! comment AirflowNetwork:MultiZone:WindPressureCoefficientValues
+  AIRFLOWNETWORK:MULTIZONE:WINDPRESSURECOEFFICIENTVALUES,
+    AirflowNetwork:MultiZone: 0,
+    Thing 1,
+    1.0,  !- c
+    11;
+
+  AirflowNetwork:MultiZone:WindPressureCoefficientValues,
+    AirflowNetwork:MultiZone: 1,
+    Thing 4,
+    8,
+    autosize,  !- c
+    1.0,
+    1.273,  !- c
+    1.664,  !- c
+    2,
+    100000,
+    0.424,  !- c
+    3;  !- c
+
+  Output:Meter:Cumulative,
+    Output:Meter:Cumulative 0;
+
+  Output:Meter:Cumulative,
+    Output:Meter:Cumulative 1,  !- c
+    RunPeriod;  !- c
+
+  PlantEquipmentList,
+    PlantEquipmentList 0,
+    Report Variable Dictionary,
+    InteriorShade,
+    Thing 4,
+    Name 4,
+    ,
+    Name 6,
+    Name 7,
+    ,
+    Thing 5,
+    Name 10,  !- c
+    Thing 5,
+    ZoneHVAC:UnitVentilator,
+    ,
+    Thing 3,
+    Thing 1,  !- c
+    Thing 3,  !- c
+    UF UCSD PLUME POWER FROM WINDOWS,
+    Name 18,
+    ,
+    UF UCSD PLUME POWER FROM WINDOWS;
+
+  PLANTEQUIPMENTLIST,
+    PlantEquipmentList 1,
+    UF UCSD SUPPLY AIR TEMP,
+    ,
+    ,
+    CHILLER EVAP EFFECTIVENESS,
+    ,
+    Name 6,
+    Report Variable Dictionary,
+    ,
+    PlantEquipmentOperation:OutdoorWetBulbDifference,  !- c
+    ,
+    Name 11,
+    Thing 1,
+    Thing 3,
+    PhotovoltaicPerformance:Sandia,  !- c
+    Thing 2,  !- c
+    Thing 1,
+    .mvi" ",
+    UF UCSD SYS FLOW RATE,
+    Refrigeration:CaseList,
+    Thing 2;  !- c
+
+  Output:Table:Monthly,
+    Thing 5,  !- c
+    1.0,  !- c
+    Name 2,  !- c
+    MAXIMUM,
+    Thing 1,  !- c
+    ,  !- c
+    UF UCSD POWER IN PLUMES,
+    HoursNegative,
+    ,
+    SumOrAverage,
+    Thing 0,
+    Name 11,  !- c
+    Thing 2;
+
+  Output:Table:Monthly,
+    Thing 5,
+    7,
+    ,
+    ,
+    AirflowNetwork:MultiZone:SiteWindConditions,
+    hoursnegative,  !- c
+    ,  !- c
+    HoursPositive,
+    Thing 3,
+    MinimumDuringHoursShown,  !- c
+    CHILLER COMP VOLUMETRIC EFFICIENCY,
+    SumOrAverage,
+    UF UCSD SYS FLOW RATE,
+    SumOrAverage,
+    UF UCSD SYS FLOW RATE,
+    ,
+    Thing 0,
+    HoursNonNegative,
+    Name 18,
+    Name 19,
+    Name 20,
+    Maximum,
+    Thing 0,
+    hoursnonpositive,
+    Name 24,
+    ,
+    Thing 1,
+    Maximum,
+    Name 28,
+    HoursNegative,
+    Thing 1,
+    MinimumDuringHoursShown,
+    AIRFLOWNETWORK:MULTIZONE:SITEWINDCONDITIONS,  !- c
+    HOURSNONNEGATIVE,
+    Name 34,
+    MaximumDuringHoursShown,
+    Name 36,  !- c
+    ,
+    UF UCSD PLUME POWER FROM WINDOWS,
+    ,
+    ,  !- c
+    ,  !- c
+    InteriorInsulatingShade,
+    MaximumDuringHoursShown,
+    Thing 4,
+    HoursNonNegative,
+    Name 46,
+    ,
+    ,
+    ,
+    Thing 1,
+    Name 51;
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 2,
+    2,
+    Thing 2,
+    ,
+    CHILLER REFRIGERANT MASS FLOW RATE,
+    HoursNegative,
+    ,
+    HoursNegative,
+    UF UCSD SUPPLY AIR TEMP,
+    MAXIMUMDURINGHOURSSHOWN,
+    Name 10,
+    HoursNegative,
+    ,  !- c
+    ,
+    Name 14,  !- c
+    SUMORAVERAGE,
+    ,
+    ValueWhenMaximumOrMinimum,
+    Name 18,
+    ,
+    Thing 4,  !- c
+    HoursZero,
+    CHILLER COMP VOLUMETRIC FLOW RATE,
+    ValueWhenMaximumOrMinimum,  !- c
+    Thing 5,  !- c
+    ,
+    Name 26,
+    ,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,  !- c
+    HoursNonPositive,
+    Name 30,
+    sumoraverageduringhoursshown,  !- c
+    SETPOINTMANAGER:MIXEDAIR,
+    HoursNonPositive,  !- c
+    ,  !- c
+    ,
+    View Factor To Outside Shelf,
+    Name 37,
+    Thing 1,
+    HoursNegative,
+    OutsideAirTemp,
+    SumOrAverageDuringHoursShown,
+    Thing 5,
+    HoursNegative,
+    Thing 1,  !- c
+    HoursPositive,
+    ,
+    Name 47,  !- c
+    UF UCSD SUPPLY AIR TEMP,
+    ,
+    Name 50,
+    HoursNonZero;
+
+  ZoneInfiltration,
+    Thing 1,
+    ,  !- c
+    Lights,
+    FLOW/EXTERIORWALLAREA,  !- c
+    12.,
+    ,
+    1.0,
+    1.0,
+    0;
+
+  ZoneInfiltration,
+    ZoneInfiltration 1,  !- c
+    rvi,  !- c
+    UtilityCost:Computation,
+    flow/exteriorarea,
+    0.395,
+    795.6511,
+    ,
+    0.0,
+    0.014,
+    ,
+    1.0,
+    0;
+
+! comment ZoneInfiltration
+  ZoneInfiltration,
+    Thing 2,
+    Name 1,  !- c
+    Name 2,
+    FLOW/EXTERIORWALLAREA;  !- c
+
+  SurfaceProperty:OtherSideConditionsModel,
+    SurfaceProperty:OtherSide 0,
+    Name 1;  !- c
+
+  SurfaceProperty:OtherSideConditionsModel,
+    Thing 4;
+
+! comment SurfaceProperty:OtherSideConditionsModel
+  SurfaceProperty:OtherSideConditionsModel,
+    SurfaceProperty:OtherSide 2;  !- c
+
+  Output:Variable,Thing 1,CHILLER COMP VOLUMETRIC FLOW RATE,hourly;
+  Output:Variable,*,UF UCSD PLUME POWER FROM WINDOWS,hourly;
+  Output:Variable,abc,CHILLER EVAP EFFECTIVENESS,RunPeriod;
+  Output:Variable,Thing 1,UF UCSD SYS FLOW RATE [W],timestep;
+  Output:Variable,,View Factor To Outside Shelf,hourly;
+  Output:Variable,Thing 1,old variable name [W],hourly;
+  Output:Variable,,UF UCSD SUPPLY AIR TEMP [W],hourly;
+  Output:Variable,abc,CHILLER COND EFFECTIVENESS [W],hourly;
+  Output:Variable,Thing 1,CHILLER REFRIGERANT MASS FLOW RATE,hourly;
+  Output:Variable,abc,UF UCSD POWER IN PLUMES,hourly;
+  Output:Variable,,CHILLER COMP VOLUMETRIC EFFICIENCY,hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

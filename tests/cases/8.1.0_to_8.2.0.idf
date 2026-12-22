@@ -1,0 +1,875 @@
+! fuzz 8-2-0 1
+  Version,8.1;
+  GasEquipment,
+    Thing 1,
+    Thing 0,
+    Name 2,
+    ,  !- c
+    5,  !- c
+    9,
+    745.1796,
+    10,
+    1.0,
+    12,
+    3,
+    SurfaceControl:MovableInsulation;
+
+  AirflowNetwork:MultiZone:Component:DetailedOpening,
+    AirflowNetwork:MultiZone: 0,
+    1.5E-3,
+    4,
+    horizontallypivoted,  !- c
+    0,
+    -85.3165,
+    1,  !- c
+    ,
+    ,
+    7,  !- c
+    ,
+    1.133,  !- c
+    3,
+    2,
+    646.6116,
+    3,
+    293.7036,  !- c
+    1,  !- c
+    1.0,
+    1.0;  !- c
+
+  Boiler:HotWater,
+    Thing 0,
+    ,
+    1.5E-3,
+    3;
+
+  Boiler:HotWater,
+    Boiler:HotWater 1,
+    FuelOil#2,
+    313.2064,  !- c
+    2,
+    ,
+    Zone Cooltower Air Volume Flow Rate,
+    0,  !- c
+    .5,
+    5,
+    0,  !- c
+    -55.9716,
+    Zone Thermal Chimney Volume Flow Rate,
+    Name 12,
+    1.0;
+
+  Boiler:HotWater,
+    Boiler:HotWater 2,
+    ,
+    1.0,
+    992.2001,
+    Name 4,
+    Name 5,
+    100000,
+    55.0389,
+    1.384,  !- c
+    4,
+    0.879,
+    Thing 3;
+
+! comment HVACTemplate:Plant:MixedWaterLoop
+  HVACTemplate:Plant:MixedWaterLoop,
+    HVACTemplate:Plant:MixedW 0,  !- c
+    Thing 3,
+    continuous,
+    Default,  !- c
+    old variable name,
+    GroundHeatTransfer:Slab:BldgProps,
+    0,
+    Regular,
+    956.4673,  !- c
+    VariableFlow,
+    ;
+
+! comment ElectricLoadCenter:Transformer
+  ElectricLoadCenter:Transformer,
+    Thing 1,
+    Thing 4,
+    PowerOutFromOnsiteGeneration,
+    ,  !- c
+    4,
+    12,
+    1.0e+05,
+    Copper,
+    0.192,
+    1.0,
+    RATEDLOSSES,
+    0.702,
+    ,
+    393.4907,
+    0.071,
+    1.0,
+    11,
+    ,
+    Thing 4,
+    CONDENSERLOOP,
+    Thing 5,
+    OUTPUT:METER,
+    DELETE,
+    ZONEHVAC:LOWTEMPERATURERADIANT:ELECTRIC,
+    Output:VariableDictionary,
+    Thing 1,
+    METER:CUSTOM,  !- c
+    Thing 3;  !- c
+
+  Output:Meter,
+    Thing 1;
+
+  OUTPUT:METER,
+    Thing 2;
+
+  ZoneHVAC:Baseboard:Convective:Water,
+    ZoneHVAC:Baseboard:Convec 0;
+
+  ZoneHVAC:Baseboard:Convective:Water,
+    ZoneHVAC:Baseboard:Convec 1,
+    OUTPUT:METER:CUMULATIVE,
+    Name 2,  !- c
+    Name 3,
+    1.0,
+    0.580,  !- c
+    1.0;
+
+  ZoneHVAC:LowTemperatureRadiant:Electric,
+    Thing 5,
+    Thing 2,
+    Thing 0;
+
+  ZoneHVAC:LowTemperatureRadiant:Electric,
+    Thing 4;
+
+! comment GroundHeatTransfer:Basement:Interior
+  GROUNDHEATTRANSFER:BASEMENT:INTERIOR,
+    FALSE;
+
+  GroundHeatTransfer:Basement:Interior,
+    TRUE,
+    0.92;
+
+  ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,
+    Thing 3;
+
+! comment ZoneHVAC:Baseboard:RadiantConvective:Water
+  ZoneHVAC:Baseboard:RadiantConvective:Water,
+    ZoneHVAC:Baseboard:Radian 0;
+
+  ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:WATER,
+    ZoneHVAC:Baseboard:Radian 1,
+    Thing 0,  !- c
+    Name 2,  !- c
+    Zone Thermal Chimney Volume Flow Rate,
+    6,
+    ,  !- c
+    -1,
+    0.518,  !- c
+    409.7613;
+
+! comment ZoneHVAC:Baseboard:RadiantConvective:Water
+  ZoneHVAC:Baseboard:RadiantConvective:Water,
+    ZoneHVAC:Baseboard:Radian 2,  !- c
+    Thing 2,  !- c
+    Name 2,
+    Regular,
+    0.646,
+    0.609,
+    0.323,
+    73.2553,  !- c
+    472.7163,
+    -1,
+    361.7701,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    1.0e+05,  !- c
+    ,
+    1.0,  !- c
+    Thing 2,
+    1.037,
+    ;
+
+  Zone,
+    Zone 0,
+    0.074,
+    1.0e+05,
+    1.934,  !- c
+    0,  !- c
+    4,
+    3,
+    1.0,  !- c
+    573.9038,
+    1.0,
+    trombewall,
+    AdaptiveConvectionAlgorithm,  !- c
+    No;
+
+  Zone,
+    Zone 1,
+    .5,
+    -85.9650,
+    ,
+    ,
+    0.358,
+    -55.4767,
+    717.7160,
+    8,
+    100000,  !- c
+    AdaptiveConvectionAlgorithm,  !- c
+    DOE-2,
+    ;
+
+  WEATHERPROPERTY:SKYTEMPERATURE,
+    Thing 0;
+
+! comment WeatherProperty:SkyTemperature
+  WeatherProperty:SkyTemperature,
+    WeatherProperty:SkyTemper 1;
+
+  Meter:Custom,
+    Meter:Custom 0,  !- c
+    ,
+    LifeCycleCost:RecurringCosts,
+    HVACTEMPLATE:PLANT:HOTWATERLOOP,
+    Thing 4,  !- c
+    ,  !- c
+    Thing 2,
+    Zone Cooltower Air Volume Flow Rate,
+    Coil:Heating:Desuperheater,
+    ThermostatSetpoint:SingleHeatingOrCooling,
+    ,
+    PipingSystem:Underground:PipeCircuit,
+    ,  !- c
+    Regular,
+    Name 14,  !- c
+    Thing 0,
+    Thing 0,
+    Thing 0,
+    Thing 0,
+    GroundHeatTransfer:Basement:Insulation,
+    Zone Cooltower Air Volume Flow Rate,
+    .mvi" ",
+    Thing 5,
+    Name 23,  !- c
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Name 25,
+    Thing 1,
+    Thing 0,
+    ,
+    Name 29,  !- c
+    Zone Cooltower Air Volume Flow Rate,
+    Thing 1,
+    Thing 1,
+    ,
+    Zone Thermal Chimney Volume Flow Rate,
+    Name 35,
+    Thing 4,
+    Name 37,
+    Thing 5,
+    Name 39,
+    Name 40,
+    ,
+    ,
+    Name 43,
+    Name 44,
+    ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:ELECTRIC;
+
+  PlantLoop,
+    Thing 0,
+    steam,
+    ,
+    old variable name,  !- c
+    Zone Thermal Chimney Volume Flow Rate,
+    7;
+
+  PlantLoop,
+    PlantLoop 1,
+    Water,
+    ZONEHVAC:LOWTEMPERATURERADIANT:VARIABLEFLOW,
+    Zone Cooltower Air Volume Flow Rate,
+    ,
+    ,
+    0.599,
+    -1,
+    1.0,
+    1.0,
+    Name 10,
+    SurfaceProperty:HeatTransferAlgorithm:Construction,
+    Thing 0,
+    old variable name,  !- c
+    PLANTLOOP,  !- c
+    ZONEHVAC:BASEBOARD:CONVECTIVE:ELECTRIC,  !- c
+    SetpointManager:MultiZone:Humidity:Minimum,
+    Name 17,
+    Uniform,  !- c
+    Zone Cooltower Air Volume Flow Rate,
+    SingleSetpoint,
+    None,
+    PumpPowerCorrection;  !- c
+
+  ChillerHeater:Absorption:DoubleEffect,
+    Thing 1,
+    ,
+    1.0,
+    436.4331,
+    770.0038,
+    0.279,  !- c
+    280.5608,
+    SolarCollector:IntegralCollectorStorage,  !- c
+    ,
+    Name 9,
+    Thing 0,
+    Earth Tube Air Volume Flow Rate,  !- c
+    FaultModel:EnthalpySensorOffset:ReturnAir,
+    1.307,  !- c
+    ,
+    3,
+    3,
+    1.0,
+    12.,  !- c
+    0,
+    8,
+    RoomAir:Node,  !- c
+    Thing 1,
+    Name 23,
+    Name 24,
+    .mvi,  !- c
+    old variable name,  !- c
+    AvailabilityManager:HighTemperatureTurnOn,  !- c
+    EnteringCondenser,
+    AIRCOOLED,
+    1.0,
+    ,
+    VERSION,
+    0.547;
+
+  ChillerHeater:Absorption:DoubleEffect,
+    ChillerHeater:Absorption: 1,
+    0.75,  !- c
+    ,
+    717.6201,
+    4,  !- c
+    2,
+    0,
+    Thing 1,
+    .mviold",  !- c
+    Name 9,
+    Thing 5,
+    Zone Thermal Chimney Volume Flow Rate,
+    Name 12,
+    995.2990,  !- c
+    1.403,
+    1.0,
+    29,
+    12,
+    11.0843,  !- c
+    6,  !- c
+    0.674,
+    Name 21,
+    Output:VariableDictionary,
+    Name 23,
+    old variable name,
+    Thing 1,
+    Thing 2,
+    Thing 5,  !- c
+    EnteringCondenser,  !- c
+    aircooled,  !- c
+    2.0,  !- c
+    Generator:MicroTurbine,  !- c
+    Thing 4,
+    2;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Thing 4,  !- c
+    ;
+
+  Wall:Exterior,
+    Wall:Exterior 0,
+    Thing 0,
+    Name 2,
+    1.0;
+
+  AirflowNetwork:SimulationControl,
+    Thing 0,  !- c
+    MultizoneWithDistribution,
+    SurfaceAverageCalculation,  !- c
+    Thing 5,
+    ExternalNode,
+    ;
+
+  ZoneHVAC:HighTemperatureRadiant,
+    ZoneHVAC:HighTemperatureR 0,
+    Thing 5,  !- c
+    Thing 0,
+    1,
+    electricity,
+    1.279,
+    12,  !- c
+    5,  !- c
+    ,  !- c
+    OperativeTemperature,
+    1.336,  !- c
+    Thing 1,
+    1.0,
+    Material:RoofVegetation,
+    1.5E-3,
+    Thing 0,  !- c
+    autosize,
+    Name 17,  !- c
+    ,
+    Thing 3,
+    0.0,
+    Thing 1,
+    829.6025,  !- c
+    .rvinew,
+    3,  !- c
+    ,
+    -1,
+    Thing 0,
+    ,
+    Name 29,
+    1.621,
+    Thing 3,
+    1,  !- c
+    Zone Thermal Chimney Volume Flow Rate,
+    2,
+    ,
+    840.6866,
+    OUTPUT:METER:CUMULATIVE,
+    1.5E-3,
+    .mvi",
+    1.0,
+    old variable name,  !- c
+    1.0,
+    ,
+    450.3045,
+    Zone Cooltower Air Volume Flow Rate,
+    7,
+    OUTPUT:TABLE:TIMEBINS,  !- c
+    5,
+    ,
+    0.899,
+    Thing 3,
+    -1,  !- c
+    Zone Cooltower Air Volume Flow Rate,
+    ,
+    .rviold",
+    0.0,
+    Thing 5,
+    -70.6907,
+    Warning;  !- c
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0,
+    1.0,
+    Name 2,
+    HoursNegative,
+    ,
+    HoursNonZero,
+    Name 6,
+    SumOrAverage,
+    ,
+    SumOrAverageDuringHoursShown,
+    old variable name,
+    HoursNegative,
+    Name 12,
+    HoursNonPositive,
+    Thing 4,
+    HOURSNEGATIVE,
+    ZoneHVAC:EnergyRecoveryVentilator:Controller,
+    Name 17,
+    Name 18,
+    HoursNonZero,
+    mvi,
+    Name 21,
+    Name 22,  !- c
+    HoursZero,
+    Thing 0,  !- c
+    Name 25,
+    Earth Tube Air Volume Flow Rate,
+    Name 27,
+    Name 28,
+    HoursZero,
+    Reallocate,
+    HoursNonPositive,
+    Thing 3,
+    hoursnonnegative,
+    Thing 2,
+    HoursNonZero,
+    ,
+    MinimumDuringHoursShown,
+    .rvi,
+    HoursZero,
+    Zone Thermal Chimney Volume Flow Rate,
+    Name 41,
+    Thing 2,
+    Maximum,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    MINIMUM,
+    Thing 1,
+    SumOrAverageDuringHoursShown,
+    old variable name,  !- c
+    HoursZero,
+    ,
+    HoursNegative;
+
+! comment LifeCycleCost:NonrecurringCost
+  LifeCycleCost:NonrecurringCost,
+    LifeCycleCost:Nonrecurrin 0,
+    Salvage;  !- c
+
+! comment Output:Table:TimeBins
+  Output:Table:TimeBins,
+    Thing 5,
+    Name 1,
+    0.158;
+
+  AirTerminal:SingleDuct:VAV:NoReheat,
+    AirTerminal:SingleDuct:VA 0;
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    Thing 0,
+    Name 1,
+    Name 2,
+    .rvinew" ",  !- c
+    Thing 3;
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,
+    Thing 5,
+    Thing 1,  !- c
+    ... will be listed as comments on the new output file.,
+    Name 3,
+    ;
+
+  ExternalInterface:FunctionalMockupUnitImport:From:Variable,
+    Thing 0,
+    Thing 3,
+    ,
+    DELETE,
+    HeatingDesignCapacity;
+
+  ZoneHVAC:UnitHeater,
+    Thing 3,
+    WaterUse:Storage,
+    Name 2,  !- c
+    Zone Thermal Chimney Volume Flow Rate,
+    Fan:ConstantVolume,  !- c
+    ,  !- c
+    2,
+    OnOff,  !- c
+    Coil:Heating:Gas,
+    Zone Thermal Chimney Volume Flow Rate,
+    0.401,  !- c
+    138.1751,
+    8,
+    ".;
+
+! comment ZoneHVAC:Baseboard:Convective:Electric
+  ZONEHVAC:BASEBOARD:CONVECTIVE:ELECTRIC,
+    Thing 0,
+    .mvinew" ";
+
+  ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:ELECTRIC,
+    Thing 5,  !- c
+    OUTPUT:VARIABLE,
+    401.8226,
+    11,  !- c
+    ,
+    1.0,
+    SurfaceProperty:OtherSideCoefficients,
+    100000,
+    Thing 4,  !- c
+    1.104,  !- c
+    Name 10,
+    1.0e+05,
+    ... will be listed as comments on the new output file.,
+    ,
+    .rvinew" ",  !- c
+    ,  !- c
+    .rviold",
+    1.0,  !- c
+    Thing 5,  !- c
+    ,
+    ZoneControl:ContaminantController,  !- c
+    -1,
+    old variable name;  !- c
+
+  EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:TO:SCHEDULE,
+    ExternalInterface:Functio 0,
+    Thing 2,
+    AirLoopHVAC:ReturnPath,
+    Thing 0,
+    Thing 5,
+    4;  !- c
+
+! comment Sizing:System
+  Sizing:System,
+    Sizing:System 0,
+    Sensible,
+    1.989,
+    100000,
+    0.066,
+    916.5138,
+    1.5E-3,
+    81.1264,
+    0.485,
+    1.852,
+    Coincident,  !- c
+    No,
+    YES,
+    1.5E-3,  !- c
+    ,  !- c
+    DesignDay,
+    12,
+    DesignDay,
+    0.019,
+    ZoneSum;
+
+  PlantEquipmentOperation:UserDefined,
+    PlantEquipmentOperation:U 0,
+    Name 1,
+    Zone Cooltower Air Volume Flow Rate,
+    ,
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITEXPORT:FROM:VARIABLE,
+    Name 5,
+    ,
+    Name 7,
+    Name 8,
+    Name 9,  !- c
+    OUTPUT:TABLE:MONTHLY,
+    ZONEHVAC:LOWTEMPERATURERADIANT:ELECTRIC,
+    Thing 3,
+    Zone Thermal Chimney Volume Flow Rate;
+
+  PlantEquipmentOperation:UserDefined,
+    PlantEquipmentOperation:U 1,  !- c
+    METER:CUSTOMDECREMENT,  !- c
+    Name 2,  !- c
+    Thing 3,
+    Name 4,  !- c
+    Name 5,
+    Earth Tube Air Volume Flow Rate,  !- c
+    ZoneCrossMixing,
+    Thing 0,
+    Thing 1;
+
+! comment SolarCollectorPerformance:PhotovoltaicThermal:Simple
+  SolarCollectorPerformance:PhotovoltaicThermal:Simple,
+    SolarCollectorPerformance 0;
+
+  RunPeriodControl:SpecialDays,
+    RunPeriodControl:SpecialD 0;
+
+  AirTerminal:SingleDuct:ConstantVolume:Reheat,
+    Thing 4,
+    Regular,
+    Thing 5,
+    ,
+    1.0,
+    Thing 5,
+    Coil:Heating:Gas;
+
+  AirTerminal:SingleDuct:ConstantVolume:Reheat,
+    AirTerminal:SingleDuct:Co 1,
+    Thing 3,
+    ,
+    ZONEHVAC:LOWTEMPERATURERADIANT:ELECTRIC,
+    1.0e+05;  !- c
+
+  AirTerminal:SingleDuct:ConstantVolume:Reheat,
+    Thing 4,
+    ,
+    Thing 0,
+    Name 3,
+    ,
+    CONDENSERLOOP,
+    Coil:Heating:Gas,
+    ZONEHVAC:LOWTEMPERATURERADIANT:VARIABLEFLOW,
+    0.241,
+    1.028,
+    2,  !- c
+    0.017;
+
+  ZoneHVAC:Baseboard:RadiantConvective:Steam,
+    ZoneHVAC:Baseboard:Radian 0,
+    Floor:GroundContact,
+    Thing 4,
+    Name 3,  !- c
+    1.0,
+    10,
+    126.6595,  !- c
+    ,  !- c
+    -65.2732,
+    Thing 5,
+    874.2347,
+    Thing 3,
+    0.0,
+    Name 13,
+    3,  !- c
+    Name 15;  !- c
+
+  ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:STEAM,
+    Thing 4,
+    .rvinew,
+    Thing 5,
+    Earth Tube Air Volume Flow Rate,
+    0.636,
+    0,
+    518.9663,  !- c
+    12,
+    100000,
+    old variable name,
+    0,
+    Thing 4,
+    1.0e+05,  !- c
+    Zone Thermal Chimney Volume Flow Rate,
+    1.0,
+    Name 15,
+    100000,
+    Name 17,  !- c
+    1.0,
+    Name 19,
+    0.75,  !- c
+    ,  !- c
+    2,  !- c
+    Thing 5,
+    3,
+    Reallocate,
+    0.0,
+    ZONEHVAC:LOWTEMPERATURERADIANT:ELECTRIC,
+    0.75,
+    ... will be listed as comments on the new output file.,
+    3,
+    Name 31,  !- c
+    0.225,
+    Name 33,
+    1.0,
+    Thing 1,
+    276.4629,
+    Thing 2,  !- c
+    1.0,
+    ,
+    1.5E-3,
+    Thing 0,
+    0.479,
+    Thing 5,
+    1.0,
+    ,
+    -68.9768,  !- c
+    Thing 1,  !- c
+    410.2698,
+    Thing 0,
+    1,
+    Name 51,
+    autosize,
+    Thing 0,
+    ,
+    Thing 2,
+    12,
+    Thing 2,
+    ,
+    PlantEquipmentOperation:OutdoorWetBulbDifference;
+
+! comment ZoneHVAC:Baseboard:RadiantConvective:Steam
+  ZONEHVAC:BASEBOARD:RADIANTCONVECTIVE:STEAM,
+    ZoneHVAC:Baseboard:Radian 2,
+    Thing 5,  !- c
+    Thing 5,
+    Thing 4,
+    11,
+    11,
+    0.001,
+    3,
+    1.0,
+    ,
+    ,
+    ,
+    3,
+    Thing 3,
+    .5,
+    Zone Thermal Chimney Volume Flow Rate,
+    0,
+    ,
+    1.708,
+    Thing 3,
+    10,
+    old variable name,
+    -1,
+    Thing 3,
+    1.0,
+    .rvinew,
+    ,
+    Name 27,
+    4,  !- c
+    Thing 2,
+    0.75,
+    .rvi" ",
+    -1,
+    HVACTEMPLATE:PLANT:MIXEDWATERLOOP,
+    .5,
+    Name 35,
+    0.710,
+    Name 37,
+    1.5E-3,
+    ZONEHVAC:UNITHEATER,
+    10,
+    Thing 1,
+    ,
+    ,
+    1.0,  !- c
+    Thing 3,
+    1,
+    Thing 2,
+    ,
+    ZONEHVAC:UNITVENTILATOR,
+    autosize,
+    Name 51,
+    10,
+    Name 53,
+    2,
+    Name 55,
+    4,
+    Thing 4,  !- c
+    10,
+    Zone Cooltower Air Volume Flow Rate;  !- c
+
+  Output:Meter:Cumulative,
+    Thing 0;
+
+! comment Output:Meter:Cumulative
+  OUTPUT:METER:CUMULATIVE,
+    Thing 1,
+    Hourly;  !- c
+
+  Output:Variable,*,Earth Tube Air Volume Flow Rate,timestep;
+  Output:Variable,,Zone Thermal Chimney Volume Flow Rate [W],RunPeriod;
+  Output:Variable,abc,old variable name,timestep;
+  Output:Variable,*,Zone Cooltower Air Volume Flow Rate,RunPeriod;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

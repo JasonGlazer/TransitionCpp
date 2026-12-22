@@ -1,0 +1,413 @@
+! fuzz 1-2-0 1
+  Version,1.1;
+  COMIS STANDARD CONDITIONS FOR CRACK DATA,
+    3,  !- c
+    1.0;
+
+! comment SurfaceGeometry
+  SurfaceGeometry,
+    ULC,  !- c
+    COUNTERCLOCKWISE;
+
+  SurfaceGeometry,
+    ,
+    CCW,  !- c
+    ;
+
+  PLANT OPERATION SCHEMES,
+    Thing 5;
+
+  ELECTRIC LOAD CENTER:GENERATORS,
+    ELECTRIC LOAD CENTER:GENE 0,
+    LOW TEMP RADIANT SYSTEM:ELECTRIC,
+    generator:photovoltaics,
+    0.75,
+    WaterHeater Water Consumption,
+    Thing 3,
+    GENERATOR:COMBUSTION TURBINE;
+
+! comment Report:Table:Monthly
+  Report:Table:Monthly,
+    Thing 0,  !- c
+    1.344,
+    ,  !- c
+    Maximum,
+    ExteriorInsulatingShade,  !- c
+    Name 5,
+    ,
+    ValueWhenMaxMin,  !- c
+    UNITARYSYSTEM:BLOWTHRU:HEATCOOL,  !- c
+    ,  !- c
+    WaterHeater Heat Recovery Supply Energy,  !- c
+    HoursNonZero,
+    Thing 0,
+    minimum,
+    Thing 2,
+    Name 15,
+    Thing 4,
+    HoursNonZero,
+    Thing 2,
+    Maximum,
+    Thing 5,
+    Minimum,
+    Thing 1,
+    ValueWhenMaxMin,
+    OUTSIDE CONVECTION ALGORITHM,
+    Sum,  !- c
+    WaterHeater Burner Heating Rate,  !- c
+    ,  !- c
+    WindowGapAirflowControl,
+    ValueWhenMaxMin,
+    ,
+    Sum,  !- c
+    Name 32,
+    Maximum,
+    DELETE,
+    ,
+    ,
+    Sum,
+    Thing 2,
+    Sum,
+    Thing 1,  !- c
+    HoursNonZero,
+    Thing 5,  !- c
+    Name 43,
+    .rvinew,
+    HoursNonZero,
+    FAN:SIMPLE:VariableVolume,
+    HoursNonZero,
+    Thing 1,
+    Name 49,
+    Thing 3,
+    SUM;
+
+  Report:Table:Monthly,
+    Thing 0,  !- c
+    1.0,
+    WaterHeater Steam Consumption Rate,
+    MAXIMUM,
+    ,
+    Name 5,
+    FAN,
+    sum,
+    <DELETE>,
+    Sum,
+    Name 10,
+    Name 11;
+
+  REPORT:TABLE:MONTHLY,
+    Thing 4,
+    378.6531,  !- c
+    Thing 3,
+    HoursNonZero,
+    UNITARYSYSTEM:HEATPUMP:AIRTOAIR,  !- c
+    Name 5,
+    Thing 5,
+    Maximum,  !- c
+    Name 8,
+    ,
+    Thing 5,
+    Name 11,
+    PURCHASED AIR,  !- c
+    HOURSNONZERO,
+    Thing 0,  !- c
+    Name 15,
+    Name 16,
+    Maximum,
+    Name 18,
+    Sum,  !- c
+    OnIfHighZoneCooling,
+    HoursNonZero,  !- c
+    Name 22,
+    HoursNonZero,
+    Thing 2,
+    HoursNonZero,  !- c
+    Thing 4,
+    Name 27,
+    mvi,
+    HoursNonZero,
+    Name 30,
+    Sum,  !- c
+    MATERIALPROPERTY:MOISTURE:EMPD,
+    Sum,
+    Name 34,
+    Maximum,
+    Thing 3,
+    MAXIMUM,
+    WaterHeater Burner Heating Demand,
+    ValueWhenMaxMin,  !- c
+    Thing 3,
+    Name 41,  !- c
+    Thing 0,
+    ,
+    VARFANVARCOMP,
+    minimum,
+    copy ",
+    Minimum,
+    CHILLER:COMBUSTION TURBINE,
+    Maximum,  !- c
+    Thing 3,  !- c
+    ;
+
+! comment COMIS CP VALUES
+  COMIS CP VALUES,
+    Thing 5,
+    Thing 2,
+    1,
+    1.329,
+    773.7453,  !- c
+    ,
+    1.664,
+    ,
+    1.5E-3,
+    ,
+    9,
+    1,
+    ,
+    1.0,  !- c
+    ,
+    .5,
+    12.,  !- c
+    ,
+    7,  !- c
+    2,
+    5,
+    ,
+    0.75,
+    7,
+    1.5E-3,
+    0.347,  !- c
+    797.1543,
+    1.0,
+    0.0,
+    0,
+    2,
+    1.099,
+    0.0,
+    12.,
+    0.711,
+    ,
+    0.75,
+    1.0;
+
+! comment CONDENSER LOOP
+  CONDENSER LOOP,
+    CONDENSER LOOP 0,
+    Water,  !- c
+    ,
+    Thing 4,
+    555.6218,
+    100000,
+    3,
+    1.0,
+    2,  !- c
+    Name 9,
+    copy ",
+    Thing 4,  !- c
+    ,
+    ,
+    REPORT:TABLE:TIMEBINS,
+    Thing 2,
+    SPLITTER,  !- c
+    ;
+
+  CONDENSER LOOP,
+    Thing 4,  !- c
+    WATER,
+    ,
+    PLANT SIZING,
+    1.0,
+    autosize,  !- c
+    1.775,
+    1.418,  !- c
+    48.7580,  !- c
+    .mviold,
+    ,
+    Thing 2,  !- c
+    ,
+    WaterHeater Heat Recovery Supply Energy,
+    Thing 2,
+    Name 15,
+    SET POINT MANAGER:WARMEST,  !- c
+    SEQUENTIAL;
+
+! comment CONDENSER LOOP
+  CONDENSER LOOP,
+    CONDENSER LOOP 2,
+    WATER,
+    WaterHeater Loss Demand,
+    Name 3,
+    0.160,
+    1.0,  !- c
+    1.039,
+    9;
+
+  WATERHEATER:SIMPLE,
+    Thing 0,
+    Diesel,
+    1.107,
+    2,
+    -1,
+    -1,
+    1.0,
+    1.0,
+    ,
+    Thing 1,
+    Name 10,  !- c
+    WaterHeater Burner Heating Energy,
+    Thing 4,  !- c
+    1.0,
+    ,  !- c
+    SET POINT MANAGER:COLDEST,
+    -4.8686;
+
+! comment WATERHEATER:SIMPLE
+  WATERHEATER:SIMPLE,
+    Thing 5,  !- c
+    ELECTRICITY;
+
+  REPORT METER,
+    Report Meter 0;
+
+  DESICCANT DEHUMIDIFIER:SOLID,
+    Thing 0;
+
+  FluidPropertySuperheated,
+    Thing 0,  !- c
+    SPECIFICHEAT,
+    ,
+    1.5E-3,
+    1.0,  !- c
+    1.444,
+    483.5525,  !- c
+    3,
+    ,  !- c
+    1.0,
+    1.0,  !- c
+    ,
+    -1,
+    5,
+    0.155,
+    100000,  !- c
+    4,
+    12.,
+    9,
+    5,  !- c
+    0.322,
+    4,  !- c
+    ,
+    ,
+    1.0,
+    1,
+    0,
+    133.6529,
+    570.0532,
+    1.0,
+    9,  !- c
+    11,
+    1.0,
+    9,
+    -1,
+    ,
+    1.0,
+    autosize,
+    1.396,
+    1.0e+05,
+    7,
+    .5,
+    0.0,
+    1.269,
+    ,  !- c
+    10,
+    2,
+    475.8354,
+    46.3826,
+    ,
+    -14.3479,
+    9,
+    1.0,
+    3,
+    60.9360,
+    .5,
+    102.7887,
+    1.0e+05,
+    ,
+    14.4836;
+
+  Daylighting Device:Tubular,
+    Daylighting Device:Tubula 0,
+    Thing 0,
+    Thing 3,  !- c
+    WaterHeater PurchasedHeating Consumption,
+    4,
+    12.,
+    1.725,
+    WaterHeater Use Side Inlet Temperature,
+    0.799,
+    ;
+
+! comment PIPE
+  PIPE,
+    PIPE 0;
+
+  PIPE,
+    Thing 1;  !- c
+
+! comment PLANT LOOP
+  PLANT LOOP,
+    Thing 1;
+
+  COMIS SITE WIND CONDITIONS,
+    855.8804,
+    ,
+    1.0,
+    1.0;  !- c
+
+  Report:Table:TimeBins,
+    Thing 4,
+    Name 1,  !- c
+    ,
+    ,
+    1.550;
+
+! comment Report Variable
+  REPORT VARIABLE,
+    Thing 2;  !- c
+
+  Report Variable,
+    Report Variable 1;
+
+  Report Variable,,WaterHeater Steam Consumption Rate,hourly;
+  Report Variable,Thing 1,WaterHeater FuelOil#1 Consumption [W],RunPeriod;
+  Report Variable,,WaterHeater Burner Heating Demand Energy [W],RunPeriod;
+  Report Variable,Thing 1,WaterHeater Tank Demand Energy [W],RunPeriod;
+  Report Variable,abc,WaterHeater Propane Consumption Rate,hourly;
+  Report Variable,Thing 1,WaterHeater Burner Heating Rate,hourly;
+  Report Variable,abc,WaterHeater Heat Recovery Supply Rate [W],RunPeriod;
+  Report Variable,,WaterHeater Gasoline Consumption [W],hourly;
+  Report Variable,Thing 1,WaterHeater Coal Consumption [W],timestep;
+  Report Variable,Thing 1,WaterHeater Burner Heating Demand,RunPeriod;
+  Report Variable,abc,WaterHeater Steam Consumption [W],RunPeriod;
+  Report Variable,,WaterHeater Diesel Consumption Rate [W],timestep;
+  Report Variable,,WaterHeater Source Side Outlet Temperature,RunPeriod;
+  Report Variable,*,WaterHeater Use Side Outlet Temperature,RunPeriod;
+  Report Variable,abc,WaterHeater Tank Temp [W],RunPeriod;
+  Report Variable,*,WaterHeater PurchasedHeating Consumption Rate,RunPeriod;
+  Report Variable,,old variable name,timestep;
+  Report Variable,Thing 1,WaterHeater Diesel Consumption,RunPeriod;
+  Report Variable,*,WaterHeater Use Side Inlet Temperature,timestep;
+  Report Variable,*,WaterHeater PurchasedHeating Consumption,timestep;
+  Report Variable,,WaterHeater Tank Demand,timestep;
+  Report Variable,Thing 1,WaterHeater Source Side Inlet Temperature,hourly;
+  Report Variable,Thing 1,WaterHeater Total Demand,timestep;
+  Report Variable,*,WaterHeater Use Side Demand [W],RunPeriod;
+  Report Variable,abc,WaterHeater Propane Consumption,hourly;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;

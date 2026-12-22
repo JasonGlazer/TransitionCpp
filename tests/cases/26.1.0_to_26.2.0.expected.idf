@@ -1,0 +1,419 @@
+! fuzz 26-2-0 1
+
+  Version,26.2;
+
+  ThermostatSetpoint:ThermalComfort:Fanger:DualSetpoint,
+    Thing 2,                 !- Name
+    Refrigeration Zone Air Chiller Sensible Heat Ratio,  !- Fanger Thermal Comfort Heating Schedule Name
+    .rvinew;                 !- Fanger Thermal Comfort Cooling Schedule Name
+
+! comment ThermostatSetpoint:ThermalComfort:Fanger:DualSetpoint
+
+  ThermostatSetpoint:ThermalComfort:Fanger:DualSetpoint,
+    Thing 5,                 !- Name
+    Thing 4,                 !- Fanger Thermal Comfort Heating Schedule Name
+    DemandManager:ExteriorLights;  !- Fanger Thermal Comfort Cooling Schedule Name
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 0,  !- Name
+    1.5E-3,                  !- Nominal Cooling Capacity {W}
+    -79.5177,                !- Heating to Cooling Capacity Ratio
+    1.0,                     !- Fuel Input to Cooling Output Ratio
+    7,                       !- Fuel Input to Heating Output Ratio
+    1.0,                     !- Electric Input to Cooling Output Ratio
+    1.0,                     !- Electric Input to Heating Output Ratio
+    ,                        !- Chilled Water Inlet Node Name
+    EXTERNALINTERFACE:FUNCTIONALMOCKUPUNITIMPORT:FROM:VARIABLE,  !- Chilled Water Outlet Node Name
+    Output:VariableDictionary,  !- Condenser Inlet Node Name
+    Refrigeration Zone Air Chiller Sensible Heat Ratio,  !- Condenser Outlet Node Name
+    Name 11,                 !- Hot Water Inlet Node Name
+    DemandManager:Lights,    !- Hot Water Outlet Node Name
+    0.1,                     !- Minimum Part Load Ratio
+    ,                        !- Maximum Part Load Ratio
+    253.3682,                !- Optimum Part Load Ratio
+    0.034,                   !- Design Entering Condenser Water Temperature {C}
+    1.0,                     !- Design Leaving Chilled Water Temperature {C}
+    1.0,                     !- Design Chilled Water Flow Rate {m3/s}
+    365.5749,                !- Design Condenser Water Flow Rate {m3/s}
+    9,                       !- Design Hot Water Flow Rate {m3/s}
+    Thing 5,                 !- Cooling Capacity Function of Temperature Curve Name
+    Thing 0,                 !- Fuel Input to Cooling Output Ratio Function of Temperature Curve Name
+    SurfaceProperty:ConvectionCoefficients:MultipleSurface,  !- Fuel Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    Thing 5,                 !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    ,                        !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    Name 26,                 !- Heating Capacity Function of Cooling Capacity Curve Name
+    Thing 3,                 !- Fuel Input to Heat Output Ratio During Heating Only Operation Curve Name
+    EnteringCondenser,       !- Temperature Curve Input Variable
+    AirCooled,               !- Condenser Type
+    9,                       !- Chilled Water Temperature Lower Limit {C}
+    0.75,                    !- Fuel Higher Heating Value {kJ/kg}
+    fueloilno1,              !- Fuel Type
+    ;                        !- Sizing Factor
+
+  CHILLERHEATER:ABSORPTION:DIRECTFIRED,
+    Thing 1,                 !- Name
+    ,                        !- Nominal Cooling Capacity {W}
+    2,                       !- Heating to Cooling Capacity Ratio
+    0,                       !- Fuel Input to Cooling Output Ratio
+    0.896,                   !- Fuel Input to Heating Output Ratio
+    63.1598,                 !- Electric Input to Cooling Output Ratio
+    ,                        !- Electric Input to Heating Output Ratio
+    Thing 3,                 !- Chilled Water Inlet Node Name
+    ... will be listed as comments on the new output file.,  !- Chilled Water Outlet Node Name
+    ,                        !- Condenser Inlet Node Name
+    Refrigeration Zone Air Chiller Defrost Electricity Rate,  !- Condenser Outlet Node Name
+    Name 11,                 !- Hot Water Inlet Node Name
+    Name 12,                 !- Hot Water Outlet Node Name
+    386.5681,                !- Minimum Part Load Ratio
+    1.0,                     !- Maximum Part Load Ratio
+    1.0,                     !- Optimum Part Load Ratio
+    1.903,                   !- Design Entering Condenser Water Temperature {C}
+    7,                       !- Design Leaving Chilled Water Temperature {C}
+    1.0,                     !- Design Chilled Water Flow Rate {m3/s}
+    1.0e+05,                 !- Design Condenser Water Flow Rate {m3/s}
+    -1,                      !- Design Hot Water Flow Rate {m3/s}
+    Thing 2,                 !- Cooling Capacity Function of Temperature Curve Name
+    Thing 3,                 !- Fuel Input to Cooling Output Ratio Function of Temperature Curve Name
+    old variable name,       !- Fuel Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    Thing 4,                 !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Thing 4,                 !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    Thing 4,                 !- Heating Capacity Function of Cooling Capacity Curve Name
+    ,                        !- Fuel Input to Heat Output Ratio During Heating Only Operation Curve Name
+    EnteringCondenser,       !- Temperature Curve Input Variable
+    ,                        !- Condenser Type
+    1.167,                   !- Chilled Water Temperature Lower Limit {C}
+    ,                        !- Fuel Higher Heating Value {kJ/kg}
+    NaturalGas,              !- Fuel Type
+    -1;                      !- Sizing Factor
+
+  ChillerHeater:Absorption:DirectFired,
+    ChillerHeater:Absorption: 2,  !- Name
+    .5,                      !- Nominal Cooling Capacity {W}
+    741.9171,                !- Heating to Cooling Capacity Ratio
+    717.1554,                !- Fuel Input to Cooling Output Ratio
+    ,                        !- Fuel Input to Heating Output Ratio
+    1.0e+05,                 !- Electric Input to Cooling Output Ratio
+    1,                       !- Electric Input to Heating Output Ratio
+    DELETE,                  !- Chilled Water Inlet Node Name
+    Name 8,                  !- Chilled Water Outlet Node Name
+    Thing 1,                 !- Condenser Inlet Node Name
+    Thing 5,                 !- Condenser Outlet Node Name
+    Name 11,                 !- Hot Water Inlet Node Name
+    Report Variable Dictionary,  !- Hot Water Outlet Node Name
+    1.0,                     !- Minimum Part Load Ratio
+    441.5261,                !- Maximum Part Load Ratio
+    ,                        !- Optimum Part Load Ratio
+    ,                        !- Design Entering Condenser Water Temperature {C}
+    ,                        !- Design Leaving Chilled Water Temperature {C}
+    ,                        !- Design Chilled Water Flow Rate {m3/s}
+    ,                        !- Design Condenser Water Flow Rate {m3/s}
+    ,                        !- Design Hot Water Flow Rate {m3/s}
+    ,                        !- Cooling Capacity Function of Temperature Curve Name
+    ,                        !- Fuel Input to Cooling Output Ratio Function of Temperature Curve Name
+    ,                        !- Fuel Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    ,                        !- Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    ,                        !- Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    ,                        !- Heating Capacity Function of Cooling Capacity Curve Name
+    ,                        !- Fuel Input to Heat Output Ratio During Heating Only Operation Curve Name
+    ,                        !- Temperature Curve Input Variable
+    ,                        !- Condenser Type
+    ,                        !- Chilled Water Temperature Lower Limit {C}
+    ,                        !- Fuel Higher Heating Value {kJ/kg}
+    ,                        !- Fuel Type
+    ;                        !- Sizing Factor
+
+  ChillerHeaterPerformance:Electric:EIR,
+    ChillerHeaterPerformance: 1,  !- Name
+    1.755,                   !- Reference Cooling Mode Evaporator Capacity {W}
+    ,                        !- Reference Cooling Mode COP {W/W}
+    7,                       !- Reference Cooling Mode Leaving Chilled Water Temperature {C}
+    29.44,                   !- Reference Cooling Mode Entering Condenser Fluid Temperature {C}
+    0.75,                    !- Reference Cooling Mode Leaving Condenser Water Temperature {C}
+    0.991,                   !- Reference Heating Mode Cooling Capacity Ratio
+    1.38,                    !- Reference Heating Mode Cooling Power Input Ratio
+    ,                        !- Reference Heating Mode Leaving Chilled Water Temperature {C}
+    49,                      !- Reference Heating Mode Leaving Condenser Water Temperature {C}
+    406.9821,                !- Reference Heating Mode Entering Condenser Fluid Temperature {C}
+    ,                        !- Heating Mode Entering Chilled Water Temperature Low Limit {C}
+    VARIABLEFLOW,            !- Chilled Water Flow Mode Type
+    ,                        !- Design Chilled Water Flow Rate {m3/s}
+    1.0,                     !- Design Condenser Water Flow Rate {m3/s}
+    1.335,                   !- Design Hot Water Flow Rate {m3/s}
+    1.779,                   !- Compressor Motor Efficiency
+    ENTERINGCONDENSER,       !- Cooling Mode Temperature Curve Condenser Water Independent Variable
+    Refrigeration Zone Air Chiller Defrost Electricity Rate,  !- Cooling Mode Cooling Capacity Function of Temperature Curve Name
+    ,                        !- Cooling Mode Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Name 21,                 !- Cooling Mode Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    1.418,                   !- Cooling Mode Cooling Capacity Optimum Part Load Ratio
+    LeavingCondenser,        !- Heating Mode Temperature Curve Condenser Water Independent Variable
+    LifeCycleCost:UseAdjustment,  !- Heating Mode Cooling Capacity Function of Temperature Curve Name
+    Name 25,                 !- Heating Mode Electric Input to Cooling Output Ratio Function of Temperature Curve Name
+    Warning,                 !- Heating Mode Electric Input to Cooling Output Ratio Function of Part Load Ratio Curve Name
+    2,                       !- Heating Mode Cooling Capacity Optimum Part Load Ratio
+    1.0;                     !- Sizing Factor
+
+  GroundHeatTransfer:Basement:SimParameters,
+    ;                        !- F: Multiplier for the ADI solution
+
+  GroundHeatTransfer:Basement:SimParameters,
+    7,                       !- F: Multiplier for the ADI solution
+    703.6470;                !- IYRS: Maximum number of yearly iterations:
+
+! comment Schedule:Constant
+
+  SCHEDULE:CONSTANT,Schedule:Constant 0,Thing 1,1.153;
+
+  Meter:Custom,
+    Meter:Custom 0;          !- Name
+
+  Meter:Custom,
+    Thing 3,                 !- Name
+    Generic,                 !- Resource Type
+    ,                        !- Key Name 1
+    Name 3,                  !- Output Variable or Meter Name 1
+    ,                        !- Key Name 2
+    ,                        !- Output Variable or Meter Name 2
+    Thing 5,                 !- Key Name 3
+    ELECTRICLOADCENTER:DISTRIBUTION,  !- Output Variable or Meter Name 3
+    Thing 4;                 !- Key Name 4
+
+  Meter:Custom,
+    Meter:Custom 2,          !- Name
+    otherfuel2,              !- Resource Type
+    ,                        !- Key Name 1
+    Refrigeration Zone Air Chiller Coil Frost Accumulation Mass,  !- Output Variable or Meter Name 1
+    ,                        !- Key Name 2
+    Thing 1,                 !- Output Variable or Meter Name 2
+    Chiller:Absorption,      !- Key Name 3
+    mvi,                     !- Output Variable or Meter Name 3
+    Thing 1,                 !- Key Name 4
+    Thing 1,                 !- Output Variable or Meter Name 4
+    Thing 2;                 !- Key Name 5
+
+  ElectricLoadCenter:Distribution,
+    Thing 0,                 !- Name
+    ,                        !- Generator List Name
+    FollowThermal,           !- Generator Operation Scheme Type
+    1.163,                   !- Generator Demand Limit Scheme Purchased Electric Demand Limit {W}
+    Thing 5,                 !- Generator Track Schedule Name Scheme Schedule Name
+    Thing 0,                 !- Generator Track Meter Scheme Meter Name
+    AlternatingCurrent,      !- Electrical Buss Type
+    Name 7;                  !- Inverter Name
+
+! comment ZoneVentilation:WindandStackOpenArea
+
+  ZoneVentilation:WindandStackOpenArea,
+    ZoneVentilation:WindandSt 0,  !- Name
+    UTILITYCOST:TARIFF,      !- Zone or Space Name
+    6,                       !- Opening Area {m2}
+    Thing 5,                 !- Opening Area Fraction Schedule Name
+    113.1398,                !- Opening Effectiveness {dimensionless}
+    12.,                     !- Effective Angle {deg}
+    324.7271,                !- Height Difference {m}
+    10,                      !- Discharge Coefficient for Opening
+    4.9449,                  !- Minimum Indoor Temperature {C}
+    Name 9,                  !- Minimum Indoor Temperature Schedule Name
+    1.0,                     !- Maximum Indoor Temperature {C}
+    Name 11,                 !- Maximum Indoor Temperature Schedule Name
+    -100,                    !- Delta Temperature {deltaC}
+    ,                        !- Delta Temperature Schedule Name
+    2,                       !- Minimum Outdoor Temperature {C}
+    Thing 0,                 !- Minimum Outdoor Temperature Schedule Name
+    8,                       !- Maximum Outdoor Temperature {C}
+    Thing 4,                 !- Maximum Outdoor Temperature Schedule Name
+    40;                      !- Maximum Wind Speed {m/s}
+
+  SETPOINTMANAGER:MULTIZONE:HEATING:AVERAGE,
+    SetpointManager:MultiZone 0,  !- Name
+    Name 1,                  !- HVAC Air Loop Name
+    1.058,                   !- Minimum Setpoint Temperature {C}
+    ,                        !- Maximum Setpoint Temperature {C}
+    Refrigeration Zone Air Chiller Defrost Electricity Rate;  !- Setpoint Node or NodeList Name
+
+! comment SetpointManager:MultiZone:Heating:Average
+
+  SetpointManager:MultiZone:Heating:Average,
+    Thing 5,                 !- Name
+    " is not in the "new" IDD.,  !- HVAC Air Loop Name
+    0.416,                   !- Minimum Setpoint Temperature {C}
+    1.0,                     !- Maximum Setpoint Temperature {C}
+    Name 4;                  !- Setpoint Node or NodeList Name
+
+  SetpointManager:MultiZone:Heating:Average,
+    Thing 0,                 !- Name
+    Thing 4,                 !- HVAC Air Loop Name
+    ,                        !- Minimum Setpoint Temperature {C}
+    50.,                     !- Maximum Setpoint Temperature {C}
+    Thing 3;                 !- Setpoint Node or NodeList Name
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,  !- Name
+    Refrigeration Zone Air Chiller Sensible Heat Ratio,  !- Output:Variable or Output:Meter Index Key Name
+    ;                        !- Output:Variable or Output:Meter Name
+
+  EnergyManagementSystem:Sensor,
+    Thing 4,                 !- Name
+    Thing 0,                 !- Output:Variable or Output:Meter Index Key Name
+    Thing 0;                 !- Output:Variable or Output:Meter Name
+
+  HeatBalanceAlgorithm,,0.295,11,0.787;
+
+! comment Output:Meter:MeterFileOnly
+
+  Output:Meter:MeterFileOnly,Thing 5;
+
+! comment Output:Meter:MeterFileOnly
+
+  Output:Meter:MeterFileOnly,Output:Meter:MeterFileOnl 1;
+
+  WINDOWMATERIAL:GLAZING:REFRACTIONEXTINCTIONMETHOD,
+    WindowMaterial:Glazing:Re 0,  !- Name
+    -48.8875,                !- Thickness {m}
+    1.0,                     !- Solar Index of Refraction
+    5,                       !- Solar Extinction Coefficient {1/m}
+    -1,                      !- Visible Index of Refraction
+    1.0,                     !- Visible Extinction Coefficient {1/m}
+    0.0,                     !- Infrared Transmittance at Normal Incidence
+    -1;                      !- Infrared Hemispherical Emissivity
+
+! comment WindowMaterial:Glazing:RefractionExtinctionMethod
+
+  WindowMaterial:Glazing:RefractionExtinctionMethod,
+    WindowMaterial:Glazing:Re 2,  !- Name
+    11,                      !- Thickness {m}
+    494.9026,                !- Solar Index of Refraction
+    771.8049,                !- Solar Extinction Coefficient {1/m}
+    100000,                  !- Visible Index of Refraction
+    1.5E-3,                  !- Visible Extinction Coefficient {1/m}
+    0.75,                    !- Infrared Transmittance at Normal Incidence
+    0.84;                    !- Infrared Hemispherical Emissivity
+
+  Output:Meter:Cumulative:MeterFileOnly,Output:Meter:Cumulative:M 0;
+
+  OUTPUT:METER:CUMULATIVE:METERFILEONLY,Output:Meter:Cumulative:M 1;
+
+  Curve:CubicLinear,
+    Curve:CubicLinear 1,     !- Name
+    12.,                     !- Coefficient1 Constant
+    0.75,                    !- Coefficient2 x
+    213.1759,                !- Coefficient3 x**2
+    358.5343,                !- Coefficient4 x**3
+    2,                       !- Coefficient5 y
+    ,                        !- Coefficient6 x*y
+    1.905,                   !- Minimum Value of x
+    -13.3233,                !- Maximum Value of x
+    0.285,                   !- Minimum Value of y
+    .5,                      !- Maximum Value of y
+    1.0,                     !- Minimum Curve Output
+    532.7853,                !- Maximum Curve Output
+    ,                        !- Input Unit Type for X
+    Dimensionless,           !- Input Unit Type for Y
+    dimensionless;           !- Output Unit Type
+
+  ThermostatSetpoint:SingleHeatingOrCooling,
+    Thing 2;                 !- Name
+
+  DemandManagerAssignmentList,
+    DemandManagerAssignmentLi 0,  !- Name
+    Thing 5,                 !- Meter Name
+    Thing 5,                 !- Demand Limit Schedule Name
+    1.0,                     !- Demand Limit Safety Fraction
+    Thing 2,                 !- Billing Period Schedule Name
+    Name 5,                  !- Peak Period Schedule Name
+    1.997,                   !- Demand Window Length {minutes}
+    all,                     !- Demand Manager Priority
+    DemandManager:ExteriorLights;  !- DemandManager 1 Object Type
+
+  GroundHeatExchanger:ResponseFactors,
+    GroundHeatExchanger:Respo 0,  !- Name
+    old variable name,       !- GHE:Vertical:Properties Object Name
+    autosize,                !- Number of Boreholes
+    795.6071,                !- G-Function Reference Ratio {dimensionless}
+    0.450,                   !- g-Function Ln(T/Ts) Value 1
+    649.3124,                !- g-Function g Value 1
+    1,                       !- g-Function Ln(T/Ts) Value 2
+    ,                        !- g-Function g Value 2
+    8,                       !- g-Function Ln(T/Ts) Value 3
+    1.0,                     !- g-Function g Value 3
+    ,                        !- g-Function Ln(T/Ts) Value 4
+    1,                       !- g-Function g Value 4
+    5,                       !- g-Function Ln(T/Ts) Value 5
+    1.0,                     !- g-Function g Value 5
+    0.0,                     !- g-Function Ln(T/Ts) Value 6
+    100000;                  !- g-Function g Value 6
+
+  GROUNDHEATEXCHANGER:RESPONSEFACTORS,
+    Thing 4,                 !- Name
+    Thing 2,                 !- GHE:Vertical:Properties Object Name
+    1.237,                   !- Number of Boreholes
+    ,                        !- G-Function Reference Ratio {dimensionless}
+    ,                        !- g-Function Ln(T/Ts) Value 1
+    ,                        !- g-Function g Value 1
+    1.0,                     !- g-Function Ln(T/Ts) Value 2
+    0.0,                     !- g-Function g Value 2
+    833.1343;                !- g-Function Ln(T/Ts) Value 3
+
+  Output:Variable,abc,Refrigeration Zone Air Chiller Coil Frost Accumulation Mass,RunPeriod;
+
+  Output:Variable,*,Refrigeration Zone Air Chiller Coil Sensible Heat Ratio,RunPeriod;
+
+  Output:Variable,abc,Refrigeration Zone Air Chiller Coil Defrost Electricity Energy,timestep;
+
+  Output:Variable,*,Refrigeration Zone Air Chiller Coil Defrost Electricity Rate,hourly;
+
+  Output:Variable,*,old variable name,RunPeriod;
+
+  OUTPUT:METER,Electricity:Facility,monthly;
+
+  OUTPUT:METER,Gas:Facility,monthly;
+
+  OUTPUT:METER,Heating:Electricity,monthly;
+
+  OUTPUT:METER,Electric:Building,monthly;
+
+  OUTPUT:METER,Heating:Gas,monthly;
+
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER,Steam:Facility,monthly;
+
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;
+

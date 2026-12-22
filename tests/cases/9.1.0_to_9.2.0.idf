@@ -1,0 +1,279 @@
+! fuzz 9-2-0 1
+  Version,9.1;
+! comment Refrigeration:AirChiller
+  REFRIGERATION:AIRCHILLER,
+    Refrigeration:AirChiller 0,
+    Thing 0,
+    ,
+    ,
+    1.0e+05,  !- c
+    1.243,
+    10,
+    ,
+    12,
+    367.5136,
+    16.3307,
+    ,
+    Thing 5,
+    12,
+    100000,
+    Thing 1,
+    VariableSpeed,
+    1.804,
+    8,
+    1.0,
+    hotfluid,
+    TemperatureTermination,  !- c
+    Thing 0,
+    Name 23;
+
+  Output:Meter:Cumulative,
+    Output:Meter:Cumulative 0,
+    Environment;
+
+  PlantEquipmentOperation:HeatingLoad,
+    Thing 0,
+    100000,
+    8,
+    Thing 2,
+    0.342,
+    12.,  !- c
+    Thing 5;
+
+  GroundHeatTransfer:Slab:MatlProps,
+    1.208;
+
+  GroundHeatTransfer:Slab:MatlProps,
+    ;
+
+  Chiller:EngineDriven,
+    Chiller:EngineDriven 0,
+    WaterCooled,
+    ,
+    7,
+    DELETE,
+    ,
+    _IndependentVariable2,
+    Name 7,  !- c
+    0.634,  !- c
+    1.200,
+    5,
+    autosize,
+    autosize,
+    278.7190,
+    7,
+    -1,  !- c
+    1.0,
+    100000,
+    2,
+    0,
+    5,
+    0.038,
+    -1,
+    381.2710,
+    941.2547,  !- c
+    1.0,
+    ,
+    old variable name,
+    FractionDischargedLMTD,  !- c
+    ,
+    old variable name,
+    3,
+    1.595,
+    ,
+    ,
+    otherfuel2,
+    ,
+    0.912,
+    Thing 1,
+    ,  !- c
+    ConstantFlow,
+    ,
+    autosize;
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 0;
+
+  AIRFLOWNETWORK:OCCUPANTVENTILATIONCONTROL,
+    Thing 4;
+
+! comment AirflowNetwork:OccupantVentilationControl
+  AirflowNetwork:OccupantVentilationControl,
+    Thing 1;
+
+! comment FluidCooler:SingleSpeed
+  FLUIDCOOLER:SINGLESPEED,
+    Thing 1,
+    ,
+    ,
+    NOMINALCAPACITY,
+    1.642,
+    450.0123;
+
+  FluidCooler:SingleSpeed,
+    FluidCooler:SingleSpeed 1,
+    Name 1,  !- c
+    Name 2,
+    ,
+    .5,
+    3,
+    autosize,
+    1.282,
+    1.5E-3,
+    0.015,
+    233.3433,
+    0,
+    Thing 0;
+
+  HVACTemplate:Plant:Chiller,
+    Thing 3,  !- c
+    ,
+    1.664,  !- c
+    3;
+
+! comment Connector:Splitter
+  Connector:Splitter,
+    Thing 2,
+    Thing 2,
+    Name 2,
+    Thing 0,
+    Thing 0,
+    .rvinew,
+    RoomAir:TemperaturePattern:SurfaceMapping,
+    old variable name,
+    ,  !- c
+    Thing 1,  !- c
+    Name 10,  !- c
+    Thing 2,
+    ,  !- c
+    old variable name,
+    Thing 3,  !- c
+    old variable name,
+    Name 16,
+    Thing 5,
+    ,
+    WindowThermalModel:Params,
+    Thing 4,
+    Thing 4,
+    ,
+    OUTPUT:METER,
+    ;
+
+  AVAILABILITYMANAGER:NIGHTVENTILATION,
+    Thing 1,
+    ,
+    Name 2,
+    RoomAir:TemperaturePattern:TwoGradient,
+    ,
+    1,
+    1.;
+
+  AvailabilityManager:NightVentilation,
+    AvailabilityManager:Night 1,
+    Thing 0,
+    Name 2,
+    Name 3,
+    2.0;
+
+  AvailabilityManager:NightVentilation,
+    AvailabilityManager:Night 2,
+    ,
+    Thing 2,
+    Thing 5,
+    1.0,
+    145.0854,
+    -1,
+    Thing 4;
+
+  HVACTemplate:Plant:HotWaterLoop,
+    Thing 2,
+    Table:IndependentVariableList,
+    Intermittent,
+    Default,
+    Thing 3,  !- c
+    PlantLoop,
+    82.0,
+    constantflow,  !- c
+    474.0373,
+    None,
+    0.333,
+    0.982,  !- c
+    1.476,
+    10;  !- c
+
+  Output:Meter:MeterFileOnly,
+    Thing 1;
+
+  HeatPump:WaterToWater:EquationFit:Cooling,
+    Thing 2,
+    ,
+    Name 2,  !- c
+    ,
+    Output:Surfaces:List,  !- c
+    ,
+    0,
+    autosize,
+    0.194,
+    6,  !- c
+    100000,
+    0,  !- c
+    ,
+    autosize,
+    0.0,  !- c
+    1,
+    0.993,
+    964.7316,
+    1.0,  !- c
+    ,
+    7,
+    0.0;
+
+  HEATPUMP:WATERTOWATER:EQUATIONFIT:COOLING,
+    Thing 1,
+    ,
+    Name 2,
+    LMTDMassFlow,  !- c
+    Thing 2,
+    2,
+    0.0,  !- c
+    12.,  !- c
+    -29.1033,  !- c
+    -9.9677,
+    1.0,
+    1.5E-3,
+    3,
+    ,  !- c
+    232.0959,
+    1.0,  !- c
+    10,
+    0.0,
+    autosize;
+
+  Output:Variable,,old variable name [W],hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

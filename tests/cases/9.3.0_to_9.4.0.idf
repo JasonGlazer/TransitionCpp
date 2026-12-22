@@ -1,0 +1,706 @@
+! fuzz 9-4-0 1
+  Version,9.3;
+  HeatExchanger:FluidToFluid,
+    HeatExchanger:FluidToFlui 0,
+    ".,
+    Name 2,
+    Water Heater Off Cycle Ancillary FuelOil#1 Rate,
+    0,
+    Name 5,
+    Thing 5,
+    -1,
+    Ideal,
+    0.75,
+    ,  !- c
+    ,
+    1.217,
+    LoopToLoop,
+    Name 14,  !- c
+    Name 15,  !- c
+    WetBulbTemperature;
+
+  HeatExchanger:FluidToFluid,
+    Thing 4,
+    GroundHeatTransfer:Basement:YFACE,
+    OUTPUT:METER,
+    Name 3,
+    1.079,
+    Name 5,
+    Name 6,  !- c
+    0.103,  !- c
+    ,
+    -1,
+    DualDeadbandSetpointModulated,
+    Thing 4,
+    1.0,
+    HEATREJECTION,
+    HVACTemplate:System:PackagedVAV,
+    Thing 0;
+
+  FaultModel:Fouling:Coil,
+    Thing 4,
+    Thing 3,
+    Thing 1,  !- c
+    CoolingTower:SingleSpeed,
+    foulingfactor,  !- c
+    877.5723,
+    1.574,
+    0.75,
+    ;  !- c
+
+! comment FaultModel:Fouling:Coil
+  FaultModel:Fouling:Coil,
+    FaultModel:Fouling:Coil 1,
+    Name 1,
+    Name 2,  !- c
+    Name 3,
+    ,
+    autosize,
+    1.0,
+    0.0,
+    0.516,
+    1.0;
+
+! comment FaultModel:Fouling:Coil
+  FaultModel:Fouling:Coil,
+    FaultModel:Fouling:Coil 2,  !- c
+    :FuelOilNo1;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 0;
+
+  Output:Meter:Cumulative:MeterFileOnly,
+    Output:Meter:Cumulative:M 1;
+
+  AIRLOOPHVAC,
+    AirLoopHVAC 0,  !- c
+    Thing 1,
+    MaterialProperty:HeatAndMoistureTransfer:Settings,
+    712.4495,
+    Thing 5,
+    Thing 2,
+    OUTPUT:METER:METERFILEONLY,
+    Name 7,
+    Name 8,  !- c
+    ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,
+    9;
+
+  AirLoopHVAC,
+    AirLoopHVAC 1,
+    :NaturalGas,
+    Thing 3,
+    .5,
+    Name 4,  !- c
+    Name 5,
+    ,
+    Thing 0,
+    ,
+    ;
+
+  AirLoopHVAC,
+    Thing 1,
+    NaturalGas:,
+    Thing 2,  !- c
+    0,
+    Thing 0,
+    Thing 0,  !- c
+    ,  !- c
+    Name 7,
+    Thing 4,
+    Generator FuelOil#1 Mass Flow Rate,
+    777.1621;
+
+! comment GroundHeatTransfer:Basement:SimParameters
+  GroundHeatTransfer:Basement:SimParameters,
+    ,
+    0.042;  !- c
+
+  GroundHeatTransfer:Basement:SimParameters,
+    722.2305,
+    11;
+
+  GroundHeatTransfer:Basement:SimParameters,
+    1.0;  !- c
+
+! comment Output:Meter:MeterFileOnly
+  OUTPUT:METER:METERFILEONLY,
+    Output:Meter:MeterFileOnl 0;
+
+! comment ZoneVentilation:WindandStackOpenArea
+  ZoneVentilation:WindandStackOpenArea,
+    Thing 2,
+    Thing 1,
+    1.0,
+    ELECTRIC POWER LEVEL,
+    .5,
+    1.0,
+    2,
+    .5,  !- c
+    1.0,
+    HybridModel:Zone;
+
+  ZONEVENTILATION:WINDANDSTACKOPENAREA,
+    Thing 3;  !- c
+
+  ZoneVentilation:WindandStackOpenArea,
+    Thing 3,  !- c
+    Chiller Heater Cooling Electric Energy Unit*,
+    1.5E-3,
+    OUTPUT:TABLE:ANNUAL,
+    ,
+    0.891,
+    436.6216,
+    10,  !- c
+    1.0,
+    Electricity:;
+
+  Output:DebuggingData,
+    ;
+
+  COMFORTVIEWFACTORANGLES,
+    ComfortViewFactorAngles 0,
+    Thing 5,
+    Name 2,
+    1.0,
+    Name 4,
+    10,
+    FaultModel:Fouling:Boiler,
+    1.0,
+    ,  !- c
+    ,
+    ,
+    1.5E-3,
+    EvaporativeCooler:Indirect:WetCoil,
+    909.6344,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    7,
+    ,
+    1,
+    Wall:Exterior,  !- c
+    ,
+    Thing 3,  !- c
+    3,
+    0.016,
+    1.996,
+    ,
+    729.0475,
+    Thing 0,
+    1.594,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    ,
+    Name 30,
+    2,
+    Name 32,  !- c
+    1.5E-3,
+    ,
+    11,
+    Thing 1,  !- c
+    0.063,  !- c
+    PYTHONPLUGIN:INSTANCE,
+    3,
+    Name 40,
+    814.6631;
+
+! comment ComfortViewFactorAngles
+  ComfortViewFactorAngles,
+    Thing 4;
+
+! comment ZoneHVAC:LowTemperatureRadiant:ConstantFlow
+  ZoneHVAC:LowTemperatureRadiant:ConstantFlow,
+    Thing 5,
+    DELETE,
+    Thing 3,
+    Thing 3,
+    1.0,  !- c
+    -39.6885,
+    OutdoorWetBulbTemperature,
+    1.292,
+    ,
+    1.0,
+    0.910,
+    ,
+    1.0e+05,
+    Thing 0,
+    Heating Coil Gas Energy,  !- c
+    Name 15,
+    Thing 1,  !- c
+    ,
+    :FuelOil#1,  !- c
+    ,
+    ,
+    Thing 3,
+    Thing 3,  !- c
+    Environmental Impact Fuel Oil #2 Source Energy,
+    CONSTRUCTION:INTERNALSOURCE,  !- c
+    ,
+    1.268,
+    CALCULATEFROMCIRCUITLENGTH,
+    3;
+
+! comment ZoneHVAC:LowTemperatureRadiant:ConstantFlow
+  ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,
+    ZoneHVAC:LowTemperatureRa 1,
+    Thing 4,
+    ,  !- c
+    Thing 1,
+    11,
+    1.255,  !- c
+    OperativeTemperature,
+    5,
+    ITE Fan Electric Energy at Design Inlet Conditions,  !- c
+    0.594,
+    1.176,
+    1.716,  !- c
+    ,
+    Thing 4,  !- c
+    Name 14,
+    Air System Gas Energy,
+    Name 16,
+    Name 17,
+    Name 18,
+    Name 19,  !- c
+    ,
+    ,
+    Thing 5,
+    Name 23,
+    ZONEHVAC:LOWTEMPERATURERADIANT:VARIABLEFLOW,  !- c
+    SimpleOff,
+    1.0,
+    onepersurface,
+    1;
+
+! comment ZoneHVAC:LowTemperatureRadiant:ConstantFlow
+  ZoneHVAC:LowTemperatureRadiant:ConstantFlow,
+    ZoneHVAC:LowTemperatureRa 2,
+    Refrigeration Air Chiller System Total High Stage Compressor Electric Energy,
+    Thing 4,
+    Thing 0,
+    0.013,
+    1,
+    OutdoorDryBulbTemperature,
+    1.0,
+    ,  !- c
+    0.0,  !- c
+    ,
+    0.9,
+    1.0,
+    Thing 0,  !- c
+    Output:Diagnostics,
+    ZoneList,
+    Name 16,
+    ,  !- c
+    ,
+    Name 19,
+    Thing 5,
+    Thing 5,
+    ,
+    ,  !- c
+    Yes,
+    Off,
+    681.7866,  !- c
+    CalculateFromCircuitLength,  !- c
+    5;
+
+  Output:Table:Monthly,
+    Thing 0,  !- c
+    2,
+    METER:CUSTOMDECREMENT,
+    HoursZero,
+    ELECTRIC POWER CHARGE RATE,
+    SumOrAverage,  !- c
+    Name 6,  !- c
+    SumOrAverage,
+    Thing 1,
+    Maximum;
+
+! comment Output:Table:Monthly
+  Output:Table:Monthly,
+    Thing 0,
+    1.0,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY,
+    hourszero,
+    Name 4,
+    HoursPositive,
+    Thing 3,
+    Maximum,
+    Thing 4,  !- c
+    minimumduringhoursshown,
+    Refrigeration Secondary Loop Pump Electric Energy,
+    HoursNonPositive,
+    Thing 4,
+    SumOrAverageDuringHoursShown,
+    Name 14,
+    Name 15,
+    GAS POWER LEVEL,
+    HOURSPOSITIVE,
+    Zone Gas Equipment Gas Energy,  !- c
+    ,
+    Thing 3,
+    Maximum,
+    Thing 2,
+    SumOrAverage;
+
+  Output:Table:Monthly,
+    Output:Table:Monthly 2,
+    7;
+
+  DEMANDMANAGERASSIGNMENTLIST,
+    Thing 2,
+    Name 1,  !- c
+    ,  !- c
+    ,
+    Thing 4,
+    Name 5,
+    3,
+    All,
+    DemandManager:Ventilation,  !- c
+    :Gas,
+    ,
+    ,
+    ,
+    Zone Ventilator Electric Energy,
+    demandmanager:electricequipment,
+    ,
+    DemandManager:Ventilation,  !- c
+    Thing 2,
+    ,
+    Thing 2,
+    demandmanager:lights,
+    Thing 1,
+    DemandManager:Ventilation,
+    Coil:Heating:Fuel,  !- c
+    ,
+    Fan Coil Fan Electric Energy,
+    DemandManager:ElectricEquipment,
+    Charge Electricity Rate;
+
+  FaultModel:HumiditySensorOffset:OutdoorAir,
+    Thing 3,
+    ENERGYMANAGEMENTSYSTEM:SENSOR,
+    Thing 0,
+    Name 3,
+    Name 4,
+    866.1336;
+
+  MaterialProperty:HeatAndMoistureTransfer:Diffusion,
+    MaterialProperty:HeatAndM 0,
+    12,
+    1.5E-3;  !- c
+
+! comment RoomAir:Node:AirflowNetwork:AdjacentSurfaceList
+  RoomAir:Node:AirflowNetwork:AdjacentSurfaceList,
+    Thing 5,  !- c
+    .rvinew,
+    Zone Outdoor Air Unit Fan Electric Power,
+    ,
+    Thing 3,
+    Coil:Cooling:DX:TwoStageWithHumidityControlMode,
+    Name 6,
+    Thing 5,
+    ,  !- c
+    0.35,
+    Thing 3,
+    ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,
+    Thing 2,  !- c
+    Thing 3;
+
+  RoomAir:Node:AirflowNetwork:AdjacentSurfaceList,
+    RoomAir:Node:AirflowNetwo 1,
+    ,  !- c
+    Thing 2,  !- c
+    Thing 0,
+    OUTPUT:METER,
+    Thing 4,
+    Thing 0,
+    Name 7,
+    Thing 3,
+    Thing 2,
+    Name 10,
+    ,
+    ,
+    0.016,
+    Name 14,
+    " is not in the "new" IDD.,
+    ,
+    :FuelOilNo2,
+    Thing 4,  !- c
+    Thing 5,
+    Chiller Gas Rate,
+    Water Heater Gas Consumption;  !- c
+
+  Output:Variable,
+    Output:Variable 0,
+    Name 1,
+    Detailed;  !- c
+
+  Output:Variable,
+    Thing 4,
+    Thing 2;
+
+! comment Output:Variable
+  Output:Variable,
+    Output:Variable 2;
+
+  FAULTMODEL:TEMPERATURESENSOROFFSET:CHILLERSUPPLYWATER,
+    Thing 1,
+    Name 1,
+    Name 2,
+    ,
+    Refrigeration Walk In Ancillary Electric Power,
+    1.0;
+
+  FaultModel:TemperatureSensorOffset:ChillerSupplyWater,
+    FaultModel:TemperatureSen 1,
+    Thing 1,
+    Name 2,
+    chiller:constantcop,
+    Name 4,
+    ;  !- c
+
+! comment SetpointManager:OutdoorAirReset
+  SetpointManager:OutdoorAirReset,
+    SetpointManager:OutdoorAi 0,
+    MaximumTemperature,
+    0.728,
+    4,  !- c
+    ,  !- c
+    0,
+    0.35,
+    Name 7,  !- c
+    0.420,  !- c
+    89.5876,  !- c
+    0,  !- c
+    1.663;  !- c
+
+  MaterialProperty:MoisturePenetrationDepth:Settings,
+    MaterialProperty:Moisture 0,  !- c
+    1.0,
+    1.5E-3,  !- c
+    .5,
+    1.556,
+    2,
+    12.,
+    autosize,
+    867.9949,
+    1.0;
+
+  MATERIALPROPERTY:MOISTUREPENETRATIONDEPTH:SETTINGS,
+    Thing 1,
+    639.8726,
+    1.0,
+    1,
+    3,
+    1.0,
+    2,
+    ,
+    1.0,  !- c
+    1.0;  !- c
+
+  MaterialProperty:MoisturePenetrationDepth:Settings,
+    Thing 4,
+    423.5837,
+    1.0,
+    1.0,
+    0.181,  !- c
+    1.0,
+    1.5E-3,
+    10,
+    0.386,
+    1.0;
+
+  Output:Diagnostics,
+    ReportDetailedWarmupConvergence,
+    DISPLAYZONEAIRHEATBALANCEOFFBALANCE;
+
+! comment Output:Meter:Cumulative
+  OUTPUT:METER:CUMULATIVE,
+    Output:Meter:Cumulative 0;
+
+  FluidProperties:Name,
+    Thing 2,
+    Refrigerant;
+
+  FluidProperties:Name,
+    FluidProperties:Name 1;
+
+  PipingSystem:Underground:PipeCircuit,
+    Thing 5,
+    0,
+    4,
+    .5,
+    4,
+    ,
+    ,
+    Thing 1,  !- c
+    ,  !- c
+    0.797,
+    500,  !- c
+    8,
+    ,
+    2,
+    Environmental Impact Fuel Oil #1 PM2.5 Emissions Mass,
+    Name 15,
+    Name 16,
+    ,
+    Thing 0,
+    Thing 1;
+
+! comment PipingSystem:Underground:PipeCircuit
+  PipingSystem:Underground:PipeCircuit,
+    Thing 2,
+    8,
+    0.186,  !- c
+    ,  !- c
+    1.5E-3,
+    9,
+    2,
+    Thing 4,
+    Thing 2,
+    0.001,
+    ,
+    1.0,
+    670.7058,
+    1.0,
+    .rvinew,
+    PYTHONPLUGIN:INSTANCE;  !- c
+
+! comment PipingSystem:Underground:PipeCircuit
+  PIPINGSYSTEM:UNDERGROUND:PIPECIRCUIT,
+    Thing 0,
+    ,
+    .5,
+    901.1423,
+    0.813,
+    -1,
+    1.0,
+    ,  !- c
+    OutdoorAir:NodeList,
+    1.0,
+    ,  !- c
+    3,
+    autosize,
+    ,
+    Thing 0,
+    Thing 4,  !- c
+    ,
+    Name 17;  !- c
+
+  GroundHeatExchanger:System,
+    GroundHeatExchanger:Syste 0,
+    Thing 4,
+    ,  !- c
+    1.117,
+    ,
+    Refrigeration Air Chiller System Total Compressor Electric Energy,
+    -1,
+    0,
+    Name 8,  !- c
+    Matrix:TwoDimension,
+    CoilSystem:Cooling:DX:HeatExchangerAssisted,  !- c
+    ZONEHVAC:HYBRIDUNITARYHVAC,
+    ,
+    Air System Fan Electric Energy,
+    Refrigeration Air Chiller System Total Low and High Stage Compressor Electric Energy,
+    Name 15,  !- c
+    ,
+    :Electric,  !- c
+    ZONEHVAC:LOWTEMPERATURERADIANT:CONSTANTFLOW,
+    Name 19,
+    Thing 5,
+    Name 21,
+    Thing 2,  !- c
+    Thing 1,  !- c
+    Thing 4,
+    ,
+    Refrigeration System Total Compressor Electric Power,
+    OUTPUT:METER:CUMULATIVE:METERFILEONLY;
+
+! comment EnergyManagementSystem:Sensor
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 0,
+    Name 1,  !- c
+    Thing 3;
+
+  EnergyManagementSystem:Sensor,
+    EnergyManagementSystem:Se 1;  !- c
+
+! comment WindowMaterial:GlazingGroup:Thermochromic
+  WindowMaterial:GlazingGroup:Thermochromic,
+    Thing 3,
+    1.0,
+    Thing 3,  !- c
+    398.8060,
+    ,
+    1.547,
+    Name 6,
+    1;
+
+  ZoneHVAC:HybridUnitaryHVAC,
+    ZoneHVAC:HybridUnitaryHVA 0,
+    OUTPUT:TABLE:MONTHLY,
+    Thing 1,
+    ,
+    Thing 5,
+    Name 5,  !- c
+    Zone Radiant HVAC Gas Energy,  !- c
+    ,
+    Name 8,
+    Thing 1,
+    Thing 1,
+    Thing 1;
+
+  ZONEHVAC:HYBRIDUNITARYHVAC,
+    ZoneHVAC:HybridUnitaryHVA 1;
+
+  Output:Variable,*,Facility Total Purchased Electric Power [W],RunPeriod;
+  Output:Variable,abc,Environmental Impact Fuel Oil #1 CO2 Emissions Mass,hourly;
+  Output:Variable,,Water Heater Off Cycle Ancillary Gas Energy [W],RunPeriod;
+  Output:Variable,Thing 1,Refrigeration System Condenser Fan Electric Power,RunPeriod;
+  Output:Variable,Thing 1,Environmental Impact Fuel Oil #2 CO Emissions Mass [W],hourly;
+  Output:Variable,Thing 1,Transformer Input Electric Power,timestep;
+  Output:Variable,,VRF Heat Pump Basin Heater Electric Power,hourly;
+  Output:Variable,Thing 1,Cooling Coil Electric Energy,timestep;
+  Output:Variable,*,Dehumidifier Exhaust Fan Electric Power,hourly;
+  Output:Variable,Thing 1,Refrigeration Case Evaporator Fan Electric Energy,timestep;
+  Output:Variable,,Cooling:Gas,timestep;
+  Output:Variable,abc,Zone ITE UPS Electric Energy,hourly;
+  Output:Variable,abc,Refrigeration Transcritical System Total Compressor Electric Energy,hourly;
+  Output:Variable,abc,Chiller Heater Heating Electric Energy [W],hourly;
+  Output:Variable,*,Environmental Impact Fuel Oil #1 Nuclear Low Level Waste Volume,hourly;
+  Output:Variable,Thing 1,Zone Electric Equipment Electric Power,hourly;
+  Output:Variable,abc,Zone Baseboard Electric Energy,hourly;
+  Output:Variable,abc,Environmental Impact Fuel Oil #2 NH3 Emissions Mass,hourly;
+  Output:Variable,abc,ExteriorEquipment:Gas,hourly;
+  Output:Variable,abc,Air System Electric Energy [W],hourly;
+  Output:Variable,abc,FuelOil#2Emissions:Pb,RunPeriod;
+  Output:Variable,*,Humidifier Auxiliary Electric Power,timestep;
+  Output:Variable,Thing 1,Water Heater On Cycle Parasitic FuelOil#2 Energy,RunPeriod;
+  Output:Variable,Thing 1,Water Heater Off Cycle Parasitic Electric Energy,hourly;
+  Output:Variable,,ITE CPU Electric Energy at Design Inlet Conditions,hourly;
+  OUTPUT:METER,Electricity:Facility,monthly;
+  OUTPUT:METER,Gas:Facility,monthly;
+  OUTPUT:METER,Heating:Electricity,monthly;
+  OUTPUT:METER,Electric:Building,monthly;
+  OUTPUT:METER,Heating:Gas,monthly;
+  OUTPUT:METER,FuelOil#1:Facility,monthly;
+  OUTPUT:METER,DistrictHeating:Facility,monthly;
+  OUTPUT:METER,Steam:Facility,monthly;
+  OUTPUT:METER,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electricity:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Gas:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Electricity,monthly;
+  OUTPUT:METER:METERFILEONLY,Electric:Building,monthly;
+  OUTPUT:METER:METERFILEONLY,Heating:Gas,monthly;
+  OUTPUT:METER:METERFILEONLY,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,Steam:Facility,monthly;
+  OUTPUT:METER:METERFILEONLY,General:Cooling:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electricity:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Gas:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Electricity,monthly;
+  OUTPUT:METER:CUMULATIVE,Electric:Building,monthly;
+  OUTPUT:METER:CUMULATIVE,Heating:Gas,monthly;
+  OUTPUT:METER:CUMULATIVE,FuelOil#1:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,DistrictHeating:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,Steam:Facility,monthly;
+  OUTPUT:METER:CUMULATIVE,General:Cooling:Electricity,monthly;

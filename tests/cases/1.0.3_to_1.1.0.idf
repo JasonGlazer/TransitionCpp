@@ -1,0 +1,210 @@
+! fuzz 1-1-0 1
+  Version,1.0;
+  LOAD RANGE EQUIPMENT LIST,
+    Thing 1;
+
+  LOAD RANGE EQUIPMENT LIST,
+    Thing 3,
+    Thing 4,
+    Thing 4,
+    ,
+    InteriorShade,  !- c
+    LOAD RANGE BASED OPERATION,
+    Thing 1,
+    'Gas Absorption Chiller Cooling Electric Power',
+    Thing 5;
+
+  OTHER EQUIPMENT,
+    OTHER EQUIPMENT 0,
+    'Gas Absorption Chiller Cooling Part Load Ratio',
+    1.0,
+    0.0,
+    0,  !- c
+    0.954;
+
+! comment OTHER EQUIPMENT
+  OTHER EQUIPMENT,
+    Thing 4;
+
+  OTHER EQUIPMENT,
+    Thing 5,
+    Thing 2;
+
+  COOLING LOAD RANGE BASED OPERATION,
+    Thing 3,
+    273.4248,
+    .5,
+    ,
+    175.8503,
+    866.2596,
+    Thing 1,
+    1.0,
+    0.179,  !- c
+    Thing 3,
+    5,
+    ,
+    Thing 4,
+    12,
+    1.0,
+    'Purchased Air Cooling Energy',
+    1.0,
+    1.0,
+    ,
+    5,
+    11,
+    ,
+    ,  !- c
+    100000,
+    Name 24,
+    10.5080,
+    1.0,  !- c
+    Thing 3,
+    0.624,
+    399.2962,
+    Thing 3;
+
+! comment COOLING LOAD RANGE BASED OPERATION
+  COOLING LOAD RANGE BASED OPERATION,
+    Thing 4;  !- c
+
+  GENERATOR:DIESEL,
+    Thing 1,
+    966.7489,
+    Name 2,
+    100000,
+    -1,
+    1.641,
+    ,
+    Thing 0,
+    Name 8,  !- c
+    Thing 1,  !- c
+    Name 10,
+    1.073;
+
+  GENERATOR:DIESEL,
+    GENERATOR:DIESEL 1,
+    6;
+
+! comment GENERATOR:GAS TURBINE
+  GENERATOR:GAS TURBINE,
+    Thing 1,
+    1.0,
+    Name 2,
+    246.9347,
+    ,
+    ,
+    Name 6,
+    Thing 4,
+    Thing 0,
+    Name 9,
+    Thing 4,
+    Thing 0,
+    0.75,
+    1.0e+05,
+    0.750,
+    1.0,
+    0,
+    7,
+    0.775,  !- c
+    //TRIM(ArgIDFExtension)//,  !- c
+    Thing 0;
+
+  LOAD RANGE BASED OPERATION,
+    Thing 3;
+
+  Preprocessor Message,
+    Preprocessor Message 0,
+    warning,  !- c
+    ,
+    'Zone-Total Visible Heat Gain',
+    ,
+    CONTROLLED ZONE EQUIP CONFIGURATION,
+    'Gas Absorption Chiller Fraction of Period Running',
+    Thing 1;  !- c
+
+  Preprocessor Message,
+    Thing 2,
+    severe,  !- c
+    Daylighting:Simple;  !- c
+
+  Preprocessor Message,
+    Thing 1,  !- c
+    ,
+    Thing 4,  !- c
+    Name 3,
+    ,  !- c
+    Thing 3;
+
+  SKY RADIANCE DISTRIBUTION,
+    8;
+
+! comment ELECTRIC LOAD CENTER:DISTRIBUTION
+  ELECTRIC LOAD CENTER:DISTRIBUTION,
+    Thing 2,
+    ... will be listed as comments on the new output file.,
+    DEMANDLOAD,
+    Name 3;
+
+  ELECTRIC LOAD CENTER:DISTRIBUTION,
+    Thing 3,
+    Name 1,
+    BASELOAD,
+    Thing 0;  !- c
+
+  BRANCH,
+    Thing 1;  !- c
+
+! comment BRANCH
+  BRANCH,
+    Thing 3,
+    0,  !- c
+    ,
+    rvi,
+    ,
+    Thing 1,
+    ACTIVE,
+    Name 7,
+    Name 8,
+    SCHEDULE,
+    ;
+
+! comment Report Variable
+  Report Variable,
+    Thing 0,  !- c
+    Thing 5,
+    daily;  !- c
+
+  Report Variable,abc,'Gas Absorption Chiller Heating Electric Power',hourly;
+  Report Variable,Thing 1,'Zone-Total Latent Gain',RunPeriod;
+  Report Variable,*,'Zone-Total Convective Heat Gain',RunPeriod;
+  Report Variable,Thing 1,'Gas Absorption Chiller Heating Gas Consumption',RunPeriod;
+  Report Variable,*,'Zone-Total Radiant Heat Gain',RunPeriod;
+  Report Variable,Thing 1,'Zone-Total Lost Heat Gain' [W],hourly;
+  Report Variable,abc,'Gas Absorption Chiller Cooling Gas Consumption Rate',RunPeriod;
+  Report Variable,abc,'Debug Unmet Plant Loop Demand',RunPeriod;
+  Report Variable,abc,'Gas Absorption Chiller Heating Part Load Ratio' [W],hourly;
+  Report Variable,*,'Gas Absorption Chiller Heating Electric Consumption',RunPeriod;
+  Report Variable,Thing 1,'Gas Absorption Chiller Hot Water Outlet Temp' [W],timestep;
+  Report Variable,Thing 1,'Gas Absorption Chiller Fraction of Period Running',timestep;
+  Report Variable,*,'Gas Absorption Chiller Cooling Electric Power',hourly;
+  Report Variable,*,'Gas Absorption Chiller Heating Rate',timestep;
+  Report Variable,abc,'Zone-Total Visible Heat Gain',timestep;
+  Report Variable,,'Gas Absorption Chiller Cooling Electric Consumption',timestep;
+  Report Variable,Thing 1,'Gas Absorption Chiller Cooling Capacity' [W],RunPeriod;
+  Report Variable,,'Gas Absorption Chiller Cooling Part Load Ratio',hourly;
+  Report Variable,,'PV Array Max Power Produced',hourly;
+  Report Variable,Thing 1,'Gas Absorption Chiller Hot Water Inlet Temp',timestep;
+  Report Variable,,'Purchased Air Cooling Rate',timestep;
+  Report Variable,,'Gas Absorption Chiller Hot Water Mass Flow Rate',timestep;
+  Report Variable,Thing 1,'Debug Plant Loop RemDemand',RunPeriod;
+  Report Variable,abc,'Gas Absorption Chiller Heating Capacity',hourly;
+  Report Variable,,'Gas Absorption Chiller Heating Energy',hourly;
+  REPORT METER,Electricity:Facility,monthly;
+  REPORT METER,Gas:Facility,monthly;
+  REPORT METER,Heating:Electricity,monthly;
+  REPORT METER,Electric:Building,monthly;
+  REPORT METER,Heating:Gas,monthly;
+  REPORT METER,FuelOil#1:Facility,monthly;
+  REPORT METER,DistrictHeating:Facility,monthly;
+  REPORT METER,Steam:Facility,monthly;
+  REPORT METER,General:Cooling:Electricity,monthly;
