@@ -103,9 +103,9 @@ Converting from 9.0 to 26.2, 17 steps, in seconds, all on the same PC:
 |---|---|---|---|
 | 1ZoneUncontrolled | 133 | 25 | 0.02 |
 | RefBldgLargeOfficeNew2004_Chicago | 399 | 27 | 0.07 |
-| HospitalLowEnergy | not measured | 128 | 0.54 |
+| HospitalLowEnergy | 2677 | 128 | 0.54 |
 
-The Fortran times are the average of 2 runs, the others the median of 15. About 0.01 s of each time is Windows starting the program.
+The Fortran times are the average of 2 runs (2677 is a single run), the others the median of 15. About 0.01 s of each time is Windows starting the program.
 
 ## How it was checked
 
