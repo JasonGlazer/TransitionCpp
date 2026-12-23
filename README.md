@@ -99,13 +99,13 @@ Objects that are not listed are copied. Renamed output variables are handled for
 
 Converting from 9.0 to 26.2, 17 steps, in seconds, all on the same PC:
 
-| File | Fortran, as shipped | Fortran, improved | this program | of which converting |
-|---|---|---|---|---|
-| 1ZoneUncontrolled | 165 | 48 | 1.5 | 0.004 |
-| RefBldgLargeOfficeNew2004_Chicago | 470 | 56 | 1.6 | 0.05 |
-| HospitalLowEnergy | not measured | 176 | 1.8 | 0.5 |
+| File | Fortran, as shipped | Fortran, improved | this program |
+|---|---|---|---|
+| 1ZoneUncontrolled | 133 | 25 | 0.02 |
+| RefBldgLargeOfficeNew2004_Chicago | 399 | 27 | 0.07 |
+| HospitalLowEnergy | not measured | 128 | 0.54 |
 
-Most of the time of this program is Windows starting it, which took 0.9 s here and less on other days.
+The Fortran times are the average of 2 runs, the others the median of 15. About 0.01 s of each time is Windows starting the program.
 
 ## How it was checked
 
