@@ -8,6 +8,7 @@ and `.mvi` files between any two versions from 1.0.0 to 27.1.0. Read `README.md`
     cmake -S . -B build/gcc -G "MinGW Makefiles"
     cmake --build build/gcc --target Transition -- -j 12       # a full build takes a few minutes
     python tests/run_tests.py build/gcc/Transition.exe         # all test files, and the rules against the schema
+    python tests/issue_files/check.py build/gcc/Transition.exe # 62 files from users; they are not in git, see the README there
     build/gcc/Transition.exe x.idf --from 9.5 --to 9.6         # replaces x.idf, so use a copy
     build/gcc/Transition.exe x.idf --rules data/rules          # tries changed rules without building
 

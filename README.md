@@ -113,6 +113,10 @@ Each step was compared with the Fortran program (gfortran 8.3) on generated file
 from 8.1 on, on EnergyPlus example files. Nine example files were also converted from 9.0 to 26.2. **No real files older than 8.1 were
 tried**, only generated ones. `tests/cases` has a small part of this.
 
+62 files that users attached to EnergyPlus issues, from version 8.5 to 26.1 and up to 18 MB, were converted to 26.2 one version at
+a time with the original Fortran programs, 780 steps in all. Every converted file and its messages were the same. `tests/issue_files`
+lists them.
+
 ## Differences from the Fortran programs
 
 The output is the same except for spaces at the ends of lines and before a blank first value in tables of numbers, and:

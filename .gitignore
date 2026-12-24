@@ -1,2 +1,4 @@
 build/
 __pycache__/
+# files that users attached to EnergyPlus issues: see tests/issue_files/README.md
+tests/issue_files/*.idf

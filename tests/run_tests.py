@@ -60,6 +60,21 @@ def check_rules():
     return mistakes
 
 
+def check_long_object(program):
+    """1 if a schedule with 100,000 fields is not converted completely, else 0. A user's file had 89,313."""
+    values = [str(i) for i in range(100_000)]
+    with tempfile.TemporaryDirectory() as folder:
+        file = Path(folder) / "x.idf"
+        file.write_text("Version,9.1;\nSchedule:Compact,Long,Any,\n" + ",\n".join(values) + ";\n")
+        result = subprocess.run([program, "x.idf", "--quiet", "--from", "9.1", "--to", "9.2"], cwd=folder, capture_output=True, timeout=60)
+        lines = (line.split("!")[0].strip() for line in file.read_text(encoding="latin1").splitlines())
+        fields = "".join(lines).split("Schedule:Compact,")[-1].rstrip(";").split(",")
+    if result.returncode == 0 and [f.strip() for f in fields] == ["Long", "Any"] + values:
+        return 0
+    print(f"FAILED an object with 100,000 fields, exit code {result.returncode}")
+    return 1
+
+
 def main():
     update = "--update" in sys.argv
     programs = [a for a in sys.argv[1:] if a != "--update"]
@@ -84,7 +99,8 @@ def main():
             if text is not None:
                 diff = difflib.unified_diff(expected.read_text(encoding="latin1").splitlines(), text.splitlines(), "expected", "now", n=1, lineterm="")
                 print("\n".join(list(diff)[:20]))
-    print(f"{len(cases) - failed} of {len(cases)} passed")
+    failed += check_long_object(program)
+    print(f"{len(cases) + 1 - failed} of {len(cases) + 1} passed")
     sys.exit(1 if failed or mistakes else 0)
 
 

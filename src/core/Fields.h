@@ -76,7 +76,7 @@ public:
     {
         if (i < 1) return dummy_ = Text();
         if (i > static_cast<int>(v_.size())) {
-            if (i > Limit) throw std::runtime_error("Object has too many fields");
+            if (i > Limit) throw std::runtime_error("an object has more than 1,000,000 fields");
             v_.resize(i);
         }
         return v_[i - 1];
@@ -86,7 +86,7 @@ public:
     void clear() { v_.clear(); }
 
 private:
-    static constexpr int Limit = 50000;
+    static constexpr int Limit = 1000000; // a schedule with a value for every few minutes of a year has about 100,000
     std::vector<Text> v_;
     Text dummy_;
 };
