@@ -114,7 +114,8 @@ from 8.1 on, on EnergyPlus example files. Nine example files were also converted
 tried**, only generated ones. `tests/cases` has a small part of this.
 
 The steps before 9.0 were also compared with the official programs from the EnergyPlus helpdesk ("IDF Version Updater"), on the
-generated and random files. The objects are the same apart from the differences below.
+generated and random files. The objects are the same apart from the differences below. For the 16 files of users
+from 8.5 to 8.9 (see below), every converted file up to 9.0 and its messages were the same.
 
 62 files that users attached to EnergyPlus issues, from version 8.5 to 26.1 and up to 18 MB, were converted to 26.2 one version at
 a time with the original Fortran programs, 780 steps in all. Every converted file and its messages were the same. `tests/issue_files`
