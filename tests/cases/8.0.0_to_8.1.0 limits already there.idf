@@ -1,0 +1,52 @@
+Version,8.0;
+
+ScheduleTypeLimits,
+  any number;              !- Name
+
+HVACTemplate:System:Unitary,
+  Furnace 1,               !- Name
+  ,                        !- System Availability Schedule Name
+  Zone 1,                  !- Control Zone or Thermostat Location Name
+  autosize,                !- Supply Fan Maximum Flow Rate
+  Cycling,                 !- Supply Fan Operating Mode Schedule Name
+  ,                        !- Supply Fan Total Efficiency
+  ,                        !- Supply Fan Delta Pressure
+  ,                        !- Supply Fan Motor Efficiency
+  ,                        !- Supply Fan Motor in Air Stream Fraction
+  SingleSpeedDX,           !- Cooling Coil Type
+  ,                        !- Cooling Coil Availability Schedule Name
+  ,                        !- Cooling Design Supply Air Temperature
+  ,                        !- Cooling Coil Capacity
+  ,                        !- Cooling Coil Rated Sensible Heat Ratio
+  ,                        !- Cooling Coil Rated COP
+  Electric,                !- Heating Coil Type
+  ,                        !- Heating Coil Availability Schedule Name
+  ,                        !- Heating Design Supply Air Temperature
+  ,                        !- Heating Coil Capacity
+  ,                        !- Gas Heating Coil Efficiency
+  ,                        !- Gas Heating Coil Parasitic Electric Load
+  ,                        !- Maximum Outdoor Air Flow Rate
+  ,                        !- Minimum Outdoor Air Flow Rate
+  ,                        !- Minimum Outdoor Air Schedule Name
+  ,                        !- Economizer Type
+  ,                        !- Economizer Lockout
+  ,                        !- Economizer Upper Temperature Limit
+  ,                        !- Economizer Lower Temperature Limit
+  ,                        !- Economizer Upper Enthalpy Limit
+  ,                        !- Economizer Maximum Limit Dewpoint Temperature
+  ,                        !- Supply Plenum Name
+  ,                        !- Return Plenum Name
+  ,                        !- Supply Fan Placement
+  ,                        !- Night Cycle Control
+  ,                        !- Night Cycle Control Zone Name
+  ,                        !- Heat Recovery Type
+  ,                        !- Sensible Heat Recovery Effectiveness
+  ,                        !- Latent Heat Recovery Effectiveness
+  ,                        !- Dehumidification Control Type
+  ,                        !- Dehumidification Control Zone Name
+  ,                        !- Dehumidification Setpoint
+  ,                        !- Humidifier Type
+  ,                        !- Humidifier Availability Schedule Name
+  ,                        !- Humidifier Rated Capacity
+  ,                        !- Humidifier Rated Electric Power
+  ;                        !- Humidifier Control Zone Name

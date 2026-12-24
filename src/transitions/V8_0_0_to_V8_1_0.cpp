@@ -18,7 +18,14 @@ public:
     }
 
 private:
-    bool scheduleTypeLimitsAnyNumber = false;
+    bool scheduleTypeLimitsAnyNumber = false; // the file already has these limits
+
+    void preprocess() override
+    {
+        for (int i = 1; i <= idf.count("ScheduleTypeLimits"); ++i) {
+            if (same(idf.item("ScheduleTypeLimits", i).alphas[1], "Any Number")) scheduleTypeLimitsAnyNumber = true;
+        }
+    }
 
     // HVACTemplate:System:Unitary
     void hvacTemplateSystemUnitary()
