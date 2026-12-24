@@ -113,6 +113,9 @@ Each step was compared with the Fortran program (gfortran 8.3) on generated file
 from 8.1 on, on EnergyPlus example files. Nine example files were also converted from 9.0 to 26.2. **No real files older than 8.1 were
 tried**, only generated ones. `tests/cases` has a small part of this.
 
+The steps before 9.0 were also compared with the official programs from the EnergyPlus helpdesk ("IDF Version Updater"), on the
+generated and random files. The objects are the same apart from the differences below.
+
 62 files that users attached to EnergyPlus issues, from version 8.5 to 26.1 and up to 18 MB, were converted to 26.2 one version at
 a time with the original Fortran programs, 780 steps in all. Every converted file and its messages were the same. `tests/issue_files`
 lists them.
@@ -132,8 +135,20 @@ The output is the same except for spaces at the ends of lines and before a blank
 * 1.0.3 to 1.1: the warning about Sky Radiance Distribution is not written into the `diff` file.
 * 2.1 to 2.2: for an invalid fan operating mode the original wrote a schedule value of 0 or 1 at random, from a variable that was not set.
 * Messages for each file in a `.lst` are counted separately.
-* It does not stop on some input that crashes the original. That includes every file for 1.2.3 to 1.3 and 2.2 to 3.0, where
-  the original stops at the start; those two steps were compared with a copy of the original with that error fixed.
+* It does not stop on some input that crashes the original. When the present Fortran source is compiled with gfortran, that includes
+  every file for 1.2.3 to 1.3 and 2.2 to 3.0; the official programs for those steps work.
+* Up to 6.0, renamed variables do not get a "caution" that only repeats the new name. The official programs do not write it either; the
+  present Fortran source does, because commas at the ends of lines were lost from its lists of variables. The official
+  25.1 to 25.2 has the same fault, and there the warnings are kept.
+
+Compared with the official programs for the steps before 9.0, there are also these differences, which are the same in the present Fortran source:
+
+* Calculated numbers can differ in the last digits, such as 0.00100000005 instead of 0.001 (up to 8.1, mostly 1.0 to 1.0.1).
+* A fractional number of vertices is made a whole number: 3 instead of 3.0. The official 8.1 to 8.4 programs stop on 3.0.
+* `Output:DebuggingData` is written with one field per line.
+* When a surface has more vertices than its number of vertices says, the extra ones are left out.
+* Corrections made in the Fortran source after the release: 8.1 to 8.2, the load distribution of `HVACTemplate` loops; 8.2 to 8.3, the
+  last fields of `EvaporativeCooler:Direct:ResearchSpecial` and the flow rate of `GroundHeatExchanger:Vertical`.
 
 These problems of the original are **kept**, so that the results can be compared:
 

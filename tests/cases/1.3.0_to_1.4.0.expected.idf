@@ -384,31 +384,11 @@
 
   Report Variable,abc,old variable name,timestep;
 
-Preprocessor Message,Conversion 1.3 => 1.4,Warning,
-Report Variable (old)="DHW:PlantLoopHeatingDemand",
- conversion to Report Variable (new)="WaterSystems:PlantLoopHeatingDemand",
- has the following caution "WaterSystems:PlantLoopHeatingDemand".;
-
   Report Variable,Thing 1,WaterSystems:PlantLoopHeatingDemand,RunPeriod;
-
-Preprocessor Message,Conversion 1.3 => 1.4,Warning,
-Report Variable (old)="DHW:Gas",
- conversion to Report Variable (new)="WaterSystems:Gas",
- has the following caution "WaterSystems:Gas".;
 
   Report Variable,Thing 1,WaterSystems:Gas,RunPeriod;
 
-Preprocessor Message,Conversion 1.3 => 1.4,Warning,
-Report Variable (old)="DHW:Electricity",
- conversion to Report Variable (new)="WaterSystems:Electricity",
- has the following caution "WaterSystems:Electricity".;
-
   Report Variable,*,WaterSystems:Electricity,timestep;
-
-Preprocessor Message,Conversion 1.3 => 1.4,Warning,
-Report Variable (old)="DHW:Water",
- conversion to Report Variable (new)="WaterSystems:Water",
- has the following caution "WaterSystems:Water".;
 
   Report Variable,*,WaterSystems:Water,hourly;
 

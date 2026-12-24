@@ -364,198 +364,53 @@
     Thing 5,                 !- SCHEDULE Name
     133.6567;                !- Design Level {W}
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS MultiZone Flow Latent Gain",
- conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Gain",
- has the following caution "AirflowNetwork Infiltration Latent Gain".;
-
   Report Variable,*,AirflowNetwork Infiltration Latent Gain,timestep;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS MultiZone Flow Latent Gain",
- conversion to Report Variable (new)="AirflowNetwork Mixing Latent Gain",
- has the following caution "AirflowNetwork Mixing Latent Gain".;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Duct Diffusion Latent Loss Rate",
- conversion to Report Variable (new)="AirflowNetwork Duct Diffusion Latent Loss Rate",
- has the following caution "AirflowNetwork Duct Diffusion Latent Loss Rate".;
 
   Report Variable,*,AirflowNetwork Duct Diffusion Latent Loss Rate,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Duct Leak Sensible Loss",
- conversion to Report Variable (new)="AirflowNetwork Duct Leak Sensible Loss",
- has the following caution "AirflowNetwork Duct Leak Sensible Loss".;
-
   Report Variable,Thing 1,AirflowNetwork Duct Leak Sensible Loss,RunPeriod;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Loss",
- conversion to Report Variable (new)="AirflowNetwork Distribution Latent Loss",
- has the following caution "AirflowNetwork Distribution Latent Loss".;
 
   Report Variable,*,AirflowNetwork Distribution Latent Loss,timestep;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Loss",
- conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Loss",
- has the following caution "AirflowNetwork Infiltration Latent Loss".;
-
   Report Variable,*,AirflowNetwork Infiltration Latent Loss,timestep;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Loss",
- conversion to Report Variable (new)="AirflowNetwork Mixing Latent Loss",
- has the following caution "AirflowNetwork Mixing Latent Loss".;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Duct Diffusion Latent Gain Rate",
- conversion to Report Variable (new)="AirflowNetwork Duct Diffusion Latent Gain Rate",
- has the following caution "AirflowNetwork Duct Diffusion Latent Gain Rate".;
 
   Report Variable,Thing 1,AirflowNetwork Duct Diffusion Latent Gain Rate,timestep;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Cat07_ZoneSource:*",
- conversion to Report Variable (new)="Category 07:InteriorEquipment:",
- has the following caution "Category 07:InteriorEquipment:".;
-
   Report Variable,Thing 1,Category 07:InteriorEquipment:*,hourly;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Sensible Gain",
- conversion to Report Variable (new)="AirflowNetwork Distribution Sensible Gain",
- has the following caution "AirflowNetwork Distribution Sensible Gain".;
 
   Report Variable,*,AirflowNetwork Distribution Sensible Gain,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Sensible Gain",
- conversion to Report Variable (new)="AirflowNetwork Infiltration Sensible Gain",
- has the following caution "AirflowNetwork Infiltration Sensible Gain".;
-
   Report Variable,*,AirflowNetwork Infiltration Sensible Gain,RunPeriod;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Sensible Gain",
- conversion to Report Variable (new)="AirflowNetwork Mixing Sensible Gain",
- has the following caution "AirflowNetwork Mixing Sensible Gain".;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Cat11_ZoneSource:*",
- conversion to Report Variable (new)="Category 11:InteriorEquipment:",
- has the following caution "Category 11:InteriorEquipment:".;
 
   Report Variable,Thing 1,Category 11:InteriorEquipment:*,hourly;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Gain",
- conversion to Report Variable (new)="AirflowNetwork Distribution Latent Gain",
- has the following caution "AirflowNetwork Distribution Latent Gain".;
-
   Report Variable,*,AirflowNetwork Distribution Latent Gain,timestep;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Gain",
- conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Gain",
- has the following caution "AirflowNetwork Infiltration Latent Gain".;
 
   Report Variable,*,AirflowNetwork Infiltration Latent Gain,timestep;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Gain",
- conversion to Report Variable (new)="AirflowNetwork Mixing Latent Gain",
- has the following caution "AirflowNetwork Mixing Latent Gain".;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS MultiZone Flow Latent Loss Rate",
- conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Loss Rate",
- has the following caution "AirflowNetwork Infiltration Latent Loss Rate".;
-
   Report Variable,abc,AirflowNetwork Infiltration Latent Loss Rate,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS MultiZone Flow Latent Loss Rate",
- conversion to Report Variable (new)="AirflowNetwork Mixing Latent Loss Rate",
- has the following caution "AirflowNetwork Mixing Latent Loss Rate".;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Zone Electric Equipment Cat17*",
- conversion to Report Variable (new)="Zone Electric Equipment",
- has the following caution "Zone Electric Equipment".;
-
   Report Variable,abc,Zone Electric Equipment*,timestep;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Cat13_ZoneSource:*",
- conversion to Report Variable (new)="Category 13:InteriorEquipment:",
- has the following caution "Category 13:InteriorEquipment:".;
 
   Report Variable,*,Category 13:InteriorEquipment:*,RunPeriod;
 
   Report Variable,Thing 1,Inside Temp Setpoint for AirflowNetwork Venting,hourly;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Cat09_ZoneSource:*",
- conversion to Report Variable (new)="Category 09:InteriorEquipment:",
- has the following caution "Category 09:InteriorEquipment:".;
-
   Report Variable,*,Category 09:InteriorEquipment:*,hourly;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Zone Electric Equipment Cat12*",
- conversion to Report Variable (new)="Zone Electric Equipment",
- has the following caution "Zone Electric Equipment".;
 
   Report Variable,Thing 1,Zone Electric Equipment*,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Zone Electric Equipment Cat04*",
- conversion to Report Variable (new)="Zone Electric Equipment",
- has the following caution "Zone Electric Equipment".;
-
   Report Variable,*,Zone Electric Equipment*,RunPeriod;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Zone Electric Equipment Cat16*",
- conversion to Report Variable (new)="Zone Electric Equipment",
- has the following caution "Zone Electric Equipment".;
 
   Report Variable,*,Zone Electric Equipment*,RunPeriod;
 
   Report Variable,*,AirflowNetwork Volume Flow Rate from Node 2 to 1,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Loss Rate",
- conversion to Report Variable (new)="AirflowNetwork Distribution Latent Loss Rate",
- has the following caution "AirflowNetwork Distribution Latent Loss Rate".;
-
   Report Variable,*,AirflowNetwork Distribution Latent Loss Rate,timestep;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Loss Rate",
- conversion to Report Variable (new)="AirflowNetwork Infiltration Latent Loss Rate",
- has the following caution "AirflowNetwork Infiltration Latent Loss Rate".;
 
   Report Variable,*,AirflowNetwork Infiltration Latent Loss Rate,timestep;
 
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="ADS Total Latent Loss Rate",
- conversion to Report Variable (new)="AirflowNetwork Mixing Latent Loss Rate",
- has the following caution "AirflowNetwork Mixing Latent Loss Rate".;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="Zone Electric Equipment Cat08*",
- conversion to Report Variable (new)="Zone Electric Equipment",
- has the following caution "Zone Electric Equipment".;
-
   Report Variable,abc,Zone Electric Equipment*,RunPeriod;
-
-Preprocessor Message,Conversion 1.2.3 => 1.3,Warning,
-Report Variable (old)="GeneralLights:Electricity*",
- conversion to Report Variable (new)="InteriorLights:Electricity",
- has the following caution "InteriorLights:Electricity".;
 
   Report Variable,*,InteriorLights:Electricity*,RunPeriod;
 

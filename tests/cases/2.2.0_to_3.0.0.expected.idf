@@ -5305,17 +5305,7 @@ Unit=ELECTRIC LOAD CENTER:DIST 0;
 
   Output:Variable,Thing 1,Pipe Heat Transfer fluid outlet temperature,Hourly;
 
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Purchased Cooling Inlet Temp",
- conversion to Output:Variable (new)="District Cooling Inlet Temp",
- has the following caution "District Cooling Inlet Temp".;
-
   Output:Variable,*,District Cooling Inlet Temp,Timestep;
-
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Purchased Heating Mass Flow Rate",
- conversion to Output:Variable (new)="District Heating Mass Flow Rate",
- has the following caution "District Heating Mass Flow Rate".;
 
   Output:Variable,*,District Heating Mass Flow Rate,Timestep;
 
@@ -5323,37 +5313,17 @@ Output:Variable (old)="Purchased Heating Mass Flow Rate",
 
   Output:Variable,abc,PV Generator DC Power,Timestep;
 
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Mech Ventilation - Purchased Energy Increase",
- conversion to Output:Variable (new)="Mech Ventilation - Ideal Loads Air Energy Increase",
- has the following caution "Mech Ventilation - Ideal Loads Air Energy Increase".;
-
   Output:Variable,*,Mech Ventilation - Ideal Loads Air Energy Increase,Hourly;
 
   Output:Variable,*,Refrigeration Compressor Rack Evap Condenser Pump Elec Consumption,RunPeriod;
 
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Steam Equipment Purchased Heating Consumption Rate",
- conversion to Output:Variable (new)="Steam Equipment District Heating Consumption Rate",
- has the following caution "Steam Equipment District Heating Consumption Rate".;
-
   Output:Variable,Thing 1,Steam Equipment District Heating Consumption Rate,Hourly;
-
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Mech Ventilation - Purchased Energy Decrease",
- conversion to Output:Variable (new)="Mech Ventilation - Ideal Loads Air Energy Decrease",
- has the following caution "Mech Ventilation - Ideal Loads Air Energy Decrease".;
 
   Output:Variable,abc,Mech Ventilation - Ideal Loads Air Energy Decrease,RunPeriod;
 
   Output:Variable,abc,Refrigeration Compressor Rack Evap Condenser Water Consumption,RunPeriod;
 
   Output:Variable,*,Refrigeration Compressor Rack Evap Cond Basin Heater Elec Power,Timestep;
-
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Purchased Heating Inlet Temp",
- conversion to Output:Variable (new)="District Heating Inlet Temp",
- has the following caution "District Heating Inlet Temp".;
 
   Output:Variable,abc,District Heating Inlet Temp,RunPeriod;
 
@@ -5362,11 +5332,6 @@ Output:Variable (old)="Purchased Heating Inlet Temp",
   Output:Variable,*,Refrigeration Compressor Rack Evap Condenser Pump Electric Power,Hourly;
 
   Output:Variable,abc,Refrigeration Compressor Rack Condenser Fan Electric Power,RunPeriod;
-
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Hot Water Equipment Purchased Heating Consumption Rate",
- conversion to Output:Variable (new)="Hot Water Equipment District Heating Consumption Rate",
- has the following caution "Hot Water Equipment District Heating Consumption Rate".;
 
   Output:Variable,*,Hot Water Equipment District Heating Consumption Rate,RunPeriod;
 
@@ -5377,19 +5342,9 @@ Output:Variable (old)="PV Generator Inverter Power Delivered",
 
   Output:Variable,Thing 1,Inverter AC Power Output,Hourly;
 
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Purchased Heating Outlet Temp",
- conversion to Output:Variable (new)="District Heating Outlet Temp",
- has the following caution "District Heating Outlet Temp".;
-
   Output:Variable,*,District Heating Outlet Temp,Hourly;
 
   Output:Variable,Thing 1,Pipe Heat Transfer fluid inlet temperature,Timestep;
-
- Output:PreprocessorMessage,Conversion 2.2 => 3.0,Warning,
-Output:Variable (old)="Steam Equipment Purchased Heating Consumption",
- conversion to Output:Variable (new)="Steam Equipment District Heating Consumption",
- has the following caution "Steam Equipment District Heating Consumption".;
 
   Output:Variable,*,Steam Equipment District Heating Consumption,Hourly;
 

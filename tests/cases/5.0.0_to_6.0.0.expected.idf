@@ -1233,12 +1233,6 @@
 
   Output:Variable,*,Refrigeration System Condenser Fan Electric Consumption,RunPeriod;
 
- Output:PreprocessorMessage,Conversion 5.0 => 6.0,Warning,
-Output:Variable (old)="Refrigeration System Condenser Basin Heater Electric Energy",
- conversion to Output:Variable (new)=,
-"Refrigeration System Condenser Basin Heater Electric Consumption",
- has the following caution "Refrigeration System Condenser Basin Heater Electric Consumption".;
-
   Output:Variable,abc,Refrigeration System Condenser Basin Heater Electric Consumption,timestep;
 
   Output:Variable,*,Refrigeration System Net Heat Rejected Energy,timestep;

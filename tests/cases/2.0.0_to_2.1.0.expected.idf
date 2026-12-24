@@ -682,40 +682,15 @@
     Thing 5,                 !- Gain Distribution Schedule
     RECIRCULATION;           !- Airflow region used for thermal comfort evaluation
 
-Preprocessor Message,Conversion 2.0 => 2.1,Warning,
-Report Variable (old)="Domestic Hot Water Mass Flow Rate",
- conversion to Report Variable (new)="Water Use Equipment Total Mass Flow Rate",
- has the following caution "Water Use Equipment Total Mass Flow Rate".;
-
   Report Variable,Thing 1,Water Use Equipment Total Mass Flow Rate,RunPeriod;
-
-Preprocessor Message,Conversion 2.0 => 2.1,Warning,
-Report Variable (old)="Domestic Hot Water Consumption",
- conversion to Report Variable (new)="Water Use Equipment Total Consumption",
- has the following caution "Water Use Equipment Total Consumption".;
 
   Report Variable,*,Water Use Equipment Total Consumption,timestep;
 
-Preprocessor Message,Conversion 2.0 => 2.1,Warning,
-Report Variable (old)="Domestic Hot Water Heating Energy",
- conversion to Report Variable (new)="Water Use Equipment Heating Energy",
- has the following caution "Water Use Equipment Heating Energy".;
-
   Report Variable,*,Water Use Equipment Heating Energy,hourly;
-
-Preprocessor Message,Conversion 2.0 => 2.1,Warning,
-Report Variable (old)="Domestic Hot Water Consumption Rate",
- conversion to Report Variable (new)="Water Use Equipment Total Consumption Rate",
- has the following caution "Water Use Equipment Total Consumption Rate".;
 
   Report Variable,abc,Water Use Equipment Total Consumption Rate,timestep;
 
   Report Variable,*,old variable name,timestep;
-
-Preprocessor Message,Conversion 2.0 => 2.1,Warning,
-Report Variable (old)="Domestic Hot Water Heating Rate",
- conversion to Report Variable (new)="Water Use Equipment Heating Rate",
- has the following caution "Water Use Equipment Heating Rate".;
 
   Report Variable,abc,Water Use Equipment Heating Rate,RunPeriod;
 

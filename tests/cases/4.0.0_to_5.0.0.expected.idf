@@ -552,17 +552,7 @@
 
   Output:Variable,*,Earth Tube Air Mass Flow Rate,timestep;
 
- Output:PreprocessorMessage,Conversion 4.0 => 5.0,Warning,
-Output:Variable (old)="Refrigeration System Total Heat Rejection Energy",
- conversion to Output:Variable (new)="Refrigeration System Total Heat Rejected Energy",
- has the following caution "Refrigeration System Total Heat Rejected Energy".;
-
   Output:Variable,abc,Refrigeration System Total Heat Rejected Energy,hourly;
-
- Output:PreprocessorMessage,Conversion 4.0 => 5.0,Warning,
-Output:Variable (old)="Refrigeration System Total Heat Rejection Rate",
- conversion to Output:Variable (new)="Refrigeration System Total Heat Rejected Rate",
- has the following caution "Refrigeration System Total Heat Rejected Rate".;
 
   Output:Variable,abc,Refrigeration System Total Heat Rejected Rate,RunPeriod;
 

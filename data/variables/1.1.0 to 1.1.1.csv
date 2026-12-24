@@ -14,7 +14,7 @@
 "Total Heat Recovery Energy","Heat Exchanger Total Cooling Energy",
 "Ventilation-Heat Loss","Ventilation-Sensible Heat Loss",
 "Ventilation-Heat Gain","Ventilation-Sensible Heat Gain",
-"Infiltration-Heat Loss","Infiltration-Sensible Heat Loss"
-"Infiltration-Heat Gain","Infiltration-Sensible Heat Gain"
-"ZoneSource:Electricity","Cat00:Electricity"
+"Infiltration-Heat Loss","Infiltration-Sensible Heat Loss",
+"Infiltration-Heat Gain","Infiltration-Sensible Heat Gain",
+"ZoneSource:Electricity","Cat00:Electricity",
 'old variable name','new variable name' -- put variable names in quotes and leave off units

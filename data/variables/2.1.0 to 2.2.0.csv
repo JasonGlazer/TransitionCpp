@@ -14,6 +14,6 @@ Generator Fuel Energy Use LHV,Generator Fuel Consumption LHV Basis,
 Generator Fuel Energy Use Rate LHV,Generator Fuel Consumption Rate LHV Basis,
 FuelCell Fuel Energy Use HHV,Generator Fuel Consumption HHV Basis,
 FuelCell Fuel Energy Use Rate HHV,Generator Fuel Consumption Rate HHV Basis,
-FuelCell Fuel Energy Use LHV,Generator Fuel Consumption LHV Basis
-FuelCell Fuel Energy Use Rate LHV,Generator Fuel Consumption Rate LHV Basis
+FuelCell Fuel Energy Use LHV,Generator Fuel Consumption LHV Basis,
+FuelCell Fuel Energy Use Rate LHV,Generator Fuel Consumption Rate LHV Basis,
 old variable name,new variable name -- put variable names in quotes (before this line) and leave off units -- <DELETE> to delete

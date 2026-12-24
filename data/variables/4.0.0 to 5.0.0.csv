@@ -18,6 +18,6 @@ HAMT-Surface Ext RH,HAMT Surface Exterior Relative Humidity,
 HAMT-Profile Construction 1 Cell 1 Temperature,HAMT Profile Construction Cell x Temperature,
 HAMT-Profile Construction 1 Cell 1 Water,HAMT Profile Construction Cell x Water Content,
 HAMT-Profile Construction 1 Cell 1 RH,HAMT Profile Construction Cell x Relative Humidity,
-Refrigeration System Total Heat Rejection Rate,Refrigeration System Total Heat Rejected Rate
-Refrigeration System Total Heat Rejection Energy,Refrigeration System Total Heat Rejected Energy
+Refrigeration System Total Heat Rejection Rate,Refrigeration System Total Heat Rejected Rate,
+Refrigeration System Total Heat Rejection Energy,Refrigeration System Total Heat Rejected Energy,
 old variable name,new variable name -- add variable names (before this line) and leave off units -- <DELETE> to delete,

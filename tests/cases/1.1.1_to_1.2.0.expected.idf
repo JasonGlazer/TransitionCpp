@@ -332,17 +332,7 @@
     ,                        !- IntervalSize
     1.550;                   !- IntervalCount
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Steam Consumption Rate",
- conversion to Report Variable (new)="Water Heater Steam Consumption Rate",
- has the following caution "Water Heater Steam Consumption Rate".;
-
   Report Variable,*,Water Heater Steam Consumption Rate,hourly;
-
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater FuelOil#1 Consumption",
- conversion to Report Variable (new)="Water Heater FuelOil#1 Consumption",
- has the following caution "Water Heater FuelOil#1 Consumption".;
 
   Report Variable,Thing 1,Water Heater FuelOil#1 Consumption,RunPeriod;
 
@@ -350,120 +340,45 @@ Report Variable (old)="WaterHeater FuelOil#1 Consumption",
 
   Report Variable,Thing 1,Water Heater Tank Demand Energy,RunPeriod;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Propane Consumption Rate",
- conversion to Report Variable (new)="Water Heater Propane Consumption Rate",
- has the following caution "Water Heater Propane Consumption Rate".;
-
   Report Variable,abc,Water Heater Propane Consumption Rate,hourly;
 
   Report Variable,Thing 1,Water Heater Burner Heating Rate,hourly;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Heat Recovery Supply Rate",
- conversion to Report Variable (new)="Water Heater Heat Recovery Supply Rate",
- has the following caution "Water Heater Heat Recovery Supply Rate".;
-
   Report Variable,abc,Water Heater Heat Recovery Supply Rate,RunPeriod;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Gasoline Consumption",
- conversion to Report Variable (new)="Water Heater Gasoline Consumption",
- has the following caution "Water Heater Gasoline Consumption".;
-
   Report Variable,*,Water Heater Gasoline Consumption,hourly;
-
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Coal Consumption",
- conversion to Report Variable (new)="Water Heater Coal Consumption",
- has the following caution "Water Heater Coal Consumption".;
 
   Report Variable,Thing 1,Water Heater Coal Consumption,timestep;
 
   Report Variable,Thing 1,Water Heater Burner Heating Demand,RunPeriod;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Steam Consumption",
- conversion to Report Variable (new)="Water Heater Steam Consumption",
- has the following caution "Water Heater Steam Consumption".;
-
   Report Variable,abc,Water Heater Steam Consumption,RunPeriod;
-
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Diesel Consumption Rate",
- conversion to Report Variable (new)="Water Heater Diesel Consumption Rate",
- has the following caution "Water Heater Diesel Consumption Rate".;
 
   Report Variable,*,Water Heater Diesel Consumption Rate,timestep;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Source Side Outlet Temperature",
- conversion to Report Variable (new)="Water Heater Source Outlet Temperature",
- has the following caution "Water Heater Source Outlet Temperature".;
-
   Report Variable,*,Water Heater Source Outlet Temperature,RunPeriod;
-
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Use Side Outlet Temperature",
- conversion to Report Variable (new)="Water Heater Use Outlet Temperature",
- has the following caution "Water Heater Use Outlet Temperature".;
 
   Report Variable,*,Water Heater Use Outlet Temperature,RunPeriod;
 
   Report Variable,abc,Water Heater Tank Temperature,RunPeriod;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater PurchasedHeating Consumption Rate",
- conversion to Report Variable (new)="Water Heater PurchasedHeating Consumption Rate",
- has the following caution "Water Heater PurchasedHeating Consumption Rate".;
-
   Report Variable,*,Water Heater PurchasedHeating Consumption Rate,RunPeriod;
 
   Report Variable,*,old variable name,timestep;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Diesel Consumption",
- conversion to Report Variable (new)="Water Heater Diesel Consumption",
- has the following caution "Water Heater Diesel Consumption".;
-
   Report Variable,Thing 1,Water Heater Diesel Consumption,RunPeriod;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Use Side Inlet Temperature",
- conversion to Report Variable (new)="Water Heater Use Inlet Temperature",
- has the following caution "Water Heater Use Inlet Temperature".;
-
   Report Variable,*,Water Heater Use Inlet Temperature,timestep;
-
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater PurchasedHeating Consumption",
- conversion to Report Variable (new)="Water Heater PurchasedHeating Consumption",
- has the following caution "Water Heater PurchasedHeating Consumption".;
 
   Report Variable,*,Water Heater PurchasedHeating Consumption,timestep;
 
   Report Variable,*,Water Heater Tank Demand,timestep;
 
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Source Side Inlet Temperature",
- conversion to Report Variable (new)="Water Heater Source Inlet Temperature",
- has the following caution "Water Heater Source Inlet Temperature".;
-
   Report Variable,Thing 1,Water Heater Source Inlet Temperature,hourly;
-
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Total Demand",
- conversion to Report Variable (new)="Water Heater Total Demand",
- has the following caution "Water Heater Total Demand".;
 
   Report Variable,Thing 1,Water Heater Total Demand,timestep;
 
   Report Variable,*,Water Heater Use Demand,RunPeriod;
-
-Preprocessor Message,Conversion 1.1.1 => 1.2,Warning,
-Report Variable (old)="WaterHeater Propane Consumption",
- conversion to Report Variable (new)="Water Heater Propane Consumption",
- has the following caution "Water Heater Propane Consumption".;
 
   Report Variable,abc,Water Heater Propane Consumption,hourly;
 

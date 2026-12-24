@@ -267,171 +267,51 @@
     0,                       !- Velocity Term Coefficient
     0;                       !- Velocity Squared Term Coefficient
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Water Heater Heat Recovery Loss Rate",
- conversion to Report Variable (new)="Water Heater Venting Rate",
- has the following caution "Water Heater Venting Rate".;
-
   Report Variable,*,Water Heater Venting Rate,hourly;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="VENTILATION CONTRIBUTION TO COOLING LOAD",
- conversion to Report Variable (new)="Zone Mechanical Ventilation Cooling Load Increase",
- has the following caution "Zone Mechanical Ventilation Cooling Load Increase".;
 
   Report Variable,Thing 1,Zone Mechanical Ventilation Cooling Load Increase,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat00 Electric Eq-Radiant Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat00 Radiant Heat Gain",
- has the following caution "Zone Electric Equipment Cat00 Radiant Heat Gain".;
-
   Report Variable,Thing 1,Zone Electric Equipment Cat00 Radiant Heat Gain,timestep;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat04 Electric Eq-Consumption",
- conversion to Report Variable (new)="Zone Electric Equipment Cat04 Electric Consumption",
- has the following caution "Zone Electric Equipment Cat04 Electric Consumption".;
 
   Report Variable,*,Zone Electric Equipment Cat04 Electric Consumption,timestep;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat08 Electric Eq-Consumption",
- conversion to Report Variable (new)="Zone Electric Equipment Cat08 Electric Consumption",
- has the following caution "Zone Electric Equipment Cat08 Electric Consumption".;
-
   Report Variable,Thing 1,Zone Electric Equipment Cat08 Electric Consumption,timestep;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat20 Electric Eq-Lost Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat20 Lost Heat Gain",
- has the following caution "Zone Electric Equipment Cat20 Lost Heat Gain".;
 
   Report Variable,Thing 1,Zone Electric Equipment Cat20 Lost Heat Gain,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Infiltration-Sensible Heat Gain",
- conversion to Report Variable (new)="Zone Infiltration Sensible Heat Gain",
- has the following caution "Zone Infiltration Sensible Heat Gain".;
-
   Report Variable,*,Zone Infiltration Sensible Heat Gain,RunPeriod;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Hot Water Eq-Consumption",
- conversion to Report Variable (new)="Zone Hot Water Equipment Purchased Heating Consumption",
- has the following caution "Zone Hot Water Equipment Purchased Heating Consumption".;
 
   Report Variable,*,Zone Hot Water Equipment Purchased Heating Consumption,hourly;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Zone-Total Internal Visible Heat Gain",
- conversion to Report Variable (new)="Zone Total Internal Visible Heat Gain",
- has the following caution "Zone Total Internal Visible Heat Gain".;
-
   Report Variable,*,Zone Total Internal Visible Heat Gain,timestep;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat14 Electric Eq-Convective Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat14 Convective Heat Gain",
- has the following caution "Zone Electric Equipment Cat14 Convective Heat Gain".;
 
   Report Variable,*,Zone Electric Equipment Cat14 Convective Heat Gain,hourly;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="ExteriorEq Misc-Gasoline Consumption",
- conversion to Report Variable (new)="Exterior Equipment Gasoline Consumption",
- has the following caution "Exterior Equipment Gasoline Consumption".;
-
   Report Variable,abc,Exterior Equipment Gasoline Consumption,timestep;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat21 Electric Eq-Radiant Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat21 Radiant Heat Gain",
- has the following caution "Zone Electric Equipment Cat21 Radiant Heat Gain".;
 
   Report Variable,Thing 1,Zone Electric Equipment Cat21 Radiant Heat Gain,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat05 Electric Eq-Lost Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat05 Lost Heat Gain",
- has the following caution "Zone Electric Equipment Cat05 Lost Heat Gain".;
-
   Report Variable,*,Zone Electric Equipment Cat05 Lost Heat Gain,timestep;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat20 Electric Eq-Latent Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat20 Latent Heat Gain",
- has the following caution "Zone Electric Equipment Cat20 Latent Heat Gain".;
 
   Report Variable,*,Zone Electric Equipment Cat20 Latent Heat Gain,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Mixing-Mass",
- conversion to Report Variable (new)="Zone Mixing Mass",
- has the following caution "Zone Mixing Mass".;
-
   Report Variable,*,Zone Mixing Mass,hourly;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat23 Electric Eq-Total Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat23 Total Heat Gain",
- has the following caution "Zone Electric Equipment Cat23 Total Heat Gain".;
 
   Report Variable,abc,Zone Electric Equipment Cat23 Total Heat Gain,timestep;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Snow On Ground",
- conversion to Report Variable (new)="Fraction of Time Snow on Ground",
- has the following caution "Fraction of Time Snow on Ground".;
-
   Report Variable,*,Fraction of Time Snow on Ground,RunPeriod;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat25 Electric Eq-Lost Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat25 Lost Heat Gain",
- has the following caution "Zone Electric Equipment Cat25 Lost Heat Gain".;
 
   Report Variable,Thing 1,Zone Electric Equipment Cat25 Lost Heat Gain,hourly;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Infiltration-Volume",
- conversion to Report Variable (new)="Zone Infiltration Volume",
- has the following caution "Zone Infiltration Volume".;
-
   Report Variable,*,Zone Infiltration Volume,timestep;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat12 Electric Eq-Lost Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat12 Lost Heat Gain",
- has the following caution "Zone Electric Equipment Cat12 Lost Heat Gain".;
 
   Report Variable,abc,Zone Electric Equipment Cat12 Lost Heat Gain,timestep;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Ventilation-Sensible Heat Loss",
- conversion to Report Variable (new)="Zone Ventilation Sensible Heat Loss",
- has the following caution "Zone Ventilation Sensible Heat Loss".;
-
   Report Variable,Thing 1,Zone Ventilation Sensible Heat Loss,RunPeriod;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat00 Electric Eq-Consumption",
- conversion to Report Variable (new)="Zone Electric Equipment Cat00 Electric Consumption",
- has the following caution "Zone Electric Equipment Cat00 Electric Consumption".;
 
   Report Variable,abc,Zone Electric Equipment Cat00 Electric Consumption,RunPeriod;
 
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Electric Eq-Convective Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Convective Heat Gain",
- has the following caution "Zone Electric Equipment Convective Heat Gain".;
-
   Report Variable,abc,Zone Electric Equipment Convective Heat Gain,hourly;
-
-Preprocessor Message,Conversion 1.2.2 => 1.2.3,Warning,
-Report Variable (old)="Cat00 Electric Eq-Total Heat Gain",
- conversion to Report Variable (new)="Zone Electric Equipment Cat00 Total Heat Gain",
- has the following caution "Zone Electric Equipment Cat00 Total Heat Gain".;
 
   Report Variable,Thing 1,Zone Electric Equipment Cat00 Total Heat Gain,timestep;
 

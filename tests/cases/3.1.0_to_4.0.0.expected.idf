@@ -392,22 +392,11 @@
     1.288,                   !- Minimum Condensing Temperature {C}
     Thing 4;                 !- Refrigeration System Working Fluid Type
 
- Output:PreprocessorMessage,Conversion 3.1 => 4.0,Warning,
-Output:Variable (old)="Zone Mechanical Ventilation Volume Flow Rate",
- conversion to Output:Variable (new)=,
-"Zone Mechanical Ventilation Volume Flow Rate Standard Density",
- has the following caution "Zone Mechanical Ventilation Volume Flow Rate Standard Density".;
-
   Output:Variable,Thing 1,Zone Mechanical Ventilation Volume Flow Rate Standard Density,hourly;
 
   Output:Variable,*,VAV Terminal Damper Position,timestep;
 
   Output:Variable,*,Dual Duct Terminal Cold Air Damper Position,hourly;
-
- Output:PreprocessorMessage,Conversion 3.1 => 4.0,Warning,
-Output:Variable (old)="Zone Infiltration Volume",
- conversion to Output:Variable (new)="Zone Infiltration Volume Current Density",
- has the following caution "Zone Infiltration Volume Current Density".;
 
   Output:Variable,*,Zone Infiltration Volume Current Density,hourly;
 
@@ -417,31 +406,11 @@ Output:Variable (old)="Zone Infiltration Volume",
 
   Output:Variable,*,System Node Volume Flow Rate Standard Density,hourly;
 
- Output:PreprocessorMessage,Conversion 3.1 => 4.0,Warning,
-Output:Variable (old)="Hot Air Damper Position",
- conversion to Output:Variable (new)="Dual Duct Terminal Hot Air Damper Position",
- has the following caution "Dual Duct Terminal Hot Air Damper Position".;
-
   Output:Variable,*,Dual Duct Terminal Hot Air Damper Position,timestep;
-
- Output:PreprocessorMessage,Conversion 3.1 => 4.0,Warning,
-Output:Variable (old)="Zone Mechanical Ventilation Total Volume of Outside Air",
- conversion to Output:Variable (new)="Zone Mechanical Ventilation Volume Standard Density",
- has the following caution "Zone Mechanical Ventilation Volume Standard Density".;
 
   Output:Variable,*,Zone Mechanical Ventilation Volume Standard Density,RunPeriod;
 
- Output:PreprocessorMessage,Conversion 3.1 => 4.0,Warning,
-Output:Variable (old)="Zone Mechanical Ventilation Total Mass of Outside Air",
- conversion to Output:Variable (new)="Zone Mechanical Ventilation Mass",
- has the following caution "Zone Mechanical Ventilation Mass".;
-
   Output:Variable,Thing 1,Zone Mechanical Ventilation Mass,timestep;
-
- Output:PreprocessorMessage,Conversion 3.1 => 4.0,Warning,
-Output:Variable (old)="Zone Ventilation Volume",
- conversion to Output:Variable (new)="Zone Ventilation Volume Current Density",
- has the following caution "Zone Ventilation Volume Current Density".;
 
   Output:Variable,*,Zone Ventilation Volume Current Density,RunPeriod;
 

@@ -258,11 +258,6 @@
 
   Report Variable,abc,Heat Exchanger Total Heating Energy,RunPeriod;
 
-Preprocessor Message,Conversion 1.1 => 1.1.1,Warning,
-Report Variable (old)="Infiltration-Heat Loss",
- conversion to Report Variable (new)="Infiltration-Sensible Heat Loss",
- has the following caution "Infiltration-Sensible Heat Loss".;
-
   Report Variable,abc,Infiltration-Sensible Heat Loss,hourly;
 
   Report Variable,*,Heat Exchanger Latent Heating Energy,RunPeriod;
@@ -279,11 +274,6 @@ Report Variable (old)="Infiltration-Heat Loss",
 
   Report Variable,Thing 1,Heat Exchanger Total Heating Energy,timestep;
 
-Preprocessor Message,Conversion 1.1 => 1.1.1,Warning,
-Report Variable (old)="ZoneSource:Electricity",
- conversion to Report Variable (new)="Cat00:Electricity",
- has the following caution "Cat00:Electricity".;
-
   Report Variable,*,Cat00:Electricity,RunPeriod;
 
   Report Variable,*,Ventilation-Sensible Heat Gain,RunPeriod;
@@ -295,11 +285,6 @@ Report Variable (old)="ZoneSource:Electricity",
   Report Variable,Thing 1,Heat Exchanger Latent Heating Energy,RunPeriod;
 
   Report Variable,*,Heat Exchanger Sensible Heating Energy,hourly;
-
-Preprocessor Message,Conversion 1.1 => 1.1.1,Warning,
-Report Variable (old)="Infiltration-Heat Gain",
- conversion to Report Variable (new)="Infiltration-Sensible Heat Gain",
- has the following caution "Infiltration-Sensible Heat Gain".;
 
   Report Variable,*,Infiltration-Sensible Heat Gain,RunPeriod;
 

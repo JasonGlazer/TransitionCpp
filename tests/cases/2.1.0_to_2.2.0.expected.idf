@@ -533,11 +533,6 @@
 
   Report Variable,abc,Generator Thermal Power Produced,RunPeriod;
 
-Preprocessor Message,Conversion 2.1 => 2.2,Warning,
-Report Variable (old)="FuelCell Fuel Energy Use LHV",
- conversion to Report Variable (new)="Generator Fuel Consumption LHV Basis",
- has the following caution "Generator Fuel Consumption LHV Basis".;
-
   Report Variable,*,Generator Fuel Consumption LHV Basis,hourly;
 
   Report Variable,Thing 1,Generator Thermal Power Produced,RunPeriod;
@@ -553,11 +548,6 @@ Report Variable (old)="FuelCell Fuel Energy Use LHV",
   Report Variable,abc,Free Cooling Heat Exchanger Operation Status,hourly;
 
   Report Variable,abc,Generator Thermal Power Produced,hourly;
-
-Preprocessor Message,Conversion 2.1 => 2.2,Warning,
-Report Variable (old)="FuelCell Fuel Energy Use Rate LHV",
- conversion to Report Variable (new)="Generator Fuel Consumption Rate LHV Basis",
- has the following caution "Generator Fuel Consumption Rate LHV Basis".;
 
   Report Variable,Thing 1,Generator Fuel Consumption Rate LHV Basis,timestep;
 

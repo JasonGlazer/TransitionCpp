@@ -14,7 +14,7 @@ Refrigeration System Total Heat Recovered Rate,Refrigeration System Condenser To
 Heat Transfer Rate,Refrigeration System Condenser Heat Transfer Rate,
 Refrigeration System Condenser Fan Electric Energy,Refrigeration System Condenser Fan Electric Consumption,
 Refrigeration System Condenser Pump Electric Energy,Refrigeration System Condenser Pump Electric Consumption,
-Refrigeration System Condenser Basin Heater Electric Energy,Refrigeration System Condenser Basin Heater Electric Consumption
+Refrigeration System Condenser Basin Heater Electric Energy,Refrigeration System Condenser Basin Heater Electric Consumption,
 old variable name,new variable name -- add variable names (before this line) and leave off units -- <DELETE> to delete
 ,
 ,
