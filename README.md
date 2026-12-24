@@ -110,12 +110,24 @@ The Fortran times are the average of 2 runs (2677 is a single run), the others t
 ## How it was checked
 
 Each step was compared with the Fortran program (gfortran 8.3) on generated files that have nearly all objects, on random files, and,
-from 8.1 on, on EnergyPlus example files. Nine example files were also converted from 9.0 to 26.2. **No real files older than 8.1 were
-tried**, only generated ones. `tests/cases` has a small part of this.
+from 8.1 on, on EnergyPlus example files. Nine example files were also converted from 9.0 to 26.2. `tests/cases` has a small part of
+this.
 
 The steps before 9.0 were also compared with the official programs from the EnergyPlus helpdesk ("IDF Version Updater"), on the
 generated and random files. The objects are the same apart from the differences below. For the 16 files of users
 from 8.5 to 8.9 (see below), every converted file up to 9.0 and its messages were the same.
+
+Older real files were converted with the official programs too:
+
+| Files | Number | Converted |
+|---|---|---|
+| Input files of versions 1.0 to 6.0, from the history of the old EnergyPlus repository | 5777 | one version step |
+| Example files installed with 7.0 to 8.1 | 2126 | one version step |
+| Example files installed with 8.2 to 8.4 | 1494 | one version step |
+| 42 varied files of 1.0 to 6.0 and 65 of 7.0 and 8.1, chosen from these | 107 | every step up to 9.0 |
+
+The objects and the messages are the same apart from the differences below. One file could not be compared for 1.2.3 to 1.3, because the
+official program crashes on it. These files are not in this repository.
 
 62 files that users attached to EnergyPlus issues, from version 8.5 to 26.1 and up to 18 MB, were converted to 26.2 one version at
 a time with the original Fortran programs, 780 steps in all. Every converted file and its messages were the same. `tests/issue_files`
@@ -149,7 +161,10 @@ Compared with the official programs for the steps before 9.0, there are also the
 * `Output:DebuggingData` is written with one field per line.
 * When a surface has more vertices than its number of vertices says, the extra ones are left out.
 * Corrections made in the Fortran source after the release: 8.1 to 8.2, the load distribution of `HVACTemplate` loops; 8.2 to 8.3, the
-  last fields of `EvaporativeCooler:Direct:ResearchSpecial` and the flow rate of `GroundHeatExchanger:Vertical`.
+  last fields of `EvaporativeCooler:Direct:ResearchSpecial` and `EvaporativeCooler:Indirect:ResearchSpecial`, and the flow rate of
+  `GroundHeatExchanger:Vertical`; 8.0 to 8.1, the low speed fan power of `CoolingTower:TwoSpeed` becomes `autocalculate` instead
+  of `autosize`.
+* Texts longer than 100 characters are kept. The official programs up to 8.3 to 8.4 cut them off, with a warning; the source now allows 500.
 
 These problems of the original are **kept**, so that the results can be compared:
 
