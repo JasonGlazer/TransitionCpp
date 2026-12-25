@@ -176,8 +176,8 @@ These problems of the original are **kept**, so that the results can be compared
 
 ## License
 
-BSD 3-Clause, see `LICENSE`. Much of this program is translated from the Fortran Transition programs of EnergyPlus, and the
-object definitions come from its `Energy+.idd` files. Those parts are also under the EnergyPlus license, a BSD license with
-additional terms, in `LICENSE-EnergyPlus.txt`. Include both files when you distribute the program.
+BSD 3-Clause, see `LICENSE`. This program is based on the Fortran Transition programs of EnergyPlus but contains none of their
+Fortran code. Its object definitions and lists of variables come from EnergyPlus files. The EnergyPlus license, a BSD license
+with additional terms, is in `LICENSE-EnergyPlus.txt`. Include both files when you distribute the program.
 
 This is not an official EnergyPlus product.
