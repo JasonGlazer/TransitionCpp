@@ -1,0 +1,72 @@
+# Builds and tests the program on every system. A tag such as v0.1.0 also makes a draft release with the programs.
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {system: windows-x64, runner: windows-2022}
+          - {system: linux-x64, runner: ubuntu-24.04}
+          - {system: macos-arm64, runner: macos-15}
+          - {system: macos-x64, runner: macos-15-intel}
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          cmake -S . -B build
+          cmake --build build --config Release --target Transition --parallel 4
+      - name: Test
+        run: |
+          python3 -m venv venv
+          if [ -d venv/Scripts ]; then python=venv/Scripts/python; program=build/Release/Transition.exe
+          else python=venv/bin/python; program=build/Transition; fi
+          $python -m pip install --quiet jsonschema
+          $python tests/run_tests.py $program
+          mkdir -p package/Transition
+          cp $program LICENSE LICENSE-EnergyPlus.txt README.md package/Transition
+      - name: Package
+        run: |
+          cd package
+          if [ "$RUNNER_OS" = Windows ]; then 7z a Transition-${{ matrix.system }}.zip Transition
+          else tar -czf Transition-${{ matrix.system }}.tar.gz Transition; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Transition-${{ matrix.system }}
+          path: package/Transition-*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Make a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" files/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --generate-notes

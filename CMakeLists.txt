@@ -12,8 +12,14 @@ if(MSVC)
   add_definitions(-D_CRT_SECURE_NO_WARNINGS)
   set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 else()
-  add_compile_options(-Wall -Wextra)
-  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static") # one file that runs everywhere
+  # -ffp-contract=off: without it, compilers for ARM round some numbers differently
+  add_compile_options(-Wall -Wextra -ffp-contract=off)
+  # one file that runs everywhere; Mac programs always use the C and C++ libraries of the system
+  if(WIN32)
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
+  elseif(NOT APPLE)
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++")
+  endif()
 endif()
 
 # ---- tools that run during the build ----
