@@ -21,7 +21,7 @@ This is an experiment: a replacement for the 50 Fortran `Transition-V…-to-V…
 
 It needs a C++17 compiler; it was built with g++ 8.3 and Visual Studio 2022.
 
-GitHub builds and tests every push on Windows, Linux and Mac (`.github/workflows/build.yml`); the programs are under "Artifacts"
+GitHub builds and tests every push on Windows, Linux and Mac (Intel) (`.github/workflows/build.yml`); the programs are under "Artifacts"
 of each run on the Actions page. Pushing a tag such as `v0.1.0` also puts them in a draft release, to be checked and published
 by hand.
 

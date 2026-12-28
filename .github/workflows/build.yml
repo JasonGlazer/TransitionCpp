@@ -19,7 +19,8 @@ jobs:
         include:
           - {system: windows-x64, runner: windows-2022}
           - {system: linux-x64, runner: ubuntu-24.04}
-          - {system: macos-arm64, runner: macos-15}
+          # Not yet built for Apple Silicon: GitHub had no free machine (December 2026). To add it:
+          # - {system: macos-arm64, runner: macos-15}
           - {system: macos-x64, runner: macos-15-intel}
     name: ${{ matrix.system }}
     runs-on: ${{ matrix.runner }}
